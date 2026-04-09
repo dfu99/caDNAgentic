@@ -1,9 +1,123 @@
-# Lessons — caDNAgentic
+# Lessons -- caDNAgentic
 
-## From cadnano2-agentic
+## Design Generation
 
-- **Agent must NOT edit JSON directly** — always go through the methods layer. Direct JSON edits cause scaffold breaks, stray references, and crossover misalignment.
-- **Verifier before and after every operation** — run `cadnano_verifier.py` before and after each tool invocation. It catches 8 failure modes that are invisible in the GUI.
-- **Edge crossover destruction** — when modifying helix endpoints, edge crossovers silently break. Always check crossover integrity after resizing operations.
-- **Shapes come from strand trimming, not lattice placement** — PI correction: DNA origami shapes are made by moving edge crossovers on a flat rectangle, NOT by placing helices in a shape on the lattice.
-- **1 scaffold oligo is the invariant** — if a tool produces >1 scaffold oligo, something broke. Check immediately.
+1. **From-scratch generation fails** -- NEVER generate DNA origami from scratch. Only template-based JSON manipulation produces verified designs. The parametric_origami_pipeline serpentine routing is fundamentally wrong (1 crossover per pair vs dense).
+
+2. **Template-based JSON is the only reliable method** -- Pure JSON manipulation of verified templates (cavity_variant_sweep.py, gen_cavity_sweep.py) reliably produces designs with scaffold_starts=0. The cadnano API's createXover() splits strands.
+
+3. **1 scaffold oligo is the invariant** -- If a tool produces >1 scaffold oligo, something broke. Check immediately with cadnano_verifier.py.
+
+4. **Helix parity is (row+col)%2, NOT num%2** -- This determines scaffold direction, crossover positions, everything. In the 2×12 template, num%2 happens to match (row+col)%2, but when adding helices with higher numbers, they diverge. H24 at (12,21) has num%2=0 but (12+21)%2=1. ALL parity-dependent logic must use row/col fields.
+
+5. **Standard DNA origami uses DENSE scaffold crossovers** -- Multiple crossovers per helix pair (every 21bp at valid positions). Serpentine routing (1 crossover per pair) is wrong.
+
+6. **Shapes = strand trimming on flat rectangle** -- DNA origami shapes (cross, taper, etc.) are created by moving edge crossovers inward/outward on a flat 2-layer rectangle. The helix arrangement stays flat. Shape emerges from strand length profile. `strand.resize()` automatically moves edge half-crossovers to new endpoints.
+
+## Honeycomb Grid Internals
+
+7. **Neighbor directions p0, p1, p2 have different crossover offsets** -- In a 4-helix linear chain, H0-H1 (p0) has edges at low_idx 1/116, while H2-H3 (p2) has edges at 4/120. Different directions use different crossover tables from honeycombpart.py.
+
+8. **Half-crossover handedness: Low=left, High=right** -- A full double crossover has a LEFT half (at Low index from `honeycombScafLow`) and RIGHT half (at High index from `honeycombScafHigh`). At the LEFT side of the structure (scaffold turn), use a RIGHT half crossover. At the RIGHT side, use a LEFT half. Use `createHalfCrossover` directly — the double-then-remove approach does NOT produce correct results.
+
+9. **Scaffold crossover edge detection and routing turns** -- Each helix pair needs at most ONE half-crossover (the routing turn), determined by parity: even parity exits at HIGH (rightmost), odd exits at LOW (leftmost). The routing turn must be force-included in recommended positions because the 21bp spacing filter can exclude it.
+
+10. **Honeycomb grid default size is 30 rows × 32 columns** -- Helix positions must stay within (0-29, 0-31). A 24-helix row starting at column 20 reaches column 43 (crash). Start at column 4 instead.
+
+11. **Rectangular origami scaffold uses ~91% of helix length** -- Crossover positions at helix edges are at offset 1-4 (not 0), so the scaffold doesn't reach the very ends. For m13mp18 (7249 nt) on 24×294bp helices, routed scaffold is ~6762 bp — remaining nt consumed by single-base insertions (twist correction).
+
+12. **Honeycomb cavity routing requires ≥4 rows** -- On honeycomb, cross-row connections (p1 direction) exist only at alternating columns. A 2-row grid cannot route around a cavity. Minimum 4 rows. Parity constraints: N_ROWS even, N_COLS odd, start_row%2 ≠ start_col%2.
+
+13. **2 grid rows = 1 honeycomb row = "2-layer" = "2xN"** -- PI confirmed definitively. The staggered even/odd parity positions within one grid row are sub-structure, not separate layers.
+
+## Cavity Design
+
+14. **Cavity helix gaps must stay EMPTY** -- Never place scaffold bases in the cavity gap region. Cavity is defined by absence of scaffold/staple.
+
+15. **Cavity width changes: move boundary crossovers in JSON** -- Don't use cadnano API. Move boundary crossovers, clear/fill gap.
+
+16. **Cavity height expansion requires dangling-ref cleanup** -- When converting non-cavity pairs to cavity by replacing midseam crossovers, must clean up dangling inter-pair crossover references at positions that now fall inside the gap. Use ORIG cavity set in steps 2-3 (extend/midseam), then step 4 converts new pairs.
+
+17. **31nm height expansion produces fragmented scaffolds** -- Only 26nm-height (10 column) cavity designs from the 2x22 template are verified. The 31nm (12 column) expansion breaks scaffold connectivity.
+
+18. **Centering the cavity requires moving BOTH boundary crossovers** -- The original 4-step process only moved the right boundary. Both left and right must move symmetrically from center.
+
+19. **Find right boundary BEFORE moving left boundary** -- After placing the left boundary crossover, searching for the right boundary may find the new left one instead. Search for all intra-pair crossovers before moving anything.
+
+## Template Extension
+
+20. **Extension pattern: clone same-parity, wire inter-pair, move last pair** -- To add columns: (1) create new helices at adjacent columns, (2) clone scaffold data from same-parity helix in same row, (3) add inter-pair crossovers using existing positions as template, (4) add midseam to old last pair, (5) new outermost R13 pair becomes last pair with edges only.
+
+21. **Clone must use EXPLICIT partner, not auto-detect** -- Auto-detect picks helix with MOST crossovers as "partner." For the last pair (H22-H23), H22 has 4 crossovers to H21 but only 2 to H23 — auto-detect picks wrong one.
+
+22. **Clone must remove ALL non-self, non-partner helix refs** -- Stale inter-pair crossover refs in cloned data create one-directional crossovers that fragment the scaffold.
+
+23. **Inter-pair crossovers go on the INNER helix of the new pair** -- The outermost helix keeps its original structure. Adding inter-pair crossovers to it creates unreachable segments. The inner helix (adjacent to existing structure) gets the connections.
+
+24. **Inter-pair crossover direction: Low=IN, High=OUT** -- At a double crossover between H_a and H_b: H_a[low] has 5' FROM H_b (entry), H_a[high] has 3' TO H_b (exit). Inverting creates mini-loops instead of zigzag.
+
+25. **Renumber after all wiring is complete** -- Use `part.renumber(coordList)` or manual JSON renumbering. Renumber by desired routing order (R12 highest→lowest col, R13 lowest→highest). Update every `num` key AND every helix reference in all `scaf`/`stap` tuples.
+
+26. **Scaffold routing order for extended grids** -- For 2×14: new_R12_pair → existing pairs → new_R13_pair. The chain is: H24↔H25 → H25↔H0 → ... → H22↔H23 → H23↔H26 → H26↔H27.
+
+## JSON-Level Scaffold Manipulation
+
+27. **Never use crossover references to determine scaffold direction after shifting** -- When extending data rightward, crossover refs change (pos 169's 3' ref moves from 170 to 296). Always use helix parity for direction: even → right, odd → left.
+
+28. **Creating a crossover at an EMPTY position silently fails** -- `move_cavity_boundary` must create scaffold entries at new positions before placing crossovers.
+
+29. **The last pair must NOT have a midseam crossover** -- This pair connects scaffold halves via edge-only crossovers. Adding a midseam splits the scaffold into 2 oligos.
+
+30. **step4 right-side gap expansion can destroy the left boundary** -- When old right boundary is LEFT of new left boundary, gap clearing destroys the left crossover. Let post-step gap-clearing handle it.
+
+## oxDNA & tacoxDNA
+
+31. **tacoxDNA file naming and flags** -- Outputs `<input>.oxdna` and `<input>.top` (appends to full filename including .json). Use `he` flag for honeycomb lattice. 1 oxDNA length unit = 0.8518 nm.
+
+32. **oxDNA relaxation: staged max_backbone_force_far is critical** -- Old pipeline used 10.0 (structure blows apart). Proven PACE recipe: 0.1 (gentle relax) → 1.0 (production relax). The gentle stage lets structure settle first.
+
+33. **oxDNA thermostat and params** -- John thermostat (Langevin, `diff_coeff=2.5`, `newtonian_steps=103`) is proven stable for DNA origami. Bussi thermostat with tau=1000 was NOT tested on production structures. Use `dt=0.003`, `verlet_skin=0.5` for MD, `salt=1.0` for minimization.
+
+34. **oxDNA input files need non-obvious mandatory keys** -- `time_scale = linear`, `refresh_vel = true`, `trajectory_file` are required. Without them, oxDNA fails with cryptic errors.
+
+35. **oxDNA build: CMake < 4.x fix required** -- `CMP0037` policy must be set to NEW (not OLD) in CMakeLists.txt. CUDA build may fail with modern cmake/nvcc; CPU-only build works. Use `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`.
+
+36. **tacoxDNA initial placement ignores crossovers** -- Nucleotide positions depend ONLY on helix lattice positions (row, col), NOT crossover connectivity. A design with all crossovers and one with zero produce identical 3D coordinates. Crossover-sensitive feedback requires oxDNA MD relaxation.
+
+## PCA Shape Analysis
+
+37. **PCA axes: PC1=length, PC2=width, PC3=thickness** -- For oxDNA coordinate analysis. Flatness ratio = thickness/length. A 6-helix × 126bp flat sheet gives ~0.058 flatness and ~0.63nm planarity RMS.
+
+38. **Cross-section circularity distinguishes shape classes** -- Flat sheet ~0.48, tube ~0.55, 2×3 grid ~0.84 (near-square). Higher circularity = more compact cross-section.
+
+39. **L-shaped designs have thicker cross-sections** -- 3 horizontal + 2 vertical helices: 4.6nm vs 2.4nm flat sheet, planarity RMS 1.28nm. PCA captures this as increased flatness ratio (0.11 vs 0.058).
+
+## Autobreak
+
+40. **autobreak `__init__.py` has broken imports** -- `import cadnano, util` (old module names). Use `importlib.util.spec_from_file_location` to load `staplegraph.py` first, then `autobreak.py`. Pre-load `staplegraph` into `sys.modules['cadnano2.plugins.autobreak.staplegraph']` so the relative `from . import staplegraph` succeeds.
+
+41. **Proven autobreak defaults** -- Target staple length 32bp, min leg length 3bp. Sweep parameter space: leg lengths {3, 5}, target lengths {28, 32, 42}bp.
+
+## Verification
+
+42. **Verify before and after every operation** -- Run cadnano_verifier.py before and after each tool invocation. It catches 8 failure modes invisible in the GUI.
+
+43. **Edge crossover destruction** -- When modifying helix endpoints, edge crossovers silently break. Always check crossover integrity after resizing.
+
+44. **Odd segment counts cause cadnano decode hangs** -- legacydecoder.py bug: `isSegmentStartOrEnd` assertion has a typo (`AssertionError`), so it's never caught and the loop hangs. Verify array lengths.
+
+45. **Circular scaffold with no staples causes decode hang** -- Always add at least one staple or handle this edge case.
+
+46. **NumPy 2.0 removed ndarray.ptp()** -- Use `np.ptp(arr, axis=0)` or `np.max(arr, axis=0) - np.min(arr, axis=0)` instead.
+
+## Misc Cadnano Internals
+
+47. **Oligo.color() not Oligo.getColor()** -- cadnano2 uses property-style methods.
+
+48. **DocumentController for honeycomb: actionAddHoneycombPartSlot()** -- Not `actionNewHoneycombPartSlot()`.
+
+49. **Headless Qt: QT_QPA_PLATFORM=offscreen + initAppWithGui()** -- Import AgentMethods AFTER initAppWithGui() — importing triggers Qt font init which crashes without QApplication. Scene rendering: `scene.render(painter, source=items_rect)` on QImage.
+
+50. **newDocument() between designs in same process** -- Without it, helices persist from previous designs and `_make_methods(app)` gets stale documentControllers.
+
+51. **Insertions are position-based, not strand-based** -- Adding insertion to scaffold at index X also appears on staple at X. Add to one strand type per position only.

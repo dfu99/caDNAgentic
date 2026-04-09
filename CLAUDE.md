@@ -10,42 +10,107 @@ for delivery back to Slack. See the global `~/.claude/CLAUDE.md` for full detail
 
 ## Project Overview
 
-caDNAgentic is the **agentic workflow layer** for DNA nanostructure design, decoupled from the cadnano2 GUI. It consolidates the tools, methods, and pipelines that were developed inside `cadnano2-agentic` into a standalone, reusable package.
+caDNAgentic is the **agentic front-end interface** for DNA nanostructure design.
+It orchestrates multiple disjointed DNA origami design packages through a single
+natural-language interface, handling end-to-end design workflows from user request
+to verified output.
 
 ### What this IS
 
-- A library of DNA origami design tools (verifier, parametric builders, cavity pipelines, shape builders)
-- An agent-callable methods layer that translates natural language → constrained design operations
-- Pipeline orchestration: cadnano → autoStaple → autoBreak → tacoxDNA → oxDNA
-- Decoupled from any specific GUI — can be driven by CLI, agent, or API
+- An orchestrator that pulls and drives multiple external repos at pinned commits
+- Verified DNA origami design tools (verifier, cavity builders, shape builders)
+- Pure-JSON design manipulation pipelines (no Qt dependency for core operations)
+- Reproducible design generation from verified templates
+- A reference library of correct designs with prompts describing what they are
+- Domain knowledge for oxDNA simulation, PCA analysis, and staple optimization
 
 ### What this is NOT
 
-- Not the cadnano2 GUI itself (that stays in `cadnano2`)
-- Not the research paper drafts or conference submissions (those stay in `cadnano2`)
+- Not the cadnano2 GUI (that stays in `cadnano2`)
+- Not research paper drafts or rough experiments
+- Not training infrastructure (RLVR, trajectory collection)
 
 ## Architecture
 
-### Methods Layer
+### External Dependencies (pinned via setup.sh)
 
-Python scripts that accept structured parameters and apply constrained modifications to cadnano JSON files. The agent does NOT edit JSON directly — it calls methods.
+`setup.sh` pulls specific commit hashes proven to work:
 
-### Tool Categories
+| Repository | Purpose |
+|-----------|---------|
+| cadnano2 | Core design editor, JSON format, honeycomb lattice engine |
+| oxDNA | Coarse-grained molecular dynamics simulation |
+| tacoxDNA | Converter: cadnano JSON → oxDNA input files |
+| autobreak | Dijkstra-optimized staple strand breaking |
+| DAEDALUS | Automated scaffold routing for arbitrary meshes |
+| PERDIX | 2D wireframe DNA origami design |
+| dnaxis | DNA origami on curved surfaces |
+| talos | DNA origami with arbitrary cross-sections |
 
-| Category | Examples |
-|----------|----------|
-| Verification | `cadnano_verifier.py` — catches 8 failure modes |
-| Building | `build_cross_strand.py`, `build_single_integrin.py`, `cavity_variant_sweep.py` |
-| Pipeline | `rectangular_origami_pipeline.py`, `parametric_origami_pipeline.py` |
-| Visualization | `screenshot_both_views.py`, `render_oxview.py`, `shape_to_3d.py` |
-| Simulation | `oxdna_shape_verify.py`, `oxdna_flat_sheet.py` |
+### Template-Based Design
 
-### Dependencies
+All design generation starts from verified templates. From-scratch generation
+does NOT work reliably. The two verified templates are:
 
-- cadnano2 (the core library, imported as `cadnano`)
-- conda environment: `cn24-agentic`
-- oxDNA (for MD simulation)
-- tacoxDNA (for format conversion)
+1. `templates/2x12_rectangle_cavity.json` — PI's original 2x12 rectangle with 4-column cavity
+2. `templates/design_2x22_centered_v2.json` — Extended 2x22 with 10-column centered cavity
+
+### Tools
+
+| Tool | Purpose | Dependencies |
+|------|---------|-------------|
+| `cadnano_verifier.py` | Pure-JSON verification (8 failure modes) | None (standalone) |
+| `cavity_variant_sweep.py` | 2x12 cavity width variants (20/30/40nm) | None (pure JSON) |
+| `gen_cavity_sweep.py` | 2x22 cavity width sweep (40/45/50nm) | None for scaffold; cadnano2 for stapling |
+| `build_cross_strand.py` | Cross/plus shape by strand trimming | cadnano2, PyQt6 |
+| `build_cavity_correct.py` | Correct cavity construction | cadnano2, PyQt6 |
+| `scale_up_template.py` | Template extension (2x12 to 2x22) | cadnano2, PyQt6 |
+| `verify_design.py` | cadnano-based verification | cadnano2, PyQt6 |
+| `autobreak_single.py` | Dijkstra-optimized staple breaking | cadnano2, autobreak |
+| `autobreak_sweep.py` | Autobreak parameter sweep | cadnano2, autobreak |
+| `run_verified_pipeline.sh` | Pipeline runner with retry | Bash |
+
+### Key Rules
+
+1. ONLY template-based JSON manipulation produces verified designs
+2. `createXover()` in the cadnano API splits strands, causing scaffold fragmentation
+3. Helix parity is `(row+col)%2`, NOT `num%2`
+4. Standard DNA origami uses DENSE scaffold crossovers, not serpentine
+5. Shape design = strand trimming on flat rectangle, NOT lattice placement
+6. Always verify: `scaffold_starts == 0` (closed loop)
+
+### Honeycomb Lattice Reference
+
+- Grid default: 30 rows × 32 columns. Helix positions must stay within bounds.
+- 2 grid rows = 1 honeycomb row = "2-layer" = "2xN" notation
+- Neighbor directions p0, p1, p2 have different valid crossover offsets
+- Half-crossover handedness: Low index = left half, High index = right half
+- Scaffold uses ~91% of helix length (edges at offset 1-4, not 0)
+- Cavity routing requires ≥4 grid rows (2-row grids can't route around gaps)
+
+### oxDNA Simulation Reference
+
+- tacoxDNA: use `he` flag for honeycomb. Outputs `<input>.oxdna` + `<input>.top`
+- 1 oxDNA length unit = 0.8518 nm
+- Relaxation: staged `max_backbone_force_far` (0.1 → 1.0), NOT 10.0
+- Thermostat: John/Langevin (`diff_coeff=2.5`, `newtonian_steps=103`)
+- MD params: `dt=0.003`, `verlet_skin=0.5`, `salt=1.0` for minimization
+- Required input keys: `time_scale=linear`, `refresh_vel=true`, `trajectory_file`
+- Build: CMake CMP0037 policy → NEW, use `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`
+- tacoxDNA initial placement ignores crossovers — only lattice positions matter
+
+### PCA Shape Analysis Reference
+
+- PC1=length, PC2=width, PC3=thickness
+- Flatness ratio = thickness/length (flat sheet ~0.058, L-shape ~0.11)
+- Cross-section circularity: flat sheet ~0.48, tube ~0.55, 2×3 grid ~0.84
+- Planarity RMS: flat sheet ~0.63nm (~1 DNA diameter)
+
+### Autobreak Reference
+
+- `__init__.py` has broken imports — use `importlib.util` workaround (see lessons)
+- Proven defaults: target 32bp, min leg 3bp
+- Parameter sweep space: leg {3, 5}, target {28, 32, 42}bp
 
 ## Environment Setup
 
@@ -53,9 +118,16 @@ Python scripts that accept structured parameters and apply constrained modificat
 conda activate cn24-agentic
 ```
 
+For tools that need cadnano2, ensure the `cadnano2` repo is importable.
+
+## Designs
+
+See `designs/README.md` for the full catalog of verified designs with prompts
+and reproduction instructions.
+
 ## Task Files
 
 | File | When to consult |
 |------|----------------|
 | `tasks/planning.md` | Starting any session, checking priorities |
-| `tasks/lessons.md` | Before modifying tools or pipelines |
+| `tasks/lessons.md` | Before modifying tools or pipelines, before working with any subsystem |

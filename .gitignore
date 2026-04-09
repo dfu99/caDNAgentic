@@ -1,0 +1,14 @@
+# Generated outputs (reproduce with tools/)
+results/
+figures/
+
+# Cloned external repos (pulled by setup.sh)
+.repos/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
