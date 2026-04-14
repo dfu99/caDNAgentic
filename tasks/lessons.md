@@ -121,3 +121,5 @@
 50. **newDocument() between designs in same process** -- Without it, helices persist from previous designs and `_make_methods(app)` gets stale documentControllers.
 
 51. **Insertions are position-based, not strand-based** -- Adding insertion to scaffold at index X also appears on staple at X. Add to one strand type per position only.
+
+52. **Scaffold tracing must start from the 5' end** -- When counting scaffold oligos by tracing connectivity, always start from a 5' end (entry with [0]==-1, [1]==-1, has 3' neighbor). Starting from an arbitrary base and tracing only in the 3' direction leaves upstream bases unvisited, producing phantom "1bp fragments." For closed loops (no starts), any base works as entry point since the trace wraps around.
