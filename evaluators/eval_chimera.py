@@ -27,6 +27,7 @@ from geom_v0 import (  # noqa
     PENTAGON_CIRCUMRADIUS_FACTOR,
     dodecahedron_edges,
     dodecahedron_vertices,
+    filter_open_dome,
     hemisphere_helix_positions,
     orient_face_down,
 )
@@ -36,42 +37,50 @@ M13_BP = 7249
 BP_PER_NM = 1.0 / 0.34  # ~2.94 bp/nm
 
 
-def evaluate(radius_nm: float, edge_nm: float) -> dict:
+def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
+    """Evaluate a (radius, edge_length) chimera candidate.
+
+    open_dome=True: use only the lower half of the dodecahedron (10V/15E),
+    which saves scaffold budget and creates a dome-shaped top cap.
+    """
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
     dodec_raw = dodecahedron_vertices(edge_nm)
     dodec, _face_idx = orient_face_down(dodec_raw, edge_nm)
+    if open_dome:
+        dodec, _keep = filter_open_dome(dodec, edge_nm)
     edges = dodecahedron_edges(dodec, edge_nm)
 
     # ── 1. Equator interface match ──────────────────────────────────────
-    # The dodecahedron now sits face-down (a pentagonal face at z=0).
-    # The circumradius of that base pentagon must equal the hemisphere equator
-    # radius R for a perfect interface match.
-    # pentagon_circumradius = edge_nm / (2 * sin(π/5))
     pentagon_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
     radial_mismatch_nm = abs(radius_nm - pentagon_circumradius)
 
     # ── 2. Scaffold budget ─────────────────────────────────────────────
-    # Hemisphere: sum of helix lengths ≈ sum of ring perimeters
     hemi_bp = int(round(sum(2 * math.pi * r * BP_PER_NM for _, r, _ in rings)))
-    # Dodecahedron: 2 duplexes per edge (DX) × edge length × bp/nm
+    # Dodecahedron: 2 duplexes per edge (DX tile) × edge length
     dodec_bp = int(round(len(edges) * edge_nm * BP_PER_NM * 2))
     total_bp = hemi_bp + dodec_bp
     scaffold_fits = total_bp <= M13_BP
 
     # ── 3. Topology ────────────────────────────────────────────────────
-    expected_dodec = (20, 30, 12)  # V, E, F
-    actual_dodec = (len(dodec), len(edges), 12)  # face count fixed
-    topology_ok = actual_dodec == expected_dodec
+    if open_dome:
+        # 3-layer open dome: 15 vertices, 20 edges
+        # (base pentagon + middle ring + upper open ring — top cap removed)
+        topology_ok = (len(dodec) == 15 and len(edges) == 20)
+    else:
+        expected_dodec = (20, 30, 12)  # V, E, F
+        actual_dodec = (len(dodec), len(edges), 12)
+        topology_ok = actual_dodec == expected_dodec
 
     # ── 4. Score (0..1, higher is better) ─────────────────────────────
     score = 0.0
-    score += 0.4 * (1.0 / (1.0 + radial_mismatch_nm))   # interface match
+    score += 0.4 * (1.0 / (1.0 + radial_mismatch_nm))
     score += 0.3 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
     score += 0.3 * (1.0 if topology_ok else 0.0)
 
     return {
         "radius_nm": radius_nm,
         "edge_nm": edge_nm,
+        "open_dome": open_dome,
         "hemisphere_helix_sites": len(hemi_pts),
         "hemisphere_rings": len(rings),
         "dodecahedron_vertices": len(dodec),

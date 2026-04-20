@@ -187,11 +187,77 @@ def dodecahedron_edges(verts, edge_nm):
     return edges
 
 
-def render(out_path: Path, radius_nm=30.0, edge_nm=21.0):
+def filter_open_dome(verts, edge_nm, cutoff_fraction=0.65):
+    """Keep the lower 3 vertex layers of a face-down dodecahedron.
+
+    The full dodecahedron (face-down) has 4 vertex layers at z≈0, z1, z2, z3.
+    cutoff_fraction=0.65 retains layers 0, 1, 2 (15 vertices, 20 edges):
+      L0 (base pentagon, z=0)  — 5V, degree 3
+      L1 (middle ring)         — 5V, degree 3
+      L2 (upper ring, open)    — 5V, degree 2 (one edge cut per vertex)
+    This 3-layer "open dome" has a proper connected mesh and saves ~33% scaffold
+    bp vs the full dodecahedron (20E vs 30E).
+
+    Returns: filtered vertex array (new indices), boolean keep mask.
+    """
+    max_z = verts[:, 2].max()
+    cutoff = max_z * cutoff_fraction + 0.01 * edge_nm
+    keep = verts[:, 2] <= cutoff
+    return verts[keep], keep
+
+
+def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
+                        radius_nm, edge_nm, title_prefix=""):
+    """Draw one chimera panel onto ax (shared by render and render_comparison)."""
+    pent_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+    mismatch_nm = abs(radius_nm - pent_circumradius)
+
+    ax.scatter(
+        hemi_pts[:, 0], hemi_pts[:, 1], hemi_pts[:, 2],
+        c="#1f77b4", s=6, alpha=0.55, label=f"Hemisphere ({len(hemi_pts)} sites)",
+    )
+    eq_idx = hemi_pts[:, 2] > -1.0
+    ax.scatter(
+        hemi_pts[eq_idx, 0], hemi_pts[eq_idx, 1], hemi_pts[eq_idx, 2],
+        c="#d62728", s=18, label=f"Equator R={radius_nm}nm",
+    )
+    for i, j in edges:
+        ax.plot([dodec[i, 0], dodec[j, 0]], [dodec[i, 1], dodec[j, 1]],
+                [dodec[i, 2], dodec[j, 2]], c="#2ca02c", lw=1.5, alpha=0.8)
+    ax.scatter(dodec[:, 0], dodec[:, 1], dodec[:, 2],
+               c="#2ca02c", s=22, label=f"Dodec ({len(dodec)}V, {len(edges)}E)")
+
+    # Bottom pentagon interface highlight
+    bp = dodec[bottom_face_idx]
+    for k in range(5):
+        a, b = bp[k], bp[(k + 1) % 5]
+        ax.plot([a[0], b[0]], [a[1], b[1]], [a[2], b[2]], c="#ff7f0e", lw=3.0)
+    ax.scatter(bp[:, 0], bp[:, 1], bp[:, 2], c="#ff7f0e", s=55, zorder=5,
+               label=f"Pentagon (circumR={pent_circumradius:.1f}nm, Δ={mismatch_nm:.1f}nm)")
+
+    ax.set_xlabel("x (nm)", fontsize=7)
+    ax.set_ylabel("y (nm)", fontsize=7)
+    ax.set_zlabel("z (nm)", fontsize=7)
+    max_z = dodec[:, 2].max()
+    ax.set_title(
+        f"{title_prefix}R={radius_nm}nm  L={edge_nm}nm\n"
+        f"Δ={mismatch_nm:.2f}nm  top max_z={max_z:.1f}nm",
+        fontsize=9,
+    )
+    ax.legend(loc="upper left", fontsize=6)
+    ax.set_box_aspect([1, 1, (max_z + radius_nm) / (2 * radius_nm)])
+
+
+def render(out_path: Path, radius_nm=30.0, edge_nm=21.0, open_dome=False):
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
     dodec_raw = dodecahedron_vertices(edge_nm)
-    # Orient with a flat pentagonal face at z=0 (face-down, not vertex-down)
     dodec, bottom_face_idx = orient_face_down(dodec_raw, edge_nm)
+    if open_dome:
+        dodec, keep_mask = filter_open_dome(dodec, edge_nm)
+        # Re-map bottom_face_idx to new indices
+        new_idx = np.where(keep_mask)[0]
+        old_to_new = {old: new for new, old in enumerate(new_idx)}
+        bottom_face_idx = [old_to_new[i] for i in bottom_face_idx if i in old_to_new]
     edges = dodecahedron_edges(dodec, edge_nm)
 
     pent_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
@@ -199,54 +265,59 @@ def render(out_path: Path, radius_nm=30.0, edge_nm=21.0):
 
     fig = plt.figure(figsize=(9, 10))
     ax = fig.add_subplot(111, projection="3d")
-
-    # Hemisphere helix points
-    ax.scatter(
-        hemi_pts[:, 0], hemi_pts[:, 1], hemi_pts[:, 2],
-        c="#1f77b4", s=8, alpha=0.6, label=f"Hemisphere ({len(hemi_pts)} helix sites)",
-    )
-
-    # Equator ring (highlight)
-    eq_idx = hemi_pts[:, 2] > -1.0
-    ax.scatter(
-        hemi_pts[eq_idx, 0], hemi_pts[eq_idx, 1], hemi_pts[eq_idx, 2],
-        c="#d62728", s=20, label=f"Equator (R={radius_nm}nm)",
-    )
-
-    # Dodecahedron edges
-    for i, j in edges:
-        ax.plot([dodec[i, 0], dodec[j, 0]], [dodec[i, 1], dodec[j, 1]],
-                [dodec[i, 2], dodec[j, 2]], c="#2ca02c", lw=1.5, alpha=0.8)
-    ax.scatter(
-        dodec[:, 0], dodec[:, 1], dodec[:, 2],
-        c="#2ca02c", s=25, label=f"Dodecahedron ({len(dodec)}V, {len(edges)}E)",
-    )
-
-    # Bottom pentagon (interface ring) — highlight
-    bp = dodec[bottom_face_idx]
-    for k in range(5):
-        a, b = bp[k], bp[(k + 1) % 5]
-        ax.plot([a[0], b[0]], [a[1], b[1]], [a[2], b[2]], c="#ff7f0e", lw=3.0)
-    ax.scatter(bp[:, 0], bp[:, 1], bp[:, 2],
-               c="#ff7f0e", s=60, zorder=5,
-               label=f"Base pentagon (circumR={pent_circumradius:.1f}nm, Δ={mismatch_nm:.1f}nm)")
-
-    ax.set_xlabel("x (nm)")
-    ax.set_ylabel("y (nm)")
-    ax.set_zlabel("z (nm)")
+    mode_label = "open dome" if open_dome else "full dodecahedron"
+    _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
+                        radius_nm, edge_nm, title_prefix=f"[{mode_label}] ")
     ax.set_title(
-        f"Chimeric DNA origami — face-down dodecahedron\n"
+        f"Chimeric DNA origami — {mode_label}\n"
         f"Hemisphere R={radius_nm}nm | Dodec edge={edge_nm}nm | "
         f"Interface mismatch={mismatch_nm:.2f}nm"
     )
-    ax.legend(loc="upper left", fontsize=8)
-    max_z = dodec[:, 2].max()
-    ax.set_box_aspect([1, 1, (max_z + radius_nm) / (2 * radius_nm)])
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=140, bbox_inches="tight")
     plt.close(fig)
     return out_path, len(hemi_pts), len(dodec), len(edges), len(rings)
+
+
+def render_comparison(out_path: Path, full_params: dict, dome_params: dict):
+    """Side-by-side render: left=best full dodecahedron, right=best open dome."""
+    fig = plt.figure(figsize=(16, 9))
+    fig.suptitle(
+        "Chimeric DNA origami — Full dodecahedron vs Open dome (half-dodecahedron)",
+        fontsize=12, fontweight="bold",
+    )
+
+    for col, (params, open_dome, label) in enumerate([
+        (full_params, False, "Full dodecahedron"),
+        (dome_params, True, "Open dome (lower half)"),
+    ]):
+        R, L = params["radius_nm"], params["edge_nm"]
+        hemi_pts, rings = hemisphere_helix_positions(R)
+        dodec_raw = dodecahedron_vertices(L)
+        dodec, bfi = orient_face_down(dodec_raw, L)
+        if open_dome:
+            dodec, keep_mask = filter_open_dome(dodec, L)
+            new_idx = np.where(keep_mask)[0]
+            old_to_new = {old: new for new, old in enumerate(new_idx)}
+            bfi = [old_to_new[i] for i in bfi if i in old_to_new]
+        edges = dodecahedron_edges(dodec, L)
+
+        bp_total = params["total_bp_estimate"]
+        score = params["score"]
+        ax = fig.add_subplot(1, 2, col + 1, projection="3d")
+        _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
+                            title_prefix=f"[{label}] ")
+        ax.set_title(
+            f"{label}\nR={R}nm  L={L}nm  Δ={params['radial_interface_mismatch_nm']:.2f}nm\n"
+            f"~{bp_total}bp  score={score:.3f}",
+            fontsize=9,
+        )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
 
 
 def main():
