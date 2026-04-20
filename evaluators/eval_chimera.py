@@ -93,8 +93,13 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     # How well can top-ring helices land on the 5 pentagon vertex positions?
     # Computed BEFORE open-dome filtering so face indices remain valid.
     pent_verts_xy = dodec[list(_face_idx)][:, :2]
-    top_ring_n_hel = max(1, int(round(2.0 * math.pi * radius_nm / HELIX_SPACING_NM)))
-    vertex_align_rms_nm = _vertex_alignment_rms(radius_nm, top_ring_n_hel, pent_verts_xy)
+    # Use the actual top ring's helix count (rings[-1]) rather than the equator
+    # approximation (2π*R/spacing). For many R values the topmost ring sits at
+    # z ≈ -ring_spacing rather than z=0, giving a different n_hel (e.g. 29 not
+    # 30 for R=12.4nm). Using the approximation inflated scores for R=12.4.
+    top_ring_actual_r = rings[-1][1]  # actual radius of topmost ring
+    top_ring_n_hel = rings[-1][2]     # actual helix count of topmost ring
+    vertex_align_rms_nm = _vertex_alignment_rms(top_ring_actual_r, top_ring_n_hel, pent_verts_xy)
 
     if open_dome:
         dodec, _keep = filter_open_dome(dodec, edge_nm)
@@ -132,6 +137,7 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "hemisphere_helix_sites": len(hemi_pts),
         "hemisphere_rings": len(rings),
         "top_ring_n_hel": top_ring_n_hel,
+        "top_ring_actual_radius_nm": round(top_ring_actual_r, 3),
         "dodecahedron_vertices": len(dodec),
         "dodecahedron_edges": len(edges),
         "radial_interface_mismatch_nm": round(radial_mismatch_nm, 3),
