@@ -23,7 +23,13 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "experiments" / "chimera_v0"))
-from geom_v0 import dodecahedron_edges, dodecahedron_vertices, hemisphere_helix_positions  # noqa
+from geom_v0 import (  # noqa
+    PENTAGON_CIRCUMRADIUS_FACTOR,
+    dodecahedron_edges,
+    dodecahedron_vertices,
+    hemisphere_helix_positions,
+    orient_face_down,
+)
 
 
 M13_BP = 7249
@@ -32,18 +38,17 @@ BP_PER_NM = 1.0 / 0.34  # ~2.94 bp/nm
 
 def evaluate(radius_nm: float, edge_nm: float) -> dict:
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
-    dodec = dodecahedron_vertices(edge_nm)
-    dodec[:, 2] -= dodec[:, 2].min()  # align bottom vertex to z=0
+    dodec_raw = dodecahedron_vertices(edge_nm)
+    dodec, _face_idx = orient_face_down(dodec_raw, edge_nm)
     edges = dodecahedron_edges(dodec, edge_nm)
 
     # ── 1. Equator interface match ──────────────────────────────────────
-    # Bottom dodec vertices at z ≈ 0 should align (in radius) with hemisphere
-    # equator helix positions. We compute mean radial mismatch.
-    bottom_verts = dodec[dodec[:, 2] < 0.5 * edge_nm]
-    bottom_radii = np.linalg.norm(bottom_verts[:, :2], axis=1)
-    equator_pts = hemi_pts[hemi_pts[:, 2] > -1.0]
-    equator_radii = np.linalg.norm(equator_pts[:, :2], axis=1)
-    radial_mismatch_nm = abs(np.mean(bottom_radii) - np.mean(equator_radii))
+    # The dodecahedron now sits face-down (a pentagonal face at z=0).
+    # The circumradius of that base pentagon must equal the hemisphere equator
+    # radius R for a perfect interface match.
+    # pentagon_circumradius = edge_nm / (2 * sin(π/5))
+    pentagon_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+    radial_mismatch_nm = abs(radius_nm - pentagon_circumradius)
 
     # ── 2. Scaffold budget ─────────────────────────────────────────────
     # Hemisphere: sum of helix lengths ≈ sum of ring perimeters

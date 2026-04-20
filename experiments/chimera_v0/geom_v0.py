@@ -26,6 +26,103 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 PHI = (1 + math.sqrt(5)) / 2  # Golden ratio — used for dodecahedron vertices
 
+PENTAGON_CIRCUMRADIUS_FACTOR = 1.0 / (2.0 * math.sin(math.pi / 5.0))  # L * this = circumradius
+
+
+def _build_adjacency(verts, edge_nm):
+    n = len(verts)
+    adj = [[] for _ in range(n)]
+    tol = 0.05 * edge_nm
+    for i in range(n):
+        for j in range(i + 1, n):
+            if abs(np.linalg.norm(verts[i] - verts[j]) - edge_nm) < tol:
+                adj[i].append(j)
+                adj[j].append(i)
+    return adj
+
+
+def _dfs_face(adj, path, target):
+    """Find 5-cycle back to target via DFS."""
+    curr = path[-1]
+    prev = path[-2] if len(path) >= 2 else None
+    if len(path) == 5:
+        return path[:] if target in adj[curr] else None
+    for nxt in adj[curr]:
+        if nxt == prev:
+            continue
+        if nxt == target and len(path) < 4:
+            continue
+        if nxt in path[:-1] and nxt != target:
+            continue
+        path.append(nxt)
+        result = _dfs_face(adj, path, target)
+        if result is not None:
+            return result
+        path.pop()
+    return None
+
+
+def find_bottom_face(verts, edge_nm):
+    """Return 5 vertex indices forming the pentagonal face with smallest mean z."""
+    adj = _build_adjacency(verts, edge_nm)
+    faces = []
+    seen = set()
+    for start in range(len(verts)):
+        for second in adj[start]:
+            result = _dfs_face(adj, [start, second], start)
+            if result is not None:
+                key = tuple(sorted(result))
+                if key not in seen:
+                    seen.add(key)
+                    faces.append(result)
+    if not faces:
+        return list(range(5))
+    return min(faces, key=lambda f: np.mean(verts[f, 2]))
+
+
+def _rotation_matrix(a, b):
+    """Rotation matrix that rotates unit vector a onto unit vector b."""
+    a = np.array(a, dtype=float)
+    b = np.array(b, dtype=float)
+    a /= np.linalg.norm(a)
+    b /= np.linalg.norm(b)
+    v = np.cross(a, b)
+    c = float(np.dot(a, b))
+    if abs(c + 1.0) < 1e-8:
+        perp = np.array([1.0, 0.0, 0.0]) if abs(a[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+        v = np.cross(a, perp)
+        v /= np.linalg.norm(v)
+        return 2.0 * np.outer(v, v) - np.eye(3)
+    s = np.linalg.norm(v)
+    if s < 1e-10:
+        return np.eye(3)
+    kmat = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + kmat + kmat @ kmat * (1.0 - c) / (s * s)
+
+
+def orient_face_down(verts, edge_nm):
+    """Rotate+translate dodecahedron so its bottom pentagonal face sits flat at z=0."""
+    face_idx = find_bottom_face(verts, edge_nm)
+    face_verts = verts[face_idx]
+    # Face normal via cross product of two edge vectors
+    v0, v1, v2 = face_verts[0], face_verts[1], face_verts[2]
+    normal = np.cross(v1 - v0, v2 - v0)
+    normal /= np.linalg.norm(normal)
+    # Ensure normal points downward (toward -z) — if it points up, flip
+    centroid = face_verts.mean(axis=0)
+    dodec_center = verts.mean(axis=0)
+    if np.dot(centroid - dodec_center, normal) > 0:
+        normal = -normal  # face normal points away from center; invert to get outward
+    # Actually we want outward normal pointing down, so flip if it points up
+    if normal[2] > 0:
+        normal = -normal
+    rot = _rotation_matrix(normal, np.array([0.0, 0.0, -1.0]))
+    rotated = (rot @ verts.T).T
+    # Translate so face center is at z=0
+    face_z = rotated[face_idx, 2].mean()
+    rotated[:, 2] -= face_z
+    return rotated, face_idx
+
 
 def hemisphere_helix_positions(radius_nm=30.0, ring_spacing_nm=2.5):
     """Sample helix positions on the bottom hemisphere as DNAxiS rings.
@@ -92,13 +189,15 @@ def dodecahedron_edges(verts, edge_nm):
 
 def render(out_path: Path, radius_nm=30.0, edge_nm=21.0):
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
-    # Place dodecahedron above the hemisphere — bottom vertex at z=0 (equator)
-    dodec = dodecahedron_vertices(edge_nm)
-    # Lift so its lowest vertex sits at z = 0
-    dodec[:, 2] -= dodec[:, 2].min()
+    dodec_raw = dodecahedron_vertices(edge_nm)
+    # Orient with a flat pentagonal face at z=0 (face-down, not vertex-down)
+    dodec, bottom_face_idx = orient_face_down(dodec_raw, edge_nm)
     edges = dodecahedron_edges(dodec, edge_nm)
 
-    fig = plt.figure(figsize=(8, 9))
+    pent_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+    mismatch_nm = abs(radius_nm - pent_circumradius)
+
+    fig = plt.figure(figsize=(9, 10))
     ax = fig.add_subplot(111, projection="3d")
 
     # Hemisphere helix points
@@ -111,32 +210,38 @@ def render(out_path: Path, radius_nm=30.0, edge_nm=21.0):
     eq_idx = hemi_pts[:, 2] > -1.0
     ax.scatter(
         hemi_pts[eq_idx, 0], hemi_pts[eq_idx, 1], hemi_pts[eq_idx, 2],
-        c="#d62728", s=20, label="Equator interface",
+        c="#d62728", s=20, label=f"Equator (R={radius_nm}nm)",
     )
 
     # Dodecahedron edges
     for i, j in edges:
-        xs = [dodec[i, 0], dodec[j, 0]]
-        ys = [dodec[i, 1], dodec[j, 1]]
-        zs = [dodec[i, 2], dodec[j, 2]]
-        ax.plot(xs, ys, zs, c="#2ca02c", lw=1.5, alpha=0.8)
+        ax.plot([dodec[i, 0], dodec[j, 0]], [dodec[i, 1], dodec[j, 1]],
+                [dodec[i, 2], dodec[j, 2]], c="#2ca02c", lw=1.5, alpha=0.8)
     ax.scatter(
         dodec[:, 0], dodec[:, 1], dodec[:, 2],
-        c="#2ca02c", s=30, label=f"Dodecahedron ({len(dodec)} verts, {len(edges)} edges)",
+        c="#2ca02c", s=25, label=f"Dodecahedron ({len(dodec)}V, {len(edges)}E)",
     )
+
+    # Bottom pentagon (interface ring) — highlight
+    bp = dodec[bottom_face_idx]
+    for k in range(5):
+        a, b = bp[k], bp[(k + 1) % 5]
+        ax.plot([a[0], b[0]], [a[1], b[1]], [a[2], b[2]], c="#ff7f0e", lw=3.0)
+    ax.scatter(bp[:, 0], bp[:, 1], bp[:, 2],
+               c="#ff7f0e", s=60, zorder=5,
+               label=f"Base pentagon (circumR={pent_circumradius:.1f}nm, Δ={mismatch_nm:.1f}nm)")
 
     ax.set_xlabel("x (nm)")
     ax.set_ylabel("y (nm)")
     ax.set_zlabel("z (nm)")
     ax.set_title(
-        f"Chimeric DNA origami v0 — geometric layout\n"
-        f"Hemisphere R={radius_nm} nm | Dodecahedron edge={edge_nm} nm | "
-        f"{len(rings)} rings, {len(hemi_pts)} hemisphere sites"
+        f"Chimeric DNA origami — face-down dodecahedron\n"
+        f"Hemisphere R={radius_nm}nm | Dodec edge={edge_nm}nm | "
+        f"Interface mismatch={mismatch_nm:.2f}nm"
     )
     ax.legend(loc="upper left", fontsize=8)
-    # Equal aspect
-    max_range = max(radius_nm, dodec[:, 2].max())
-    ax.set_box_aspect([1, 1, (max_range + radius_nm) / (2 * radius_nm)])
+    max_z = dodec[:, 2].max()
+    ax.set_box_aspect([1, 1, (max_z + radius_nm) / (2 * radius_nm)])
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=140, bbox_inches="tight")

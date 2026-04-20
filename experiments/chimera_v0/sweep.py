@@ -49,10 +49,12 @@ def main():
     best = results[0]
     print(f"\nBest: R={best['radius_nm']} nm, L={best['edge_nm']} nm")
 
-    # Render the best candidate
+    # Render to tracked iterations/ dir (renders/ is gitignored)
     import datetime as dt
-    ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_png = ROOT / "renders" / f"chimera_v0_best_{ts}.png"
+    ts = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    iter_dir = ROOT / "experiments" / "chimera_v0" / "iterations"
+    iter_dir.mkdir(parents=True, exist_ok=True)
+    out_png = iter_dir / f"iter_{ts}_best.png"
     render(out_png, best["radius_nm"], best["edge_nm"])
     print(f"Rendered: {out_png}")
     return best, str(out_png)
