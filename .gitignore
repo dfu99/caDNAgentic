@@ -1,6 +1,12 @@
 # Generated outputs (reproduce with tools/)
 results/
 figures/
+renders/
+logs/
+experiments/*/sweep_results/
+
+# User-sent files (Slack inbox)
+inbox/
 
 # Cloned external repos (pulled by setup.sh)
 .repos/
