@@ -327,7 +327,7 @@ def render_top3(out_path: Path, candidates: list):
     n = min(3, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 5: actual top-ring n_hel fix)",
+        "Chimeric DNA origami — Top candidates (iter 6: inter-ring + interface scaffold cost)",
         fontsize=12, fontweight="bold",
     )
 

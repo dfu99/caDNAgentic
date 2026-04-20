@@ -61,13 +61,16 @@ def sweep(open_dome: bool = False):
 def _print_table(results, title):
     print(f"\n{title}")
     print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'radΔ':>7} {'angΔ':>7} "
-          f"{'bp':>6} {'fits':>5} {'topo':>5} {'optL':>5} {'score':>6}")
+          f"{'hemi':>6} {'xovrBP':>7} {'ifcBP':>6} {'total':>6} {'fits':>5} {'topo':>5} {'optL':>5} {'score':>6}")
     for r in results[:10]:
         print(
             f"{r['radius_nm']:>7.1f} {r['edge_nm']:>7.2f} "
             f"{r['top_ring_n_hel']:>5} "
             f"{r['radial_interface_mismatch_nm']:>7.2f} "
             f"{r['vertex_alignment_rms_nm']:>7.2f} "
+            f"{r['hemisphere_bp_estimate']:>6} "
+            f"{r.get('inter_ring_bp', 0):>7} "
+            f"{r.get('interface_bp', 0):>6} "
             f"{r['total_bp_estimate']:>6} "
             f"{'Y' if r['scaffold_fits_m13'] else 'N':>5} "
             f"{'Y' if r['topology_correct'] else 'N':>5} "

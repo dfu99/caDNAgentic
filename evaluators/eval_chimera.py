@@ -37,6 +37,15 @@ M13_BP = 7249
 BP_PER_NM = 1.0 / 0.34  # ~2.94 bp/nm
 HELIX_SPACING_NM = 2.6   # helix-to-helix arc spacing around each DNAxiS ring
 
+# Each inter-ring transition requires a short ssDNA bridge spanning the ring
+# spacing gap (~2.5 nm).  7 bp ≈ 2.5 nm / 0.34 nm/bp, rounded to nearest nt.
+INTER_RING_LINKER_BP = 7
+
+# Each of the 5 interface connections (top ring → dodecahedron pentagon vertex)
+# needs a short scaffold adapter (~15 bp: DX-junction crossover + 5 bp padding).
+# Any radial gap is bridged by an additional ssDNA loop.
+INTERFACE_VERTEX_BP = 15
+
 
 def _vertex_alignment_rms(radius_nm: float, n_hel: int, pent_verts_xy: np.ndarray) -> float:
     """Minimum-over-rotation RMS arc-distance (nm) from pentagon vertices to nearest helices.
@@ -107,9 +116,19 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
 
     # ── 2. Scaffold budget ─────────────────────────────────────────────
     hemi_bp = int(round(sum(2 * math.pi * r * BP_PER_NM for _, r, _ in rings)))
+
+    # Inter-ring crossover cost: (n_rings - 1) short ssDNA bridges between rings
+    n_rings = len(rings)
+    inter_ring_bp = max(0, n_rings - 1) * INTER_RING_LINKER_BP
+
+    # Interface junction cost: 5 scaffold adapters + radial gap bridges
+    interface_bp = 5 * INTERFACE_VERTEX_BP + int(
+        round(5 * radial_mismatch_nm * BP_PER_NM)
+    )
+
     # Dodecahedron: 2 duplexes per edge (DX tile) × edge length
     dodec_bp = int(round(len(edges) * edge_nm * BP_PER_NM * 2))
-    total_bp = hemi_bp + dodec_bp
+    total_bp = hemi_bp + inter_ring_bp + interface_bp + dodec_bp
     scaffold_fits = total_bp <= M13_BP
 
     # ── 3. Topology ────────────────────────────────────────────────────
@@ -143,6 +162,8 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "radial_interface_mismatch_nm": round(radial_mismatch_nm, 3),
         "vertex_alignment_rms_nm": vertex_align_rms_nm,
         "hemisphere_bp_estimate": hemi_bp,
+        "inter_ring_bp": inter_ring_bp,
+        "interface_bp": interface_bp,
         "dodecahedron_bp_estimate": dodec_bp,
         "total_bp_estimate": total_bp,
         "m13_capacity_bp": M13_BP,
