@@ -308,8 +308,10 @@ def render_comparison(out_path: Path, full_params: dict, dome_params: dict):
         ax = fig.add_subplot(1, 2, col + 1, projection="3d")
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"[{label}] ")
+        ang_delta = params.get("vertex_alignment_rms_nm", float("nan"))
         ax.set_title(
-            f"{label}\nR={R}nm  L={L}nm  Δ={params['radial_interface_mismatch_nm']:.2f}nm\n"
+            f"{label}\nR={R}nm  L={L}nm  nHel={params.get('top_ring_n_hel', '?')}\n"
+            f"radΔ={params['radial_interface_mismatch_nm']:.2f}nm  angΔ={ang_delta:.2f}nm\n"
             f"~{bp_total}bp  score={score:.3f}",
             fontsize=9,
         )

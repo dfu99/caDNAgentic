@@ -35,6 +35,44 @@ from geom_v0 import (  # noqa
 
 M13_BP = 7249
 BP_PER_NM = 1.0 / 0.34  # ~2.94 bp/nm
+HELIX_SPACING_NM = 2.6   # helix-to-helix arc spacing around each DNAxiS ring
+
+
+def _vertex_alignment_rms(radius_nm: float, n_hel: int, pent_verts_xy: np.ndarray) -> float:
+    """Minimum-over-rotation RMS arc-distance (nm) from pentagon vertices to nearest helices.
+
+    Measures angular fit: can n_hel uniformly-spaced helices be rotated so that
+    5 of them land near the 5 pentagon interface vertices?  Returns 0 when
+    n_hel is a multiple of 5 and the rotation can be optimally aligned.
+    """
+    if n_hel < 5:
+        return float(radius_nm)
+
+    heli_angles = np.array([2.0 * math.pi * k / n_hel for k in range(n_hel)])
+    pent_angles = np.arctan2(pent_verts_xy[:, 1], pent_verts_xy[:, 0])  # (5,)
+
+    # Enumerate all n_hel*5 candidate offsets: place helix k at pentagon vertex j.
+    # The global optimum must lie among these offsets (nearest-helix changes only
+    # at these crossing points in offset space).
+    best_rms = math.inf
+    for hi in range(n_hel):
+        for pi in range(5):
+            offset = pent_angles[pi] - heli_angles[hi]
+            shifted = heli_angles + offset  # rotate helix ring
+
+            rms_sq = 0.0
+            for pa in pent_angles:
+                diffs = shifted - pa
+                # Wrap each diff to [-π, π]
+                diffs = (diffs + math.pi) % (2.0 * math.pi) - math.pi
+                min_diff = float(np.min(np.abs(diffs)))
+                rms_sq += (min_diff * radius_nm) ** 2
+
+            rms = math.sqrt(rms_sq / 5.0)
+            if rms < best_rms:
+                best_rms = rms
+
+    return round(best_rms, 3)
 
 
 def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
@@ -46,13 +84,21 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
     dodec_raw = dodecahedron_vertices(edge_nm)
     dodec, _face_idx = orient_face_down(dodec_raw, edge_nm)
-    if open_dome:
-        dodec, _keep = filter_open_dome(dodec, edge_nm)
-    edges = dodecahedron_edges(dodec, edge_nm)
 
     # ── 1. Equator interface match ──────────────────────────────────────
     pentagon_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
     radial_mismatch_nm = abs(radius_nm - pentagon_circumradius)
+
+    # ── 1b. Angular vertex alignment ────────────────────────────────────
+    # How well can top-ring helices land on the 5 pentagon vertex positions?
+    # Computed BEFORE open-dome filtering so face indices remain valid.
+    pent_verts_xy = dodec[list(_face_idx)][:, :2]
+    top_ring_n_hel = max(1, int(round(2.0 * math.pi * radius_nm / HELIX_SPACING_NM)))
+    vertex_align_rms_nm = _vertex_alignment_rms(radius_nm, top_ring_n_hel, pent_verts_xy)
+
+    if open_dome:
+        dodec, _keep = filter_open_dome(dodec, edge_nm)
+    edges = dodecahedron_edges(dodec, edge_nm)
 
     # ── 2. Scaffold budget ─────────────────────────────────────────────
     hemi_bp = int(round(sum(2 * math.pi * r * BP_PER_NM for _, r, _ in rings)))
@@ -72,10 +118,12 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         topology_ok = actual_dodec == expected_dodec
 
     # ── 4. Score (0..1, higher is better) ─────────────────────────────
+    # Radial match (0.20) + angular vertex alignment (0.20) + scaffold (0.30) + topology (0.30)
     score = 0.0
-    score += 0.4 * (1.0 / (1.0 + radial_mismatch_nm))
-    score += 0.3 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
-    score += 0.3 * (1.0 if topology_ok else 0.0)
+    score += 0.20 * (1.0 / (1.0 + radial_mismatch_nm))
+    score += 0.20 * (1.0 / (1.0 + vertex_align_rms_nm))
+    score += 0.30 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
+    score += 0.30 * (1.0 if topology_ok else 0.0)
 
     return {
         "radius_nm": radius_nm,
@@ -83,9 +131,11 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "open_dome": open_dome,
         "hemisphere_helix_sites": len(hemi_pts),
         "hemisphere_rings": len(rings),
+        "top_ring_n_hel": top_ring_n_hel,
         "dodecahedron_vertices": len(dodec),
         "dodecahedron_edges": len(edges),
         "radial_interface_mismatch_nm": round(radial_mismatch_nm, 3),
+        "vertex_alignment_rms_nm": vertex_align_rms_nm,
         "hemisphere_bp_estimate": hemi_bp,
         "dodecahedron_bp_estimate": dodec_bp,
         "total_bp_estimate": total_bp,
