@@ -322,6 +322,50 @@ def render_comparison(out_path: Path, full_params: dict, dome_params: dict):
     return out_path
 
 
+def render_top3(out_path: Path, candidates: list):
+    """Three-panel render of up to 3 diverse candidates (by score desc)."""
+    n = min(3, len(candidates))
+    fig = plt.figure(figsize=(8 * n, 9))
+    fig.suptitle(
+        "Chimeric DNA origami — Top candidates (iter 4: optimal-L sweep)",
+        fontsize=12, fontweight="bold",
+    )
+
+    for col, params in enumerate(candidates[:n]):
+        R, L = params["radius_nm"], params["edge_nm"]
+        open_dome = params.get("open_dome", False)
+        opt_tag = " [opt-L]" if params.get("radially_optimal") else ""
+        mode_label = ("Open dome" if open_dome else "Full dodecahedron") + opt_tag
+
+        hemi_pts, _ = hemisphere_helix_positions(R)
+        dodec_raw = dodecahedron_vertices(L)
+        dodec, bfi = orient_face_down(dodec_raw, L)
+        if open_dome:
+            dodec, keep_mask = filter_open_dome(dodec, L)
+            new_idx = np.where(keep_mask)[0]
+            old_to_new = {old: new for new, old in enumerate(new_idx)}
+            bfi = [old_to_new[i] for i in bfi if i in old_to_new]
+        edges = dodecahedron_edges(dodec, L)
+
+        ax = fig.add_subplot(1, n, col + 1, projection="3d")
+        _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
+                            title_prefix=f"#{col + 1} [{mode_label}] ")
+        ang_delta = params.get("vertex_alignment_rms_nm", float("nan"))
+        ax.set_title(
+            f"#{col + 1}: {mode_label}\n"
+            f"R={R}nm  L={L:.2f}nm  nHel={params.get('top_ring_n_hel', '?')}\n"
+            f"radΔ={params['radial_interface_mismatch_nm']:.3f}nm  "
+            f"angΔ={ang_delta:.2f}nm\n"
+            f"~{params['total_bp_estimate']}bp  score={params['score']:.3f}",
+            fontsize=9,
+        )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--radius", type=float, default=30.0)

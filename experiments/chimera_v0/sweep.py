@@ -2,7 +2,10 @@
 sweep.py — Parameter sweep over (hemisphere radius, dodecahedron edge length).
 
 Sweeps both full-dodecahedron and open-dome (half-dodecahedron) modes.
-Produces a side-by-side comparison render of the best candidate from each mode.
+For each radius also evaluates the analytically-optimal edge length
+(L_opt = R / PENTAGON_CIRCUMRADIUS_FACTOR) that gives exactly zero radial
+interface mismatch.  These candidates are tagged radially_optimal=True.
+Produces a three-panel render of the top 3 distinct candidates.
 """
 
 import json
@@ -16,7 +19,7 @@ sys.path.insert(0, str(ROOT / "evaluators"))
 sys.path.insert(0, str(ROOT / "experiments" / "chimera_v0"))
 
 from eval_chimera import evaluate  # noqa
-from geom_v0 import render, render_comparison  # noqa
+from geom_v0 import PENTAGON_CIRCUMRADIUS_FACTOR, render_top3  # noqa
 
 
 # Include fractional radii near n_hel-divisible-by-5 values:
@@ -25,12 +28,32 @@ RADII = (10, 12, 12.4, 14, 14.5, 15, 16.5, 20, 25, 30, 35, 40)
 EDGES = (8, 10, 12, 14, 16, 18, 21, 24)
 
 
+def _optimal_L(radius_nm: float) -> float:
+    """Edge length (nm) with exactly zero radial mismatch for this radius."""
+    return round(radius_nm / PENTAGON_CIRCUMRADIUS_FACTOR, 2)
+
+
 def sweep(open_dome: bool = False):
     results = []
+    seen = set()
+
     for R in RADII:
         for L in EDGES:
+            if (R, L) in seen:
+                continue
+            seen.add((R, L))
             r = evaluate(R, L, open_dome=open_dome)
+            r["radially_optimal"] = False
             results.append(r)
+
+        # Add the analytically optimal L for this R (zero radial mismatch).
+        L_opt = _optimal_L(R)
+        if (R, L_opt) not in seen:
+            seen.add((R, L_opt))
+            r = evaluate(R, L_opt, open_dome=open_dome)
+            r["radially_optimal"] = True
+            results.append(r)
+
     results.sort(key=lambda r: -r["score"])
     return results
 
@@ -38,16 +61,17 @@ def sweep(open_dome: bool = False):
 def _print_table(results, title):
     print(f"\n{title}")
     print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'radΔ':>7} {'angΔ':>7} "
-          f"{'bp':>6} {'fits':>5} {'topo':>5} {'score':>6}")
-    for r in results[:8]:
+          f"{'bp':>6} {'fits':>5} {'topo':>5} {'optL':>5} {'score':>6}")
+    for r in results[:10]:
         print(
-            f"{r['radius_nm']:>7.1f} {r['edge_nm']:>7.1f} "
+            f"{r['radius_nm']:>7.1f} {r['edge_nm']:>7.2f} "
             f"{r['top_ring_n_hel']:>5} "
             f"{r['radial_interface_mismatch_nm']:>7.2f} "
             f"{r['vertex_alignment_rms_nm']:>7.2f} "
             f"{r['total_bp_estimate']:>6} "
             f"{'Y' if r['scaffold_fits_m13'] else 'N':>5} "
             f"{'Y' if r['topology_correct'] else 'N':>5} "
+            f"{'*' if r.get('radially_optimal') else ' ':>5} "
             f"{r['score']:>6.3f}"
         )
 
@@ -61,15 +85,26 @@ def main():
     (out_dir / "all_results_full.json").write_text(json.dumps(full_results, indent=2))
     (out_dir / "all_results_dome.json").write_text(json.dumps(dome_results, indent=2))
 
-    _print_table(full_results, "Top 5 — Full dodecahedron:")
-    _print_table(dome_results, "Top 5 — Open dome (half-dodecahedron):")
+    _print_table(full_results, "Top 10 — Full dodecahedron (* = radially optimal L):")
+    _print_table(dome_results, "Top 10 — Open dome (* = radially optimal L):")
 
     best_full = full_results[0]
     best_dome = dome_results[0]
     print(f"\nBest full: R={best_full['radius_nm']}nm  L={best_full['edge_nm']}nm  "
-          f"score={best_full['score']}")
+          f"score={best_full['score']}  opt={best_full.get('radially_optimal')}")
     print(f"Best dome: R={best_dome['radius_nm']}nm  L={best_dome['edge_nm']}nm  "
-          f"score={best_dome['score']}")
+          f"score={best_dome['score']}  opt={best_dome.get('radially_optimal')}")
+
+    # Top 3 diverse candidates for the render:
+    #   slot 0 — best full dodecahedron (radially optimal if possible)
+    #   slot 1 — best full dodecahedron with a DIFFERENT (R, L) than slot 0
+    #   slot 2 — best open dome
+    top3 = [best_full]
+    for r in full_results[1:]:
+        if (r["radius_nm"], r["edge_nm"]) != (best_full["radius_nm"], best_full["edge_nm"]):
+            top3.append(r)
+            break
+    top3.append(best_dome)
 
     import datetime as dt
     ts = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
@@ -77,8 +112,8 @@ def main():
     iter_dir.mkdir(parents=True, exist_ok=True)
     out_png = iter_dir / f"iter_{ts}_best.png"
 
-    render_comparison(out_png, best_full, best_dome)
-    print(f"Rendered comparison: {out_png}")
+    render_top3(out_png, top3)
+    print(f"Rendered top-3 comparison: {out_png}")
     return best_full, best_dome, str(out_png)
 
 
