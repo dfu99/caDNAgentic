@@ -51,6 +51,27 @@ INTERFACE_VERTEX_BP = 15
 HELIX_CAP_BP = 6
 
 
+def _euler_extra_traversals(edges_list: list) -> int:
+    """Chinese Postman extra edge traversals required to make the graph Eulerian.
+
+    Each DX-tile edge has 2 antiparallel duplexes, but the scaffold threads only
+    ONE of them.  To form a closed scaffold circuit, every vertex must have even
+    degree.  For a graph with n_odd odd-degree vertices we need n_odd//2 extra
+    edge traversals (the minimum T-join pairing), adding that many bp to the
+    scaffold length.
+
+    Full dodecahedron: all 20 vertices have degree 3 → 20 odd → 10 extra.
+    Open dome (15V, 20E): 10 odd-degree vertices → 5 extra.
+    """
+    from collections import Counter
+    degree: Counter = Counter()
+    for i, j in edges_list:
+        degree[i] += 1
+        degree[j] += 1
+    n_odd = sum(1 for d in degree.values() if d % 2 == 1)
+    return n_odd // 2
+
+
 def _vertex_alignment_rms(radius_nm: float, n_hel: int, pent_verts_xy: np.ndarray) -> float:
     """Minimum-over-rotation RMS arc-distance (nm) from pentagon vertices to nearest helices.
 
@@ -144,8 +165,11 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         + helix_termination_bp
     )
 
-    # Dodecahedron: 2 duplexes per edge (DX tile) × edge length
-    dodec_bp = int(round(len(edges) * edge_nm * BP_PER_NM * 2))
+    # Dodecahedron: scaffold threads ONE duplex per DX-tile edge, plus
+    # Chinese Postman extra traversals to close the Euler circuit on a
+    # non-Eulerian graph (all degree-3 vertices are odd).
+    euler_extra = _euler_extra_traversals([(i, j) for i, j in edges])
+    dodec_bp = int(round((len(edges) + euler_extra) * edge_nm * BP_PER_NM))
     total_bp = hemi_bp + inter_ring_bp + interface_bp + dodec_bp
     scaffold_fits = total_bp <= M13_BP
 
@@ -182,6 +206,7 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "z_gap_to_pentagon_nm": round(z_gap_nm, 3),
         "dodecahedron_vertices": len(dodec),
         "dodecahedron_edges": len(edges),
+        "dodecahedron_euler_extra": euler_extra,
         "radial_interface_mismatch_nm": round(radial_mismatch_nm, 3),
         "vertex_alignment_rms_nm": vertex_align_rms_nm,
         "hemisphere_bp_estimate": hemi_bp,
