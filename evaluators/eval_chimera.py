@@ -206,19 +206,28 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     edge_viability = min(1.0, edge_nm / L_MIN_DAEDALUS_NM)
     edge_bp_viable = edge_nm >= L_MIN_DAEDALUS_NM
 
-    # ── 6. Score (0..1, higher is better) ─────────────────────────────
+    # ── 6. Scaffold utilization ────────────────────────────────────────
+    # Fraction of M13 bp actually used. Designs that leave large stretches
+    # of unstructured ssDNA are penalised: idle scaffold forms non-specific
+    # secondary structure that interferes with folding.
+    scaffold_utilization = min(1.0, total_bp / M13_BP)
+
+    # ── 7. Score (0..1, higher is better) ─────────────────────────────
     # Weights: radial(0.12) + angular(0.12) + z_gap(0.03) + scaffold(0.28)
-    #          + topology(0.28) + iface_efficiency(0.07) + edge_viability(0.10) = 1.00
-    # iter 12: added edge_viability (physical DAEDALUS constraint); reduced
-    # z_gap 0.08→0.03 and ifEff 0.12→0.07 to compensate.
+    #          + topology(0.23) + iface_efficiency(0.07) + edge_viability(0.10)
+    #          + utilization(0.05) = 1.00
+    # iter 13: added scaffold_utilization (0.05); reduced topology 0.28→0.23
+    # to reflect that utilization is a real physical constraint (idle ssDNA
+    # destabilises folding) not just a tie-breaker.
     score = 0.0
     score += 0.12 * (1.0 / (1.0 + radial_mismatch_nm))
     score += 0.12 * (1.0 / (1.0 + vertex_align_rms_nm))
     score += 0.03 * (1.0 / (1.0 + z_gap_nm))
     score += 0.28 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
-    score += 0.28 * (1.0 if topology_ok else 0.0)
+    score += 0.23 * (1.0 if topology_ok else 0.0)
     score += 0.07 * interface_helix_efficiency
     score += 0.10 * edge_viability
+    score += 0.05 * scaffold_utilization
 
     return {
         "radius_nm": radius_nm,
@@ -249,6 +258,7 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "helix_connection_gap": helix_connection_gap,
         "edge_viability": round(edge_viability, 4),
         "edge_bp_viable": edge_bp_viable,
+        "scaffold_utilization": round(scaffold_utilization, 4),
         "score": round(score, 3),
     }
 
@@ -306,14 +316,17 @@ def evaluate_geodesic_v1(radius_nm: float, edge_nm: float) -> dict:
     edge_viability = min(1.0, edge_nm / L_MIN_DAEDALUS_NM)
     edge_bp_viable = edge_nm >= L_MIN_DAEDALUS_NM
 
+    scaffold_utilization = min(1.0, total_bp / M13_BP)
+
     score = 0.0
     score += 0.12 * (1.0 / (1.0 + radial_mismatch_nm))
     score += 0.12 * (1.0 / (1.0 + vertex_align_rms_nm))
     score += 0.03 * (1.0 / (1.0 + z_gap_nm))
     score += 0.28 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
-    score += 0.28 * (1.0 if topology_ok else 0.0)
+    score += 0.23 * (1.0 if topology_ok else 0.0)
     score += 0.07 * interface_helix_efficiency
     score += 0.10 * edge_viability
+    score += 0.05 * scaffold_utilization
 
     return {
         "radius_nm": radius_nm,
@@ -345,6 +358,7 @@ def evaluate_geodesic_v1(radius_nm: float, edge_nm: float) -> dict:
         "helix_connection_gap": helix_connection_gap,
         "edge_viability": round(edge_viability, 4),
         "edge_bp_viable": edge_bp_viable,
+        "scaffold_utilization": round(scaffold_utilization, 4),
         "score": round(score, 3),
         "radially_optimal": False,
     }
