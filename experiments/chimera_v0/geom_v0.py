@@ -206,6 +206,27 @@ def filter_open_dome(verts, edge_nm, cutoff_fraction=0.65):
     return verts[keep], keep
 
 
+def geodesic_dome_v1_vertices_and_edges(edge_nm: float):
+    """Equilateral pentagonal pyramid — V1 geodesic cap (6V, 10E).
+
+    All 10 edges have length edge_nm (5 base-ring + 5 lateral).
+    Base pentagon sits at z=0; apex is above at z=h.
+    Topology: 6 odd-degree vertices → 3 Chinese-Postman extra traversals.
+    """
+    R_base = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+    h = math.sqrt(max(0.0, edge_nm**2 - R_base**2))
+    verts = []
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5
+        verts.append([R_base * math.cos(theta), R_base * math.sin(theta), 0.0])
+    verts.append([0.0, 0.0, h])  # apex (index 5)
+    verts = np.array(verts)
+    edges = [(k, (k + 1) % 5) for k in range(5)]   # base ring
+    edges += [(k, 5) for k in range(5)]              # lateral to apex
+    bottom_face_idx = [0, 1, 2, 3, 4]
+    return verts, edges, bottom_face_idx
+
+
 def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
                         radius_nm, edge_nm, title_prefix=""):
     """Draw one chimera panel onto ax (shared by render and render_comparison)."""
@@ -352,25 +373,36 @@ def render_top3(out_path: Path, candidates: list):
     n = min(3, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 10: interface efficiency + small-R sweep)",
+        "Chimeric DNA origami — Top candidates (iter 11: V1 geodesic dome variant)",
         fontsize=12, fontweight="bold",
     )
 
     for col, params in enumerate(candidates[:n]):
         R, L = params["radius_nm"], params["edge_nm"]
         open_dome = params.get("open_dome", False)
+        top_structure = params.get("top_structure", "open_dome" if open_dome else "dodecahedron")
         opt_tag = " [opt-L]" if params.get("radially_optimal") else ""
-        mode_label = ("Open dome" if open_dome else "Full dodecahedron") + opt_tag
+
+        if top_structure == "geodesic_v1":
+            mode_label = "Geodesic dome V1" + opt_tag
+        elif top_structure == "open_dome":
+            mode_label = "Open dome" + opt_tag
+        else:
+            mode_label = "Full dodecahedron" + opt_tag
 
         hemi_pts, _ = hemisphere_helix_positions(R)
-        dodec_raw = dodecahedron_vertices(L)
-        dodec, bfi = orient_face_down(dodec_raw, L)
-        if open_dome:
-            dodec, keep_mask = filter_open_dome(dodec, L)
-            new_idx = np.where(keep_mask)[0]
-            old_to_new = {old: new for new, old in enumerate(new_idx)}
-            bfi = [old_to_new[i] for i in bfi if i in old_to_new]
-        edges = dodecahedron_edges(dodec, L)
+
+        if top_structure == "geodesic_v1":
+            dodec, edges, bfi = geodesic_dome_v1_vertices_and_edges(L)
+        else:
+            dodec_raw = dodecahedron_vertices(L)
+            dodec, bfi = orient_face_down(dodec_raw, L)
+            if open_dome:
+                dodec, keep_mask = filter_open_dome(dodec, L)
+                new_idx = np.where(keep_mask)[0]
+                old_to_new = {old: new for new, old in enumerate(new_idx)}
+                bfi = [old_to_new[i] for i in bfi if i in old_to_new]
+            edges = dodecahedron_edges(dodec, L)
 
         ax = fig.add_subplot(1, n, col + 1, projection="3d")
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
