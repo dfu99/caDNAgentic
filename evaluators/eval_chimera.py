@@ -46,6 +46,10 @@ INTER_RING_LINKER_BP = 7
 # Any radial gap is bridged by an additional ssDNA loop.
 INTERFACE_VERTEX_BP = 15
 
+# Each top-ring helix that does NOT connect to the dodecahedron must be capped
+# with a ssDNA hairpin loop (~6 bp ≈ half helical turn).
+HELIX_CAP_BP = 6
+
 
 def _vertex_alignment_rms(radius_nm: float, n_hel: int, pent_verts_xy: np.ndarray) -> float:
     """Minimum-over-rotation RMS arc-distance (nm) from pentagon vertices to nearest helices.
@@ -129,9 +133,16 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     inter_ring_bp = max(0, n_rings - 1) * INTER_RING_LINKER_BP
 
     # Interface junction cost: 5 scaffold adapters + radial gap bridges + z-gap bridges
-    interface_bp = 5 * INTERFACE_VERTEX_BP + int(
-        round(5 * radial_mismatch_nm * BP_PER_NM)
-    ) + int(round(5 * z_gap_nm * BP_PER_NM))
+    # + ssDNA caps for the (n_hel - 5) top-ring helices that are not connected to the
+    # dodecahedron pentagon.  Those helices terminate at the equator with a hairpin loop.
+    orphaned_helices = max(0, top_ring_n_hel - 5)
+    helix_termination_bp = orphaned_helices * HELIX_CAP_BP
+    interface_bp = (
+        5 * INTERFACE_VERTEX_BP
+        + int(round(5 * radial_mismatch_nm * BP_PER_NM))
+        + int(round(5 * z_gap_nm * BP_PER_NM))
+        + helix_termination_bp
+    )
 
     # Dodecahedron: 2 duplexes per edge (DX tile) × edge length
     dodec_bp = int(round(len(edges) * edge_nm * BP_PER_NM * 2))
@@ -176,6 +187,8 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "hemisphere_bp_estimate": hemi_bp,
         "inter_ring_bp": inter_ring_bp,
         "interface_bp": interface_bp,
+        "orphaned_interface_helices": orphaned_helices,
+        "helix_termination_bp": helix_termination_bp,
         "dodecahedron_bp_estimate": dodec_bp,
         "total_bp_estimate": total_bp,
         "m13_capacity_bp": M13_BP,

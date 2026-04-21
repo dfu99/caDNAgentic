@@ -212,14 +212,39 @@ def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
     pent_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
     mismatch_nm = abs(radius_nm - pent_circumradius)
 
+    # Split top ring into interface helices (5, connect to dodecahedron) and orphaned.
+    top_z = hemi_pts[:, 2].max()
+    top_mask = hemi_pts[:, 2] >= top_z - 0.1
+    non_top_mask = ~top_mask
+    top_pts = hemi_pts[top_mask]
+
+    pent_xy = dodec[list(bottom_face_idx)][:, :2]  # (5, 2)
+    assigned = set()
+    for pv in pent_xy:
+        dists = np.linalg.norm(top_pts[:, :2] - pv, axis=1)
+        assigned.add(int(np.argmin(dists)))
+    iface_pts = top_pts[list(assigned)]
+    orphan_mask = np.ones(len(top_pts), dtype=bool)
+    for i in assigned:
+        orphan_mask[i] = False
+    orphan_pts = top_pts[orphan_mask]
+    n_orphan = len(orphan_pts)
+
+    # Non-top hemisphere helices
     ax.scatter(
-        hemi_pts[:, 0], hemi_pts[:, 1], hemi_pts[:, 2],
+        hemi_pts[non_top_mask, 0], hemi_pts[non_top_mask, 1], hemi_pts[non_top_mask, 2],
         c="#1f77b4", s=6, alpha=0.55, label=f"Hemisphere ({len(hemi_pts)} sites)",
     )
-    eq_idx = hemi_pts[:, 2] > -1.0
+    # Orphaned top-ring helices (need hairpin caps)
+    if len(orphan_pts):
+        ax.scatter(
+            orphan_pts[:, 0], orphan_pts[:, 1], orphan_pts[:, 2],
+            c="#aaaaaa", s=18, alpha=0.8, label=f"Orphaned ({n_orphan}, need cap)",
+        )
+    # Interface top-ring helices (connect to dodecahedron)
     ax.scatter(
-        hemi_pts[eq_idx, 0], hemi_pts[eq_idx, 1], hemi_pts[eq_idx, 2],
-        c="#d62728", s=18, label=f"Equator R={radius_nm}nm",
+        iface_pts[:, 0], iface_pts[:, 1], iface_pts[:, 2],
+        c="#d62728", s=50, zorder=6, label=f"Interface helices (5)",
     )
     for i, j in edges:
         ax.plot([dodec[i, 0], dodec[j, 0]], [dodec[i, 1], dodec[j, 1]],
@@ -327,7 +352,7 @@ def render_top3(out_path: Path, candidates: list):
     n = min(3, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 7: z-gap interface cost, R=12.5nm triple-zero)",
+        "Chimeric DNA origami — Top candidates (iter 8: orphan-helix cap cost + interface visualization)",
         fontsize=12, fontweight="bold",
     )
 

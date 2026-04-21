@@ -62,12 +62,15 @@ def sweep(open_dome: bool = False):
 
 def _print_table(results, title):
     print(f"\n{title}")
-    print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'radΔ':>7} {'angΔ':>7} {'zGap':>6} "
+    print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'orph':>5} {'capBP':>6} "
+          f"{'radΔ':>7} {'angΔ':>7} {'zGap':>6} "
           f"{'hemi':>6} {'xovrBP':>7} {'ifcBP':>6} {'total':>6} {'fits':>5} {'topo':>5} {'optL':>5} {'score':>6}")
     for r in results[:10]:
         print(
             f"{r['radius_nm']:>7.1f} {r['edge_nm']:>7.2f} "
             f"{r['top_ring_n_hel']:>5} "
+            f"{r.get('orphaned_interface_helices', r['top_ring_n_hel'] - 5):>5} "
+            f"{r.get('helix_termination_bp', 0):>6} "
             f"{r['radial_interface_mismatch_nm']:>7.2f} "
             f"{r['vertex_alignment_rms_nm']:>7.2f} "
             f"{r.get('z_gap_to_pentagon_nm', 0.0):>6.2f} "
