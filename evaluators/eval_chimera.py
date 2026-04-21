@@ -183,16 +183,30 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         actual_dodec = (len(dodec), len(edges), 12)
         topology_ok = actual_dodec == expected_dodec
 
-    # ── 4. Score (0..1, higher is better) ─────────────────────────────
-    # radial (0.15) + angular (0.15) + z_gap (0.10) + scaffold (0.30) + topology (0.30)
-    # z_gap penalises top rings that don't sit at the equator (z=0): larger
-    # vertical gaps need longer ssDNA adapters and reduce interface quality.
+    # ── 4. Interface helix efficiency ──────────────────────────────────
+    # Fraction of top-ring helices that directly participate at the interface.
+    # Only 5 helices (one per pentagon vertex) are connected to the dodecahedron;
+    # the rest are orphaned and need hairpin caps.  Lower top_ring_n_hel → fewer
+    # orphaned helices → less wasted scaffold → better interface.
+    # Capped at 5 (the minimum viable top-ring count).
+    interface_helix_efficiency = round(5.0 / max(5, top_ring_n_hel), 4)
+    # Gap = number of orphaned helices between consecutive interface connections.
+    # For n_hel divisible by 5: gap = n_hel//5 - 1 (integer, 0 = perfect 1-to-1).
+    # For non-divisible n_hel: gap is non-integer (angular alignment imperfect anyway).
+    helix_connection_gap = round(top_ring_n_hel / 5.0 - 1.0, 2)
+
+    # ── 5. Score (0..1, higher is better) ─────────────────────────────
+    # Weights: radial(0.12) + angular(0.12) + z_gap(0.08) + scaffold(0.28)
+    #          + topology(0.28) + iface_efficiency(0.12) = 1.00
+    # Added iface_efficiency in iter 10: break ties among score≈1 candidates
+    # by penalising designs where most top-ring helices are orphaned.
     score = 0.0
-    score += 0.15 * (1.0 / (1.0 + radial_mismatch_nm))
-    score += 0.15 * (1.0 / (1.0 + vertex_align_rms_nm))
-    score += 0.10 * (1.0 / (1.0 + z_gap_nm))
-    score += 0.30 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
-    score += 0.30 * (1.0 if topology_ok else 0.0)
+    score += 0.12 * (1.0 / (1.0 + radial_mismatch_nm))
+    score += 0.12 * (1.0 / (1.0 + vertex_align_rms_nm))
+    score += 0.08 * (1.0 / (1.0 + z_gap_nm))
+    score += 0.28 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
+    score += 0.28 * (1.0 if topology_ok else 0.0)
+    score += 0.12 * interface_helix_efficiency
 
     return {
         "radius_nm": radius_nm,
@@ -219,6 +233,8 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "m13_capacity_bp": M13_BP,
         "scaffold_fits_m13": scaffold_fits,
         "topology_correct": topology_ok,
+        "interface_helix_efficiency": interface_helix_efficiency,
+        "helix_connection_gap": helix_connection_gap,
         "score": round(score, 3),
     }
 

@@ -352,7 +352,7 @@ def render_top3(out_path: Path, candidates: list):
     n = min(3, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 9: Euler-corrected scaffold routing estimate)",
+        "Chimeric DNA origami — Top candidates (iter 10: interface efficiency + small-R sweep)",
         fontsize=12, fontweight="bold",
     )
 
@@ -379,12 +379,15 @@ def render_top3(out_path: Path, candidates: list):
         z_gap = params.get("z_gap_to_pentagon_nm", float("nan"))
         euler_extra = params.get("dodecahedron_euler_extra", "?")
         dodec_edges = params.get("dodecahedron_edges", "?")
+        n_hel = params.get("top_ring_n_hel", 0)
+        gap = params.get("helix_connection_gap", n_hel / 5.0 - 1.0)
+        iface_eff = params.get("interface_helix_efficiency", 5.0 / max(5, n_hel))
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
-            f"R={R}nm  L={L:.2f}nm  nHel={params.get('top_ring_n_hel', '?')}\n"
+            f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"
             f"radΔ={params['radial_interface_mismatch_nm']:.3f}nm  "
             f"angΔ={ang_delta:.2f}nm  zGap={z_gap:.2f}nm\n"
-            f"dodecE={dodec_edges}+{euler_extra}CP  "
+            f"gap={gap:.1f}  ifEff={iface_eff:.3f}  "
             f"~{params['total_bp_estimate']}bp  score={params['score']:.3f}",
             fontsize=9,
         )
