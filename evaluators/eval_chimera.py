@@ -38,6 +38,11 @@ M13_BP = 7249
 BP_PER_NM = 1.0 / 0.34  # ~2.94 bp/nm
 HELIX_SPACING_NM = 2.6   # helix-to-helix arc spacing around each DNAxiS ring
 
+# DAEDALUS minimum viable edge length: 42bp × 0.34nm/bp = 14.28nm.
+# Edges below this cannot reliably fold because staple annealing geometry breaks
+# down when the duplex is shorter than ~6 full helical turns.
+L_MIN_DAEDALUS_NM = 42 * 0.34  # 14.28 nm
+
 # Each inter-ring transition requires a short ssDNA bridge spanning the ring
 # spacing gap (~2.5 nm).  7 bp ≈ 2.5 nm / 0.34 nm/bp, rounded to nearest nt.
 INTER_RING_LINKER_BP = 7
@@ -196,18 +201,24 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     # For non-divisible n_hel: gap is non-integer (angular alignment imperfect anyway).
     helix_connection_gap = round(top_ring_n_hel / 5.0 - 1.0, 2)
 
-    # ── 5. Score (0..1, higher is better) ─────────────────────────────
-    # Weights: radial(0.12) + angular(0.12) + z_gap(0.08) + scaffold(0.28)
-    #          + topology(0.28) + iface_efficiency(0.12) = 1.00
-    # Added iface_efficiency in iter 10: break ties among score≈1 candidates
-    # by penalising designs where most top-ring helices are orphaned.
+    # ── 5. Edge-length viability ───────────────────────────────────────
+    # DAEDALUS requires ≥42bp (14.28nm) edges; shorter edges can't fold stably.
+    edge_viability = min(1.0, edge_nm / L_MIN_DAEDALUS_NM)
+    edge_bp_viable = edge_nm >= L_MIN_DAEDALUS_NM
+
+    # ── 6. Score (0..1, higher is better) ─────────────────────────────
+    # Weights: radial(0.12) + angular(0.12) + z_gap(0.03) + scaffold(0.28)
+    #          + topology(0.28) + iface_efficiency(0.07) + edge_viability(0.10) = 1.00
+    # iter 12: added edge_viability (physical DAEDALUS constraint); reduced
+    # z_gap 0.08→0.03 and ifEff 0.12→0.07 to compensate.
     score = 0.0
     score += 0.12 * (1.0 / (1.0 + radial_mismatch_nm))
     score += 0.12 * (1.0 / (1.0 + vertex_align_rms_nm))
-    score += 0.08 * (1.0 / (1.0 + z_gap_nm))
+    score += 0.03 * (1.0 / (1.0 + z_gap_nm))
     score += 0.28 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
     score += 0.28 * (1.0 if topology_ok else 0.0)
-    score += 0.12 * interface_helix_efficiency
+    score += 0.07 * interface_helix_efficiency
+    score += 0.10 * edge_viability
 
     return {
         "radius_nm": radius_nm,
@@ -236,6 +247,8 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "topology_correct": topology_ok,
         "interface_helix_efficiency": interface_helix_efficiency,
         "helix_connection_gap": helix_connection_gap,
+        "edge_viability": round(edge_viability, 4),
+        "edge_bp_viable": edge_bp_viable,
         "score": round(score, 3),
     }
 
@@ -290,13 +303,17 @@ def evaluate_geodesic_v1(radius_nm: float, edge_nm: float) -> dict:
     interface_helix_efficiency = round(5.0 / max(5, top_ring_n_hel), 4)
     helix_connection_gap = round(top_ring_n_hel / 5.0 - 1.0, 2)
 
+    edge_viability = min(1.0, edge_nm / L_MIN_DAEDALUS_NM)
+    edge_bp_viable = edge_nm >= L_MIN_DAEDALUS_NM
+
     score = 0.0
     score += 0.12 * (1.0 / (1.0 + radial_mismatch_nm))
     score += 0.12 * (1.0 / (1.0 + vertex_align_rms_nm))
-    score += 0.08 * (1.0 / (1.0 + z_gap_nm))
+    score += 0.03 * (1.0 / (1.0 + z_gap_nm))
     score += 0.28 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
     score += 0.28 * (1.0 if topology_ok else 0.0)
-    score += 0.12 * interface_helix_efficiency
+    score += 0.07 * interface_helix_efficiency
+    score += 0.10 * edge_viability
 
     return {
         "radius_nm": radius_nm,
@@ -326,6 +343,8 @@ def evaluate_geodesic_v1(radius_nm: float, edge_nm: float) -> dict:
         "topology_correct": topology_ok,
         "interface_helix_efficiency": interface_helix_efficiency,
         "helix_connection_gap": helix_connection_gap,
+        "edge_viability": round(edge_viability, 4),
+        "edge_bp_viable": edge_bp_viable,
         "score": round(score, 3),
         "radially_optimal": False,
     }

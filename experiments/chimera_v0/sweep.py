@@ -73,6 +73,7 @@ def _print_table(results, title):
     print(f"\n{title}")
     print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'gap':>5} {'ifEff':>6} "
           f"{'radΔ':>7} {'angΔ':>7} {'zGap':>6} "
+          f"{'edgeV':>5} "
           f"{'total':>6} {'fits':>5} {'topo':>5} {'optL':>5} {'score':>6}")
     for r in results[:12]:
         print(
@@ -83,6 +84,7 @@ def _print_table(results, title):
             f"{r['radial_interface_mismatch_nm']:>7.3f} "
             f"{r['vertex_alignment_rms_nm']:>7.3f} "
             f"{r.get('z_gap_to_pentagon_nm', 0.0):>6.2f} "
+            f"{'Y' if r.get('edge_bp_viable', True) else 'N':>5} "
             f"{r['total_bp_estimate']:>6} "
             f"{'Y' if r['scaffold_fits_m13'] else 'N':>5} "
             f"{'Y' if r['topology_correct'] else 'N':>5} "
