@@ -327,7 +327,7 @@ def render_top3(out_path: Path, candidates: list):
     n = min(3, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 6: inter-ring + interface scaffold cost)",
+        "Chimeric DNA origami — Top candidates (iter 7: z-gap interface cost, R=12.5nm triple-zero)",
         fontsize=12, fontweight="bold",
     )
 
@@ -351,11 +351,12 @@ def render_top3(out_path: Path, candidates: list):
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
         ang_delta = params.get("vertex_alignment_rms_nm", float("nan"))
+        z_gap = params.get("z_gap_to_pentagon_nm", float("nan"))
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={params.get('top_ring_n_hel', '?')}\n"
             f"radΔ={params['radial_interface_mismatch_nm']:.3f}nm  "
-            f"angΔ={ang_delta:.2f}nm\n"
+            f"angΔ={ang_delta:.2f}nm  zGap={z_gap:.2f}nm\n"
             f"~{params['total_bp_estimate']}bp  score={params['score']:.3f}",
             fontsize=9,
         )

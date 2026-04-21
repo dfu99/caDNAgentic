@@ -24,7 +24,9 @@ from geom_v0 import PENTAGON_CIRCUMRADIUS_FACTOR, render_top3  # noqa
 
 # Include fractional radii near n_hel-divisible-by-5 values:
 #   n_hel=30 → R≈12.4nm, n_hel=35 → R≈14.5nm, n_hel=40 → R≈16.5nm
-RADII = (10, 12, 12.4, 14, 14.5, 15, 16.5, 20, 25, 30, 35, 40)
+# R=12.5 and R=25.0 are exact multiples of ring_spacing (2.5nm): top ring
+# lands at z=0 (zero z-gap to pentagon face) — added in iter 7.
+RADII = (10, 12, 12.4, 12.5, 14, 14.5, 15, 16.5, 20, 25, 30, 35, 40)
 EDGES = (8, 10, 12, 14, 16, 18, 21, 24)
 
 
@@ -60,7 +62,7 @@ def sweep(open_dome: bool = False):
 
 def _print_table(results, title):
     print(f"\n{title}")
-    print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'radΔ':>7} {'angΔ':>7} "
+    print(f"{'R(nm)':>7} {'L(nm)':>7} {'nHel':>5} {'radΔ':>7} {'angΔ':>7} {'zGap':>6} "
           f"{'hemi':>6} {'xovrBP':>7} {'ifcBP':>6} {'total':>6} {'fits':>5} {'topo':>5} {'optL':>5} {'score':>6}")
     for r in results[:10]:
         print(
@@ -68,6 +70,7 @@ def _print_table(results, title):
             f"{r['top_ring_n_hel']:>5} "
             f"{r['radial_interface_mismatch_nm']:>7.2f} "
             f"{r['vertex_alignment_rms_nm']:>7.2f} "
+            f"{r.get('z_gap_to_pentagon_nm', 0.0):>6.2f} "
             f"{r['hemisphere_bp_estimate']:>6} "
             f"{r.get('inter_ring_bp', 0):>7} "
             f"{r.get('interface_bp', 0):>6} "

@@ -110,6 +110,13 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     top_ring_n_hel = rings[-1][2]     # actual helix count of topmost ring
     vertex_align_rms_nm = _vertex_alignment_rms(top_ring_actual_r, top_ring_n_hel, pent_verts_xy)
 
+    # ── 1c. Z-axis interface gap ─────────────────────────────────────────
+    # The top ring of the hemisphere sits at z_top ≤ 0. The dodecahedron
+    # base pentagon sits at z=0 (after orient_face_down). The vertical gap
+    # must be bridged by ssDNA adapters at each of the 5 interface vertices.
+    top_ring_z_nm = rings[-1][0]   # ≤ 0 by construction
+    z_gap_nm = abs(top_ring_z_nm)  # 0 when ring lands exactly at equator
+
     if open_dome:
         dodec, _keep = filter_open_dome(dodec, edge_nm)
     edges = dodecahedron_edges(dodec, edge_nm)
@@ -121,10 +128,10 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
     n_rings = len(rings)
     inter_ring_bp = max(0, n_rings - 1) * INTER_RING_LINKER_BP
 
-    # Interface junction cost: 5 scaffold adapters + radial gap bridges
+    # Interface junction cost: 5 scaffold adapters + radial gap bridges + z-gap bridges
     interface_bp = 5 * INTERFACE_VERTEX_BP + int(
         round(5 * radial_mismatch_nm * BP_PER_NM)
-    )
+    ) + int(round(5 * z_gap_nm * BP_PER_NM))
 
     # Dodecahedron: 2 duplexes per edge (DX tile) × edge length
     dodec_bp = int(round(len(edges) * edge_nm * BP_PER_NM * 2))
@@ -142,10 +149,13 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         topology_ok = actual_dodec == expected_dodec
 
     # ── 4. Score (0..1, higher is better) ─────────────────────────────
-    # Radial match (0.20) + angular vertex alignment (0.20) + scaffold (0.30) + topology (0.30)
+    # radial (0.15) + angular (0.15) + z_gap (0.10) + scaffold (0.30) + topology (0.30)
+    # z_gap penalises top rings that don't sit at the equator (z=0): larger
+    # vertical gaps need longer ssDNA adapters and reduce interface quality.
     score = 0.0
-    score += 0.20 * (1.0 / (1.0 + radial_mismatch_nm))
-    score += 0.20 * (1.0 / (1.0 + vertex_align_rms_nm))
+    score += 0.15 * (1.0 / (1.0 + radial_mismatch_nm))
+    score += 0.15 * (1.0 / (1.0 + vertex_align_rms_nm))
+    score += 0.10 * (1.0 / (1.0 + z_gap_nm))
     score += 0.30 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
     score += 0.30 * (1.0 if topology_ok else 0.0)
 
@@ -157,6 +167,8 @@ def evaluate(radius_nm: float, edge_nm: float, open_dome: bool = False) -> dict:
         "hemisphere_rings": len(rings),
         "top_ring_n_hel": top_ring_n_hel,
         "top_ring_actual_radius_nm": round(top_ring_actual_r, 3),
+        "top_ring_z_nm": round(top_ring_z_nm, 3),
+        "z_gap_to_pentagon_nm": round(z_gap_nm, 3),
         "dodecahedron_vertices": len(dodec),
         "dodecahedron_edges": len(edges),
         "radial_interface_mismatch_nm": round(radial_mismatch_nm, 3),
