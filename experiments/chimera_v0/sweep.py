@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "evaluators"))
 sys.path.insert(0, str(ROOT / "experiments" / "chimera_v0"))
 
-from eval_chimera import evaluate, evaluate_geodesic_v1  # noqa
+from eval_chimera import evaluate, evaluate_geodesic_v1, evaluate_geodesic_v2  # noqa
 from geom_v0 import PENTAGON_CIRCUMRADIUS_FACTOR, render_top3  # noqa
 
 
@@ -117,36 +117,61 @@ def sweep_geodesic():
     return results
 
 
+def sweep_geodesic_v2():
+    """Sweep the V2 geodesic dome (pentagonal antiprism + apex) top-structure variant."""
+    results = []
+    seen = set()
+    for R in RADII:
+        for L in EDGES:
+            if (R, L) in seen:
+                continue
+            seen.add((R, L))
+            r = evaluate_geodesic_v2(R, L)
+            r["radially_optimal"] = False
+            results.append(r)
+        L_opt = _optimal_L(R)
+        if (R, L_opt) not in seen:
+            seen.add((R, L_opt))
+            r = evaluate_geodesic_v2(R, L_opt)
+            r["radially_optimal"] = True
+            results.append(r)
+    results.sort(key=lambda r: -r["score"])
+    return results
+
+
 def main():
     full_results = sweep(open_dome=False)
     dome_results = sweep(open_dome=True)
     geo_results = sweep_geodesic()
+    geo2_results = sweep_geodesic_v2()
 
     out_dir = ROOT / "experiments" / "chimera_v0" / "sweep_results"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "all_results_full.json").write_text(json.dumps(full_results, indent=2))
     (out_dir / "all_results_dome.json").write_text(json.dumps(dome_results, indent=2))
     (out_dir / "all_results_geodesic_v1.json").write_text(json.dumps(geo_results, indent=2))
+    (out_dir / "all_results_geodesic_v2.json").write_text(json.dumps(geo2_results, indent=2))
 
     _print_table(full_results, "Top 10 — Full dodecahedron (* = radially optimal L):")
     _print_table(dome_results, "Top 10 — Open dome (* = radially optimal L):")
-    _print_table(geo_results, "Top 10 — Geodesic V1 dome (* = radially optimal L):")
+    _print_table(geo_results, "Top 10 — Geodesic V1 dome (pyramid, 6V/10E):")
+    _print_table(geo2_results, "Top 10 — Geodesic V2 dome (antiprism, 11V/25E):")
 
     best_full = full_results[0]
     best_dome = dome_results[0]
     best_geo = geo_results[0]
-    print(f"\nBest full:     R={best_full['radius_nm']}nm  L={best_full['edge_nm']}nm  "
+    best_geo2 = geo2_results[0]
+    print(f"\nBest full:        R={best_full['radius_nm']}nm  L={best_full['edge_nm']}nm  "
           f"score={best_full['score']}  opt={best_full.get('radially_optimal')}")
-    print(f"Best open dome: R={best_dome['radius_nm']}nm  L={best_dome['edge_nm']}nm  "
+    print(f"Best open dome:   R={best_dome['radius_nm']}nm  L={best_dome['edge_nm']}nm  "
           f"score={best_dome['score']}  opt={best_dome.get('radially_optimal')}")
-    print(f"Best geodesic:  R={best_geo['radius_nm']}nm  L={best_geo['edge_nm']}nm  "
+    print(f"Best geodesic V1: R={best_geo['radius_nm']}nm  L={best_geo['edge_nm']}nm  "
           f"score={best_geo['score']}  opt={best_geo.get('radially_optimal')}")
+    print(f"Best geodesic V2: R={best_geo2['radius_nm']}nm  L={best_geo2['edge_nm']}nm  "
+          f"score={best_geo2['score']}  opt={best_geo2.get('radially_optimal')}")
 
-    # Top 3 diverse candidates for the render:
-    #   slot 0 — best full dodecahedron
-    #   slot 1 — best open dome (if different params from full)
-    #   slot 2 — best geodesic V1 dome (new in iter 11)
-    top3 = [best_full, best_dome, best_geo]
+    # 4-panel render: best of each top-structure variant
+    top4 = [best_full, best_dome, best_geo, best_geo2]
 
     import datetime as dt
     ts = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
@@ -154,9 +179,9 @@ def main():
     iter_dir.mkdir(parents=True, exist_ok=True)
     out_png = iter_dir / f"iter_{ts}_best.png"
 
-    render_top3(out_png, top3)
-    print(f"Rendered top-3 comparison: {out_png}")
-    return best_full, best_dome, best_geo, str(out_png)
+    render_top3(out_png, top4)
+    print(f"Rendered top-4 comparison: {out_png}")
+    return best_full, best_dome, best_geo, best_geo2, str(out_png)
 
 
 if __name__ == "__main__":

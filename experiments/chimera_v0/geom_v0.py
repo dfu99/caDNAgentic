@@ -227,6 +227,51 @@ def geodesic_dome_v1_vertices_and_edges(edge_nm: float):
     return verts, edges, bottom_face_idx
 
 
+def geodesic_v2_dome_vertices_and_edges(edge_nm: float):
+    """Pentagonal antiprism + apex — V2 geodesic dome (11V, 25E).
+
+    Three layers, all edges exactly equal to edge_nm:
+      - Bottom pentagon (z=0):  5V — interface ring, same circumradius as V1
+      - Middle pentagon (z=h1): 5V — rotated π/5, same radius; antiprism geometry
+      - Apex (z=h2):            1V
+
+    Vertex degrees:
+      bottom  5V → degree 4 (2 ring + 2 lateral)  — even
+      middle  5V → degree 5 (2 ring + 2 lateral + 1 apex) — odd
+      apex    1V → degree 5 — odd
+    → 6 odd-degree vertices → 3 Chinese-Postman extra traversals.
+    """
+    R = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR  # circumradius of each pentagon ring
+
+    # Middle ring height: distance from base vertex k to mid vertex k (rotated π/5)
+    # equals edge_nm when both pentagons have the same circumradius R.
+    # dist² = R² + R² - 2R²cos(π/5) + h1² = edge_nm²
+    h1 = math.sqrt(max(0.0, edge_nm ** 2 - 2.0 * R ** 2 * (1.0 - math.cos(math.pi / 5))))
+
+    # Apex height: distance from mid vertex to apex = edge_nm
+    # dist² = R² + (h2-h1)² = edge_nm²
+    h2 = h1 + math.sqrt(max(0.0, edge_nm ** 2 - R ** 2))
+
+    verts = []
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5
+        verts.append([R * math.cos(theta), R * math.sin(theta), 0.0])
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5 + math.pi / 5  # rotated π/5
+        verts.append([R * math.cos(theta), R * math.sin(theta), h1])
+    verts.append([0.0, 0.0, h2])  # apex, index 10
+    verts = np.array(verts)
+
+    edges = []
+    edges += [(k, (k + 1) % 5) for k in range(5)]                  # bottom ring
+    edges += [(k, 5 + k) for k in range(5)]                         # base → mid k
+    edges += [(k, 5 + (k + 4) % 5) for k in range(5)]              # base → mid k-1
+    edges += [(5 + k, 5 + (k + 1) % 5) for k in range(5)]          # middle ring
+    edges += [(5 + k, 10) for k in range(5)]                        # mid → apex
+
+    return verts, edges, [0, 1, 2, 3, 4]
+
+
 def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
                         radius_nm, edge_nm, title_prefix=""):
     """Draw one chimera panel onto ax (shared by render and render_comparison)."""
@@ -369,11 +414,11 @@ def render_comparison(out_path: Path, full_params: dict, dome_params: dict):
 
 
 def render_top3(out_path: Path, candidates: list):
-    """Three-panel render of up to 3 diverse candidates (by score desc)."""
-    n = min(3, len(candidates))
+    """Multi-panel render of diverse candidates (by score desc)."""
+    n = min(4, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 13: scaffold utilization metric)",
+        "Chimeric DNA origami — Top candidates (iter 14: geodesic V2 antiprism dome)",
         fontsize=12, fontweight="bold",
     )
 
@@ -384,7 +429,9 @@ def render_top3(out_path: Path, candidates: list):
         opt_tag = " [opt-L]" if params.get("radially_optimal") else ""
 
         if top_structure == "geodesic_v1":
-            mode_label = "Geodesic dome V1" + opt_tag
+            mode_label = "Geodesic V1 (pyramid)" + opt_tag
+        elif top_structure == "geodesic_v2":
+            mode_label = "Geodesic V2 (antiprism)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -394,6 +441,8 @@ def render_top3(out_path: Path, candidates: list):
 
         if top_structure == "geodesic_v1":
             dodec, edges, bfi = geodesic_dome_v1_vertices_and_edges(L)
+        elif top_structure == "geodesic_v2":
+            dodec, edges, bfi = geodesic_v2_dome_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
