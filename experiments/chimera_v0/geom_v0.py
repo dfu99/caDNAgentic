@@ -368,6 +368,71 @@ def geodesic_v4_cupola_vertices_and_edges(edge_nm: float):
     return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
 
 
+def geodesic_v5_elongated_cupola_vertices_and_edges(edge_nm: float):
+    """Elongated pentagonal cupola (J20 Johnson solid) — V5 geodesic cap (20V, 35E).
+
+    J20 = J5 (pentagonal cupola) + pentagonal prism glued at the top pentagon.
+    Uses the same 10-fold decagonal base interface as V3/V4, with 35 structural
+    edges (between V4's 25 and V3's 50).
+
+    Layers:
+      Layer 0: decagon base (z=0)  — 10 vertices, circumradius = L * DECAGON_CIRCUMRADIUS_FACTOR
+      Layer 1: pentagon (z=h_cup) — 5 vertices, circumradius = L * PENTAGON_CIRCUMRADIUS_FACTOR
+      Layer 2: pentagon (z=h_cup + L) — 5 vertices, same angles as layer 1 (prism top)
+
+    Edges (35 total):
+      10 decagon ring + 10 cupola lateral (10+k → 2k, 2k+1) + 5 layer-1 ring
+      + 5 prism lateral (10+k → 15+k) + 5 layer-2 ring
+
+    Vertex degrees:
+      Bottom decagon (10V) → degree 3 (odd)
+      Layer-1 pentagon (5V) → degree 5 (odd)
+      Layer-2 pentagon (5V) → degree 3 (odd)
+    → 20 odd vertices → 10 Chinese-Postman extra traversals → 45 total traversals.
+
+    Topology: 20V, 35E.
+    """
+    R_dec = edge_nm * DECAGON_CIRCUMRADIUS_FACTOR
+    R_pent = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+
+    # Cupola height (same formula as V4): lateral edge from decagon vertex k to
+    # layer-1 vertex (10 + k//2) must have length edge_nm.
+    h_cup = math.sqrt(max(0.0,
+        edge_nm ** 2
+        - (R_dec - R_pent * math.cos(math.pi / 10)) ** 2
+        - (R_pent * math.sin(math.pi / 10)) ** 2
+    ))
+
+    # Layer-2 sits exactly L above layer-1 (prism lateral edge = edge_nm,
+    # and both pentagons have the same circumradius → horizontal offset = 0).
+    h_prism = h_cup + edge_nm
+
+    verts = []
+    # Layer 0: decagon
+    for k in range(10):
+        theta = 2.0 * math.pi * k / 10
+        verts.append([R_dec * math.cos(theta), R_dec * math.sin(theta), 0.0])
+    # Layer 1: pentagon (rotated π/10 above decagon, cupola geometry)
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5 + math.pi / 10
+        verts.append([R_pent * math.cos(theta), R_pent * math.sin(theta), h_cup])
+    # Layer 2: pentagon (same angles as layer 1, prism top)
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5 + math.pi / 10
+        verts.append([R_pent * math.cos(theta), R_pent * math.sin(theta), h_prism])
+    verts = np.array(verts)
+
+    edges = []
+    edges += [(k, (k + 1) % 10) for k in range(10)]          # decagon ring
+    edges += [(10 + k, 2 * k) for k in range(5)]              # cupola: top k → bottom 2k
+    edges += [(10 + k, 2 * k + 1) for k in range(5)]          # cupola: top k → bottom 2k+1
+    edges += [(10 + k, 10 + (k + 1) % 5) for k in range(5)]  # layer-1 pentagon ring
+    edges += [(10 + k, 15 + k) for k in range(5)]             # prism laterals
+    edges += [(15 + k, 15 + (k + 1) % 5) for k in range(5)]  # layer-2 pentagon ring
+
+    return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
+
+
 def _chinese_postman_augment(edges, verts):
     """Add minimum-weight duplicate edges so every vertex has even degree.
 
@@ -616,7 +681,7 @@ def render_top3(out_path: Path, candidates: list):
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
         "Chimeric DNA origami — Top candidates "
-        "(iter 17: V4 pentagonal cupola — half wireframe budget, 10-fold interface)",
+        "(iter 18: V5 elongated pentagonal cupola J20 — 45 traversals, 10-fold interface)",
         fontsize=12, fontweight="bold",
     )
 
@@ -634,6 +699,8 @@ def render_top3(out_path: Path, candidates: list):
             mode_label = "Geodesic V3 (decagonal, 10-fold)" + opt_tag
         elif top_structure == "geodesic_v4":
             mode_label = "Geodesic V4 (cupola/J5, 10-fold)" + opt_tag
+        elif top_structure == "geodesic_v5":
+            mode_label = "Geodesic V5 (J20 elongated cupola, 10-fold)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -649,6 +716,8 @@ def render_top3(out_path: Path, candidates: list):
             dodec, edges, bfi = geodesic_v3_decagonal_vertices_and_edges(L)
         elif top_structure == "geodesic_v4":
             dodec, edges, bfi = geodesic_v4_cupola_vertices_and_edges(L)
+        elif top_structure == "geodesic_v5":
+            dodec, edges, bfi = geodesic_v5_elongated_cupola_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
@@ -663,8 +732,8 @@ def render_top3(out_path: Path, candidates: list):
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
 
-        # For V3/V4 panels: overlay the Euler scaffold circuit.
-        if top_structure in ("geodesic_v3", "geodesic_v4"):
+        # For V3/V4/V5 panels: overlay the Euler scaffold circuit.
+        if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5"):
             aug_edges = _chinese_postman_augment(list(edges), dodec)
             circuit = _find_euler_circuit(aug_edges, len(dodec))
             _draw_euler_scaffold(ax, dodec, circuit, len(edges))
@@ -680,7 +749,7 @@ def render_top3(out_path: Path, candidates: list):
         edge_v = params.get("edge_viability", 1.0)
         util = params.get("scaffold_utilization", params["total_bp_estimate"] / 7249)
         euler_note = (f"  Euler: {len(aug_edges)} traversals"
-                      if top_structure in ("geodesic_v3", "geodesic_v4") else "")
+                      if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5") else "")
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"
