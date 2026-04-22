@@ -323,6 +323,101 @@ def geodesic_v3_decagonal_vertices_and_edges(edge_nm: float):
     return verts, edges, list(range(10))  # bottom_face_idx = 0..9
 
 
+def _chinese_postman_augment(edges, verts):
+    """Add minimum-weight duplicate edges so every vertex has even degree.
+
+    Uses greedy nearest-neighbour pairing of odd-degree vertices — sufficient
+    for small graphs like the V3 decagonal antiprism (21V/50E, 10 odd verts).
+    Returns augmented edge list (original + duplicates).
+    """
+    from collections import Counter
+    degree: Counter = Counter()
+    for u, v in edges:
+        degree[u] += 1
+        degree[v] += 1
+    odd = [v for v, d in degree.items() if d % 2 == 1]
+    aug = list(edges)
+    rem = list(odd)
+    while len(rem) >= 2:
+        u = rem.pop(0)
+        dists = [np.linalg.norm(verts[u] - verts[w]) for w in rem]
+        j = int(np.argmin(dists))
+        v = rem.pop(j)
+        aug.append((u, v))
+    return aug
+
+
+def _find_euler_circuit(edges, n_verts):
+    """Hierholzer's algorithm for an Euler circuit on an undirected multigraph.
+
+    Requires all vertices to have even degree (call _chinese_postman_augment
+    first if needed).  Returns an ordered list of vertex indices.
+    """
+    from collections import defaultdict, deque
+    adj = defaultdict(list)
+    n_edges = len(edges)
+    edge_used = [False] * n_edges
+    for idx, (u, v) in enumerate(edges):
+        adj[u].append([v, idx])
+        adj[v].append([u, idx])
+
+    ptr = defaultdict(int)
+    # Start from a vertex with edges
+    start = next((v for v in range(n_verts) if adj[v]), 0)
+    stack = [start]
+    circuit: deque = deque()
+
+    while stack:
+        v = stack[-1]
+        advanced = False
+        while ptr[v] < len(adj[v]):
+            nbr, eidx = adj[v][ptr[v]]
+            ptr[v] += 1
+            if not edge_used[eidx]:
+                edge_used[eidx] = True
+                stack.append(nbr)
+                advanced = True
+                break
+        if not advanced:
+            circuit.appendleft(stack.pop())
+
+    return list(circuit)
+
+
+def _draw_euler_scaffold(ax, verts, circuit, n_original_edges, lw=3.0, alpha=0.75):
+    """Draw the Euler circuit as a rainbow ribbon on top of the wireframe.
+
+    Edges that are Chinese-Postman repeats (index >= n_original_edges) are
+    drawn as dashed red lines to distinguish them from true structural edges.
+    """
+    cmap = plt.cm.plasma
+    n_steps = len(circuit) - 1
+    # Track which step used each edge pair so we can detect CP repeats.
+    # We infer CP repeats by counting times each unordered pair appears.
+    from collections import Counter
+    pair_count: Counter = Counter()
+    for s in range(n_steps):
+        u, v = circuit[s], circuit[s + 1]
+        pair_count[tuple(sorted((u, v)))] += 1
+
+    drawn_count: Counter = Counter()
+    for step in range(n_steps):
+        u, v = circuit[step], circuit[step + 1]
+        key = tuple(sorted((u, v)))
+        drawn_count[key] += 1
+        is_repeat = drawn_count[key] > 1  # second traversal of the same edge
+        t = step / max(1, n_steps - 1)
+        color = cmap(t)
+        ls = "--" if is_repeat else "-"
+        ax.plot(
+            [verts[u, 0], verts[v, 0]],
+            [verts[u, 1], verts[v, 1]],
+            [verts[u, 2], verts[v, 2]],
+            color=color if not is_repeat else "#cc0000",
+            lw=lw, alpha=alpha, linestyle=ls, zorder=8,
+        )
+
+
 def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
                         radius_nm, edge_nm, title_prefix=""):
     """Draw one chimera panel onto ax (shared by render and render_comparison)."""
@@ -465,11 +560,18 @@ def render_comparison(out_path: Path, full_params: dict, dome_params: dict):
 
 
 def render_top3(out_path: Path, candidates: list):
-    """Multi-panel render of diverse candidates (by score desc)."""
+    """Multi-panel render of diverse candidates (by score desc).
+
+    For V3 (decagonal antiprism) panels, also draws the Euler scaffold
+    circuit as a plasma-colored ribbon — advancing toward Step 2 of the
+    STRATEGY (scaffold routing). Chinese-Postman repeat traversals are shown
+    as dashed red lines.
+    """
     n = min(4, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 15: V3 decagonal antiprism+apex, 10-fold interface)",
+        "Chimeric DNA origami — Top candidates "
+        "(iter 16: Euler scaffold circuit on V3 decagonal antiprism)",
         fontsize=12, fontweight="bold",
     )
 
@@ -511,6 +613,13 @@ def render_top3(out_path: Path, candidates: list):
         ax = fig.add_subplot(1, n, col + 1, projection="3d")
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
+
+        # For V3 panels: overlay the Euler scaffold circuit.
+        if top_structure == "geodesic_v3":
+            aug_edges = _chinese_postman_augment(list(edges), dodec)
+            circuit = _find_euler_circuit(aug_edges, len(dodec))
+            _draw_euler_scaffold(ax, dodec, circuit, len(edges))
+
         ang_delta = params.get("vertex_alignment_rms_nm", float("nan"))
         z_gap = params.get("z_gap_to_pentagon_nm", float("nan"))
         euler_extra = params.get("dodecahedron_euler_extra", "?")
@@ -521,13 +630,16 @@ def render_top3(out_path: Path, candidates: list):
         edge_viable = params.get("edge_bp_viable", params.get("edge_viability", 1.0) >= 1.0)
         edge_v = params.get("edge_viability", 1.0)
         util = params.get("scaffold_utilization", params["total_bp_estimate"] / 7249)
+        euler_note = (f"  Euler: {len(aug_edges)} traversals"
+                      if top_structure == "geodesic_v3" else "")
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"
             f"radΔ={params['radial_interface_mismatch_nm']:.3f}nm  "
             f"angΔ={ang_delta:.2f}nm  zGap={z_gap:.2f}nm\n"
             f"gap={gap:.1f}  ifEff={iface_eff:.3f}  edgeV={edge_v:.3f}{'✓' if edge_viable else '✗'}\n"
-            f"~{params['total_bp_estimate']}bp  util={util:.0%}  score={params['score']:.3f}",
+            f"~{params['total_bp_estimate']}bp  util={util:.0%}  score={params['score']:.3f}"
+            + euler_note,
             fontsize=9,
         )
 
