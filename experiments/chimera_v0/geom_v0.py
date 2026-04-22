@@ -595,27 +595,47 @@ def _draw_euler_scaffold(ax, verts, circuit, n_original_edges, lw=3.0, alpha=0.7
         )
 
 
+def _interface_connector_color(dist_3d_nm: float) -> str:
+    """Map 3D helix-to-vertex distance to a connector color.
+
+    < 2 nm  → green  (short ssDNA loop, easily bridgeable)
+    2–5 nm  → orange (medium adapter needed)
+    > 5 nm  → red    (long adapter, structurally costly)
+    """
+    if dist_3d_nm < 2.0:
+        return "#2ca02c"   # green
+    if dist_3d_nm < 5.0:
+        return "#ff7f0e"   # orange
+    return "#d62728"       # red
+
+
 def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
                         radius_nm, edge_nm, title_prefix=""):
     """Draw one chimera panel onto ax (shared by render and render_comparison)."""
     pent_circumradius = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
     mismatch_nm = abs(radius_nm - pent_circumradius)
 
-    # Split top ring into interface helices (5, connect to dodecahedron) and orphaned.
+    n_iface = len(bottom_face_idx)  # 5-fold or 10-fold depending on variant
+
+    # Split top ring into interface helices (n_iface, connect to wireframe) and orphaned.
     top_z = hemi_pts[:, 2].max()
     top_mask = hemi_pts[:, 2] >= top_z - 0.1
     non_top_mask = ~top_mask
     top_pts = hemi_pts[top_mask]
 
-    pent_xy = dodec[list(bottom_face_idx)][:, :2]  # (5, 2)
-    assigned = set()
-    for pv in pent_xy:
+    base_verts_xy = dodec[list(bottom_face_idx)][:, :2]  # (n_iface, 2)
+
+    # For each wireframe base vertex, find the nearest top-ring helix (by XY proximity).
+    assigned = {}  # wireframe vertex index → top-ring helix index
+    for vi, pv in enumerate(base_verts_xy):
         dists = np.linalg.norm(top_pts[:, :2] - pv, axis=1)
-        assigned.add(int(np.argmin(dists)))
-    iface_pts = top_pts[list(assigned)]
+        assigned[vi] = int(np.argmin(dists))
+
+    iface_hel_indices = list(set(assigned.values()))
+    iface_pts = top_pts[iface_hel_indices]
     orphan_mask = np.ones(len(top_pts), dtype=bool)
-    for i in assigned:
-        orphan_mask[i] = False
+    for hi in iface_hel_indices:
+        orphan_mask[hi] = False
     orphan_pts = top_pts[orphan_mask]
     n_orphan = len(orphan_pts)
 
@@ -630,24 +650,46 @@ def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
             orphan_pts[:, 0], orphan_pts[:, 1], orphan_pts[:, 2],
             c="#aaaaaa", s=18, alpha=0.8, label=f"Orphaned ({n_orphan}, need cap)",
         )
-    # Interface top-ring helices (connect to dodecahedron)
+    # Interface top-ring helices (connect to wireframe base)
     ax.scatter(
         iface_pts[:, 0], iface_pts[:, 1], iface_pts[:, 2],
-        c="#d62728", s=50, zorder=6, label=f"Interface helices (5)",
+        c="#d62728", s=50, zorder=6, label=f"Interface helices ({len(iface_hel_indices)})",
     )
+
+    # ── Interface connector lines ──────────────────────────────────────────
+    # Draw a stitch from each wireframe base vertex to its matched top-ring helix.
+    # Color encodes 3D distance (green < 2 nm, orange 2–5 nm, red > 5 nm).
+    # These stitches represent the ssDNA adapter strands at the equator junction.
+    connector_dists = []
+    base_verts_3d = dodec[list(bottom_face_idx)]  # (n_iface, 3)
+    for vi, (bv, hi) in enumerate(assigned.items()):
+        hv = top_pts[hi]
+        d3d = float(np.linalg.norm(hv - base_verts_3d[vi]))
+        connector_dists.append(d3d)
+        color = _interface_connector_color(d3d)
+        ax.plot(
+            [hv[0], base_verts_3d[vi][0]],
+            [hv[1], base_verts_3d[vi][1]],
+            [hv[2], base_verts_3d[vi][2]],
+            color=color, lw=2.5, alpha=0.85, linestyle="--", zorder=7,
+        )
+    avg_conn_dist = float(np.mean(connector_dists)) if connector_dists else 0.0
+    max_conn_dist = float(np.max(connector_dists)) if connector_dists else 0.0
+
     for i, j in edges:
         ax.plot([dodec[i, 0], dodec[j, 0]], [dodec[i, 1], dodec[j, 1]],
                 [dodec[i, 2], dodec[j, 2]], c="#2ca02c", lw=1.5, alpha=0.8)
     ax.scatter(dodec[:, 0], dodec[:, 1], dodec[:, 2],
-               c="#2ca02c", s=22, label=f"Dodec ({len(dodec)}V, {len(edges)}E)")
+               c="#2ca02c", s=22, label=f"Wireframe ({len(dodec)}V, {len(edges)}E)")
 
-    # Bottom pentagon interface highlight
-    bp = dodec[bottom_face_idx]
-    for k in range(5):
-        a, b = bp[k], bp[(k + 1) % 5]
+    # Base polygon interface highlight
+    bp = dodec[list(bottom_face_idx)]
+    n_base = len(bottom_face_idx)
+    for k in range(n_base):
+        a, b = bp[k], bp[(k + 1) % n_base]
         ax.plot([a[0], b[0]], [a[1], b[1]], [a[2], b[2]], c="#ff7f0e", lw=3.0)
     ax.scatter(bp[:, 0], bp[:, 1], bp[:, 2], c="#ff7f0e", s=55, zorder=5,
-               label=f"Pentagon (circumR={pent_circumradius:.1f}nm, Δ={mismatch_nm:.1f}nm)")
+               label=f"Base ring ({n_base}-fold, circumR={np.linalg.norm(bp[0, :2]):.1f}nm)")
 
     ax.set_xlabel("x (nm)", fontsize=7)
     ax.set_ylabel("y (nm)", fontsize=7)
@@ -655,7 +697,7 @@ def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
     max_z = dodec[:, 2].max()
     ax.set_title(
         f"{title_prefix}R={radius_nm}nm  L={edge_nm}nm\n"
-        f"Δ={mismatch_nm:.2f}nm  top max_z={max_z:.1f}nm",
+        f"Δ={mismatch_nm:.2f}nm  conn: avg={avg_conn_dist:.1f}nm max={max_conn_dist:.1f}nm",
         fontsize=9,
     )
     ax.legend(loc="upper left", fontsize=6)
@@ -748,7 +790,7 @@ def render_top3(out_path: Path, candidates: list):
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
         "Chimeric DNA origami — Top candidates "
-        "(iter 19: V6 pentagonal rotunda J6 — 40 traversals, dome-shaped, 10-fold interface)",
+        "(iter 20: interface connector lines — stitch distance heat-map at equator junction)",
         fontsize=12, fontweight="bold",
     )
 
