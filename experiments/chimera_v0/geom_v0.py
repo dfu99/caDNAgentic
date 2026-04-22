@@ -323,6 +323,51 @@ def geodesic_v3_decagonal_vertices_and_edges(edge_nm: float):
     return verts, edges, list(range(10))  # bottom_face_idx = 0..9
 
 
+def geodesic_v4_cupola_vertices_and_edges(edge_nm: float):
+    """Pentagonal cupola (J5 Johnson solid) — V4 geodesic cap (15V, 25E).
+
+    Bottom: regular decagon (z=0), circumradius = L * DECAGON_CIRCUMRADIUS_FACTOR.
+    Top: regular pentagon (z=h), circumradius = L * PENTAGON_CIRCUMRADIUS_FACTOR.
+    Lateral: 10 edges — each top vertex (10+k) connects to decagon vertices 2k and 2k+1.
+
+    All 25 edges have length edge_nm.  This uses the same 10-fold decagonal
+    interface as V3 (decagonal antiprism), but has far fewer edges (25 vs 50).
+    With 5 Chinese-Postman extra traversals (10 odd-degree bottom vertices),
+    total scaffold traversals = 30 vs 55 for V3, roughly halving the wireframe
+    scaffold budget and allowing larger R to fit in M13.
+
+    Topology: 15V, 25E.  Degrees: 10 bottom = 3 (odd), 5 top = 4 (even).
+    → 10 odd-degree vertices → 5 Chinese-Postman extra traversals.
+    """
+    R_dec = edge_nm * DECAGON_CIRCUMRADIUS_FACTOR
+    R_pent = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+
+    # t_0 at angle π/10, b_0 at angle 0; lateral edge length = edge_nm determines h.
+    # h² = edge_nm² − |t_0_xy − b_0_xy|²
+    h = math.sqrt(max(0.0,
+        edge_nm ** 2
+        - (R_dec - R_pent * math.cos(math.pi / 10)) ** 2
+        - (R_pent * math.sin(math.pi / 10)) ** 2
+    ))
+
+    verts = []
+    for k in range(10):
+        theta = 2.0 * math.pi * k / 10
+        verts.append([R_dec * math.cos(theta), R_dec * math.sin(theta), 0.0])
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5 + math.pi / 10  # rotated π/10 above decagon
+        verts.append([R_pent * math.cos(theta), R_pent * math.sin(theta), h])
+    verts = np.array(verts)
+
+    edges = []
+    edges += [(k, (k + 1) % 10) for k in range(10)]          # decagon ring
+    edges += [(10 + k, 10 + (k + 1) % 5) for k in range(5)]  # pentagon ring
+    edges += [(10 + k, 2 * k) for k in range(5)]              # top k → bottom 2k
+    edges += [(10 + k, 2 * k + 1) for k in range(5)]          # top k → bottom 2k+1
+
+    return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
+
+
 def _chinese_postman_augment(edges, verts):
     """Add minimum-weight duplicate edges so every vertex has even degree.
 
@@ -571,7 +616,7 @@ def render_top3(out_path: Path, candidates: list):
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
         "Chimeric DNA origami — Top candidates "
-        "(iter 16: Euler scaffold circuit on V3 decagonal antiprism)",
+        "(iter 17: V4 pentagonal cupola — half wireframe budget, 10-fold interface)",
         fontsize=12, fontweight="bold",
     )
 
@@ -587,6 +632,8 @@ def render_top3(out_path: Path, candidates: list):
             mode_label = "Geodesic V2 (antiprism)" + opt_tag
         elif top_structure == "geodesic_v3":
             mode_label = "Geodesic V3 (decagonal, 10-fold)" + opt_tag
+        elif top_structure == "geodesic_v4":
+            mode_label = "Geodesic V4 (cupola/J5, 10-fold)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -600,6 +647,8 @@ def render_top3(out_path: Path, candidates: list):
             dodec, edges, bfi = geodesic_v2_dome_vertices_and_edges(L)
         elif top_structure == "geodesic_v3":
             dodec, edges, bfi = geodesic_v3_decagonal_vertices_and_edges(L)
+        elif top_structure == "geodesic_v4":
+            dodec, edges, bfi = geodesic_v4_cupola_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
@@ -614,8 +663,8 @@ def render_top3(out_path: Path, candidates: list):
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
 
-        # For V3 panels: overlay the Euler scaffold circuit.
-        if top_structure == "geodesic_v3":
+        # For V3/V4 panels: overlay the Euler scaffold circuit.
+        if top_structure in ("geodesic_v3", "geodesic_v4"):
             aug_edges = _chinese_postman_augment(list(edges), dodec)
             circuit = _find_euler_circuit(aug_edges, len(dodec))
             _draw_euler_scaffold(ax, dodec, circuit, len(edges))
@@ -631,7 +680,7 @@ def render_top3(out_path: Path, candidates: list):
         edge_v = params.get("edge_viability", 1.0)
         util = params.get("scaffold_utilization", params["total_bp_estimate"] / 7249)
         euler_note = (f"  Euler: {len(aug_edges)} traversals"
-                      if top_structure == "geodesic_v3" else "")
+                      if top_structure in ("geodesic_v3", "geodesic_v4") else "")
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "evaluators"))
 sys.path.insert(0, str(ROOT / "experiments" / "chimera_v0"))
 
-from eval_chimera import evaluate, evaluate_geodesic_v1, evaluate_geodesic_v2, evaluate_geodesic_v3  # noqa
+from eval_chimera import evaluate, evaluate_geodesic_v1, evaluate_geodesic_v2, evaluate_geodesic_v3, evaluate_geodesic_v4  # noqa
 from geom_v0 import DECAGON_CIRCUMRADIUS_FACTOR, PENTAGON_CIRCUMRADIUS_FACTOR, render_top3  # noqa
 
 
@@ -34,7 +34,7 @@ from geom_v0 import DECAGON_CIRCUMRADIUS_FACTOR, PENTAGON_CIRCUMRADIUS_FACTOR, r
 RADII = (
     4.14, 6.21, 8.28, 10.0, 10.35,
     12, 12.4, 12.5, 14, 14.5, 15, 16.5,
-    18.62, 20, 25, 30, 35, 40,
+    18.62, 20, 25, 28.97, 30, 33.11, 35, 37.25, 40,
 )
 EDGES = (8, 10, 12, 14, 16, 18, 21, 24)
 
@@ -166,12 +166,40 @@ def sweep_geodesic_v3():
     return results
 
 
+def sweep_geodesic_v4():
+    """Sweep the V4 pentagonal cupola (J5 Johnson solid) top-structure variant.
+
+    Uses the same 10-fold decagonal interface as V3 but only 25+5 = 30 total
+    scaffold traversals vs 55 for V3.  New sweet-spot radii added to RADII
+    (28.97, 33.11, 37.25 nm) target n_hel divisible by 10 for this interface.
+    """
+    results = []
+    seen = set()
+    for R in RADII:
+        for L in EDGES:
+            if (R, L) in seen:
+                continue
+            seen.add((R, L))
+            r = evaluate_geodesic_v4(R, L)
+            r["radially_optimal"] = False
+            results.append(r)
+        L_opt = _optimal_L_v3(R)  # same decagon circumradius formula as V3
+        if (R, L_opt) not in seen:
+            seen.add((R, L_opt))
+            r = evaluate_geodesic_v4(R, L_opt)
+            r["radially_optimal"] = True
+            results.append(r)
+    results.sort(key=lambda r: -r["score"])
+    return results
+
+
 def main():
     full_results = sweep(open_dome=False)
     dome_results = sweep(open_dome=True)
     geo_results = sweep_geodesic()
     geo2_results = sweep_geodesic_v2()
     geo3_results = sweep_geodesic_v3()
+    geo4_results = sweep_geodesic_v4()
 
     out_dir = ROOT / "experiments" / "chimera_v0" / "sweep_results"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -180,18 +208,21 @@ def main():
     (out_dir / "all_results_geodesic_v1.json").write_text(json.dumps(geo_results, indent=2))
     (out_dir / "all_results_geodesic_v2.json").write_text(json.dumps(geo2_results, indent=2))
     (out_dir / "all_results_geodesic_v3.json").write_text(json.dumps(geo3_results, indent=2))
+    (out_dir / "all_results_geodesic_v4.json").write_text(json.dumps(geo4_results, indent=2))
 
     _print_table(full_results, "Top 10 — Full dodecahedron (* = radially optimal L):")
     _print_table(dome_results, "Top 10 — Open dome (* = radially optimal L):")
     _print_table(geo_results, "Top 10 — Geodesic V1 dome (pyramid, 6V/10E):")
     _print_table(geo2_results, "Top 10 — Geodesic V2 dome (antiprism, 11V/25E):")
     _print_table(geo3_results, "Top 10 — Geodesic V3 dome (decagonal antiprism, 21V/50E):")
+    _print_table(geo4_results, "Top 10 — Geodesic V4 cupola/J5 (15V/25E, 10-fold, 30 traversals):")
 
     best_full = full_results[0]
     best_dome = dome_results[0]
     best_geo = geo_results[0]
     best_geo2 = geo2_results[0]
     best_geo3 = geo3_results[0]
+    best_geo4 = geo4_results[0]
     print(f"\nBest full:        R={best_full['radius_nm']}nm  L={best_full['edge_nm']}nm  "
           f"score={best_full['score']}  opt={best_full.get('radially_optimal')}")
     print(f"Best open dome:   R={best_dome['radius_nm']}nm  L={best_dome['edge_nm']}nm  "
@@ -202,9 +233,11 @@ def main():
           f"score={best_geo2['score']}  opt={best_geo2.get('radially_optimal')}")
     print(f"Best geodesic V3: R={best_geo3['radius_nm']}nm  L={best_geo3['edge_nm']}nm  "
           f"score={best_geo3['score']}  opt={best_geo3.get('radially_optimal')}")
+    print(f"Best geodesic V4: R={best_geo4['radius_nm']}nm  L={best_geo4['edge_nm']}nm  "
+          f"score={best_geo4['score']}  opt={best_geo4.get('radially_optimal')}")
 
     # 4-panel render: top 4 unique structures by score across all variants
-    all_best = sorted([best_full, best_dome, best_geo, best_geo2, best_geo3],
+    all_best = sorted([best_full, best_dome, best_geo, best_geo2, best_geo3, best_geo4],
                       key=lambda r: -r["score"])
     top4 = all_best[:4]
 
@@ -216,7 +249,7 @@ def main():
 
     render_top3(out_png, top4)
     print(f"Rendered top-4 comparison: {out_png}")
-    return best_full, best_dome, best_geo, best_geo2, best_geo3, str(out_png)
+    return best_full, best_dome, best_geo, best_geo2, best_geo3, best_geo4, str(out_png)
 
 
 if __name__ == "__main__":
