@@ -545,6 +545,59 @@ def geodesic_v7_decagonal_antiprism_vertices_and_edges(edge_nm: float):
     return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
 
 
+def geodesic_v8_pentagonal_antiprism_vertices_and_edges(edge_nm: float):
+    """Pure pentagonal antiprism band — V8 geodesic cap (10V, 20E, 0 CP extra).
+
+    5-fold analogue of V7 (which uses a 10-fold decagonal antiprism band).
+    Two pentagonal rings (no apex) connected by lateral antiprism edges.
+    Every vertex has degree 4 (even) → the graph is ALREADY EULERIAN.
+    Completes the 2×2 matrix: {5-fold, 10-fold} × {with apex, without apex}.
+
+    V2 (5-fold, with apex):    11V, 25E, 3 CP extra → euler_quality = 0.893
+    V8 (5-fold, without apex): 10V, 20E, 0 CP extra → euler_quality = 1.000
+    V3 (10-fold, with apex):   21V, 50E, 5 CP extra → euler_quality = 0.909
+    V7 (10-fold, without apex): 20V, 40E, 0 CP extra → euler_quality = 1.000
+
+    Layers:
+      Layer 0: pentagon base (z=0) — 5V, circumradius = L × PENTAGON_CIRCUMRADIUS_FACTOR
+      Layer 1: pentagon top  (z=h) — 5V, same radius, rotated π/5 (antiprism geometry)
+
+    Edges (20 total):
+      5 bottom ring + 5 lateral (k→5+k) + 5 lateral (k→5+(k-1)%5) + 5 top ring
+
+    Vertex degrees: every vertex degree = 4 (2 ring + 2 lateral) — all even.
+    → 0 odd-degree vertices → 0 Chinese-Postman extra traversals.
+    → 20 total scaffold traversals (half of V7's 40), NO repeat edges.
+
+    Key advantage over V2: at small R where L_opt ≈ 14.28nm (DAEDALUS minimum),
+    V8's euler_quality=1.0 beats V2's 0.893 with lower scaffolding overhead.
+
+    Topology: 10V, 20E.
+    """
+    R = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+
+    # Lateral edge length = edge_nm between bottom_k and top_k (rotated π/5).
+    # dist² = 2R²(1 - cos(π/5)) + h² = edge_nm²  (same geometry as V2 middle ring)
+    h = math.sqrt(max(0.0, edge_nm ** 2 - 2.0 * R ** 2 * (1.0 - math.cos(math.pi / 5))))
+
+    verts = []
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5
+        verts.append([R * math.cos(theta), R * math.sin(theta), 0.0])
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5 + math.pi / 5  # rotated π/5 (antiprism)
+        verts.append([R * math.cos(theta), R * math.sin(theta), h])
+    verts = np.array(verts)
+
+    edges = []
+    edges += [(k, (k + 1) % 5) for k in range(5)]              # bottom ring
+    edges += [(k, 5 + k) for k in range(5)]                     # lateral k→top k
+    edges += [(k, 5 + (k + 4) % 5) for k in range(5)]          # lateral k→top k-1
+    edges += [(5 + k, 5 + (k + 1) % 5) for k in range(5)]      # top ring
+
+    return verts, edges, list(range(5))  # bottom_face_idx = pentagon vertices 0..4
+
+
 def _chinese_postman_augment(edges, verts):
     """Add minimum-weight duplicate edges so every vertex has even degree.
 
@@ -835,7 +888,7 @@ def render_top3(out_path: Path, candidates: list):
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
         "Chimeric DNA origami — Top candidates "
-        "(iter 21: V7 all-Eulerian decagonal antiprism — euler_quality scoring metric)",
+        "(iter 22: V8 pentagonal antiprism band — 5-fold analogue of V7, 0 CP, euler_quality=1.0)",
         fontsize=12, fontweight="bold",
     )
 
@@ -859,6 +912,8 @@ def render_top3(out_path: Path, candidates: list):
             mode_label = "Geodesic V6 (rotunda/J6, 10-fold, dome)" + opt_tag
         elif top_structure == "geodesic_v7":
             mode_label = "Geodesic V7 (decagonal antiprism band, 0 CP)" + opt_tag
+        elif top_structure == "geodesic_v8":
+            mode_label = "Geodesic V8 (pentagonal antiprism band, 5-fold, 0 CP)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -880,6 +935,8 @@ def render_top3(out_path: Path, candidates: list):
             dodec, edges, bfi = geodesic_v6_rotunda_vertices_and_edges(L)
         elif top_structure == "geodesic_v7":
             dodec, edges, bfi = geodesic_v7_decagonal_antiprism_vertices_and_edges(L)
+        elif top_structure == "geodesic_v8":
+            dodec, edges, bfi = geodesic_v8_pentagonal_antiprism_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
@@ -894,9 +951,9 @@ def render_top3(out_path: Path, candidates: list):
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
 
-        # For V3/V4/V5/V6/V7 panels: overlay the Euler scaffold circuit.
+        # For V3–V8 panels: overlay the Euler scaffold circuit.
         if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5", "geodesic_v6",
-                             "geodesic_v7"):
+                             "geodesic_v7", "geodesic_v8"):
             aug_edges = _chinese_postman_augment(list(edges), dodec)
             circuit = _find_euler_circuit(aug_edges, len(dodec))
             _draw_euler_scaffold(ax, dodec, circuit, len(edges))
@@ -913,7 +970,7 @@ def render_top3(out_path: Path, candidates: list):
         util = params.get("scaffold_utilization", params["total_bp_estimate"] / 7249)
         euler_note = (f"  Euler: {len(aug_edges)} traversals"
                       if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5",
-                                           "geodesic_v6", "geodesic_v7") else "")
+                                           "geodesic_v6", "geodesic_v7", "geodesic_v8") else "")
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"
