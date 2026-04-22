@@ -433,6 +433,73 @@ def geodesic_v5_elongated_cupola_vertices_and_edges(edge_nm: float):
     return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
 
 
+def geodesic_v6_rotunda_vertices_and_edges(edge_nm: float):
+    """Pentagonal rotunda (J6 Johnson solid) — V6 geodesic cap (20V, 35E).
+
+    J6 = bottom half of icosidodecahedron, cut at the equatorial decagon.
+    Three vertex layers above the decagonal base:
+
+      Layer 0: decagon base (z=0)  — 10V, circumradius = L × DECAGON_CIRCUMRADIUS_FACTOR
+      Layer 1: middle pentagon (z=h_M) — 5V, circumradius ≈ 1.376L
+      Layer 2: top pentagon (z=h_T)   — 5V, circumradius = L × PENTAGON_CIRCUMRADIUS_FACTOR
+
+    Geometry derived from the icosidodecahedron (all 30 ID vertices at circumradius L×φ).
+    All 35 edges have length edge_nm.
+
+    Vertex degrees:
+      Decagon base (10V) → degree 3 (odd)
+      Middle ring  ( 5V) → degree 4 (even)
+      Top ring     ( 5V) → degree 4 (even)
+    → 10 odd vertices → 5 Chinese-Postman extra traversals → 40 total.
+
+    Advantages over V5 (J20, also 20V/35E):
+      - 5 fewer CP traversals (40 vs 45), saving ~one edge-length of scaffold.
+      - Rounded dome profile rather than flat-topped prism — better visual chimera match.
+    """
+    R_dec = edge_nm * DECAGON_CIRCUMRADIUS_FACTOR   # = edge_nm * PHI
+
+    # All icosidodecahedron vertices lie at circumradius = edge_nm * PHI.
+    # Use this to solve for the middle-ring geometry analytically.
+    PHI_loc = (1.0 + math.sqrt(5.0)) / 2.0
+    circ_sq = (edge_nm * PHI_loc) ** 2   # = edge_nm^2 * PHI^2
+
+    # Middle ring (M):  R_M^2 + h_M^2 = circ_sq
+    #   D-M edge constraint gives R_M = edge_nm*(2*PHI^2-1)/(2*PHI*cos(pi/10))
+    cos18 = math.cos(math.pi / 10.0)
+    R_mid = edge_nm * (2.0 * PHI_loc ** 2 - 1.0) / (2.0 * PHI_loc * cos18)
+    h_mid = math.sqrt(max(0.0, circ_sq - R_mid ** 2))
+
+    # Top ring (T):  R_T^2 + h_T^2 = circ_sq
+    R_top = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+    h_top = math.sqrt(max(0.0, circ_sq - R_top ** 2))
+
+    verts = []
+    # Layer 0: decagon (10 vertices)
+    for k in range(10):
+        theta = 2.0 * math.pi * k / 10.0
+        verts.append([R_dec * math.cos(theta), R_dec * math.sin(theta), 0.0])
+    # Layer 1: middle pentagon (5 vertices, angle offset π/10 above decagon midpoints)
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5.0 + math.pi / 10.0
+        verts.append([R_mid * math.cos(theta), R_mid * math.sin(theta), h_mid])
+    # Layer 2: top pentagon (5 vertices, angle offset 3π/10)
+    for k in range(5):
+        theta = 2.0 * math.pi * k / 5.0 + 3.0 * math.pi / 10.0
+        verts.append([R_top * math.cos(theta), R_top * math.sin(theta), h_top])
+    verts = np.array(verts)
+
+    # Indices: decagon = 0..9, middle = 10..14, top = 15..19
+    edges = []
+    edges += [(k, (k + 1) % 10) for k in range(10)]          # decagon ring
+    edges += [(2 * k, 10 + k) for k in range(5)]              # D_{2k} → M_k
+    edges += [(2 * k + 1, 10 + k) for k in range(5)]          # D_{2k+1} → M_k
+    edges += [(10 + k, 15 + k) for k in range(5)]             # M_k → T_k
+    edges += [(10 + k, 15 + (k - 1) % 5) for k in range(5)]  # M_k → T_{k-1}
+    edges += [(15 + k, 15 + (k + 1) % 5) for k in range(5)]  # top pentagon ring
+
+    return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
+
+
 def _chinese_postman_augment(edges, verts):
     """Add minimum-weight duplicate edges so every vertex has even degree.
 
@@ -681,7 +748,7 @@ def render_top3(out_path: Path, candidates: list):
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
         "Chimeric DNA origami — Top candidates "
-        "(iter 18: V5 elongated pentagonal cupola J20 — 45 traversals, 10-fold interface)",
+        "(iter 19: V6 pentagonal rotunda J6 — 40 traversals, dome-shaped, 10-fold interface)",
         fontsize=12, fontweight="bold",
     )
 
@@ -701,6 +768,8 @@ def render_top3(out_path: Path, candidates: list):
             mode_label = "Geodesic V4 (cupola/J5, 10-fold)" + opt_tag
         elif top_structure == "geodesic_v5":
             mode_label = "Geodesic V5 (J20 elongated cupola, 10-fold)" + opt_tag
+        elif top_structure == "geodesic_v6":
+            mode_label = "Geodesic V6 (rotunda/J6, 10-fold, dome)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -718,6 +787,8 @@ def render_top3(out_path: Path, candidates: list):
             dodec, edges, bfi = geodesic_v4_cupola_vertices_and_edges(L)
         elif top_structure == "geodesic_v5":
             dodec, edges, bfi = geodesic_v5_elongated_cupola_vertices_and_edges(L)
+        elif top_structure == "geodesic_v6":
+            dodec, edges, bfi = geodesic_v6_rotunda_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
@@ -732,8 +803,8 @@ def render_top3(out_path: Path, candidates: list):
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
 
-        # For V3/V4/V5 panels: overlay the Euler scaffold circuit.
-        if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5"):
+        # For V3/V4/V5/V6 panels: overlay the Euler scaffold circuit.
+        if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5", "geodesic_v6"):
             aug_edges = _chinese_postman_augment(list(edges), dodec)
             circuit = _find_euler_circuit(aug_edges, len(dodec))
             _draw_euler_scaffold(ax, dodec, circuit, len(edges))
@@ -749,7 +820,7 @@ def render_top3(out_path: Path, candidates: list):
         edge_v = params.get("edge_viability", 1.0)
         util = params.get("scaffold_utilization", params["total_bp_estimate"] / 7249)
         euler_note = (f"  Euler: {len(aug_edges)} traversals"
-                      if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5") else "")
+                      if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5", "geodesic_v6") else "")
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"
