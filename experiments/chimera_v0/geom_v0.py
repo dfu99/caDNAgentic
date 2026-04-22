@@ -27,6 +27,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 PHI = (1 + math.sqrt(5)) / 2  # Golden ratio — used for dodecahedron vertices
 
 PENTAGON_CIRCUMRADIUS_FACTOR = 1.0 / (2.0 * math.sin(math.pi / 5.0))  # L * this = circumradius
+DECAGON_CIRCUMRADIUS_FACTOR = 1.0 / (2.0 * math.sin(math.pi / 10.0))  # L * this = decagon circumR
 
 
 def _build_adjacency(verts, edge_nm):
@@ -272,6 +273,56 @@ def geodesic_v2_dome_vertices_and_edges(edge_nm: float):
     return verts, edges, [0, 1, 2, 3, 4]
 
 
+def geodesic_v3_decagonal_vertices_and_edges(edge_nm: float):
+    """Decagonal antiprism + apex — V3 geodesic dome (21V, 50E).
+
+    Four layers, all edges exactly equal to edge_nm:
+      - Bottom decagon (z=0):  10V — interface ring, circumradius = L/DECAGON_CIRCUMRADIUS
+      - Middle decagon (z=h1): 10V — rotated π/10, same radius; antiprism geometry
+      - Apex (z=h2):             1V
+
+    This uses a 10-fold interface instead of 5-fold, doubling the number of
+    top-ring helices that participate in the interface for radii where n_hel
+    is divisible by 10 (e.g. R=25nm → n_hel=60).
+
+    Vertex degrees:
+      bottom  10V → degree 4 (2 ring + 2 lateral)  — even
+      middle  10V → degree 5 (2 ring + 2 lateral + 1 apex) — odd
+      apex     1V → degree 10 — even
+    → 10 odd-degree vertices → 5 Chinese-Postman extra traversals.
+
+    Interface: bottom 10 vertices (indices 0–9) match top-ring helices.
+    """
+    R = edge_nm * DECAGON_CIRCUMRADIUS_FACTOR  # circumradius of each decagon ring
+
+    # Middle ring height: lateral edge = edge_nm between base k and mid k (rotated π/10)
+    # dist² = 2*R²*(1 - cos(π/10)) + h1²  = edge_nm²
+    h1 = math.sqrt(max(0.0, edge_nm ** 2 - 2.0 * R ** 2 * (1.0 - math.cos(math.pi / 10))))
+
+    # Apex height: dist from mid vertex to apex = edge_nm
+    # dist² = R² + (h2-h1)² = edge_nm²
+    h2 = h1 + math.sqrt(max(0.0, edge_nm ** 2 - R ** 2))
+
+    verts = []
+    for k in range(10):
+        theta = 2.0 * math.pi * k / 10
+        verts.append([R * math.cos(theta), R * math.sin(theta), 0.0])
+    for k in range(10):
+        theta = 2.0 * math.pi * k / 10 + math.pi / 10  # rotated π/10
+        verts.append([R * math.cos(theta), R * math.sin(theta), h1])
+    verts.append([0.0, 0.0, h2])  # apex, index 20
+    verts = np.array(verts)
+
+    edges = []
+    edges += [(k, (k + 1) % 10) for k in range(10)]                   # bottom ring
+    edges += [(k, 10 + k) for k in range(10)]                          # base → mid k
+    edges += [(k, 10 + (k + 9) % 10) for k in range(10)]              # base → mid k-1
+    edges += [(10 + k, 10 + (k + 1) % 10) for k in range(10)]         # middle ring
+    edges += [(10 + k, 20) for k in range(10)]                         # mid → apex
+
+    return verts, edges, list(range(10))  # bottom_face_idx = 0..9
+
+
 def _draw_chimera_panel(ax, hemi_pts, dodec, edges, bottom_face_idx,
                         radius_nm, edge_nm, title_prefix=""):
     """Draw one chimera panel onto ax (shared by render and render_comparison)."""
@@ -418,7 +469,7 @@ def render_top3(out_path: Path, candidates: list):
     n = min(4, len(candidates))
     fig = plt.figure(figsize=(8 * n, 9))
     fig.suptitle(
-        "Chimeric DNA origami — Top candidates (iter 14: geodesic V2 antiprism dome)",
+        "Chimeric DNA origami — Top candidates (iter 15: V3 decagonal antiprism+apex, 10-fold interface)",
         fontsize=12, fontweight="bold",
     )
 
@@ -432,6 +483,8 @@ def render_top3(out_path: Path, candidates: list):
             mode_label = "Geodesic V1 (pyramid)" + opt_tag
         elif top_structure == "geodesic_v2":
             mode_label = "Geodesic V2 (antiprism)" + opt_tag
+        elif top_structure == "geodesic_v3":
+            mode_label = "Geodesic V3 (decagonal, 10-fold)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -443,6 +496,8 @@ def render_top3(out_path: Path, candidates: list):
             dodec, edges, bfi = geodesic_dome_v1_vertices_and_edges(L)
         elif top_structure == "geodesic_v2":
             dodec, edges, bfi = geodesic_v2_dome_vertices_and_edges(L)
+        elif top_structure == "geodesic_v3":
+            dodec, edges, bfi = geodesic_v3_decagonal_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
