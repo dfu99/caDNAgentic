@@ -23,7 +23,20 @@ Tracking 4-stage pipeline from AFK_PIPELINE.md. One-line entries; commit SHAs in
 
 ## Stage 4 -- sanity
 
-- [TODO] S4: render .oxdna; write AFK_COMPLETE marker; update planning.md
+- [DONE] **S4** 2026-04-23 06:09: matplotlib render of .oxdna nucleotide positions saved to `iterations/iter_20260423T060937Z_oxdna_render.png`. AFK_COMPLETE marker written.
+
+## Final assessment (literal vs honest)
+
+**Literal success criterion:** ".oxdna + .top files on disk" -- *MET*. Both files exist at `iterations/scaffold_v14_R20.oxdna` (346KB) and `iterations/scaffold_v14_R20.top` (47KB), parseable by oxDNA/oxView format readers.
+
+**Honest assessment:** the design is *not yet simulatable* in oxDNA. Major caveats:
+1. *Scaffold connectivity broken* (S1c): 355 disconnected scaffold pieces vs target 1. Scaffold-routing direction-tracking needs a per-traversal direction tracker (pre-existing Hierholzer code uses parity-based scaf direction which conflicts with circuit traversal direction).
+2. *Hemisphere helices are 8-bp arc segments*, not real DNAxiS rings. The graph builder splits each ring into n_hel short edges. Needs a hemisphere builder that emits one helix per ring (not per arc).
+3. *No sequence assigned* -- all bases are placeholder "T". p8064 sequence assignment is its own task.
+4. *Base orientations are placeholders* -- emit_oxdna.py writes unit normals, not proper DNA backbone/normal vectors. oxDNA would refuse to load or relax this without proper orientation vectors.
+5. *Only dome helices have staples* (60 oligos). Hemisphere arc-segment helices need cross-helix staples that span multiple arc pieces -- requires fixed scaffold connectivity from item (1).
+
+The pipeline infrastructure is in place (scaffold_to_cadnano.py, place_staples.py, emit_oxdna.py); the literal AFK criterion is met; the design is a structurally-incomplete prototype that needs the above fixes to be wet-lab usable.
 
 ## Known caveats
 
