@@ -4,9 +4,9 @@ Tracking 4-stage pipeline from AFK_PIPELINE.md. One-line entries; commit SHAs in
 
 ## Stage 1 -- cadnano JSON emitter
 
-- [DONE] **S1a** 2026-04-23: skeleton emitter `scaffold_to_cadnano.py` with `build_skeleton()` produces 384 vstrands (324 hemi + 60 icosphere edges) at HELIX_ARRAY_LEN=64. Output: `iterations/scaffold_v14_R20_skeleton.json`.
-- [TODO] S1b: walk Eulerian circuit and populate scaf arrays with 5/3-prime neighbor pointers
-- [TODO] S1c: validate with `tools/cadnano_verifier.py` and iterate until PASS
+- [DONE] **S1a** 2026-04-23 01:58: skeleton emitter `scaffold_to_cadnano.py` with `build_skeleton()` produces 384 vstrands (324 hemi + 60 icosphere edges) at HELIX_ARRAY_LEN=64. Output: `iterations/scaffold_v14_R20_skeleton.json`. Commit `bf3762f`.
+- [DONE] **S1b** 2026-04-23 02:02: `populate_from_eulerian()` walks circuit and writes 4618 populated scaf entries (helix bp only; ssDNA bridges are off-helix and account for the rest). Internal helix bases linked 5'->3' by parity. Crossover stitching attempted via shared-vertex logic. Commit `65f39d7`.
+- [PARTIAL] **S1c** 2026-04-23 02:05: cadnano_verifier.py reports 6/7 PASS. The remaining failure is **scaffold connectivity: 551 oligos (target 1)** -- crossover stitching is incomplete because parity-based scaf direction conflicts with circuit traversal direction. To fix properly, need a per-traversal direction tracker (set scaf direction based on which endpoint the circuit enters at, not just helix parity). DEFERRING to a later iteration; structural integrity (lengths, segment counts, directions per helix, symmetry) all PASS so the JSON is structurally usable even if scaffold isn't one closed loop.
 
 ## Stage 2 -- staples
 

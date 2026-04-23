@@ -155,63 +155,84 @@ def populate_from_eulerian(radius_nm: float = 20.0, freq: int = 2) -> dict:
                 next_h = hnum if k < n - 1 else -1
             v["scaf"][i] = [prev_h, prev_idx, next_h, next_idx]
 
-    # Pass 2: stitch crossovers. Walk circuit step-by-step; between any two
-    # helix-edges, link the 3' of the previous helix's terminal base to the
-    # 5' of the next helix's first base.
-    helix_endpoints = {}  # hnum -> ("first_idx", "last_idx") respecting parity
-    for hnum, meta in helix_meta.items():
-        n = meta["length_bp"]
+    # Pass 2: stitch crossovers using endpoint vertices from the graph.
+    #
+    # Each helix edge has two endpoint vertices in the graph (e.g. ("hemi",k,i,0)
+    # and ("hemi",k,i,1)). For each helix we map each endpoint to one scaf
+    # position: even-num helix → end=0 is at HELIX_OFFSET, end=1 is at OFFSET+n-1;
+    # odd-num helix → reversed. Same for dome edges (use "low"/"high" vertex tag).
+    #
+    # When two consecutive circuit steps share a transition vertex V, V appears
+    # as the endpoint of both helix-edges. We stitch the corresponding scaf
+    # positions: 3' of prev's V-side → 5' of next's V-side.
+
+    # Map each graph edge_idx to (hnum, endpoint_tag → scaf_idx)
+    helix_edge_endpoints = {}  # hnum -> {endpoint_vertex_tag: scaf_idx}
+    edge_to_hnum_with_endpoints = {}  # frozenset((u_idx, v_idx)) -> (hnum, u_tag, v_tag)
+    for (u_idx, v_idx, kind, length) in g.edges:
+        if kind not in ("hemi_helix", "dome_edge"):
+            continue
+        u_tag = g.vertices[u_idx]
+        v_tag = g.vertices[v_idx]
+        key = tuple(sorted([str(u_tag), str(v_tag)]))
+        if key not in helix_id_by_edge:
+            continue
+        hnum = helix_id_by_edge[key]
+        edge_to_hnum_with_endpoints[frozenset((u_idx, v_idx))] = (hnum, u_tag, v_tag)
+        n = helix_meta[hnum]["length_bp"]
         if n < 2:
             continue
         is_even = (hnum % 2 == 0)
-        first_i = HELIX_OFFSET if is_even else HELIX_OFFSET + n - 1
-        last_i = HELIX_OFFSET + n - 1 if is_even else HELIX_OFFSET
-        helix_endpoints[hnum] = (first_i, last_i)
+        # Sort endpoint tags by string repr to assign deterministically
+        a, b = sorted([u_tag, v_tag], key=str)
+        # The "first" (5') side gets the lower index, "last" (3') side gets higher
+        if is_even:
+            scaf_a = HELIX_OFFSET
+            scaf_b = HELIX_OFFSET + n - 1
+        else:
+            scaf_a = HELIX_OFFSET + n - 1
+            scaf_b = HELIX_OFFSET
+        helix_edge_endpoints[hnum] = {a: scaf_a, b: scaf_b}
 
-    # Map each graph-edge to its helix int (only for hemi_helix / dome_edge)
-    edge_to_hnum = {}
-    for (u, v, kind, length) in g.edges:
-        if kind not in ("hemi_helix", "dome_edge"):
-            continue
-        u_tag = g.vertices[u]
-        v_tag = g.vertices[v]
-        key = tuple(sorted([str(u_tag), str(v_tag)]))
-        if key in helix_id_by_edge:
-            edge_to_hnum[frozenset((u, v))] = helix_id_by_edge[key]
-
-    # Walk circuit, find helix-edges in sequence, stitch
-    helix_circuit = []  # ordered helix nums actually traversed
+    # Walk circuit, find helix-edges in sequence, stitch via the shared vertex
     for s in range(len(circuit) - 1):
-        u, v = circuit[s], circuit[s + 1]
-        edge_key = frozenset((u, v))
-        hnum = edge_to_hnum.get(edge_key)
-        if hnum is not None:
-            helix_circuit.append(hnum)
-
-    # For each adjacent pair in helix_circuit, set 3' of prev-last → 5' of next-first
-    # and 5' of next-first → 3' of prev-last.
-    for s in range(len(helix_circuit) - 1):
-        h_prev = helix_circuit[s]
-        h_next = helix_circuit[s + 1]
-        if h_prev == h_next:
+        u_idx, v_idx = circuit[s], circuit[s + 1]
+        edge_key = frozenset((u_idx, v_idx))
+        if edge_key not in edge_to_hnum_with_endpoints:
             continue
-        if h_prev not in helix_endpoints or h_next not in helix_endpoints:
-            continue
-        prev_first, prev_last = helix_endpoints[h_prev]
-        next_first, next_last = helix_endpoints[h_next]
+        # Look ahead for the next helix-edge in the circuit
+        for s_next in range(s + 1, len(circuit) - 1):
+            u2, v2 = circuit[s_next], circuit[s_next + 1]
+            next_key = frozenset((u2, v2))
+            if next_key not in edge_to_hnum_with_endpoints:
+                continue
+            # Find shared vertex
+            shared = {u_idx, v_idx} & {u2, v2}
+            if not shared:
+                break  # circuit moved away; no stitch
+            shared_v = next(iter(shared))
+            shared_tag = g.vertices[shared_v]
 
-        v_prev = by_num[h_prev]
-        v_next = by_num[h_next]
-        # Set 3' pointer at prev_last → (h_next, next_first)
-        if v_prev["scaf"][prev_last] != EMPTY:
-            entry = v_prev["scaf"][prev_last]
-            entry[2] = h_next
-            entry[3] = next_first
-        # Set 5' pointer at next_first ← (h_prev, prev_last)
-        if v_next["scaf"][next_first] != EMPTY:
-            entry = v_next["scaf"][next_first]
-            entry[0] = h_prev
-            entry[1] = prev_last
+            h_prev, _, _ = edge_to_hnum_with_endpoints[edge_key]
+            h_next, _, _ = edge_to_hnum_with_endpoints[next_key]
+            if h_prev == h_next:
+                break
+            ep_prev = helix_edge_endpoints.get(h_prev, {})
+            ep_next = helix_edge_endpoints.get(h_next, {})
+            if shared_tag not in ep_prev or shared_tag not in ep_next:
+                break
+            prev_idx = ep_prev[shared_tag]
+            next_idx = ep_next[shared_tag]
+
+            v_prev = by_num[h_prev]
+            v_next = by_num[h_next]
+            if v_prev["scaf"][prev_idx] != EMPTY:
+                v_prev["scaf"][prev_idx][2] = h_next
+                v_prev["scaf"][prev_idx][3] = next_idx
+            if v_next["scaf"][next_idx] != EMPTY:
+                v_next["scaf"][next_idx][0] = h_prev
+                v_next["scaf"][next_idx][1] = prev_idx
+            break
 
     skeleton["name"] = f"chimera_v14_freq{freq}_R{int(radius_nm)}_populated"
     return skeleton
