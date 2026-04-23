@@ -1,0 +1,79 @@
+max_chain: 10
+queue:
+- objective: '[AFK PLAN] Generate a real, simulatable chimeric DNA origami: V14 freq-2
+    + R=20nm hemisphere, scaffold p8064. Follow 4-stage pipeline in experiments/chimera_v0/AFK_PIPELINE.md.'
+  priority: 3
+  status: completed
+  added: 2026-04-23 01:54
+  source: afk
+  started: 2026-04-23 01:55
+  finished: 2026-04-23 01:58
+
+# === Stage 1: cadnano JSON emitter ===========================================
+- objective: 'AFK-S1a: Design helix-numbering scheme for V14 chimera. Map each (ring_k,
+    helix_i) hemisphere helix and each dome edge to unique helix integer. Compute
+    helix length (bp) per duplex from arc_length × 2.94 bp/nm. Write experiments/chimera_v0/scaffold_to_cadnano.py
+    with build_skeleton() returning vstrands list with [-1,-1,-1,-1] scaf/stap arrays
+    of correct length. Save to experiments/chimera_v0/iterations/scaffold_v14_R20_skeleton.json.
+    Success = JSON loads, ~520 vstrands.'
+  priority: 3
+  status: pending
+  source: afk
+
+- objective: 'AFK-S1b: Walk Eulerian circuit (scaffold_route.build_combined_graph
+    + hierholzer) and populate scaf arrays. For each step in circuit, write 5/3-prime
+    neighbor pointers into appropriate helix scaf entry. Save populated JSON to
+    experiments/chimera_v0/iterations/scaffold_v14_R20.json. Success = JSON has ~7185
+    populated scaf entries.'
+  priority: 3
+  status: pending
+  source: afk
+
+- objective: 'AFK-S1c: Validate scaffold_v14_R20.json with python tools/cadnano_verifier.py.
+    Fix failures in scaffold_to_cadnano.py and regenerate. Iterate until verifier
+    PASSes. Success = cadnano_verifier.py exits 0.'
+  priority: 3
+  status: pending
+  source: afk
+
+# === Stage 2: staples ========================================================
+- objective: 'AFK-S2a: Implement staple placement on verified scaffold JSON. Iterate
+    over scaffold positions every ~10.5 bp; group consecutive staple bases into oligos
+    bounded by crossovers (target 18-50 bp). Save to experiments/chimera_v0/iterations/scaffold_v14_R20_stapled.json.
+    Success = each scaffold base paired, oligo lengths in [18,50].'
+  priority: 3
+  status: pending
+  source: afk
+
+- objective: 'AFK-S2b: Run autobreak on stapled JSON if available; if blocked, document
+    and skip. Re-verify with cadnano_verifier.py. Success = scaffold_starts==0, lengths
+    in [18,60], saved as scaffold_v14_R20_stapled_autobreak.json.'
+  priority: 3
+  status: pending
+  source: afk
+
+# === Stage 3: oxDNA conversion ===============================================
+- objective: 'AFK-S3a: Clone ONLY tacoxDNA: git clone https://github.com/lorenzo-rovigatti/tacoxDNA.git
+    .repos/tacoxDNA --depth 1. Confirm cadnano_oxDNA.py exists. Success = tacoxDNA
+    cloned, entry-point located.'
+  priority: 3
+  status: pending
+  source: afk
+
+- objective: 'AFK-S3b: Run python .repos/tacoxDNA/cadnano_oxDNA.py -he scaffold_v14_R20_stapled.json
+    p8064. Move outputs to experiments/chimera_v0/iterations/. Verify .oxdna and
+    .top exist with correct nucleotide count (8064 + sum_staples). Success = both
+    files exist with correct counts.'
+  priority: 3
+  status: pending
+  source: afk
+
+# === Stage 4: sanity / completion ============================================
+- objective: 'AFK-S4: Generate matplotlib render of nucleotide positions from .oxdna.
+    Save to experiments/chimera_v0/iterations/iter_<UTC>_oxdna_render.png. Update
+    AFK_PROGRESS.md with summary. Update tasks/planning.md. Write AFK_COMPLETE marker
+    to /tmp/mc-task-done/caDNAgentic/done.txt. Success = render exists, planning.md
+    updated, completion marker written.'
+  priority: 3
+  status: pending
+  source: afk
