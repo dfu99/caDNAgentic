@@ -123,3 +123,13 @@
 51. **Insertions are position-based, not strand-based** -- Adding insertion to scaffold at index X also appears on staple at X. Add to one strand type per position only.
 
 52. **Scaffold tracing must start from the 5' end** -- When counting scaffold oligos by tracing connectivity, always start from a 5' end (entry with [0]==-1, [1]==-1, has 3' neighbor). Starting from an arbitrary base and tracing only in the 3' direction leaves upstream bases unvisited, producing phantom "1bp fragments." For closed loops (no starts), any base works as entry point since the trace wraps around.
+
+## Autonomous Iteration / Cron Loops
+
+53. **Score-based optimization can saturate before the design is real** -- The chimera cron hit score=1.000 by iteration 9 with a pure-geometry scoring function, then plateaued for 14 more iterations exploring richer top-cap variants (V2-V8) that all scored lower (~0.94). Composite metrics built from sub-1.0 components saturate fast. When this happens it usually means the metric isn't measuring what actually matters (here: scaffold routing was never evaluated). Switch metrics or switch the substrate (e.g., from geometry to actual scaffold path), don't keep adding sub-metrics.
+
+54. **Remote cron triggers commit to GitHub, not Slack** -- Without a Slack MCP connector, remote scheduled agents can only push commits. The user reviews progress via the branch on GitHub. To add direct Slack delivery: connect a Slack MCP at https://claude.ai/settings/connectors and update the trigger.
+
+55. **DAEDALUS edge length minimum is ~14.28 nm** -- 42bp × 0.34 nm/bp. Edges shorter than ~6 helical turns can't fold reliably (staple annealing geometry breaks). This is now a hard viability filter in eval_chimera.py.
+
+56. **Chinese Postman closes scaffold circuits on non-Eulerian graphs** -- Each odd-degree vertex must be paired with another via duplicated edge traversals (n_odd//2 extra). A full dodecahedron has all 20 vertices at degree 3, requiring 10 extra traversals (~210 bp at 21nm edges). Open dome (15V, 20E) needs 5 extra. All-Eulerian variants (V7 decagonal antiprism, V8 pentagonal antiprism) avoid this cost entirely.

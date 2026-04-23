@@ -1,1 +1,52 @@
-objectives: []
+objectives:
+  - id: O1
+    date: 2026-04-20
+    statement: Set up agentic infrastructure for chimeric DNA origami design.
+    methodology: |
+      Forked main into chimeric-sphere-dodecahedron branch. Built geom_v0.py,
+      sweep.py, eval_chimera.py, run_iteration.sh. Copied 16 DNA origami
+      papers from local MEGA collection into references/. Created remote
+      cron trigger (3-hr cadence) on Anthropic Cloud to autonomously iterate.
+    metrics:
+      branches_created: 1
+      tools_added: 4
+      papers_copied: 16
+      cron_trigger_id: trig_0189tFwDDu4CdeVv3mAMn7Fp
+      cron_cadence_hours: 3
+    figures:
+      - experiments/chimera_v0/iterations/iter_20260420T064306Z_best.png
+    conclusions: |
+      Infrastructure works end-to-end. Cron successfully spawns remote
+      sessions that pull branch, iterate, commit, push.
+    connects_to: O2
+
+  - id: O2
+    date: 2026-04-22
+    statement: Autonomous loop ran 23 iterations exploring 8 top-cap variants.
+    methodology: |
+      Cron-driven remote agent ran every 3 hours from 2026-04-20 to 2026-04-22.
+      Each iteration picked one focused improvement and committed: better
+      interface metrics (face-down dodecahedron, pentagon circumradius,
+      angular vertex alignment, z-gap, helix capping, Euler-circuit extra
+      traversals), new geometric variants (V1 pyramid, V2-V3 antiprism+apex,
+      V4-V5 cupolas, V6 rotunda, V7-V8 all-Eulerian antiprism bands), and
+      analytical sweeps (optimal-L, scaffold utilization, viability filter).
+    metrics:
+      iterations_completed: 23
+      variants_explored: 8
+      best_score: 1.000
+      best_design: R=25nm open dome with Euler-corrected scaffold routing (iter 9)
+      v3_decagonal_score: 0.939
+      v8_pentagonal_score_plateau: ~0.94
+      total_commits: 37
+    figures:
+      - figures/checkpoint_2026-04-22_progress.png
+      - experiments/chimera_v0/iterations/iter_20260423T003146Z_best.png
+    conclusions: |
+      Score saturated at 1.000 by iter 9 on the simple open-dome design.
+      Subsequent iterations explored richer top-cap variants (V2-V8) but
+      these score lower (0.93-0.94) because the additional traversal cost
+      outweighs the geometric gain. Iter 23 added a score decomposition
+      panel revealing the plateau is real, not a metric artifact. Next
+      step: shift from geometric scoring to scaffold-routing implementation.
+    connects_to: O3
