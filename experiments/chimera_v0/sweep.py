@@ -396,7 +396,7 @@ def main():
     out_png = iter_dir / f"iter_{ts}_best.png"
 
     render_top3(out_png, top4)
-    print(f"Rendered top-4 comparison: {out_png}")
+    print(f"Rendered top-4 + score-breakdown comparison: {out_png}")
     return (best_full, best_dome, best_geo, best_geo2, best_geo3,
             best_geo4, best_geo5, best_geo6, best_geo7, best_geo8, str(out_png))
 

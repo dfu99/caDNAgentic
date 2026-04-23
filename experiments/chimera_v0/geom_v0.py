@@ -883,14 +883,25 @@ def render_top3(out_path: Path, candidates: list):
     circuit as a plasma-colored ribbon — advancing toward Step 2 of the
     STRATEGY (scaffold routing). Chinese-Postman repeat traversals are shown
     as dashed red lines.
+
+    iter 23 addition: 5th panel — score decomposition bar chart showing
+    which terms contribute vs the theoretical maximum (1.0) for each candidate.
+    Visualises the plateau: the ~0.058-pt "interface-efficiency gap" and the
+    smaller utilization/euler gaps are the only remaining headroom.
     """
+    from matplotlib.gridspec import GridSpec
+
     n = min(4, len(candidates))
-    fig = plt.figure(figsize=(8 * n, 9))
+    fig = plt.figure(figsize=(8 * n, 13))
     fig.suptitle(
         "Chimeric DNA origami — Top candidates "
-        "(iter 22: V8 pentagonal antiprism band — 5-fold analogue of V7, 0 CP, euler_quality=1.0)",
+        "(iter 23: score decomposition panel — plateau analysis, "
+        "ifEff gap = {:.3f} pts)".format(
+            0.07 * (1.0 - candidates[0].get("interface_helix_efficiency", 0.167))
+        ),
         fontsize=12, fontweight="bold",
     )
+    gs = GridSpec(2, n, figure=fig, height_ratios=[4, 1.2], hspace=0.40)
 
     for col, params in enumerate(candidates[:n]):
         R, L = params["radius_nm"], params["edge_nm"]
@@ -947,7 +958,7 @@ def render_top3(out_path: Path, candidates: list):
                 bfi = [old_to_new[i] for i in bfi if i in old_to_new]
             edges = dodecahedron_edges(dodec, L)
 
-        ax = fig.add_subplot(1, n, col + 1, projection="3d")
+        ax = fig.add_subplot(gs[0, col], projection="3d")
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
 
@@ -981,6 +992,76 @@ def render_top3(out_path: Path, candidates: list):
             + euler_note,
             fontsize=9,
         )
+
+    # ── Score decomposition bar chart (5th panel, spanning bottom row) ────────
+    ax_bar = fig.add_subplot(gs[1, :])
+
+    # Each component: (display_label, max_weight, extractor_fn)
+    _M13 = 7249
+
+    def _scaffold_score(p):
+        if p["scaffold_fits_m13"]:
+            return 0.28
+        return 0.28 * 0.5 * (_M13 / p["total_bp_estimate"])
+
+    score_components = [
+        ("radial\n(0.12)",  0.12, lambda p: 0.12 / (1.0 + p["radial_interface_mismatch_nm"])),
+        ("angular\n(0.12)", 0.12, lambda p: 0.12 / (1.0 + p["vertex_alignment_rms_nm"])),
+        ("z_gap\n(0.03)",   0.03, lambda p: 0.03 / (1.0 + p.get("z_gap_to_pentagon_nm", 0.0))),
+        ("scaffold\n(0.28)",0.28, _scaffold_score),
+        ("topology\n(0.20)",0.20, lambda p: 0.20 if p["topology_correct"] else 0.0),
+        ("ifEff\n(0.07)",   0.07, lambda p: 0.07 * p["interface_helix_efficiency"]),
+        ("edgeViab\n(0.10)",0.10, lambda p: 0.10 * p["edge_viability"]),
+        ("util\n(0.05)",    0.05, lambda p: 0.05 * p["scaffold_utilization"]),
+        ("euler\n(0.03)",   0.03, lambda p: 0.03 * p["euler_quality"]),
+    ]
+    comp_colors = [
+        "#1f77b4", "#aec7e8", "#17becf",
+        "#2ca02c", "#9467bd",
+        "#ff7f0e", "#ffbb78",
+        "#d62728", "#f7b6d2",
+    ]
+    max_score = sum(w for _, w, _ in score_components)  # should be 1.0
+
+    bar_labels = []
+    for p in candidates[:n]:
+        ts = p.get("top_structure", "open_dome" if p.get("open_dome") else "dodec")
+        bar_labels.append(
+            f"#{candidates.index(p)+1} {ts}\n"
+            f"R={p['radius_nm']}nm L={p['edge_nm']:.1f}nm  score={p['score']:.3f}"
+        )
+
+    y_pos = np.arange(n)
+    bar_height = 0.55
+    lefts = np.zeros(n)
+
+    for (comp_label, max_w, extractor), color in zip(score_components, comp_colors):
+        vals = np.array([extractor(p) for p in candidates[:n]])
+        ax_bar.barh(y_pos, vals, bar_height, left=lefts, color=color, label=comp_label, edgecolor="white", lw=0.5)
+        lefts += vals
+
+    # Grey bar = unused bandwidth to max_score (1.0)
+    gap = max_score - lefts
+    ax_bar.barh(y_pos, gap, bar_height, left=lefts, color="#dddddd", alpha=0.6, label="unused\nbandwidth")
+
+    # Dashed vertical line at best score
+    best_score = candidates[0]["score"]
+    ax_bar.axvline(x=best_score, color="#333333", lw=1.5, ls="--", alpha=0.8,
+                   label=f"best={best_score:.3f}")
+
+    ax_bar.set_yticks(y_pos)
+    ax_bar.set_yticklabels(bar_labels, fontsize=8)
+    ax_bar.set_xlabel("Cumulative score contribution", fontsize=9)
+    ax_bar.set_xlim(0.0, 1.02)
+    ax_bar.set_title(
+        "Score decomposition — where are we leaving points?  "
+        f"Max possible: {max_score:.2f}  |  ifEff gap: "
+        f"{0.07*(1.0 - candidates[0].get('interface_helix_efficiency', 0.167)):.4f} pts  |  "
+        f"util gap: {0.05*(1.0 - candidates[0].get('scaffold_utilization', 0.85)):.4f} pts  |  "
+        f"euler gap: {0.03*(1.0 - candidates[0].get('euler_quality', 0.909)):.4f} pts",
+        fontsize=9,
+    )
+    ax_bar.legend(loc="lower right", fontsize=7, ncol=5, framealpha=0.85)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=140, bbox_inches="tight")
