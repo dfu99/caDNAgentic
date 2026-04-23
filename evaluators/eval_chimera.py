@@ -35,6 +35,7 @@ from geom_v0 import (  # noqa
     geodesic_v4_cupola_vertices_and_edges,
     geodesic_v5_elongated_cupola_vertices_and_edges,
     geodesic_v6_rotunda_vertices_and_edges,
+    geodesic_v6_extended_1_vertices_and_edges,
     geodesic_v7_decagonal_antiprism_vertices_and_edges,
     geodesic_v8_pentagonal_antiprism_vertices_and_edges,
     hemisphere_helix_positions,
@@ -864,6 +865,113 @@ def evaluate_geodesic_v6(radius_nm: float, edge_nm: float) -> dict:
         "edge_nm": edge_nm,
         "open_dome": False,
         "top_structure": "geodesic_v6",
+        "hemisphere_helix_sites": len(hemi_pts),
+        "hemisphere_rings": len(rings),
+        "top_ring_n_hel": top_ring_n_hel,
+        "top_ring_actual_radius_nm": round(top_ring_actual_r, 3),
+        "top_ring_z_nm": round(top_ring_z_nm, 3),
+        "z_gap_to_pentagon_nm": round(z_gap_nm, 3),
+        "dodecahedron_vertices": len(dome_verts),
+        "dodecahedron_edges": len(dome_edges),
+        "dodecahedron_euler_extra": euler_extra,
+        "radial_interface_mismatch_nm": round(radial_mismatch_nm, 3),
+        "vertex_alignment_rms_nm": vertex_align_rms_nm,
+        "hemisphere_bp_estimate": hemi_bp,
+        "inter_ring_bp": inter_ring_bp,
+        "interface_bp": interface_bp,
+        "orphaned_interface_helices": orphaned_helices,
+        "helix_termination_bp": helix_termination_bp,
+        "dodecahedron_bp_estimate": dodec_bp,
+        "total_bp_estimate": total_bp,
+        "m13_capacity_bp": M13_BP,
+        "scaffold_fits_m13": scaffold_fits,
+        "topology_correct": topology_ok,
+        "interface_helix_efficiency": interface_helix_efficiency,
+        "helix_connection_gap": helix_connection_gap,
+        "edge_viability": round(edge_viability, 4),
+        "edge_bp_viable": edge_bp_viable,
+        "scaffold_utilization": round(scaffold_utilization, 4),
+        "euler_quality": euler_quality,
+        "score": round(score, 3),
+        "radially_optimal": False,
+    }
+
+
+def evaluate_geodesic_v6_extended_1(radius_nm: float, edge_nm: float) -> dict:
+    """Evaluate a chimera with V6 pentagonal rotunda + pentagonal pyramid apex cap (21V, 40E).
+
+    V6-extended-1 = J6 pentagonal rotunda capped by an apex vertex above the top
+    pentagon.  The apex sits at height sqrt(L^2 - R_top^2) above the top ring,
+    forming five equilateral triangles and fully enclosing the dome top.
+
+    Vertex degrees: 10 base (odd, degree 3) + 5 top ring (odd, degree 5, was 4 in V6)
+    + 1 apex (odd, degree 5) = 16 odd vertices → 8 CP extra traversals → 48 total.
+
+    Uses the same 10-fold decagonal base interface as V6 (circumradius = L × PHI),
+    so the optimal edge length formula is identical to V3/V4/V5/V6.
+    """
+    hemi_pts, rings = hemisphere_helix_positions(radius_nm)
+
+    decagon_circumradius = edge_nm * DECAGON_CIRCUMRADIUS_FACTOR
+    radial_mismatch_nm = abs(radius_nm - decagon_circumradius)
+
+    dome_verts, dome_edges, bottom_face_idx = geodesic_v6_extended_1_vertices_and_edges(edge_nm)
+    iface_verts_xy = dome_verts[bottom_face_idx][:, :2]  # (10, 2) decagon base
+
+    top_ring_actual_r = rings[-1][1]
+    top_ring_n_hel = rings[-1][2]
+    vertex_align_rms_nm = _vertex_alignment_rms(top_ring_actual_r, top_ring_n_hel, iface_verts_xy)
+
+    top_ring_z_nm = rings[-1][0]
+    z_gap_nm = abs(top_ring_z_nm)
+
+    hemi_bp = int(round(sum(2 * math.pi * r * BP_PER_NM for _, r, _ in rings)))
+    n_rings = len(rings)
+    inter_ring_bp = max(0, n_rings - 1) * INTER_RING_LINKER_BP
+
+    n_iface = 10
+    orphaned_helices = max(0, top_ring_n_hel - n_iface)
+    helix_termination_bp = orphaned_helices * HELIX_CAP_BP
+    interface_bp = (
+        n_iface * INTERFACE_VERTEX_BP
+        + int(round(n_iface * radial_mismatch_nm * BP_PER_NM))
+        + int(round(n_iface * z_gap_nm * BP_PER_NM))
+        + helix_termination_bp
+    )
+
+    euler_extra = _euler_extra_traversals(dome_edges)
+    dodec_bp = int(round((len(dome_edges) + euler_extra) * edge_nm * BP_PER_NM))
+    total_bp = hemi_bp + inter_ring_bp + interface_bp + dodec_bp
+    scaffold_fits = total_bp <= M13_BP
+
+    topology_ok = (len(dome_verts) == 21 and len(dome_edges) == 40)
+
+    interface_helix_efficiency = round(float(n_iface) / max(n_iface, top_ring_n_hel), 4)
+    helix_connection_gap = round(top_ring_n_hel / float(n_iface) - 1.0, 2)
+
+    edge_viability = min(1.0, edge_nm / L_MIN_DAEDALUS_NM)
+    edge_bp_viable = edge_nm >= L_MIN_DAEDALUS_NM
+
+    scaffold_utilization = min(1.0, total_bp / M13_BP)
+
+    euler_quality = round(len(dome_edges) / max(1, len(dome_edges) + euler_extra), 4)
+
+    score = 0.0
+    score += 0.12 * (1.0 / (1.0 + radial_mismatch_nm))
+    score += 0.12 * (1.0 / (1.0 + vertex_align_rms_nm))
+    score += 0.03 * (1.0 / (1.0 + z_gap_nm))
+    score += 0.28 * (1.0 if scaffold_fits else 0.5 * (M13_BP / total_bp))
+    score += 0.20 * (1.0 if topology_ok else 0.0)
+    score += 0.07 * interface_helix_efficiency
+    score += 0.10 * edge_viability
+    score += 0.05 * scaffold_utilization
+    score += 0.03 * euler_quality
+
+    return {
+        "radius_nm": radius_nm,
+        "edge_nm": edge_nm,
+        "open_dome": False,
+        "top_structure": "geodesic_v6_extended_1",
         "hemisphere_helix_sites": len(hemi_pts),
         "hemisphere_rings": len(rings),
         "top_ring_n_hel": top_ring_n_hel,

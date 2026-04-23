@@ -500,6 +500,41 @@ def geodesic_v6_rotunda_vertices_and_edges(edge_nm: float):
     return verts, edges, list(range(10))  # bottom_face_idx = decagon vertices 0..9
 
 
+def geodesic_v6_extended_1_vertices_and_edges(edge_nm: float):
+    """V6 pentagonal rotunda (J6) + pentagonal pyramid apex cap — 21V, 40E.
+
+    Extends V6 by capping the top pentagon (layer 2) with a single apex vertex,
+    forming five equilateral triangular faces above the top ring.  The apex sits
+    at height h_apex = sqrt(edge_nm^2 - R_top^2) above the top pentagon center.
+
+    Vertex degrees (relative to V6 base):
+      Decagon base (10V) → degree 3 (odd)   [unchanged from V6]
+      Middle ring  ( 5V) → degree 4 (even)  [unchanged from V6]
+      Top ring     ( 5V) → degree 5 (odd)   [was 4 in V6; +1 apex edge each]
+      Apex         ( 1V) → degree 5 (odd)
+    → 10 + 5 + 1 = 16 odd vertices → 8 Chinese-Postman extra traversals
+    → 40 + 8 = 48 total scaffold traversals (vs 40 for V6).
+
+    Adding the apex closes the open top pentagon into a dome, improving visual
+    sphericity and providing a fully enclosed polyhedral cap.
+
+    Topology: 21V, 40E.
+    """
+    verts, edges, bottom_face_idx = geodesic_v6_rotunda_vertices_and_edges(edge_nm)
+
+    R_top = edge_nm * PENTAGON_CIRCUMRADIUS_FACTOR
+    h_top = float(verts[15, 2])  # z-coordinate of top pentagon (all 5 share it)
+    h_apex = math.sqrt(max(0.0, edge_nm ** 2 - R_top ** 2))
+
+    apex = np.array([[0.0, 0.0, h_top + h_apex]])
+    verts_ext = np.vstack([verts, apex])  # apex index = 20
+
+    apex_idx = len(verts)  # 20
+    edges_ext = edges + [(15 + k, apex_idx) for k in range(5)]
+
+    return verts_ext, edges_ext, bottom_face_idx
+
+
 def geodesic_v7_decagonal_antiprism_vertices_and_edges(edge_nm: float):
     """Pure decagonal antiprism band — V7 geodesic cap (20V, 40E, 0 CP extra).
 
@@ -925,6 +960,8 @@ def render_top3(out_path: Path, candidates: list):
             mode_label = "Geodesic V7 (decagonal antiprism band, 0 CP)" + opt_tag
         elif top_structure == "geodesic_v8":
             mode_label = "Geodesic V8 (pentagonal antiprism band, 5-fold, 0 CP)" + opt_tag
+        elif top_structure == "geodesic_v6_extended_1":
+            mode_label = "Geodesic V6-ext1 (capped rotunda J6+apex, 21V/40E)" + opt_tag
         elif top_structure == "open_dome":
             mode_label = "Open dome" + opt_tag
         else:
@@ -948,6 +985,8 @@ def render_top3(out_path: Path, candidates: list):
             dodec, edges, bfi = geodesic_v7_decagonal_antiprism_vertices_and_edges(L)
         elif top_structure == "geodesic_v8":
             dodec, edges, bfi = geodesic_v8_pentagonal_antiprism_vertices_and_edges(L)
+        elif top_structure == "geodesic_v6_extended_1":
+            dodec, edges, bfi = geodesic_v6_extended_1_vertices_and_edges(L)
         else:
             dodec_raw = dodecahedron_vertices(L)
             dodec, bfi = orient_face_down(dodec_raw, L)
@@ -962,9 +1001,9 @@ def render_top3(out_path: Path, candidates: list):
         _draw_chimera_panel(ax, hemi_pts, dodec, edges, bfi, R, L,
                             title_prefix=f"#{col + 1} [{mode_label}] ")
 
-        # For V3–V8 panels: overlay the Euler scaffold circuit.
+        # For V3–V8 + extended panels: overlay the Euler scaffold circuit.
         if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5", "geodesic_v6",
-                             "geodesic_v7", "geodesic_v8"):
+                             "geodesic_v7", "geodesic_v8", "geodesic_v6_extended_1"):
             aug_edges = _chinese_postman_augment(list(edges), dodec)
             circuit = _find_euler_circuit(aug_edges, len(dodec))
             _draw_euler_scaffold(ax, dodec, circuit, len(edges))
@@ -981,7 +1020,8 @@ def render_top3(out_path: Path, candidates: list):
         util = params.get("scaffold_utilization", params["total_bp_estimate"] / 7249)
         euler_note = (f"  Euler: {len(aug_edges)} traversals"
                       if top_structure in ("geodesic_v3", "geodesic_v4", "geodesic_v5",
-                                           "geodesic_v6", "geodesic_v7", "geodesic_v8") else "")
+                                           "geodesic_v6", "geodesic_v7", "geodesic_v8",
+                                           "geodesic_v6_extended_1") else "")
         ax.set_title(
             f"#{col + 1}: {mode_label}\n"
             f"R={R}nm  L={L:.2f}nm  nHel={n_hel}\n"

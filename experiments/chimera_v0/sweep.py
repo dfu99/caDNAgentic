@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "evaluators"))
 sys.path.insert(0, str(ROOT / "experiments" / "chimera_v0"))
 
-from eval_chimera import evaluate, evaluate_geodesic_v1, evaluate_geodesic_v2, evaluate_geodesic_v3, evaluate_geodesic_v4, evaluate_geodesic_v5, evaluate_geodesic_v6, evaluate_geodesic_v7, evaluate_geodesic_v8  # noqa
+from eval_chimera import evaluate, evaluate_geodesic_v1, evaluate_geodesic_v2, evaluate_geodesic_v3, evaluate_geodesic_v4, evaluate_geodesic_v5, evaluate_geodesic_v6, evaluate_geodesic_v6_extended_1, evaluate_geodesic_v7, evaluate_geodesic_v8  # noqa
 from geom_v0 import DECAGON_CIRCUMRADIUS_FACTOR, PENTAGON_CIRCUMRADIUS_FACTOR, render_top3  # noqa
 
 
@@ -298,6 +298,42 @@ def sweep_geodesic_v8():
     return results
 
 
+def sweep_geodesic_v6_extended_1():
+    """Sweep the V6-extended-1 capped rotunda (21V, 40E, 10-fold, 8 CP extra → 48 traversals).
+
+    V6-extended-1 = J6 pentagonal rotunda + pentagonal pyramid apex cap.
+    The apex closes the open top pentagon into five equilateral triangles,
+    making the dome visually spherical.  All 21 edges including the 5 new apex
+    laterals are exactly edge_nm long.
+
+    Compared to V6 (40 traversals, 5 CP extra):
+      - 3 extra CP pairs (16 odd vertices vs 10) → 8 CP total
+      - 5 additional apex structure edges
+      - Total: 48 traversals (+8 vs V6), ~334 bp extra for L=14.28nm
+      - Still fits M13 comfortably for R ≤ 22nm
+
+    Uses the same 10-fold decagonal base as V6 → same _optimal_L_v3 formula.
+    """
+    results = []
+    seen = set()
+    for R in RADII:
+        for L in EDGES:
+            if (R, L) in seen:
+                continue
+            seen.add((R, L))
+            r = evaluate_geodesic_v6_extended_1(R, L)
+            r["radially_optimal"] = False
+            results.append(r)
+        L_opt = _optimal_L_v3(R)  # same decagon circumradius formula as V3/V4/V5/V6
+        if (R, L_opt) not in seen:
+            seen.add((R, L_opt))
+            r = evaluate_geodesic_v6_extended_1(R, L_opt)
+            r["radially_optimal"] = True
+            results.append(r)
+    results.sort(key=lambda r: -r["score"])
+    return results
+
+
 def main():
     full_results = sweep(open_dome=False)
     dome_results = sweep(open_dome=True)
@@ -307,6 +343,7 @@ def main():
     geo4_results = sweep_geodesic_v4()
     geo5_results = sweep_geodesic_v5()
     geo6_results = sweep_geodesic_v6()
+    geo6e1_results = sweep_geodesic_v6_extended_1()
     geo7_results = sweep_geodesic_v7()
     geo8_results = sweep_geodesic_v8()
 
@@ -320,6 +357,7 @@ def main():
     (out_dir / "all_results_geodesic_v4.json").write_text(json.dumps(geo4_results, indent=2))
     (out_dir / "all_results_geodesic_v5.json").write_text(json.dumps(geo5_results, indent=2))
     (out_dir / "all_results_geodesic_v6.json").write_text(json.dumps(geo6_results, indent=2))
+    (out_dir / "all_results_geodesic_v6_extended_1.json").write_text(json.dumps(geo6e1_results, indent=2))
     (out_dir / "all_results_geodesic_v7.json").write_text(json.dumps(geo7_results, indent=2))
     (out_dir / "all_results_geodesic_v8.json").write_text(json.dumps(geo8_results, indent=2))
 
@@ -331,6 +369,7 @@ def main():
     _print_table(geo4_results, "Top 10 — Geodesic V4 cupola/J5 (15V/25E, 10-fold, 30 traversals):")
     _print_table(geo5_results, "Top 10 — Geodesic V5 J20 elongated cupola (20V/35E, 10-fold, 45 traversals):")
     _print_table(geo6_results, "Top 10 — Geodesic V6 J6 rotunda (20V/35E, 10-fold, 40 traversals, dome):")
+    _print_table(geo6e1_results, "Top 10 — Geodesic V6-ext1 capped rotunda (21V/40E, 10-fold, 48 traversals):")
     _print_table(geo7_results, "Top 10 — Geodesic V7 decagonal antiprism band (20V/40E, 10-fold, 0 CP):")
     _print_table(geo8_results, "Top 10 — Geodesic V8 pentagonal antiprism band (10V/20E, 5-fold, 0 CP):")
 
@@ -342,33 +381,36 @@ def main():
     best_geo4 = geo4_results[0]
     best_geo5 = geo5_results[0]
     best_geo6 = geo6_results[0]
+    best_geo6e1 = geo6e1_results[0]
     best_geo7 = geo7_results[0]
     best_geo8 = geo8_results[0]
-    print(f"\nBest full:        R={best_full['radius_nm']}nm  L={best_full['edge_nm']}nm  "
+    print(f"\nBest full:           R={best_full['radius_nm']}nm  L={best_full['edge_nm']}nm  "
           f"score={best_full['score']}  opt={best_full.get('radially_optimal')}")
-    print(f"Best open dome:   R={best_dome['radius_nm']}nm  L={best_dome['edge_nm']}nm  "
+    print(f"Best open dome:      R={best_dome['radius_nm']}nm  L={best_dome['edge_nm']}nm  "
           f"score={best_dome['score']}  opt={best_dome.get('radially_optimal')}")
-    print(f"Best geodesic V1: R={best_geo['radius_nm']}nm  L={best_geo['edge_nm']}nm  "
+    print(f"Best geodesic V1:    R={best_geo['radius_nm']}nm  L={best_geo['edge_nm']}nm  "
           f"score={best_geo['score']}  opt={best_geo.get('radially_optimal')}")
-    print(f"Best geodesic V2: R={best_geo2['radius_nm']}nm  L={best_geo2['edge_nm']}nm  "
+    print(f"Best geodesic V2:    R={best_geo2['radius_nm']}nm  L={best_geo2['edge_nm']}nm  "
           f"score={best_geo2['score']}  opt={best_geo2.get('radially_optimal')}")
-    print(f"Best geodesic V3: R={best_geo3['radius_nm']}nm  L={best_geo3['edge_nm']}nm  "
+    print(f"Best geodesic V3:    R={best_geo3['radius_nm']}nm  L={best_geo3['edge_nm']}nm  "
           f"score={best_geo3['score']}  opt={best_geo3.get('radially_optimal')}")
-    print(f"Best geodesic V4: R={best_geo4['radius_nm']}nm  L={best_geo4['edge_nm']}nm  "
+    print(f"Best geodesic V4:    R={best_geo4['radius_nm']}nm  L={best_geo4['edge_nm']}nm  "
           f"score={best_geo4['score']}  opt={best_geo4.get('radially_optimal')}")
-    print(f"Best geodesic V5: R={best_geo5['radius_nm']}nm  L={best_geo5['edge_nm']}nm  "
+    print(f"Best geodesic V5:    R={best_geo5['radius_nm']}nm  L={best_geo5['edge_nm']}nm  "
           f"score={best_geo5['score']}  opt={best_geo5.get('radially_optimal')}")
-    print(f"Best geodesic V6: R={best_geo6['radius_nm']}nm  L={best_geo6['edge_nm']}nm  "
+    print(f"Best geodesic V6:    R={best_geo6['radius_nm']}nm  L={best_geo6['edge_nm']}nm  "
           f"score={best_geo6['score']}  opt={best_geo6.get('radially_optimal')}")
-    print(f"Best geodesic V7: R={best_geo7['radius_nm']}nm  L={best_geo7['edge_nm']}nm  "
+    print(f"Best geodesic V6e1:  R={best_geo6e1['radius_nm']}nm  L={best_geo6e1['edge_nm']}nm  "
+          f"score={best_geo6e1['score']}  opt={best_geo6e1.get('radially_optimal')}")
+    print(f"Best geodesic V7:    R={best_geo7['radius_nm']}nm  L={best_geo7['edge_nm']}nm  "
           f"score={best_geo7['score']}  opt={best_geo7.get('radially_optimal')}")
-    print(f"Best geodesic V8: R={best_geo8['radius_nm']}nm  L={best_geo8['edge_nm']}nm  "
+    print(f"Best geodesic V8:    R={best_geo8['radius_nm']}nm  L={best_geo8['edge_nm']}nm  "
           f"score={best_geo8['score']}  opt={best_geo8.get('radially_optimal')}")
 
     # 4-panel render: top 4 unique structures by score across all variants
     all_best = sorted(
         [best_full, best_dome, best_geo, best_geo2, best_geo3, best_geo4,
-         best_geo5, best_geo6, best_geo7, best_geo8],
+         best_geo5, best_geo6, best_geo6e1, best_geo7, best_geo8],
         key=lambda r: -r["score"],
     )
     top4 = all_best[:4]
@@ -382,7 +424,7 @@ def main():
     render_top3(out_png, top4)
     print(f"Rendered top-4 + score-breakdown comparison: {out_png}")
     return (best_full, best_dome, best_geo, best_geo2, best_geo3,
-            best_geo4, best_geo5, best_geo6, best_geo7, best_geo8, str(out_png))
+            best_geo4, best_geo5, best_geo6, best_geo6e1, best_geo7, best_geo8, str(out_png))
 
 
 if __name__ == "__main__":
