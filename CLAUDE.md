@@ -101,7 +101,7 @@ does NOT work reliably. The two verified templates are:
 
 ### PCA Shape Analysis Reference
 
-- PC1=length, PC2=width, PC3=thickness
+- PC1=length, PC2=cross-sectional dimension, PC3=thickness
 - Flatness ratio = thickness/length (flat sheet ~0.058, L-shape ~0.11)
 - Cross-section circularity: flat sheet ~0.48, tube ~0.55, 2×3 grid ~0.84
 - Planarity RMS: flat sheet ~0.63nm (~1 DNA diameter)

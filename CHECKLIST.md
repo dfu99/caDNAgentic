@@ -55,7 +55,7 @@ for gap in [20, 30, 40]:
 
 ## 3. Cavity Sweep Reproduction (pure JSON, no cadnano needed)
 
-Generate width variants from the 2x22 template:
+Generate cross-sectional dimensions variants from the 2x22 template:
 
 ```bash
 python tools/gen_cavity_sweep.py

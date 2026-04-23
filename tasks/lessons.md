@@ -86,7 +86,7 @@
 
 ## PCA Shape Analysis
 
-37. **PCA axes: PC1=length, PC2=width, PC3=thickness** -- For oxDNA coordinate analysis. Flatness ratio = thickness/length. A 6-helix × 126bp flat sheet gives ~0.058 flatness and ~0.63nm planarity RMS.
+37. **PCA axes: PC1=length, PC2=cross-sectional dimension, PC3=thickness** -- For oxDNA coordinate analysis. Flatness ratio = thickness/length. A 6-helix × 126bp flat sheet gives ~0.058 flatness and ~0.63nm planarity RMS.
 
 38. **Cross-section circularity distinguishes shape classes** -- Flat sheet ~0.48, tube ~0.55, 2×3 grid ~0.84 (near-square). Higher circularity = more compact cross-section.
 
