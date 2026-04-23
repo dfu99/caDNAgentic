@@ -29,6 +29,7 @@ from geom_v0 import (  # noqa
 
 
 M13_BP = 7249
+P8064_BP = 8064
 BP_PER_NM = 1.0 / 0.34
 INTER_RING_LINKER_BP = 7
 INTERFACE_VERTEX_BP = 15
@@ -289,8 +290,11 @@ def scaffold_summary(g_orig: CombinedGraph, g_aug: CombinedGraph, circuit: list[
         "total_scaffold_nm": round(total_nm, 2),
         "total_scaffold_bp": total_bp,
         "m13_capacity_bp": M13_BP,
+        "p8064_capacity_bp": P8064_BP,
         "fits_m13": total_bp <= M13_BP,
-        "scaffold_utilization": round(total_bp / M13_BP, 3),
+        "fits_p8064": total_bp <= P8064_BP,
+        "m13_utilization": round(total_bp / M13_BP, 3),
+        "p8064_utilization": round(total_bp / P8064_BP, 3),
     }
 
 
