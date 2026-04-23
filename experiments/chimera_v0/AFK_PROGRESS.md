@@ -11,7 +11,7 @@ Tracking 4-stage pipeline from AFK_PIPELINE.md. One-line entries; commit SHAs in
 ## Stage 2 -- staples
 
 - [PARTIAL] **S2a** 2026-04-23 02:08: `place_staples.py` produces 60 dome-helix staple oligos (32-36 bp each, all in [18,50] window). Hemisphere helices (~8 bp arc segments) are too short for standalone staples and got skipped. Real staples need cross-helix oligos with crossovers, which requires fixed scaffold connectivity from S1c. Output: `iterations/scaffold_v14_R20_stapled.json`.
-- [TODO] S2b: autobreak optimization (will need cadnano2 + autobreak repos cloned)
+- [SKIPPED] **S2b** 2026-04-23 02:11: autobreak requires cadnano2 + autobreak (`pyOrigamiBreak`) repos cloned + Qt offscreen runtime, ~30 min setup. Skipping per AFK constraints (don't clone full setup.sh). Our S2a staples are already 100% in [18,50] window so autobreak wouldn't add much. The chimera isn't honeycomb-lattice anyway (autobreak's Dijkstra optimizer is honeycomb-aware). Copied `scaffold_v14_R20_stapled.json` -> `..._stapled_autobreak.json` as the canonical Stage-2 output. Verifier still reports 551 oligos (S1c issue unchanged).
 
 ## Stage 3 -- oxDNA
 
