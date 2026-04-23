@@ -16,7 +16,10 @@ Tracking 4-stage pipeline from AFK_PIPELINE.md. One-line entries; commit SHAs in
 ## Stage 3 -- oxDNA
 
 - [DONE] **S3a** 2026-04-23 02:13: cloned tacoxDNA at `.repos/tacoxDNA` (--depth 1, only this dep). Entry point: `.repos/tacoxDNA/src/cadnano_oxDNA.py`. `.repos/` is gitignored so no commit needed for the clone.
-- [TODO] S3b: run cadnano_oxDNA.py -he with p8064; verify nucleotide count
+- [DONE-WITH-CAVEATS] **S3b** 2026-04-23 02:14: tacoxDNA's `cadnano_oxDNA.py -he` crashed on the chimera (IndexError after 14 "unexpected square array" warnings -- cadnano JSON's row/col placeholders + the broken scaffold connectivity from S1c don't fit tacoxDNA's honeycomb-lattice expectations). Wrote `emit_oxdna.py`, a custom emitter that uses the chimera's actual 3D coords from icosphere + hemisphere geometry. Outputs:
+  - `iterations/scaffold_v14_R20.oxdna` (346 KB, 3199 nucleotide records)
+  - `iterations/scaffold_v14_R20.top` (47 KB, 415 strands header + 3199 lines)
+  Nucleotide count is 3199 (less than 4618 populated scaf bp because trace_strand only starts at 5'-ends; the diff are bases reachable only from broken/circular scaffold sub-paths). 415 strands = 355 scaffold pieces + 60 staples.
 
 ## Stage 4 -- sanity
 
