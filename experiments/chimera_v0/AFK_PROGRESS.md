@@ -15,7 +15,7 @@ Tracking 4-stage pipeline from AFK_PIPELINE.md. One-line entries; commit SHAs in
 
 ## Stage 3 -- oxDNA
 
-- [TODO] S3a: clone tacoxDNA only
+- [DONE] **S3a** 2026-04-23 02:13: cloned tacoxDNA at `.repos/tacoxDNA` (--depth 1, only this dep). Entry point: `.repos/tacoxDNA/src/cadnano_oxDNA.py`. `.repos/` is gitignored so no commit needed for the clone.
 - [TODO] S3b: run cadnano_oxDNA.py -he with p8064; verify nucleotide count
 
 ## Stage 4 -- sanity
