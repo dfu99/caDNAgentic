@@ -1,12 +1,4 @@
-"""
-sweep.py — Parameter sweep over (hemisphere radius, dodecahedron edge length).
-
-Sweeps both full-dodecahedron and open-dome (half-dodecahedron) modes.
-For each radius also evaluates the analytically-optimal edge length
-(L_opt = R / PENTAGON_CIRCUMRADIUS_FACTOR) that gives exactly zero radial
-interface mismatch.  These candidates are tagged radially_optimal=True.
-Produces a three-panel render of the top 3 distinct candidates.
-"""
+"""Parameter sweep over (hemisphere radius, dodecahedron edge length) — full + open-dome modes."""
 
 import json
 import sys
@@ -22,15 +14,7 @@ from eval_chimera import evaluate, evaluate_geodesic_v1, evaluate_geodesic_v2, e
 from geom_v0 import DECAGON_CIRCUMRADIUS_FACTOR, PENTAGON_CIRCUMRADIUS_FACTOR, render_top3  # noqa
 
 
-# Include fractional radii near n_hel-divisible-by-5 values:
-#   n_hel=30 → R≈12.4nm, n_hel=35 → R≈14.5nm, n_hel=40 → R≈16.5nm
-# R=12.5 and R=25.0 are exact multiples of ring_spacing (2.5nm): top ring
-# lands at z=0 (zero z-gap to pentagon face) — added in iter 7.
-#
-# iter 10 additions: exact-n_hel%5==0 sweet-spot radii R = n*2.6/(2π):
-#   n=10→4.14nm  n=15→6.21nm  n=20→8.28nm  n=25→10.35nm  n=45→18.62nm
-# These have a lower helix_connection_gap than R=12.5nm (gap=5) or R=25nm
-# (gap=11), revealing a compact-interface tradeoff against z-gap quality.
+# Sweet-spot radii: R*2π/2.6 = n_hel divisible by 5 (clean pentagon alignment).
 RADII = (
     4.14, 6.21, 8.28, 10.0, 10.35,
     12, 12.4, 12.5, 14, 14.5, 15, 16.5,

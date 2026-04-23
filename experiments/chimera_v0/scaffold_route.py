@@ -1,26 +1,4 @@
-"""
-scaffold_route.py — Build a SINGLE Eulerian scaffold path through the
-combined chimera (hemisphere rings + dome wireframe + interface bridges).
-
-Step 2 of the original 3-pronged plan ("Eulerian-circuit on combined graph").
-
-Graph construction:
-- Hemisphere ring vertices: each helix endpoint at (helix_id, end={0,L}).
-  Ring k has n_hel[k] helices; each helix has 2 endpoints.
-- Hemisphere ring edges: each helix is one duplex edge (low → high).
-- Inter-ring edges: between adjacent rings, k↔k+1, at consecutive helices
-  that share angular position — adds (n_hel[min]) crossover bridges per
-  ring boundary.
-- Top-ring → dome interface edges: 5 connections from selected top-ring
-  helix endpoints to the 5 base-pentagon vertices of the dome.
-- Dome edges: from `geom_v0.geodesic_v3_decagonal_vertices_and_edges` etc.
-
-The combined multigraph is augmented (Chinese Postman) if not Eulerian,
-then traversed with Hierholzer to yield ONE closed scaffold circuit.
-
-Output: ordered list of vertex IDs forming the closed circuit, plus a
-breakdown of bp consumed per segment, validating against M13's 7249 bp.
-"""
+"""Single Eulerian scaffold circuit through the combined hemisphere+dome multigraph."""
 
 from __future__ import annotations
 

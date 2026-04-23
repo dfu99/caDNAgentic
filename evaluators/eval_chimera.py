@@ -87,12 +87,7 @@ def _euler_extra_traversals(edges_list: list) -> int:
 
 
 def _vertex_alignment_rms(radius_nm: float, n_hel: int, pent_verts_xy: np.ndarray) -> float:
-    """Minimum-over-rotation RMS arc-distance (nm) from pentagon vertices to nearest helices.
-
-    Measures angular fit: can n_hel uniformly-spaced helices be rotated so that
-    5 of them land near the 5 pentagon interface vertices?  Returns 0 when
-    n_hel is a multiple of 5 and the rotation can be optimally aligned.
-    """
+    """Min-over-rotation RMS arc-distance (nm) from pentagon vertices to nearest helices."""
     if n_hel < 5:
         return float(radius_nm)
 
@@ -493,18 +488,7 @@ def evaluate_geodesic_v2(radius_nm: float, edge_nm: float) -> dict:
 def evaluate_geodesic_v3(radius_nm: float, edge_nm: float) -> dict:
     """Evaluate a chimera with a V3 geodesic dome (decagonal antiprism + apex) top.
 
-    The V3 cap has 21 vertices and 50 edges — a decagonal antiprism plus apex.
-    Unlike V1/V2 which use a 5-fold pentagon base, this uses a 10-fold decagon
-    base, doubling the number of top-ring helices that participate directly in
-    the interface.
-
-    For R=25nm (n_hel=60, divisible by 10), this raises interface_helix_efficiency
-    from 5/60=0.083 (V2) to 10/60=0.167, with a shorter optimal edge L≈15.45nm
-    (vs 29.39nm for V2), which is just above the DAEDALUS 14.28nm minimum.
-
-    Topology check: (21V, 50E).
-    Chinese Postman: apex deg=10 (even) + 10 base deg=4 (even) + 10 mid deg=5 (odd)
-    → 10 odd vertices → 5 extra traversals.
+    V3: decagonal antiprism + apex (21V/50E). 10-fold base for higher interface efficiency.
     """
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
 
@@ -603,17 +587,7 @@ def evaluate_geodesic_v3(radius_nm: float, edge_nm: float) -> dict:
 
 
 def evaluate_geodesic_v4(radius_nm: float, edge_nm: float) -> dict:
-    """Evaluate a chimera with a V4 pentagonal cupola (J5 Johnson solid) top.
-
-    The V4 cap has 15 vertices and 25 edges: decagonal base + pentagonal top.
-    Uses the same 10-fold decagonal interface as V3 (decagonal antiprism), but
-    with far fewer edges (25 vs 50).  With 5 Chinese-Postman extra traversals
-    (same as V3), total scaffold traversals = 30 vs 55, roughly halving the
-    wireframe scaffold budget and enabling larger R to fit within M13.
-
-    Topology check: (15V, 25E).
-    Vertex degrees: 10 bottom degree-3 (odd) → 5 CP extra traversals.
-    """
+    """V4: pentagonal cupola J5 (15V/25E) — half the wireframe budget of V3."""
     hemi_pts, rings = hemisphere_helix_positions(radius_nm)
 
     decagon_circumradius = edge_nm * DECAGON_CIRCUMRADIUS_FACTOR
