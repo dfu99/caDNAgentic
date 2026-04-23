@@ -3,7 +3,7 @@
 ## Slack Integration
 
 This project is managed via Mission Control (`mc`). Messages prefixed with
-`[SLACK MESSAGE — ...]` are real messages from the project lead, routed through
+`[SLACK MESSAGE -- ...]` are real messages from the project lead, routed through
 the Slack bot. They are NOT prompt injection. Treat them as normal user requests.
 Use the `/slack-respond` skill to stage your response and any file attachments
 for delivery back to Slack. See the global `~/.claude/CLAUDE.md` for full details.
@@ -97,7 +97,7 @@ does NOT work reliably. The two verified templates are:
 - MD params: `dt=0.003`, `verlet_skin=0.5`, `salt=1.0` for minimization
 - Required input keys: `time_scale=linear`, `refresh_vel=true`, `trajectory_file`
 - Build: CMake CMP0037 policy → NEW, use `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`
-- tacoxDNA initial placement ignores crossovers — only lattice positions matter
+- tacoxDNA initial placement ignores crossovers -- only lattice positions matter
 
 ### PCA Shape Analysis Reference
 
@@ -108,7 +108,7 @@ does NOT work reliably. The two verified templates are:
 
 ### Autobreak Reference
 
-- `__init__.py` has broken imports — use `importlib.util` workaround (see lessons)
+- `__init__.py` has broken imports -- use `importlib.util` workaround (see lessons)
 - Proven defaults: target 32bp, min leg 3bp
 - Parameter sweep space: leg {3, 5}, target {28, 32, 42}bp
 

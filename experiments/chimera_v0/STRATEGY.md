@@ -1,4 +1,4 @@
-# Chimeric Sphere + Dodecahedron — Design Strategy
+# Chimeric Sphere + Dodecahedron -- Design Strategy
 
 ## Goal
 
@@ -56,7 +56,7 @@ The challenge is the *equator interface*: where the densely packed top ring of t
 1. Should the dodecahedron be *closed* (fully formed polyhedron) or *open dome*
    (matching geometry of a hemisphere)? An open dome (half-dodecahedron) would
    let the structure resemble a closed sphere overall.
-2. How to handle the scaffold base-pair mismatch at the interface — likely needs
+2. How to handle the scaffold base-pair mismatch at the interface -- likely needs
    an "adapter" region of unstructured ssDNA loop.
 3. Is the M13 scaffold long enough? 30 edges × 63 bp = 1890 bp for dodecahedron.
    12 rings × ~330 bp = ~4000 bp for hemisphere. Total ~5900 bp. Should fit.

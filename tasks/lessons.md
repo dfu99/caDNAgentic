@@ -18,13 +18,13 @@
 
 7. **Neighbor directions p0, p1, p2 have different crossover offsets** -- In a 4-helix linear chain, H0-H1 (p0) has edges at low_idx 1/116, while H2-H3 (p2) has edges at 4/120. Different directions use different crossover tables from honeycombpart.py.
 
-8. **Half-crossover handedness: Low=left, High=right** -- A full double crossover has a LEFT half (at Low index from `honeycombScafLow`) and RIGHT half (at High index from `honeycombScafHigh`). At the LEFT side of the structure (scaffold turn), use a RIGHT half crossover. At the RIGHT side, use a LEFT half. Use `createHalfCrossover` directly — the double-then-remove approach does NOT produce correct results.
+8. **Half-crossover handedness: Low=left, High=right** -- A full double crossover has a LEFT half (at Low index from `honeycombScafLow`) and RIGHT half (at High index from `honeycombScafHigh`). At the LEFT side of the structure (scaffold turn), use a RIGHT half crossover. At the RIGHT side, use a LEFT half. Use `createHalfCrossover` directly -- the double-then-remove approach does NOT produce correct results.
 
 9. **Scaffold crossover edge detection and routing turns** -- Each helix pair needs at most ONE half-crossover (the routing turn), determined by parity: even parity exits at HIGH (rightmost), odd exits at LOW (leftmost). The routing turn must be force-included in recommended positions because the 21bp spacing filter can exclude it.
 
 10. **Honeycomb grid default size is 30 rows × 32 columns** -- Helix positions must stay within (0-29, 0-31). A 24-helix row starting at column 20 reaches column 43 (crash). Start at column 4 instead.
 
-11. **Rectangular origami scaffold uses ~91% of helix length** -- Crossover positions at helix edges are at offset 1-4 (not 0), so the scaffold doesn't reach the very ends. For m13mp18 (7249 nt) on 24×294bp helices, routed scaffold is ~6762 bp — remaining nt consumed by single-base insertions (twist correction).
+11. **Rectangular origami scaffold uses ~91% of helix length** -- Crossover positions at helix edges are at offset 1-4 (not 0), so the scaffold doesn't reach the very ends. For m13mp18 (7249 nt) on 24×294bp helices, routed scaffold is ~6762 bp -- remaining nt consumed by single-base insertions (twist correction).
 
 12. **Honeycomb cavity routing requires ≥4 rows** -- On honeycomb, cross-row connections (p1 direction) exist only at alternating columns. A 2-row grid cannot route around a cavity. Minimum 4 rows. Parity constraints: N_ROWS even, N_COLS odd, start_row%2 ≠ start_col%2.
 

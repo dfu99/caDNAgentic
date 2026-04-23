@@ -2,7 +2,7 @@
 
 ## Current Priorities
 
-1. **Chimera scaffold routing** (branch: `chimeric-sphere-dodecahedron`) —
+1. **Chimera scaffold routing** (branch: `chimeric-sphere-dodecahedron`) --
    Geometric scoring has plateaued at 1.000 (open dome) and 0.94 (V3-V8
    variants). Next step: graduate from pure-geometry mocks to real scaffold
    routing. Implement Hierholzer Eulerian-circuit construction on the
@@ -15,9 +15,9 @@
 
 ## Active Experiment
 
-`chimeric-sphere-dodecahedron` branch — autonomous cron loop iterating every
+`chimeric-sphere-dodecahedron` branch -- autonomous cron loop iterating every
 3 hours. 23 iterations completed, 8 top-cap variants explored. Best score 1.000
-on R=25nm open dome (iter 9), but score has plateaued — geometric metric is
+on R=25nm open dome (iter 9), but score has plateaued -- geometric metric is
 saturated. Cron continues to run.
 
 ## Context
@@ -27,7 +27,7 @@ orchestrates multiple external repos (cadnano2, oxDNA, tacoxDNA, autobreak,
 DAEDALUS, PERDIX, dnaxis, talos) at pinned commit hashes, providing a single
 natural-language interface for end-to-end DNA origami design.
 
-Spun off from `cadnano2-agentic` — GUI, training infrastructure (RLVR, trajectories),
+Spun off from `cadnano2-agentic` -- GUI, training infrastructure (RLVR, trajectories),
 and paper work stay there. Domain knowledge (honeycomb internals, oxDNA params,
 PCA analysis, template extension) was migrated here.
 
