@@ -11,24 +11,33 @@ for delivery back to Slack. See the global `~/.claude/CLAUDE.md` for full detail
 ## Project Overview
 
 caDNAgentic is the **agentic front-end interface** for DNA nanostructure design.
-It orchestrates multiple disjointed DNA origami design packages through a single
-natural-language interface, handling end-to-end design workflows from user request
-to verified output.
+Started inside cadnano, but its full scope is the **integration and learning of
+any and all CAD tools in the field** — and the **discovery of new techniques**
+that no single tool supports (e.g. chimeric routing combining DNAxiS-curved with
+DAEDALUS-wireframe in one design). It orchestrates multiple disjointed DNA
+origami design packages through a single natural-language interface, handling
+end-to-end design workflows from user request to verified output.
 
 ### What this IS
 
 - An orchestrator that pulls and drives multiple external repos at pinned commits
+- A discovery substrate for cross-tool techniques (chimeric, hybrid, novel topologies)
 - Verified DNA origami design tools (verifier, cavity builders, shape builders)
 - Pure-JSON design manipulation pipelines (no Qt dependency for core operations)
 - Reproducible design generation from verified templates
 - A reference library of correct designs with prompts describing what they are
 - Domain knowledge for oxDNA simulation, PCA analysis, and staple optimization
+- A learning system: lessons.md accumulates per-tool gotchas, integration patterns,
+  and technique catalogs across the integrated stack
 
 ### What this is NOT
 
 - Not the cadnano2 GUI (that stays in `cadnano2`)
 - Not research paper drafts or rough experiments
 - Not training infrastructure (RLVR, trajectory collection)
+- Not bound to cadnano specifically — when a tool's substrate is wrong for the
+  technique (e.g. cadnano honeycomb lattice for 3D shapes), the right move is to
+  bypass it with custom code, not force-fit through it
 
 ## Architecture
 
