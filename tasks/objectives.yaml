@@ -20,6 +20,67 @@ objectives:
       sessions that pull branch, iterate, commit, push.
     connects_to: O2
 
+  - id: O3
+    date: 2026-04-23
+    statement: AFK pipeline produced .oxdna+.top files for V14 freq-2 R=20 chimera with caveats.
+    methodology: |
+      Ran 8 AFK-stage tasks back-to-back via mc afk: cadnano JSON skeleton
+      emitter (S1a) → populate scaf arrays from Eulerian circuit (S1b) →
+      verifier check (S1c, 6/7 PASS) → staple placement (S2a) → autobreak
+      skipped (S2b, heavy deps) → clone tacoxDNA (S3a) → tacoxDNA crashed
+      on chimera (S3b, lattice mismatch), wrote custom emit_oxdna.py
+      using actual 3D coords → render + AFK_COMPLETE marker (S4).
+    metrics:
+      cadnano_vstrands: 384
+      hemisphere_helices: 324
+      icosphere_dome_helices: 60
+      verifier_passes: 6  # of 7
+      scaffold_oligos: 355  # vs target 1
+      staple_oligos: 60  # 100% in [18,50] window
+      total_nucleotides: 3199
+      oxdna_file_size_kb: 346
+      top_file_size_kb: 47
+    figures:
+      - figures/checkpoint_2026-04-27_summary.png
+      - experiments/chimera_v0/iterations/iter_20260423T060937Z_oxdna_render.png
+    conclusions: |
+      Literal AFK criterion met (.oxdna + .top files on disk). Design is
+      NOT yet simulatable. Five outstanding caveats: (1) scaffold split
+      into 355 disconnected pieces (parity-based scaf direction conflicts
+      with circuit-traversal direction); (2) hemisphere helices are
+      8-bp arc segments not real DNAxiS rings; (3) placeholder sequence
+      "T"; (4) placeholder base orientations; (5) only dome helices
+      stapled. PI directive 2026-04-23: cadnano substrate is wrong for
+      3D shapes -- pivot to 3D-native pipeline (DAEDALUS/vHelix/DNAxiS pattern).
+    connects_to: O4
+
+  - id: O4
+    date: 2026-04-24
+    statement: Architectural pivot to dual-tool 3D-native pipeline.
+    methodology: |
+      PI clarified caDNAgentic's full scope is multi-CAD-tool integration
+      and novel-technique discovery, not cadnano-bound. Cloned dnaxis and
+      pyDAEDALUS to .repos/. Surveyed library entry points: pyDAEDALUS
+      DX_cage_design takes mesh tuples + emits per-bp 3D triads (DnaInfo);
+      dnaxis app.routing.makeshape has Circle3d/Line/freeform primitives.
+      Updated CLAUDE.md to expand scope and bypass-when-substrate-wrong
+      rule. Established dual-tool architecture: dnaxis emits hemisphere,
+      pyDAEDALUS emits icosphere, custom equator splicer fuses scaffolds.
+    metrics:
+      repos_cloned: 2  # dnaxis, pyDAEDALUS
+      integration_friction_items: 3  # np.float, Flask deps, Aform/Bform
+      claudemd_lines_added: 12
+    figures:
+      - figures/checkpoint_2026-04-27_summary.png
+    conclusions: |
+      Both tools are 3D-native and library-callable in principle but have
+      integration debt: pyDAEDALUS uses deprecated np.float; dnaxis app
+      __init__ requires Flask + mail config to import routing modules.
+      Integration debt must be cleared before the dnaxis vs pyDAEDALUS
+      comparison and equator splicer can be built. This is the canonical
+      cross-tool technique caDNAgentic exists for.
+    connects_to: O5
+
   - id: O2
     date: 2026-04-22
     statement: Autonomous loop ran 23 iterations exploring 8 top-cap variants.

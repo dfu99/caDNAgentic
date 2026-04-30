@@ -133,3 +133,13 @@
 55. **DAEDALUS edge length minimum is ~14.28 nm** -- 42bp × 0.34 nm/bp. Edges shorter than ~6 helical turns can't fold reliably (staple annealing geometry breaks). This is now a hard viability filter in eval_chimera.py.
 
 56. **Chinese Postman closes scaffold circuits on non-Eulerian graphs** -- Each odd-degree vertex must be paired with another via duplicated edge traversals (n_odd//2 extra). A full dodecahedron has all 20 vertices at degree 3, requiring 10 extra traversals (~210 bp at 21nm edges). Open dome (15V, 20E) needs 5 extra. All-Eulerian variants (V7 decagonal antiprism, V8 pentagonal antiprism) avoid this cost entirely.
+
+## 3D-Native vs Cadnano Substrate
+
+57. **Cadnano JSON cannot represent 3D shapes** -- Cadnano JSON uses (row, col) honeycomb lattice coordinates and tacoxDNA computes 3D positions FROM those lattice coords assuming honeycomb geometry. Any chimeric/curved/wireframe structure that doesn't lie on a honeycomb lattice will produce nonsense (or crash) when passed through `cadnano_oxDNA.py -he`. The fix is NOT debugging tacoxDNA; the fix is bypassing cadnano entirely and emitting oxDNA directly with proper duplex geometry. DAEDALUS, vHelix, and DNAxiS all do this for the same reason.
+
+58. **Parity-based scaf direction conflicts with circuit traversal** -- When walking an Eulerian circuit on a chimera multigraph, the direction in which the scaffold enters/exits each helix is determined by which graph endpoint comes first. But cadnano scaf entries use parity-based direction (even helices go +1, odd go -1). The two are independent and conflict; using parity gives 100s of broken scaffold pieces. Either track per-traversal direction or abandon cadnano entirely.
+
+59. **dnaxis routing API requires Flask config bypass** -- `dnaxis/app/__init__.py` reads mail credentials from config.ini at import time. To use the routing modules (`app.routing.makeshape`, etc.) standalone in a library context, either stub a `[GENERAL]` config section or use importlib to load the routing files directly (relative imports complicate the importlib path though).
+
+60. **pyDAEDALUS uses deprecated np.float** -- `Automated_Design/gen_schlegel.py`, `constants.py`, etc. use `np.float` which was removed in numpy 1.20+. Either patch the source or pin numpy<1.20. Same goes for `np.int`, `np.bool` if present.
