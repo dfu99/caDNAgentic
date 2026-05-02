@@ -25,6 +25,12 @@ Tracking 4-stage pipeline from AFK_PIPELINE.md. One-line entries; commit SHAs in
 
 - [DONE] **S4** 2026-04-23 06:09: matplotlib render of .oxdna nucleotide positions saved to `iterations/iter_20260423T060937Z_oxdna_render.png`. AFK_COMPLETE marker written.
 
+## 3D-native pivot progress (post-AFK)
+
+- [PARTIAL] **pyDAEDALUS port** 2026-05-02: `np.float` deprecation patched across non-archived `.py` files. Python 2 `map()` patched in `ply_to_input.py`. `ply_to_input('PLY_Files/01_tetrahedron.ply', minEdgeLen=44, Aform=True)` now runs successfully on Python 3.11 — returns 4 coords, 6 edges, edge_lengths=[44]*6. Patch script: `experiments/chimera_v0/patches/apply_pydaedalus_py3.sh`. **Blocker:** `DX_cage_design` import chain hits `from networkx.algorithms.mst import prim_mst` (removed in networkx 2.x; replaced by `nx.minimum_spanning_tree(g, algorithm='prim')`). Multi-site patch still TODO.
+- [TODO] **dnaxis port** — not yet attempted. Flask config bypass needed.
+- [TODO] **First real .oxdna for ANY structure** — neither pyDAEDALUS nor dnaxis has emitted a complete .oxdna file yet. PI flagged this 2026-05-02.
+
 ## Final assessment (literal vs honest)
 
 **Literal success criterion:** ".oxdna + .top files on disk" -- *MET*. Both files exist at `iterations/scaffold_v14_R20.oxdna` (346KB) and `iterations/scaffold_v14_R20.top` (47KB), parseable by oxDNA/oxView format readers.
