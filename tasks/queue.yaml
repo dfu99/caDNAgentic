@@ -134,18 +134,24 @@ queue:
     + chimera.top with renumbered strand IDs and a single shared scaffold. Then verify
     the merged file by counting nucleotides, scaffolds, total bbox. Render the result.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 01:10
   source: manual
   started: 2026-05-05 01:14
+  completed: 2026-05-05 01:22
+  commits: 1
+  notes: Auto-completed via 1 commit(s).
 - objective: 'Sweep dnaxis hemisphere parameters: emit hemisphere.oxdna for R={15,
     18, 22, 25} nm. Compare nucleotide budgets vs J34 dome (8520 nt). Identify which
     R best matches J34 for a single-scaffold chimera (where total nt fits in 2x p8064
     = 16128 nt). Render side-by-side with all radii.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:10
   source: manual
+  started: 2026-05-05 01:22
+  completed: 2026-05-05 01:35
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Build alternate dome candidates via pyDAEDALUS: emit .oxdna for the
     truncated icosahedron (T34/buckyball topology, hexagonal+pentagonal), the snub
     dodecahedron (J), and J6 pentagonal rotunda (the actual half of J34 that we should
@@ -153,9 +159,10 @@ queue:
     Compare nt counts, dome heights, base ring properties. Pick the dome that geometrically
     matches a R=20nm hemisphere best at the equator.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 01:11
   source: manual
+  started: 2026-05-05 01:35
 - objective: 'Validate the chimera scaffold integrity once spliced: write verify_chimera.py
     that checks (a) single continuous scaffold loop (no breaks), (b) total nt budget
     fits in the chosen scaffold sequence, (c) all staples are present and uniquely

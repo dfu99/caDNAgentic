@@ -56,6 +56,10 @@ def main():
     ap.add_argument("--radius", type=float, default=20.0)
     ap.add_argument("--out", type=str, required=True, help="output dir")
     ap.add_argument("--scaf", type=str, default="p8064", help="scaffold (m13mp18 / p8064)")
+    ap.add_argument("--min-r", type=float, default=None,
+                    help="min ring radius before truncating apex (default: max(8, R*0.5))")
+    ap.add_argument("--conn-thresh", type=float, default=4.0,
+                    help="auto_connections distance threshold in nm")
     args = ap.parse_args()
 
     out_abs = os.path.abspath(args.out)
@@ -74,7 +78,9 @@ def main():
     from app import config
 
     # Build hemisphere ring data (bp, height, dirbit)
-    rings = build_hemisphere_rings(args.radius, config.INTERHELICAL, config.AXIAL_RISE)
+    min_r = args.min_r if args.min_r is not None else max(8.0, args.radius * 0.5)
+    rings = build_hemisphere_rings(args.radius, config.INTERHELICAL, config.AXIAL_RISE,
+                                    min_ring_radius=min_r)
     total_bp = sum(r[0] for r in rings)
     print(f"Built {len(rings)} rings, total scaffold bp = {total_bp}")
     for r in rings:
@@ -133,7 +139,7 @@ def main():
     # upper rings whose horizontal jump+vertical spacing exceeds 3 nm.
     dnaorigami.init_protected()
     print("Computing auto_connections...")
-    connections = dnaorigami.auto_connections(4.0)
+    connections = dnaorigami.auto_connections(args.conn_thresh)
     dnaorigami.man_connections = connections
     dnaorigami.apply_asym_connections(connections)
     dnaorigami.apply_strand_connections(connections)

@@ -1,34 +1,47 @@
 # Planning -- caDNAgentic
 
-## Current Priorities
+## Current Priorities (refreshed 2026-05-05 post-audit)
 
-ARCHITECTURAL PIVOT 2026-04-23: cadnano substrate is wrong for 3D shapes.
-Drop the cadnano-JSON detour. Build the dual-tool pipeline:
-hemisphere via `dnaxis`, icosphere via `pyDAEDALUS`, custom equator splicer.
+POST-PIVOT STATE: dnaxis hemisphere + pyDAEDALUS J34 dome both produce real
+.oxdna. Both integration debts cleared. The chimera is one Python script
+(splicer) away from existing as a single oxDNA-loadable file.
 
-1. **Clear pyDAEDALUS integration debt** -- `np.float` deprecated in numpy
-   2.0+, breaks DX_cage_design imports. Patch source across
-   `gen_schlegel.py`, `constants.py`, etc. Test on a tetrahedron PLY first.
-2. **Clear dnaxis integration debt** -- `app/__init__.py` reads mail config
-   from `config.ini` at import; routing modules can't be imported standalone.
-   Stub config OR import via importlib bypass. Test on a R=20nm hemisphere.
-3. **Side-by-side comparison** -- Feed the same icosphere mesh to both
-   tools where overlap exists (dnaxis freeform mode). Document each tool's
-   output format and pick which to use per chimera region.
-4. **Equator splicer** -- The novel cross-tool technique. Identify nearest-
-   neighbor pairs of dnaxis top-ring helix endpoints to pyDAEDALUS base-
-   pentagon vertex endpoints; emit a short ssDNA crossover bridge per pair
-   to fuse the two scaffolds into one continuous M13 / p8064 strand.
-5. **Public README** -- Still pending. Describe orchestrator vision, setup,
-   usage examples, and chimera experiment.
-6. **Package structure** -- Pending. Make caDNAgentic pip-installable.
+1. **SHIP — Equator splicer** (`splice_chimera.py`). Load both halves, pick a
+   sub-Angstrom splice pair from `splice_candidates.txt`, break+reconnect the
+   two scaffold loops into one, merge `.top`+`.conf` with renumbered strand
+   IDs. Output: `iterations/chimera_spliced/chimera.{oxdna,top}`. Verify with
+   single-scaffold check, total-nt budget, no-collision check.
+2. **Backfill objectives.yaml** with O5+ (first real .oxdna 2026-05-02, J34,
+   hemisphere, orientation+splice candidates 2026-05-05). The most important
+   results of the project aren't logged.
+3. **Move dead cadnano-era code** (`emit_oxdna.py`, `scaffold_to_cadnano.py`,
+   `place_staples.py`) to `experiments/chimera_v0/deprecated/`.
+4. **Move empty iteration dirs** (`j34_pyd`, `trunc_icosa_pyd`, `v14_*_pyd`) to
+   `iterations/_attempted/`. Active list = directories with real `.oxdna`.
+5. **First oxDNA simulation** on `chimera.oxdna` once spliced (1e5 steps,
+   staged backbone force, John thermostat). Confirm structure holds.
+6. **Tests** — `tests/` with pytest stubs for emit_hemisphere_dnaxis (R=20),
+   pyDAEDALUS pipeline (tetrahedron PLY round-trip), splice integrity.
+7. **Public README** — Describe orchestrator vision, setup, chimera example.
+8. **Package structure** — Pip-installable.
 
 ## Active Experiment
 
-`chimeric-sphere-dodecahedron` branch -- autonomous cron loop iterating every
-3 hours. 23 iterations completed, 8 top-cap variants explored. Best score 1.000
-on R=25nm open dome (iter 9), but score has plateaued -- geometric metric is
-saturated. Cron continues to run.
+`chimeric-sphere-dodecahedron` branch.
+- 12+ R-sweep + alt-dome variants queued via `mc afk` (running now)
+- Watchdog: `scripts/afk_watchdog.sh` from system crontab (*:17/*:47) +
+  in-session cron (*:13/*:43) refill the queue if it empties
+- Most recent milestone: R-sweep 5 hemispheres @ R={15,18,20,22,25} nm
+  (commit pending). Closest hemi-vs-J34 nt match is R=25nm at 6636 nt.
+
+## Recently Completed (2026-05)
+
+- 2026-05-05: AUDIT (`tasks/audit-2026-05-05.md`); R-sweep 5 hemispheres;
+  hemisphere flipped + 10 splice candidates <0.30 nm apart
+- 2026-05-03: dnaxis hemisphere R=20nm `.oxdna` (4494 nt, 60 strands)
+- 2026-05-03: J34 pentagonal orthobirotunda dome `.oxdna` (8520 nt, 121 strands)
+- 2026-05-02: FIRST REAL `.oxdna`s (tetrahedron 1116 nt, icosahedron 5579 nt)
+  via pyDAEDALUS+tacoxDNA
 
 ## Context
 

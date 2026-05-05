@@ -1,0 +1,38 @@
+2026-05-05 01:33:32.134213
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+Created hemisphere with 8 rings, scaffold = 3318 bp
+RingModule [[0.  0.  2.6]] [462, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0. 0. 0.]] [462, 0.0, True] [(0, 0) NA]
+RingModule [[0.  0.  5.2]] [462, 5.2, True] [(2, 0) NA] set adjacent to RingModule [[0. 0. 0.]] [462, 0.0, True] [(0, 0) NA]
+RingModule [[0. 0. 0.]] [462, 0.0, True] [(0, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [462, 2.6, False] [(1, 0) NA]
+RingModule [[0.  0.  5.2]] [462, 5.2, True] [(2, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [462, 2.6, False] [(1, 0) NA]
+RingModule [[0.  0.  7.8]] [441, 7.8, False] [(3, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [462, 2.6, False] [(1, 0) NA]
+RingModule [[0. 0. 0.]] [462, 0.0, True] [(0, 0) NA] set adjacent to RingModule [[0.  0.  5.2]] [462, 5.2, True] [(2, 0) NA]
+RingModule [[0.  0.  2.6]] [462, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0.  0.  5.2]] [462, 5.2, True] [(2, 0) NA]
+RingModule [[0.  0.  7.8]] [441, 7.8, False] [(3, 0) NA] set adjacent to RingModule [[0.  0.  5.2]] [462, 5.2, True] [(2, 0) NA]
+RingModule [[0.  0.  2.6]] [462, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0.  0.  7.8]] [441, 7.8, False] [(3, 0) NA]
+RingModule [[0.  0.  5.2]] [462, 5.2, True] [(2, 0) NA] set adjacent to RingModule [[0.  0.  7.8]] [441, 7.8, False] [(3, 0) NA]
+RingModule [[ 0.   0.  10.4]] [420, 10.4, True] [(4, 0) NA] set adjacent to RingModule [[0.  0.  7.8]] [441, 7.8, False] [(3, 0) NA]
+RingModule [[0.  0.  7.8]] [441, 7.8, False] [(3, 0) NA] set adjacent to RingModule [[ 0.   0.  10.4]] [420, 10.4, True] [(4, 0) NA]
+RingModule [[ 0.  0. 13.]] [399, 13.0, False] [(5, 0) NA] set adjacent to RingModule [[ 0.   0.  10.4]] [420, 10.4, True] [(4, 0) NA]
+RingModule [[ 0.   0.  10.4]] [420, 10.4, True] [(4, 0) NA] set adjacent to RingModule [[ 0.  0. 13.]] [399, 13.0, False] [(5, 0) NA]
+RingModule [[ 0.   0.  15.6]] [357, 15.6, True] [(6, 0) NA] set adjacent to RingModule [[ 0.  0. 13.]] [399, 13.0, False] [(5, 0) NA]
+RingModule [[ 0.  0. 13.]] [399, 13.0, False] [(5, 0) NA] set adjacent to RingModule [[ 0.   0.  15.6]] [357, 15.6, True] [(6, 0) NA]
+RingModule [[ 0.   0.  18.2]] [315, 18.2, False] [(7, 0) NA] set adjacent to RingModule [[ 0.   0.  15.6]] [357, 15.6, True] [(6, 0) NA]
+RingModule [[ 0.   0.  15.6]] [357, 15.6, True] [(6, 0) NA] set adjacent to RingModule [[ 0.   0.  18.2]] [315, 18.2, False] [(7, 0) NA]
+WARNING: Increasing bond length locally from 3.0 to 3.1
+WARNING: Increasing bond length locally from 3.1 to 3.2
+WARNING: Increasing bond length locally from 3.2 to 3.3
+WARNING: Increasing bond length locally from 3.3 to 3.4
+WARNING: Increasing bond length locally from 3.4 to 3.5
+WARNING: Increasing bond length locally from 3.0 to 3.1
+WARNING: Increasing bond length locally from 3.1 to 3.2
+WARNING: Increasing bond length locally from 3.2 to 3.3
+WARNING: Increasing bond length locally from 3.3 to 3.4
+WARNING: Increasing bond length locally from 3.4 to 3.5
