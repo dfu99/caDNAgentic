@@ -134,9 +134,10 @@ queue:
     + chimera.top with renumbered strand IDs and a single shared scaffold. Then verify
     the merged file by counting nucleotides, scaffolds, total bbox. Render the result.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 01:10
   source: manual
+  started: 2026-05-05 01:14
 - objective: 'Sweep dnaxis hemisphere parameters: emit hemisphere.oxdna for R={15,
     18, 22, 25} nm. Compare nucleotide budgets vs J34 dome (8520 nt). Identify which
     R best matches J34 for a single-scaffold chimera (where total nt fits in 2x p8064
@@ -237,3 +238,38 @@ queue:
   status: pending
   added: 2026-05-05 01:11
   source: afk
+- objective: 'AUDIT FOLLOW-UP 1: Move dead cadnano-era scripts to experiments/chimera_v0/deprecated/
+    — emit_oxdna.py, scaffold_to_cadnano.py, place_staples.py. Add a one-line README
+    in deprecated/ pointing to the pivot commit.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:21
+  source: manual
+- objective: 'AUDIT FOLLOW-UP 2: Backfill objectives.yaml with O5 (first real .oxdna
+    2026-05-02), O6 (J34 dome 2026-05-03), O7 (dnaxis hemisphere 2026-05-03), O8 (chimera
+    orientation + splice candidates 2026-05-05). Each gets statement, methodology,
+    metrics, figures, conclusions.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:21
+  source: manual
+- objective: 'AUDIT FOLLOW-UP 3: Update tasks/planning.md to reflect post-pivot state.
+    Drop ''score plateau'' framing. Make priority #1 = ship chimera.oxdna via splicer.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:21
+  source: manual
+- objective: 'AUDIT FOLLOW-UP 4: Move empty iteration directories (j34_pyd, trunc_icosa_pyd,
+    v14_dome_pyd, v14_full_pyd) to iterations/_attempted/ to keep the active list
+    clean. Add README explaining each was an exploratory dead-end.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:21
+  source: manual
+- objective: 'AUDIT FOLLOW-UP 5: Write tests/ — pytest files for emit_hemisphere_dnaxis
+    (R=20 verification), pyDAEDALUS pipeline (tetrahedron PLY round-trip), and (once
+    splicer ships) chimera integrity. Aim for 3 small files, ~50 LOC each.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:21
+  source: manual
