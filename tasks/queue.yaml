@@ -125,3 +125,115 @@ queue:
   completed: 2026-04-23 02:10
   commits: 1
   notes: AFK_COMPLETE
+- objective: 'Build the equator splicer: take dnaxis hemisphere.oxdna and the J34
+    upper rotunda (z>=0 slice). Identify nearest scaffold-strand nucleotide pairs
+    at the equator. Construct a Python script splice_chimera.py that: (1) loads both
+    .top and .conf, (2) picks one splice pair from splice_candidates.txt, (3) breaks
+    both scaffold strands at that nucleotide, (4) reconnects them so the scaffold
+    becomes one continuous loop traversing both halves, (5) merges into chimera.oxdna
+    + chimera.top with renumbered strand IDs and a single shared scaffold. Then verify
+    the merged file by counting nucleotides, scaffolds, total bbox. Render the result.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:10
+  source: manual
+- objective: 'Sweep dnaxis hemisphere parameters: emit hemisphere.oxdna for R={15,
+    18, 22, 25} nm. Compare nucleotide budgets vs J34 dome (8520 nt). Identify which
+    R best matches J34 for a single-scaffold chimera (where total nt fits in 2x p8064
+    = 16128 nt). Render side-by-side with all radii.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:10
+  source: manual
+- objective: 'Build alternate dome candidates via pyDAEDALUS: emit .oxdna for the
+    truncated icosahedron (T34/buckyball topology, hexagonal+pentagonal), the snub
+    dodecahedron (J), and J6 pentagonal rotunda (the actual half of J34 that we should
+    be using). Write run_alt_domes.sh wrapping the same pipeline as run_pydaedalus.sh.
+    Compare nt counts, dome heights, base ring properties. Pick the dome that geometrically
+    matches a R=20nm hemisphere best at the equator.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'Validate the chimera scaffold integrity once spliced: write verify_chimera.py
+    that checks (a) single continuous scaffold loop (no breaks), (b) total nt budget
+    fits in the chosen scaffold sequence, (c) all staples are present and uniquely
+    typed, (d) no nucleotide collisions (3D distance > 0.5 nm between any non-bonded
+    pair). Apply to chimera.oxdna.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: Run oxDNA relaxation on chimera.oxdna for 1e5 steps (staged max_backbone_force_far
+    0.1->1.0, John thermostat). Capture trajectory. Render initial vs final structure.
+    Confirm the chimera holds its shape under MD without disintegrating.
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'PCA shape analysis of the chimera trajectory: load relaxed conformation,
+    compute PC1/PC2/PC3 of nucleotide positions, report flatness ratio + cross-section
+    circularity. Compare to pure hemisphere PCA and pure J34 PCA. Generate scatter
+    plots of PC1 vs PC2 colored by hemisphere-vs-dome label.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'Multi-dome chimera: design a structure with hemisphere bottom + 4-tower
+    polyhedral roof (4 J34 upper rotundas placed at NSEW corners on top of one hemisphere).
+    Each tower base ~10nm, hemisphere R~30nm. Generate scaffold routing, render concept.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'Asymmetric chimera: hemisphere R=20nm bottom + ICOSAHEDRON top (instead
+    of J34). Use the existing icosahedron .oxdna we have at iterations/pydaedalus_first_runs/.
+    Splice and render.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'Cross-tool integration of dnaxis modules.csv into pyDAEDALUS PLY pipeline:
+    write a converter that takes a dnaxis ring layout (modules.csv) and emits a PLY
+    mesh approximating those rings as a tessellated surface. Goal: see if pyDAEDALUS
+    can route a curved hemisphere when given dnaxis-discretized surface mesh (instead
+    of geodesic icosphere).'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'Library/catalog: build a designs/chimera/ subtree with a README listing
+    every chimera attempt (dnaxis hemisphere, J34 dome, all variants) with: prompt,
+    parameters, output files, nucleotide budget, geometric stats, success/fail status.
+    This becomes the reference library.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: 'Visualize the FULL design space: render a grid of all chimera attempts
+    (3x3 or 4x4 thumbnails), labeled by dome type, hemisphere R, nt count. Save to
+    figures/chimera_design_space_2026-05-05.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work for next 24 hours. Top priorities: (1) Build the equator splicer
+    to fuse hemisphere + J34 upper rotunda into a single chimera.oxdna with continuous
+    scaffold. Use the splice candidates at experiments/chimera_v0/iterations/dnaxis_hemi/splice_candidates.txt
+    (top 10 pairs <0.30nm apart). (2) Re-render with hemisphere flipped to bowl-down
+    orientation (already done in render_chimera_oriented.py). (3) Work through queued
+    objectives — sweep R values, try alt domes (J6, truncated icosahedron), validate
+    scaffold integrity, run oxDNA relaxation, PCA shape analysis, multi-dome chimera
+    variants. WIDE SURFACE AREA: be liberal with tokens, try multiple approaches per
+    directive, generate visualizations for every meaningful step. Commit and push
+    frequently. Stage Slack updates with figures when major milestones land.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-05 01:11
+  source: afk
