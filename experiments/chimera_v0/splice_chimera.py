@@ -274,60 +274,39 @@ def main():
     if hi == -1 or ji == -1:
         raise SystemExit(f"could not find splice nt (hi={hi}, ji={ji}); broaden z_window")
 
-    # SPLICE — break both scaffolds, reconnect to form one loop.
-    # Convention: r[2] = 3' neighbor (prev), r[3] = 5' neighbor (next).
-    # Before: hemi: ... A_prev → A → A_next → ...
-    #         J34 : ... B_prev → B → B_next → ...
-    # After:  ... A_prev → A → B_next → ... → B_prev → B → A_next → ...
-    A = hi
-    B = ji
-    A_prev, A_next = h_top[A][2], h_top[A][3]
-    B_prev_old, B_next_old = j_top_new[B][2], j_top_new[B][3]
-    print(f"  before splice: A's 5' next = {A_next}; B's 5' next = {B_next_old}")
-
-    # We will offset all J34 indices by hN when merging. Compute the
-    # POST-MERGE index of B (and B_next, B_prev).
-    B_merged = B + hN
-    B_next_merged = B_next_old + hN if B_next_old != -1 else -1
-
-    # Patch hemi A: 5' next now points to B_next_merged
-    h_top[A] = [h_top[A][0], h_top[A][1], A_prev, B_next_merged]
-    # Patch J34 B: 5' next now points to A_next (in original hemi numbering)
-    j_top_new[B] = [j_top_new[B][0], j_top_new[B][1], B_prev_old, A_next]
-
-    # Also patch the symmetric 3' pointers:
-    # B_next previously had 3'-neighbor=B; now its 3'-neighbor=A.
-    if B_next_old != -1:
-        sid, base, prev, nxt = j_top_new[B_next_old]
-        assert prev == B, f"expected B_next.prev == B={B}, got {prev}"
-        j_top_new[B_next_old] = [sid, base, A, nxt]
-    # A_next previously had 3'-neighbor=A; now its 3'-neighbor=B_merged.
-    if A_next != -1:
-        sid, base, prev, nxt = h_top[A_next]
-        assert prev == A, f"expected A_next.prev == A={A}, got {prev}"
-        h_top[A_next] = [sid, base, B_merged, nxt]
-
-    # Now merge the two topologies:
-    # - hemi nucleotides keep their indices (0..hN-1)
-    # - J34 nucleotides go to hN..hN+len(j_top_new)-1
-    # - Strand IDs: hemi uses 1..hS unchanged. J34 strands offset by hS,
-    #   EXCEPT J34 scaffold strand merges into hemi scaffold.
+    # MERGE FIRST, then splice in merged numbering. This avoids the namespace
+    # collision bug: pre-merge "if prev == A" can falsely match a J34 nucleotide
+    # whose own pre-merge index equals hemi index A.
+    A = hi  # hemi splice point (pre-merge = merged)
+    B_pre = ji  # J34 splice point (pre-merge); becomes B_pre + hN_actual after merge
     hN_actual = len(h_top)
-    new_rows = []
+    new_rows: list[list] = []
     for r in h_top:
-        new_rows.append(r)
+        new_rows.append(list(r))  # copy (hemi keeps its indices)
     for r in j_top_new:
         sid, base, prev, nxt = r
-        # Map J34 strand id → merged strand id
-        if sid == j_scaf_sid:
-            merged_sid = h_scaf_sid
-        else:
-            merged_sid = sid + hS  # offset all non-scaffold J34 strand ids
-        # Offset internal indices by hN_actual (J34's prev/next that weren't already
-        # patched above point within J34, so they need offset)
-        new_prev = prev + hN_actual if prev not in (-1, A) else (-1 if prev == -1 else A)
-        new_next = nxt + hN_actual if nxt not in (-1, A_next) else (-1 if nxt == -1 else A_next)
+        merged_sid = h_scaf_sid if sid == j_scaf_sid else sid + hS
+        new_prev = prev + hN_actual if prev != -1 else -1
+        new_next = nxt + hN_actual if nxt != -1 else -1
         new_rows.append([merged_sid, base, new_prev, new_next])
+
+    # Now apply splice in merged numbering.
+    B = B_pre + hN_actual
+    A_prev, A_next = new_rows[A][2], new_rows[A][3]
+    B_prev, B_next = new_rows[B][2], new_rows[B][3]
+    print(f"  splice in merged numbering: A={A}, B={B}; A_next={A_next}, B_next={B_next}")
+
+    # SWAP cuts: rewire A → B_next and B → A_next; symmetric prev pointers too.
+    new_rows[A] = [new_rows[A][0], new_rows[A][1], A_prev, B_next]
+    new_rows[B] = [new_rows[B][0], new_rows[B][1], B_prev, A_next]
+    if B_next != -1:
+        sid, base, prev, nxt = new_rows[B_next]
+        assert prev == B, f"expected B_next.prev == B={B}, got {prev}"
+        new_rows[B_next] = [sid, base, A, nxt]
+    if A_next != -1:
+        sid, base, prev, nxt = new_rows[A_next]
+        assert prev == A, f"expected A_next.prev == A={A}, got {prev}"
+        new_rows[A_next] = [sid, base, B, nxt]
 
     # Number of strands in merged: original hemi (hS) + (J34 strand count - 1
     # because scaffold merged) = hS + jS_kept - 1.
