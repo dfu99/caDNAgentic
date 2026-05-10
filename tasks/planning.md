@@ -1,41 +1,43 @@
 # Planning -- caDNAgentic
 
-## Current Priorities (refreshed 2026-05-05 post-audit)
+## Current Priorities (refreshed 2026-05-10 — splicer fixed, chimera shipped)
 
-POST-PIVOT STATE: dnaxis hemisphere + pyDAEDALUS J34 dome both produce real
-.oxdna. Both integration debts cleared. The chimera is one Python script
-(splicer) away from existing as a single oxDNA-loadable file.
+POST-SPLICE STATE: 6 verifier-pass chimeras exist as single oxDNA-loadable files
+(R={15,18,20,22,25}+J34 plus R20+icosa). All have single closed scaffold loops.
+Splicer works; the canonical cross-tool technique is real.
 
-1. **SHIP — Equator splicer** (`splice_chimera.py`). Load both halves, pick a
-   sub-Angstrom splice pair from `splice_candidates.txt`, break+reconnect the
-   two scaffold loops into one, merge `.top`+`.conf` with renumbered strand
-   IDs. Output: `iterations/chimera_spliced/chimera.{oxdna,top}`. Verify with
-   single-scaffold check, total-nt budget, no-collision check.
-2. **Backfill objectives.yaml** with O5+ (first real .oxdna 2026-05-02, J34,
-   hemisphere, orientation+splice candidates 2026-05-05). The most important
-   results of the project aren't logged.
-3. **Move dead cadnano-era code** (`emit_oxdna.py`, `scaffold_to_cadnano.py`,
-   `place_staples.py`) to `experiments/chimera_v0/deprecated/`.
-4. **Move empty iteration dirs** (`j34_pyd`, `trunc_icosa_pyd`, `v14_*_pyd`) to
-   `iterations/_attempted/`. Active list = directories with real `.oxdna`.
-5. **First oxDNA simulation** on `chimera.oxdna` once spliced (1e5 steps,
-   staged backbone force, John thermostat). Confirm structure holds.
-6. **Tests** — `tests/` with pytest stubs for emit_hemisphere_dnaxis (R=20),
-   pyDAEDALUS pipeline (tetrahedron PLY round-trip), splice integrity.
-7. **Public README** — Describe orchestrator vision, setup, chimera example.
-8. **Package structure** — Pip-installable.
+1. **First oxDNA relaxation** on `chimera_spliced/chimera.oxdna` (1e5 steps,
+   staged `max_backbone_force_far` 0.1→1.0, John thermostat, T=20°C). Confirm
+   the splice survives equilibration. If hemi+J34 stay coupled, the chimera
+   is a real DNA origami structure.
+2. **Real M13+p8064 sequence** assignment to scaffold loop. Currently
+   placeholder bases. Need to map the 6207-nt scaffold to a concatenation
+   of M13 (7249 nt) and p8064 (8064 nt) at the splice points.
+3. **Tests** — `tests/` with pytest stubs for emit_hemisphere_dnaxis (R=20),
+   pyDAEDALUS pipeline (tetrahedron PLY round-trip), splicer integrity
+   (close_scaffold_gap + filter_j34_by_strand_centroid + merge-then-splice).
+4. **Public README** — Describe orchestrator vision, setup, chimera as the
+   demonstration of the cross-tool technique.
+5. **Truncated icosahedron alt-dome** — debug tacoxDNA's "error processing
+   circular strand" on pyDAEDALUS J13 .cndo. Either patch tacoxDNA or write
+   a minimal cndo→oxdna converter for our specific case.
+6. **Package structure** — Pip-installable.
+7. **Multi-dome chimeras** — 4 J34 towers around equator (already designed
+   geometrically in render_4tower.py); needs splicer extension to handle
+   multiple domes.
 
 ## Active Experiment
 
-`chimeric-sphere-dodecahedron` branch.
-- 12+ R-sweep + alt-dome variants queued via `mc afk` (running now)
+`chimeric-sphere-dodecahedron` branch. Splicer shipped. R-sweep done. PCA done.
 - Watchdog: `scripts/afk_watchdog.sh` from system crontab (*:17/*:47) +
   in-session cron (*:13/*:43) refill the queue if it empties
-- Most recent milestone: R-sweep 5 hemispheres @ R={15,18,20,22,25} nm
-  (commit pending). Closest hemi-vs-J34 nt match is R=25nm at 6636 nt.
+- Latest: 6 chimera variants in iterations/chimera_{spliced,R15,R18,R22,R25,icosa}
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10: CHIMERA SHIPPED — splicer fixed (3 bugs: per-nt slice → strand
+  centroid, scaffold gap close, merge-namespace fix). 6 verifier-pass variants.
+  PCA characterization. objectives.yaml backfilled (O5–O10).
 - 2026-05-05: AUDIT (`tasks/audit-2026-05-05.md`); R-sweep 5 hemispheres;
   hemisphere flipped + 10 splice candidates <0.30 nm apart
 - 2026-05-03: dnaxis hemisphere R=20nm `.oxdna` (4494 nt, 60 strands)
