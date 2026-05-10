@@ -23,7 +23,6 @@ oxDNA-loadable structure no single tool can produce.
 """
 
 import argparse
-import os
 from collections import Counter
 from pathlib import Path
 
@@ -72,11 +71,29 @@ def identify_scaffold_strand(rows):
     return sid
 
 
-def slice_j34_upper(j34_top_rows, j34_conf_rows, z_min_nm=-0.5):
-    """Keep only nucleotides whose conf position has z >= z_min_nm (in nm).
-    Returns (kept_indices, new_top_rows, new_conf_rows, old_to_new index map).
+def close_scaffold_gap(rows, scaf_sid):
+    """If scaffold strand is linear (has 5' end with next=-1 and 3' end with prev=-1)
+    AND the two endpoints are adjacent in 3D (typical of DAEDALUS/dnaxis output where
+    the scaffold is *almost* circular), link them to form a closed loop.
 
-    Splicing the J34 mid-strand also requires fixing 3'/5' neighbors at cut points.
+    Mutates rows in place. Returns (h_5end, h_3end) or None if no gap found.
+    """
+    end_5 = [i for i, r in enumerate(rows) if r[0] == scaf_sid and r[3] == -1]
+    end_3 = [i for i, r in enumerate(rows) if r[0] == scaf_sid and r[2] == -1]
+    if len(end_5) == 1 and len(end_3) == 1:
+        e5, e3 = end_5[0], end_3[0]
+        # 5'-next of e5 -> e3; 3'-prev of e3 -> e5
+        sid, base, prev, _nxt = rows[e5]
+        rows[e5] = [sid, base, prev, e3]
+        sid, base, _prev, nxt = rows[e3]
+        rows[e3] = [sid, base, e5, nxt]
+        return (e5, e3)
+    return None
+
+
+def slice_j34_upper(j34_top_rows, j34_conf_rows, z_min_nm=-0.5):
+    """DEPRECATED: per-nucleotide z-slicing breaks staples mid-strand → fragments
+    scaffold into many components. Kept for back-compat; prefer filter_j34_by_strand.
     """
     keep = []
     for i, (pos_oxdna, _) in enumerate(j34_conf_rows):
@@ -89,7 +106,39 @@ def slice_j34_upper(j34_top_rows, j34_conf_rows, z_min_nm=-0.5):
     new_top = []
     for old in keep:
         sid, base, prev, nxt = j34_top_rows[old]
-        # remap neighbors to new indices, or -1 if dropped
+        new_prev = old_to_new[prev] if prev in keep_set else -1
+        new_next = old_to_new[nxt] if nxt in keep_set else -1
+        new_top.append([sid, base, new_prev, new_next])
+    new_conf = [j34_conf_rows[old] for old in keep]
+    return keep, new_top, new_conf, old_to_new
+
+
+def filter_j34_by_strand_centroid(j34_top_rows, j34_conf_rows, scaf_sid, z_min_nm=0.0):
+    """Drop strands whose centroid z < z_min_nm. Always keep the scaffold strand
+    (it spans both halves by design). Preserves strand integrity (no broken neighbors
+    inside kept strands) since whole strands move together.
+
+    Returns (kept_indices, new_top_rows, new_conf_rows, old_to_new map).
+    """
+    # Compute per-strand centroid z (in nm)
+    strand_zs: dict[int, list[float]] = {}
+    for i, r in enumerate(j34_top_rows):
+        sid = r[0]
+        z_nm = j34_conf_rows[i][0][2] * OXDNA_NM
+        strand_zs.setdefault(sid, []).append(z_nm)
+    strand_centroid = {sid: sum(zs) / len(zs) for sid, zs in strand_zs.items()}
+
+    keep_strands = {sid for sid, z in strand_centroid.items()
+                    if z >= z_min_nm or sid == scaf_sid}
+    keep = [i for i, r in enumerate(j34_top_rows) if r[0] in keep_strands]
+    keep_set = set(keep)
+    old_to_new = {old: new for new, old in enumerate(keep)}
+
+    new_top = []
+    for old in keep:
+        sid, base, prev, nxt = j34_top_rows[old]
+        # remap neighbors. For kept whole strands, both prev and next stay inside
+        # keep_set OR are -1 (strand endpoints). Either way we map cleanly.
         new_prev = old_to_new[prev] if prev in keep_set else -1
         new_next = old_to_new[nxt] if nxt in keep_set else -1
         new_top.append([sid, base, new_prev, new_next])
@@ -99,21 +148,25 @@ def slice_j34_upper(j34_top_rows, j34_conf_rows, z_min_nm=-0.5):
 
 def find_splice_nucleotides(hemi_conf_rows, hemi_top_rows, hemi_scaf_sid,
                              j34_conf_rows, j34_top_rows, j34_scaf_sid,
-                             splice_target_xy_nm):
-    """Find the scaffold nucleotide in each half whose xy position (at z=0)
-    is closest to splice_target_xy_nm. Returns (hemi_idx, j34_idx) into the
-    respective row arrays."""
-    target = np.array(splice_target_xy_nm)
+                             splice_target_xy_nm, splice_plane_z_nm,
+                             z_window_nm=3.0):
+    """Find the scaffold nucleotide in each half whose 3D position is closest
+    to (target_x, target_y, splice_plane_z). The splice plane is where the two
+    halves meet (after flip+translation, this is hemi_z_max ≈ J34_z_min).
 
-    def best(rows, top_rows, sid, z_window_nm=2.0):
+    Returns (hemi_idx, hemi_dist, j34_idx, j34_dist).
+    """
+    target = np.array([splice_target_xy_nm[0], splice_target_xy_nm[1], splice_plane_z_nm])
+
+    def best(rows, top_rows, sid):
         best_idx, best_d = -1, 1e9
         for i, (pos_ox, _) in enumerate(rows):
             if top_rows[i][0] != sid:
                 continue
             pos_nm = pos_ox * OXDNA_NM
-            if abs(pos_nm[2]) > z_window_nm:
+            if abs(pos_nm[2] - splice_plane_z_nm) > z_window_nm:
                 continue
-            d = np.linalg.norm(pos_nm[:2] - target)
+            d = np.linalg.norm(pos_nm - target)
             if d < best_d:
                 best_d = d
                 best_idx = i
@@ -157,21 +210,27 @@ def main():
 
     print(f"Loading hemisphere from {args.hemi_top}")
     hN, hS, h_top = load_top(args.hemi_top)
-    h_header, h_conf = load_conf(args.hemi_conf)
+    _, h_conf = load_conf(args.hemi_conf)
     print(f"  hemisphere: {hN} nt, {hS} strands")
 
     print(f"Loading J34 from {args.j34_top}")
     jN, jS, j_top = load_top(args.j34_top)
-    j_header, j_conf = load_conf(args.j34_oxdna)
+    _, j_conf = load_conf(args.j34_oxdna)
     print(f"  J34: {jN} nt, {jS} strands")
 
     # Flip hemisphere z so equator is at z=0 (top), apex at z=-14 (bottom).
     print("Flipping hemisphere z (bowl-down orientation)")
     h_conf = [(np.array([p[0], p[1], -p[2]]), r) for p, r in h_conf]
 
-    # Slice J34 to upper rotunda (z >= -0.5 nm).
-    print("Slicing J34 to upper rotunda (z >= -0.5 nm)")
-    keep_idx, j_top_new, j_conf_new, old_to_new = slice_j34_upper(j_top, j_conf, z_min_nm=-0.5)
+    # Filter J34: drop strands whose centroid z < 0 (lower rotunda staples).
+    # Scaffold spans both halves, so it's always kept. This preserves strand
+    # integrity (avoids the per-nt-slicing bug that broke staples mid-strand
+    # and fragmented the merged scaffold into 15 components).
+    j_scaf_sid_orig = identify_scaffold_strand(j_top)
+    print(f"Filtering J34: drop strands with centroid z < 0 (always keep scaffold sid={j_scaf_sid_orig})")
+    _, j_top_new, j_conf_new, _ = filter_j34_by_strand_centroid(
+        j_top, j_conf, scaf_sid=j_scaf_sid_orig, z_min_nm=0.0,
+    )
     print(f"  J34 upper: {len(j_conf_new)} nt (from {jN}), kept {len(set(r[0] for r in j_top_new))} strands")
 
     # Translate J34 so its z_min sits at hemi's z_max (which is 0 after flip).
@@ -189,14 +248,31 @@ def main():
     print(f"  hemi scaffold strand id={h_scaf_sid}, length={h_scaf_count}")
     print(f"  J34  scaffold strand id={j_scaf_sid}, length={j_scaf_count}")
 
-    # Find splice nucleotides — closest scaffold nt to splice_xy at z~0
-    print(f"Finding splice nucleotides near xy=({args.splice_x:.2f}, {args.splice_y:.2f})")
+    # CLOSE SCAFFOLD GAPS — both dnaxis and pyDAEDALUS emit "almost-circular"
+    # scaffold (one open gap at adjacent endpoints). Link them so each scaffold
+    # is a true closed loop. After our equator swap-cut, the two closed loops
+    # become one closed loop. (If we skip this step, swap-cut on two open chains
+    # leaves us with two open chains → verifier components==2.)
+    h_close = close_scaffold_gap(h_top, h_scaf_sid)
+    j_close = close_scaffold_gap(j_top_new, j_scaf_sid)
+    if h_close:
+        print(f"  closed hemi scaffold gap: {h_close[0]} ↔ {h_close[1]}")
+    if j_close:
+        print(f"  closed J34 scaffold gap:  {j_close[0]} ↔ {j_close[1]}")
+
+    # Find splice nucleotides — closest scaffold nt to splice_xy at the splice plane
+    # (where the two halves meet: hemi z_max == J34 z_min ≈ 0.5 nm after our orient).
+    splice_z = (h_zmax + min(p[2] for p, _ in j_conf_new) * OXDNA_NM) / 2.0
+    print(f"Finding splice nucleotides near xy=({args.splice_x:.2f}, {args.splice_y:.2f}) at splice plane z={splice_z:.2f} nm")
     hi, hd, ji, jd = find_splice_nucleotides(
         h_conf, h_top, h_scaf_sid,
         j_conf_new, j_top_new, j_scaf_sid,
         (args.splice_x, args.splice_y),
+        splice_z,
     )
     print(f"  hemi splice idx={hi} (dist {hd:.2f} nm), J34 splice idx={ji} (dist {jd:.2f} nm)")
+    if hi == -1 or ji == -1:
+        raise SystemExit(f"could not find splice nt (hi={hi}, ji={ji}); broaden z_window")
 
     # SPLICE — break both scaffolds, reconnect to form one loop.
     # Convention: r[2] = 3' neighbor (prev), r[3] = 5' neighbor (next).
