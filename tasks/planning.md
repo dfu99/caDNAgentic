@@ -33,6 +33,10 @@ R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10 (latest): NEW topology 3-tier chimera — hemi + J34 upper rotunda
+  + tetrahedron cap, single closed scaffold (3927 nt) across 3 CAD-tool
+  outputs, fits in M13. First evidence the splicer composes / stacks.
+  Commit 90d062f.
 - 2026-05-10 (latest): splicer v2 — proper J34 upper-rotunda slicing
   (`splice_chimera_v2.py`). Trims J34 scaffold to its longest contiguous
   upper arc (drops 2808 lower-arc nt) + drops lower-rotunda staples.
