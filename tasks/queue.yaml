@@ -288,64 +288,163 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 01:11
   source: afk
   started: 2026-05-10 10:31
+  completed: 2026-05-10 10:56
+  commits: 7
+  notes: "AFK 2026-05-10 — chimera shipped, 8/8 tasks complete.\n\nSplicer fixed (3\
+    \ bugs): per-nt slice → strand centroid filter, scaffold gap\nclose, merge-namespace\
+    \ fix. 6 verifier-pass chimera variants now exist:\n  R={15,18,20,22,25}+J34 +\
+    \ R20+icosa\nAll have single closed scaffold loops. R=20+J34 (10734 nt) fits in\
+    \ M13+p8064.\n\nPCA characterization done: chimeras elongated PC1=47–54 nm, axisymmetric\n\
+    dome-dominated cross-section ~38 nm.\n\nobjectives.yaml backfilled (O5–O10). Slack\
+    \ staged at /tmp/mc-slack-out"
 - objective: 'AUDIT FOLLOW-UP 1: Move dead cadnano-era scripts to experiments/chimera_v0/deprecated/
     — emit_oxdna.py, scaffold_to_cadnano.py, place_staples.py. Add a one-line README
     in deprecated/ pointing to the pivot commit.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:21
   source: manual
+  started: 2026-05-10 10:56
+  completed: 2026-05-10 10:57
+  commits: 2
+  notes: 'AUDIT FOLLOW-UP 1 done: dead scripts already in deprecated/ from prior commit
+    3705d13; README.md added pointing to pivot ca2f232 in commit 181fc5b.'
 - objective: 'AUDIT FOLLOW-UP 2: Backfill objectives.yaml with O5 (first real .oxdna
     2026-05-02), O6 (J34 dome 2026-05-03), O7 (dnaxis hemisphere 2026-05-03), O8 (chimera
     orientation + splice candidates 2026-05-05). Each gets statement, methodology,
     metrics, figures, conclusions.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:21
   source: manual
+  started: 2026-05-10 10:57
+  completed: 2026-05-10 10:58
+  commits: 1
+  notes: "AUDIT FOLLOW-UP 2 done: O5–O10 already backfilled in commit 0258cda\nearlier\
+    \ this AFK session. Each entry has statement, methodology, metrics,\nfigures,\
+    \ conclusions, connects_to:\n  O5  2026-05-02 first real .oxdnas (tetrahedron\
+    \ + icosahedron)\n  O6  2026-05-03 J34 dome 8520 nt via pyDAEDALUS\n  O7  2026-05-03\
+    \ dnaxis hemisphere R=20 first 4494 nt curved-surface bowl\n  O8  2026-05-05 hemisphere\
+    \ flipped + 20 splice candidates\n  O9  2026-05-10 CHIMERA EXISTS — verifier-pass\
+    \ spliced .oxdna\n  O10 2026-05-"
 - objective: 'AUDIT FOLLOW-UP 3: Update tasks/planning.md to reflect post-pivot state.
     Drop ''score plateau'' framing. Make priority #1 = ship chimera.oxdna via splicer.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:21
   source: manual
+  started: 2026-05-10 10:58
+  completed: 2026-05-10 10:58
+  notes: "AUDIT FOLLOW-UP 3 done: planning.md already updated this AFK session.\n\n\
+    The \"ship chimera.oxdna via splicer\" priority became stale mid-session\nwhen\
+    \ the splicer landed (commits c287bc9 + follow-ups) and 6 verifier-\npass chimeras\
+    \ shipped. Current planning.md reflects post-splice state:\n\n  Priority #1: First\
+    \ oxDNA relaxation on chimera_spliced/chimera.oxdna\n  Priority #2: Real M13+p8064\
+    \ sequence assignment to scaffold loop\n  Priority #3: Tests for splicer + emitter\
+    \ pipelines\n\nOld planning archived t"
 - objective: 'AUDIT FOLLOW-UP 4: Move empty iteration directories (j34_pyd, trunc_icosa_pyd,
     v14_dome_pyd, v14_full_pyd) to iterations/_attempted/ to keep the active list
     clean. Add README explaining each was an exploratory dead-end.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:21
   source: manual
+  started: 2026-05-10 10:58
+  completed: 2026-05-10 10:59
+  commits: 1
+  notes: 'AUDIT FOLLOW-UP 4 done: 4 dead-end iter dirs moved to _attempted/ with
+
+    README. Active iterations list now clean — only dirs producing real
+
+    .oxdna+.top pairs remain (chimera_R{15,18,22,25}, chimera_spliced,
+
+    chimera_icosa, dnaxis_hemi*, j34_singleXO, pydaedalus_first_runs).
+
+    Note: dirs were NOT empty — they had pickles/cndo/PNG content. Audit
+
+    description was outdated. README documents each as exploratory.'
 - objective: 'AUDIT FOLLOW-UP 5: Write tests/ — pytest files for emit_hemisphere_dnaxis
     (R=20 verification), pyDAEDALUS pipeline (tetrahedron PLY round-trip), and (once
     splicer ships) chimera integrity. Aim for 3 small files, ~50 LOC each.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:21
   source: manual
+  started: 2026-05-10 10:59
+  completed: 2026-05-10 11:02
+  commits: 2
+  notes: 'AUDIT FOLLOW-UP 5 done: tests/ scaffolded with 3 pytest files (21 tests
+    pass).
+
+    - test_emit_hemisphere_dnaxis.py — R=20 hemi invariants
+
+    - test_pydaedalus_pipeline.py — tetrahedron + icosahedron round-trips
+
+    - test_splice_chimera.py — chimera integrity over 6 variants
+
+    Shared helpers in conftest.py (read_top, scaffold_components).'
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:47
   source: manual
+  started: 2026-05-10 11:02
+  completed: 2026-05-10 11:04
+  commits: 2
+  notes: 'AUTOCHAIN 10/10: chimera scaffold sequence assignment.
+
+
+    Tackled planning priority #2 (priority #1 oxDNA relaxation needs binary
+
+    not yet built). Walked merged scaffold closed loop and wrote single M13
+
+    wrap (6207 nt = 85.6% of M13). Output: chimera_M13.top + GC-sliding-window
+
+    visualization showing the OLD splice-seam vs NEW smooth wrap.
+
+
+    All 21 tests still pass. Committed + pushed.
+
+    Next priority: infer base-pair partners from 3D positions and assign
+
+    staple sequences (scaffold complement).'
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:47
   source: manual
+  started: 2026-05-10 11:26
+  completed: 2026-05-10 11:30
+  commits: 2
+  notes: "Iterated on splicer per Slack feedback: built v2 (splice_chimera_v2.py)\n\
+    that properly trims J34 scaffold to the longest upper-rotunda arc instead\nof\
+    \ just filtering lower-half staples. Result chimera:\n  total: 7926 nt (4494 hemi\
+    \ + 3432 J34 upper rotunda)\n  scaffold: 3399 nt single closed loop ✓\n  fits\
+    \ in M13 (no need for p8064)\n  splice-bond lengths 3.4–3.7 nm\nOutput: iterations/chimera_v2_upper/.\
+    \ Render + Slack staged. Commits dc457c0\n+ planning.md update. Pushed."
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 01:47
   source: manual
+  started: 2026-05-10 11:30
+  completed: 2026-05-10 11:33
+  commits: 3
+  notes: "NEW chimera variant: 3-tier (hemi + J34 upper rotunda + tetrahedron cap).\n\
+    First chimera fusing 3 CAD-tool outputs into one .oxdna.\n\n  hemi (dnaxis): \
+    \          4494 nt\n  J34 upper (pyDAEDALUS):  3432 nt\n  tetra cap (pyDAEDALUS):\
+    \  1116 nt\n  TOTAL:                    9042 nt\n  scaffold: 3927 nt single closed\
+    \ loop ✓\n  fits in M13\n\nSplice strategy: composed v2 chimera as base, swap-cut\
+    \ splice tetra\nscaffold into it at single point (4.52 nm splice gap). New evidence\n\
+    the splicer composes — stack arbitr"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -355,9 +454,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 01:47
   source: afk
+  started: 2026-05-10 11:33
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -8333,41 +8433,41 @@ queue:
   status: pending
   added: 2026-05-10 10:25
   source: afk-plan
-- objective: 'Re-render chimera with verifier-pass + bowl-down orientation. Use render_chimera_oriented.py
+- objective: Re-render chimera with verifier-pass + bowl-down orientation. Use render_chimera_oriented.py
     (or render_chimera.py) on new chimera_spliced/. Save figures/chimera_spliced_2026-05-10.png.
-    Commit. Success = figure on disk AND total_nt printed matches verifier.'
+    Commit. Success = figure on disk AND total_nt printed matches verifier.
   priority: 3
   status: pending
   added: 2026-05-10 10:25
   source: afk-plan
-- objective: 'Build R-sweep × J34 chimera variants for R={15,18,22,25}. For each
-    R, run splice_chimera.py with --hemi-conf iterations/dnaxis_hemi_R<R>/hemisphere.{conf,top}.
-    Output to iterations/chimera_R<R>/. Verify each. Success = 4 new chimera dirs exist,
-    all pass verifier scaffold check.'
+- objective: Build R-sweep × J34 chimera variants for R={15,18,22,25}. For each R,
+    run splice_chimera.py with --hemi-conf iterations/dnaxis_hemi_R<R>/hemisphere.{conf,top}.
+    Output to iterations/chimera_R<R>/. Verify each. Success = 4 new chimera dirs
+    exist, all pass verifier scaffold check.
   priority: 3
   status: pending
   added: 2026-05-10 10:25
   source: afk-plan
 - objective: 'Render 4-tower comparison: chimera_R15, R18, R20 (default), R22, R25
     side by side. Use render_4tower.py if it exists or extend render_chimera_pair.py.
-    Save figures/chimera_R_sweep_2026-05-10.png. Success = single figure with all 4-5
-    panels.'
+    Save figures/chimera_R_sweep_2026-05-10.png. Success = single figure with all
+    4-5 panels.'
   priority: 3
   status: pending
   added: 2026-05-10 10:25
   source: afk-plan
-- objective: 'Build chimera with truncated icosahedron dome. Check trunc_icosa_pyd/
+- objective: Build chimera with truncated icosahedron dome. Check trunc_icosa_pyd/
     for pyDAEDALUS output. If missing, run pyDAEDALUS on .repos truncated icosahedron
     PLY. Splice with R=20 hemisphere. Render. Verify. Success = chimera_trunc_icosa/
-    dir with .oxdna+.top, single-loop scaffold.'
+    dir with .oxdna+.top, single-loop scaffold.
   priority: 3
   status: pending
   added: 2026-05-10 10:25
   source: afk-plan
-- objective: 'PCA shape analysis on chimera variants (chimera_spliced, chimera_icosa,
+- objective: PCA shape analysis on chimera variants (chimera_spliced, chimera_icosa,
     R-sweep). Compute PC1/PC2/PC3 lengths, flatness ratio (PC3/PC1), cross-section
     circularity, planarity RMS per CLAUDE.md PCA reference. Generate figures/chimera_pca_2026-05-10.png
-    with bar charts. Save table to figures/chimera_pca.csv.'
+    with bar charts. Save table to figures/chimera_pca.csv.
   priority: 3
   status: pending
   added: 2026-05-10 10:25
@@ -8388,4 +8488,97 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-10 10:25
+  source: afk-plan
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:17
+  source: afk
+- objective: 'Apply v2 splicer (proper J34 upper-rotunda trim) to R={15,18,22,25}
+    hemispheres. Output: iterations/chimera_v2_R<R>/. Verify each pass single closed
+    scaffold. Render comparison panel. Success = 4 dirs created, all verifier-pass.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'Apply v2 splicer to icosahedron dome (was: chimera_icosa with v1 full
+    sphere icosa). Output: iterations/chimera_v2_icosa/. Verify, render. Success =
+    single closed scaffold + side view shows flat-bottom icosa cap on bowl.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'M13 wrap for v2 R=20 chimera (currently only v1 has chimera_M13.top).
+    Walk merged scaffold loop, write M13[k] at walk pos k. Output: chimera_v2_upper/chimera_M13.top
+    + GC-content figure. Success = continuous M13 wrap, no splice-seam in GC.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'Staple sequence inference: for each staple nt in v2 chimera, find nearest
+    non-bonded scaffold nt (base-pair partner via 3D distance ~0.4 nm) and assign
+    Watson-Crick complement. Output: chimera_v2_upper/chimera_full_seq.top with all
+    bases real (no T placeholder). Success = base composition matches origami norms.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'PCA shape analysis on v2 chimera + 3-tier chimera. Append to
+    figures/chimera_pca.csv + extend chimera_pca_2026-05-10.png to include both. Compare
+    flatness/circularity vs v1 variants. Success = updated figure + CSV with rows for
+    chim_v2_R20+J34_upper and chim_3tier.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'Build first multi-dome chimera using v2 splicer logic: place TWO J34
+    upper rotundas at opposite equator positions on hemi. Splice both into hemi
+    scaffold. Output: iterations/chimera_2tower/. Verify single closed scaffold.
+    Success = 2 domes visible side-by-side on hemi, scaffold passes verifier.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'Double-cut splicer (v3): drop a small hemi arc to shorten splice bonds.
+    For chimera_v2_upper (current splice bonds 3.4–3.7 nm), find the shortest hemi
+    arc between H_a and H_an that we can drop, and cut+drop it. Result: shorter
+    splice bonds + single closed scaffold. Render bond-length histogram before/after.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
+  source: afk-plan
+- objective: 'Prep for oxDNA relaxation: clone .repos/oxDNA, attempt cmake build with
+    CMP0037 NEW + DCMAKE_POLICY_VERSION_MINIMUM=3.5 per CLAUDE.md. If build succeeds,
+    write a minimal input file for chimera_v2_upper/chimera.oxdna (1e4 steps, John
+    thermostat, T=20°C, max_backbone_force_far 0.1) as smoke test. Success = oxDNA
+    binary at .repos/oxDNA/build/bin/oxDNA OR documented build blocker.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 11:30
   source: afk-plan
