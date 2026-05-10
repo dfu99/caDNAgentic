@@ -33,6 +33,12 @@ R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10 (latest): splicer v2 — proper J34 upper-rotunda slicing
+  (`splice_chimera_v2.py`). Trims J34 scaffold to its longest contiguous
+  upper arc (drops 2808 lower-arc nt) + drops lower-rotunda staples.
+  7926 nt chimera with single closed scaffold loop (3399 nt) — fits in M13.
+  Splice bond lengths 3.4–3.7 nm (long but valid; v3 could shorten via
+  double-cut hemi).
 - 2026-05-10 (later): scaffold M13 wrap (6207 nt continuous, no splice seam);
   pytest suite (21 tests, 3 files) for hemi/pyDAEDALUS/splicer pipelines;
   4 dead-end iter dirs moved to _attempted/; deprecated/README pointing to
