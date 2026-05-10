@@ -10,10 +10,9 @@ R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
    build of `.repos/oxDNA` (pull repo first). Then 1e5 steps with staged
    `max_backbone_force_far` 0.1→1.0 + John thermostat at T=20°C on
    `chimera_M13.top`+`chimera.oxdna`. Confirms hemi+J34 stay coupled.
-2. **Staple sequence assignment** — scaffold has real M13 wrap; staples
-   still placeholder. Need to infer base-pair partners from 3D positions
-   (nearest non-bonded nt at ~0.4 nm) and assign each staple base as the
-   complement of its scaffold partner.
+2. ~~Staple sequence assignment~~ — DONE 2026-05-10 in commit b146668
+   (chimera_full_seq.top, 97.8% staples paired). Chimera now fully
+   sequence-defined modulo 98 unpaired (which need relaxation first).
 3. **Public README** — Describe orchestrator vision, setup, chimera as the
    demonstration of the cross-tool technique.
 4. **Truncated icosahedron alt-dome** — debug tacoxDNA's "error processing
@@ -33,6 +32,10 @@ R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10 (latest): staple WC-complement assignment via 3D NN search.
+  4429/4527 staples paired (97.8%) in chimera_spliced/chimera_full_seq.top.
+  Median pair distance 0.75 nm (> canonical 0.4 nm) — confirms relaxation
+  is needed. Chimera now fully sequence-defined. Commit b146668.
 - 2026-05-10 (latest): v2 R-sweep — 4 more chimera variants with proper
   J34 upper-rotunda slicing for R={15,18,22,25}. All 5 v2 variants pass
   single-closed-scaffold check; v2_R15+J34 (6444 nt) is smallest, fits
