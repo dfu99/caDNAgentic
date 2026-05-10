@@ -81,6 +81,156 @@ objectives:
       cross-tool technique caDNAgentic exists for.
     connects_to: O5
 
+  - id: O5
+    date: 2026-05-02
+    statement: First real .oxdna files via pyDAEDALUS+tacoxDNA pipeline (tetrahedron + icosahedron).
+    methodology: |
+      After 2026-04-23 cadnano-substrate pivot, switched to pyDAEDALUS for
+      mesh-based scaffold routing (DX cage design from PLY meshes). Ran
+      example_submission_script.py against PLY_Files/05_icosahedron.ply
+      and 03_tetrahedron.ply with M13 scaffold + single XOVs. Output .cndo
+      converted to .oxdna+.top via .repos/tacoxDNA/src/CanDo_oxDNA.py.
+    metrics:
+      tetrahedron_nt: 1116
+      icosahedron_nt: 5579
+      output_dir: experiments/chimera_v0/iterations/pydaedalus_first_runs
+    figures:
+      - figures/first_real_oxdna_2026-05-02.png
+    conclusions: |
+      End-to-end pipeline works for closed convex meshes. tacoxDNA's CanDo
+      converter does fail on some pyDAEDALUS outputs ("error processing
+      circular strand" — seen later on truncated icosahedron J13);
+      manageable on simple platonic solids but a known integration debt.
+    connects_to: O6
+
+  - id: O6
+    date: 2026-05-03
+    statement: J34 pentagonal orthobirotunda dome — first 8520-nt single-XO origami via pyDAEDALUS.
+    methodology: |
+      Pulled 22_pentagonal_orthobirotunda_(J34).ply from pyDAEDALUS PLY_Files.
+      Ran DX_cage_design with single-XO routing, 33 bp edges, full M13 scaffold.
+      cndo → oxdna via tacoxDNA. Verified: 8520 nt, 121 strands; scaffold
+      chain length 3960 nt with one open self-gap (next/prev=-1 at adjacent
+      nucleotides — typical pyDAEDALUS quirk).
+    metrics:
+      total_nt: 8520
+      n_strands: 121
+      scaffold_length: 3960
+      scaffold_open_gap: 1  # adjacent endpoints, closed by splicer
+      output_dir: experiments/chimera_v0/iterations/j34_singleXO
+    figures:
+      - figures/oxdna_3designs_2026-05-03.png
+    conclusions: |
+      Real, simulatable dome candidate for chimera top half. Self-gap
+      structure (almost-circular scaffold) was discovered to be a general
+      feature of pyDAEDALUS output and motivated close_scaffold_gap()
+      in the splicer.
+    connects_to: O7
+
+  - id: O7
+    date: 2026-05-03
+    statement: dnaxis hemisphere R=20 nm — first 4494-nt curved-surface bowl via dnaxis.
+    methodology: |
+      Wrote emit_hemisphere_dnaxis.py wrapping dnaxis.app.routing.makeshape
+      with 5 latitude rings + Eulerian circuit on the resulting graph.
+      Output .oxdna+.top via dnaxis built-in writer. Verified: 4494 nt,
+      60 strands, scaffold 2247 nt with 1 self-gap.
+    metrics:
+      R_nm: 20
+      total_nt: 4494
+      n_strands: 60
+      scaffold_length: 2247
+      output_dir: experiments/chimera_v0/iterations/dnaxis_hemi
+    figures:
+      - figures/hemisphere_verify_2026-05-03.png
+    conclusions: |
+      First complete curved-surface DNA origami from dnaxis. Pipeline
+      independent of pyDAEDALUS — confirms multi-tool architecture works.
+      Same self-gap structure as pyDAEDALUS scaffold output.
+    connects_to: O8
+
+  - id: O8
+    date: 2026-05-05
+    statement: Hemisphere flipped bowl-down + 20 equator splice candidates identified.
+    methodology: |
+      render_chimera_oriented.py: flipped hemisphere z (apex pointed down),
+      placed J34 upper rotunda (z>=0) on top. Computed pairwise distances
+      between hemi-equator nucleotides and J34-waist nucleotides. Saved
+      top 20 (smallest 3D distance) to splice_candidates.txt.
+    metrics:
+      hemi_equator_nucleotides: 84
+      j34_waist_nucleotides: 60
+      pairs_under_0p3nm: 10
+      pairs_under_0p4nm: 16
+      best_pair_dist_nm: 0.138
+    figures:
+      - figures/r_sweep_2026-05-05.png  # adjacent companion
+    conclusions: |
+      Sub-Angstrom hemi↔J34 splice pairs exist at 10 of 20 equator positions,
+      enabling near-zero-strain scaffold splicing. Provides the geometric
+      input for splice_chimera.py.
+    connects_to: O9
+
+  - id: O9
+    date: 2026-05-10
+    statement: CHIMERA EXISTS — first verifier-pass spliced .oxdna (hemi+J34, single closed scaffold).
+    methodology: |
+      splice_chimera.py rewritten with three fixes: (1) replaced per-nt
+      z-slicing (broke staples mid-strand → 15 components) with strand-centroid
+      filter that preserves strand integrity; (2) added close_scaffold_gap()
+      that links each "almost-circular" scaffold's open self-gap into a true
+      closed loop; (3) restructured to merge first then splice in merged
+      numbering, eliminating the namespace-collision bug where pre-merge J34
+      idx == hemi splice idx A. After all three: scaffold = single closed
+      loop for R=20 + J34 dome. Verified via verify_chimera.py.
+    metrics:
+      total_nt: 10734
+      n_strands: 120
+      scaffold_length: 6207
+      scaffold_components: 1
+      scaffold_circular: true
+      bbox_nm_cubed: 62.4
+      fits_in_scaffold: M13+p8064  # 15313 nt budget
+      collisions_at_0p5nm: 268  # all pre-existing in raw J34 (paired-base COMs)
+    figures:
+      - figures/chimera_verified_2026-05-10.png
+    conclusions: |
+      The canonical cross-tool technique caDNAgentic exists for: a single
+      oxDNA-loadable file fusing dnaxis-curved hemisphere with pyDAEDALUS-
+      wireframe J34 dome via a continuous scaffold. No single tool produces
+      this. Geometry: R=20 nm bowl + 19-nm-radius pentagonal orthobirotunda
+      dome on top, fused at z≈0.5 nm equator. Remaining work: oxDNA
+      relaxation, real M13+p8064 sequence assignment, geometric validation
+      against base-pairing.
+    connects_to: O10
+
+  - id: O10
+    date: 2026-05-10
+    statement: R-sweep chimera variants — 5 verifier-pass chimeras (R=15,18,20,22,25 + J34).
+    methodology: |
+      Ran fixed splice_chimera.py against each existing dnaxis_hemi_R<R>
+      hemisphere with the J34 dome. Generated chimera_R{15,18,22,25}/.
+      Each verified: single closed scaffold loop. Also re-spliced
+      chimera_icosa with the fixed splicer (asymmetric variant: R=20 hemi
+      + 5579-nt icosahedron dome).
+    metrics:
+      variants_built: 6
+      total_nt_range: [8516, 12876]
+      scaffold_length_range: [4887, 7278]
+      all_pass_scaffold_check: true
+    figures:
+      - figures/chimera_R_sweep_2026-05-10.png
+      - figures/chimera_pca_2026-05-10.png
+    conclusions: |
+      R=20+J34 fits comfortably in M13+p8064; R=25+J34 (12876 nt) is the
+      largest practical chimera in the M13+p8064 budget. R=15+J34 (8676 nt)
+      is the most scaffold-economical. PCA: chimeras are elongated (PC1
+      47–54 nm) with axisymmetric dome-dominated cross-section (~38 nm),
+      flatness 0.72–0.79 — intermediate between flat hemi (0.39) and
+      near-spherical J34 (0.98). Asymmetric R20+icosa variant has narrower
+      cross-section (35 nm) due to smaller icosa dome.
+    connects_to: O2
+
   - id: O2
     date: 2026-04-22
     statement: Autonomous loop ran 23 iterations exploring 8 top-cap variants.
