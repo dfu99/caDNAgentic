@@ -1,28 +1,26 @@
 # Planning -- caDNAgentic
 
-## Current Priorities (refreshed 2026-05-10 — splicer fixed, chimera shipped)
+## Current Priorities (refreshed 2026-05-10 — sequence + tests landed)
 
 POST-SPLICE STATE: 6 verifier-pass chimeras exist as single oxDNA-loadable files
 (R={15,18,20,22,25}+J34 plus R20+icosa). All have single closed scaffold loops.
-Splicer works; the canonical cross-tool technique is real.
+R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
 
-1. **First oxDNA relaxation** on `chimera_spliced/chimera.oxdna` (1e5 steps,
-   staged `max_backbone_force_far` 0.1→1.0, John thermostat, T=20°C). Confirm
-   the splice survives equilibration. If hemi+J34 stay coupled, the chimera
-   is a real DNA origami structure.
-2. **Real M13+p8064 sequence** assignment to scaffold loop. Currently
-   placeholder bases. Need to map the 6207-nt scaffold to a concatenation
-   of M13 (7249 nt) and p8064 (8064 nt) at the splice points.
-3. **Tests** — `tests/` with pytest stubs for emit_hemisphere_dnaxis (R=20),
-   pyDAEDALUS pipeline (tetrahedron PLY round-trip), splicer integrity
-   (close_scaffold_gap + filter_j34_by_strand_centroid + merge-then-splice).
-4. **Public README** — Describe orchestrator vision, setup, chimera as the
+1. **Build oxDNA + run first relaxation** — binary not on PATH; needs cmake
+   build of `.repos/oxDNA` (pull repo first). Then 1e5 steps with staged
+   `max_backbone_force_far` 0.1→1.0 + John thermostat at T=20°C on
+   `chimera_M13.top`+`chimera.oxdna`. Confirms hemi+J34 stay coupled.
+2. **Staple sequence assignment** — scaffold has real M13 wrap; staples
+   still placeholder. Need to infer base-pair partners from 3D positions
+   (nearest non-bonded nt at ~0.4 nm) and assign each staple base as the
+   complement of its scaffold partner.
+3. **Public README** — Describe orchestrator vision, setup, chimera as the
    demonstration of the cross-tool technique.
-5. **Truncated icosahedron alt-dome** — debug tacoxDNA's "error processing
+4. **Truncated icosahedron alt-dome** — debug tacoxDNA's "error processing
    circular strand" on pyDAEDALUS J13 .cndo. Either patch tacoxDNA or write
    a minimal cndo→oxdna converter for our specific case.
-6. **Package structure** — Pip-installable.
-7. **Multi-dome chimeras** — 4 J34 towers around equator (already designed
+5. **Package structure** — Pip-installable.
+6. **Multi-dome chimeras** — 4 J34 towers around equator (already designed
    geometrically in render_4tower.py); needs splicer extension to handle
    multiple domes.
 
@@ -35,6 +33,10 @@ Splicer works; the canonical cross-tool technique is real.
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10 (later): scaffold M13 wrap (6207 nt continuous, no splice seam);
+  pytest suite (21 tests, 3 files) for hemi/pyDAEDALUS/splicer pipelines;
+  4 dead-end iter dirs moved to _attempted/; deprecated/README pointing to
+  pivot commit ca2f232.
 - 2026-05-10: CHIMERA SHIPPED — splicer fixed (3 bugs: per-nt slice → strand
   centroid, scaffold gap close, merge-namespace fix). 6 verifier-pass variants.
   PCA characterization. objectives.yaml backfilled (O5–O10).
