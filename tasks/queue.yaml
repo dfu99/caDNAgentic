@@ -454,17 +454,21 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 01:47
   source: afk
   started: 2026-05-10 11:33
+  completed: 2026-05-10 11:35
+  commits: 13
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 02:17
   source: manual
+  started: 2026-05-10 11:35
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -5304,7 +5308,8 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: pend
+ng
   added: 2026-05-08 08:17
   source: manual
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
@@ -8549,26 +8554,26 @@ queue:
   status: pending
   added: 2026-05-10 11:30
   source: afk-plan
-- objective: 'PCA shape analysis on v2 chimera + 3-tier chimera. Append to
-    figures/chimera_pca.csv + extend chimera_pca_2026-05-10.png to include both. Compare
-    flatness/circularity vs v1 variants. Success = updated figure + CSV with rows for
-    chim_v2_R20+J34_upper and chim_3tier.'
+- objective: PCA shape analysis on v2 chimera + 3-tier chimera. Append to figures/chimera_pca.csv
+    + extend chimera_pca_2026-05-10.png to include both. Compare flatness/circularity
+    vs v1 variants. Success = updated figure + CSV with rows for chim_v2_R20+J34_upper
+    and chim_3tier.
   priority: 3
   status: pending
   added: 2026-05-10 11:30
   source: afk-plan
 - objective: 'Build first multi-dome chimera using v2 splicer logic: place TWO J34
-    upper rotundas at opposite equator positions on hemi. Splice both into hemi
-    scaffold. Output: iterations/chimera_2tower/. Verify single closed scaffold.
-    Success = 2 domes visible side-by-side on hemi, scaffold passes verifier.'
+    upper rotundas at opposite equator positions on hemi. Splice both into hemi scaffold.
+    Output: iterations/chimera_2tower/. Verify single closed scaffold. Success = 2
+    domes visible side-by-side on hemi, scaffold passes verifier.'
   priority: 3
   status: pending
   added: 2026-05-10 11:30
   source: afk-plan
 - objective: 'Double-cut splicer (v3): drop a small hemi arc to shorten splice bonds.
     For chimera_v2_upper (current splice bonds 3.4–3.7 nm), find the shortest hemi
-    arc between H_a and H_an that we can drop, and cut+drop it. Result: shorter
-    splice bonds + single closed scaffold. Render bond-length histogram before/after.'
+    arc between H_a and H_an that we can drop, and cut+drop it. Result: shorter splice
+    bonds + single closed scaffold. Render bond-length histogram before/after.'
   priority: 3
   status: pending
   added: 2026-05-10 11:30
