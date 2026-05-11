@@ -1,5 +1,14 @@
 # Planning -- caDNAgentic
 
+## NEW chimera_v6_R25_K1 — max bond 5.4 nm (84% better than v4)
+   (2026-05-11, commit 953353b)
+
+Apply Phase 2 (fragment glue) + Phase 3 (K=1 swap-cut merge) to R=25
+chimera. Result: max bond 5.37 nm vs v4 R=25's 34 nm — 84% reduction.
+R=25's larger rim provides closer contact pairs (0.36 nm) → near-canonical
+splice bond. Best splicer in the library so far. Also fixed two
+hardcoded-sid bugs in glue + v6 scripts (now generalize across R values).
+
 ## Phase 3 K-splice DONE — v6 K=1 (2026-05-11, commit cf1d73f)
 
 splice_chimera_v6_K.py merges chimera_v4_glued's 2 closed loops via 1
