@@ -1,5 +1,15 @@
 # Planning -- caDNAgentic
 
+## v6 R-sweep DONE — 5/5 variants with max bond <30 nm, 4/5 <6 nm
+   (2026-05-11, commit 96b5c44)
+
+Apply Phase 2/3 unified routing across R={15,18,20,22,25}:
+  R=15 → max 5.37 nm; R=18 → 5.37 nm; R=20 → 27.84 nm;
+  R=22 → 0.88 nm (canonical!); R=25 → 5.37 nm
+All single-closed-scaffold. R=20 lags due to less-optimal nearest contact.
+v6 R={15,18,22,25} now simulation-ready. Render:
+figures/chimera_v6_R_sweep_2026-05-11.png. Library: 31 variants.
+
 ## NEW chimera_v6_R25_K1 — max bond 5.4 nm (84% better than v4)
    (2026-05-11, commit 953353b)
 
