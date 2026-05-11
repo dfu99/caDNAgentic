@@ -531,22 +531,69 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 02:47
   source: manual
   started: 2026-05-10 22:45
+  completed: 2026-05-10 22:48
+  commits: 2
+  notes: 'PI gave new direction (unified scaffold routing through chimera, replacing
+
+    naive cut+weld splice). 4-phase plan: identify contacts → snap hemi → build
+
+    graph + Eulerian → refold scaffold.
+
+
+    Phase 1 done: identify_contact_nodes.py finds 19 hemi↔rotunda contact pairs
+
+    in chimera_v4_upper at the splice plane. Pair distances 0.52-0.99 nm.
+
+    Output: contact_nodes.csv + figures/chimera_v4_contact_nodes_2026-05-10.png.
+
+    Slack staged with figure asking PI whether to proceed to Phase 2 or thin
+
+    candidates first'
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 02:47
   source: manual
+  started: 2026-05-10 22:48
+  completed: 2026-05-10 22:49
+  commits: 1
+  notes: 'Re-ran validate_all_chimeras.py: all 15 chimera variants pass single-
+
+    closed-scaffold check (range: chimera_tetra 5235 nt → chimera_R25 12876 nt;
+
+    all variants verifier-pass). CSV + bar chart re-rendered at
+
+    figures/chimera_validation_2026-05-10.{csv,png}. No new chimera was
+
+    needed; existing artifacts already cover the validation objective and
+
+    were committed earlier this session (validate_all_chimeras.py + tetra
+
+    NEW variant in commit 9712261).
+
+
+    Planning.md already reflects the post-Phase-1 state ('
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 02:47
   source: manual
+  started: 2026-05-10 22:49
+  completed: 2026-05-10 22:51
+  commits: 2
+  notes: "NEW chimera variant: 3-tier with ICOSA middle (substituting for J34 in\n\
+    existing chimera_3tier). hemi R=20 + icosahedron + tetrahedron cap.\n\n  total\
+    \ nt:  9632 (vs chimera_3tier 9042 with J34 middle)\n  hemi:      4494 nt\n  icosa:\
+    \     4022 nt  (middle layer)\n  tetra:     1116 nt  (cap)\n  scaffold:  5415\
+    \ nt single closed loop ✓\n  fits in M13+p8064 ✓\n\nDifferent splice strategy\
+    \ aspect: composes v1 chimera_icosa (asymmetric\n2-tier) instead of v2 chimera_v2_upper\
+    \ (J34 2-tier). Reuses\nsplice_chimera_3tie"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -556,9 +603,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 02:47
   source: afk
+  started: 2026-05-10 22:51
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -8621,18 +8669,18 @@ queue:
   status: pending
   added: 2026-05-10 11:30
   source: afk-plan
-- objective: 'Apply v4 splicer (pair-aware slicing, no ssDNA) to R={15,18,22,25}
-    hemispheres. Output: iterations/chimera_v4_R<R>/. Verify single-closed-scaffold
-    and ssDNA-orphan count <= 5 for each. Render comparison panel. Success = 4 dirs
-    with verifier-pass and orphan_count <= 5.'
+- objective: 'Apply v4 splicer (pair-aware slicing, no ssDNA) to R={15,18,22,25} hemispheres.
+    Output: iterations/chimera_v4_R<R>/. Verify single-closed-scaffold and ssDNA-orphan
+    count <= 5 for each. Render comparison panel. Success = 4 dirs with verifier-pass
+    and orphan_count <= 5.'
   priority: 3
   status: pending
   added: 2026-05-10 12:30
   source: afk-plan
 - objective: 'Apply v4 splicer to icosahedron dome (pair-aware slice of icosahedron
     lower half). Output: iterations/chimera_v4_icosa/. Verify single-closed-scaffold,
-    render. Success = single closed scaffold + side view shows flat-bottom icosa
-    cap with intact dsDNA.'
+    render. Success = single closed scaffold + side view shows flat-bottom icosa cap
+    with intact dsDNA.'
   priority: 3
   status: pending
   added: 2026-05-10 12:30
@@ -8644,42 +8692,104 @@ queue:
   status: pending
   added: 2026-05-10 12:30
   source: afk-plan
-- objective: 'Staple WC complement assignment for v4 chimera (after M13 wrap).
-    Output: chimera_v4_upper/chimera_full_seq.top with all bases real. Success = >95%
-    staple bases assigned via 3D NN, base composition mirrors scaffold WC-wise.'
+- objective: 'Staple WC complement assignment for v4 chimera (after M13 wrap). Output:
+    chimera_v4_upper/chimera_full_seq.top with all bases real. Success = >95% staple
+    bases assigned via 3D NN, base composition mirrors scaffold WC-wise.'
   priority: 3
   status: pending
   added: 2026-05-10 12:30
   source: afk-plan
-- objective: 'PCA refresh — extend chimera_pca CSV/figure to include all 15 chimera
+- objective: PCA refresh — extend chimera_pca CSV/figure to include all 15 chimera
     variants (v3, v4, 3tier, tetra). Re-render figures/chimera_pca_2026-05-10.png
     with bar charts spanning all 15. Success = updated figure + CSV with rows for
-    each variant.'
+    each variant.
   priority: 3
   status: pending
   added: 2026-05-10 12:30
   source: afk-plan
 - objective: 'Multi-dome chimera (2 J34 upper rotundas at opposite equator points
     on hemi). Use v4 splicer logic. Output: iterations/chimera_2dome/. Verify single
-    closed scaffold. Success = 2 domes visible side-by-side on hemi (180 degrees
-    apart) and verifier-pass.'
+    closed scaffold. Success = 2 domes visible side-by-side on hemi (180 degrees apart)
+    and verifier-pass.'
   priority: 3
   status: pending
   added: 2026-05-10 12:30
   source: afk-plan
-- objective: 'Update tests/test_splice_chimera.py to include the v3/v4/3tier/tetra
-    variants in the parametrized chimera integrity tests. Add ssDNA-orphan check
-    for v4. Success = pytest tests/ shows >25 tests pass.'
+- objective: Update tests/test_splice_chimera.py to include the v3/v4/3tier/tetra
+    variants in the parametrized chimera integrity tests. Add ssDNA-orphan check for
+    v4. Success = pytest tests/ shows >25 tests pass.
   priority: 3
   status: pending
   added: 2026-05-10 12:30
   source: afk-plan
-- objective: 'oxDNA build prep — clone https://github.com/lorenzo-rovigatti/oxDNA
-    to .repos/oxDNA, attempt cmake build per CLAUDE.md (CMP0037 NEW + DCMAKE_POLICY_VERSION_MINIMUM=3.5).
+- objective: oxDNA build prep — clone https://github.com/lorenzo-rovigatti/oxDNA to
+    .repos/oxDNA, attempt cmake build per CLAUDE.md (CMP0037 NEW + DCMAKE_POLICY_VERSION_MINIMUM=3.5).
     If build succeeds, write a minimal input file for chimera_v4_upper relaxation
     (1e4 steps smoke test). Success = oxDNA binary at .repos/oxDNA/build/bin/oxDNA
-    OR documented build blocker in lessons.md.'
+    OR documented build blocker in lessons.md.
   priority: 3
   status: pending
   added: 2026-05-10 12:30
+  source: afk-plan
+- objective: 'Phase 2-3 K=2 splice: pick 2 contact nodes far apart on hemi scaffold
+    walk, cut both halves, 4-way reconnect → single closed scaffold. Compare to v4
+    (number of demoted fragments + total splice-bond length). Output:
+    iterations/chimera_v5_K2/. Success = single closed scaffold + fragments < v4.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'K-sweep over routing splice: K=3, K=4, K=5 contact-node splices.
+    Iterations/chimera_v5_K{3,4,5}/. Pick K-value that minimizes (demoted fragments)
+    + (total splice-bond length). Render comparison panel. Success = report best K
+    + total scaffold + bond lengths.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'Build true unified-graph Hierholzer Eulerian routing if K-sweep stalls.
+    Build edge list from hemi ds-DNA backbone runs + J34 ds-DNA backbone runs +
+    bridge edges at contact nodes. Run Hierholzer on combined graph. Success = single
+    Eulerian circuit covering all edges; converted to chimera.{top,oxdna}.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'M13 wrap + WC complement assignment for the best K-splice chimera.
+    Output: chimera_v5_K<best>/chimera_full_seq.top with all bases real. Success =
+    >97% staples paired, base composition mirrors scaffold.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'Multi-dome chimera with K-splice: place TWO J34 upper rotundas at
+    opposite hemi equator points, build contact nodes for each, K=2 per dome (=4
+    splices total). Output: iterations/chimera_2dome_routed/. Verify single closed
+    scaffold.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'Bond-length histogram comparison across all splicer versions
+    (v1/v2/v3/v4/v5_K*). Render figures/chimera_bond_lengths_2026-05-10.png with
+    backbone bond-length distributions per chimera. Success = figure shows v5
+    achieves narrower bond-length distribution than v4.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'Refresh validate_all_chimeras.py to include all v5 K-splice variants.
+    Re-render figures/chimera_validation_2026-05-10.{png,csv}. Success = updated
+    table covers all >=20 chimera variants.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
+  source: afk-plan
+- objective: 'Public README first draft. Describe orchestrator vision, setup,
+    chimera as the demonstration of the cross-tool technique. Include a figure
+    walkthrough: hemi → J34 → splice → unified routing. Success = README.md at
+    repo root, references existing figures.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 13:30
   source: afk-plan
