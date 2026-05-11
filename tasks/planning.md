@@ -1,5 +1,12 @@
 # Planning -- caDNAgentic
 
+## Phase 2 partial — fragment glue (2026-05-11, commit 7bdf5e5)
+
+glue_v4_fragments.py applies nearest-neighbor TSP to the 13 demoted v4
+J34 scaffold fragments. Currently glues 11 of 13 (length-1 isolated nt
+skipped) → 5-component fragment-loop, not the target 1. Need to handle
+length-1 edge case before Phase 3 K-splice can proceed cleanly.
+
 ## v4 R-sweep done (2026-05-11, commit 5e2355c)
 
 5 pair-aware chimera variants now exist (R={15,18,20,22,25}+J34_upper),
