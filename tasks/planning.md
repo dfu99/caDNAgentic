@@ -1,5 +1,16 @@
 # Planning -- caDNAgentic
 
+## NEW DIRECTION (PI 2026-05-10): unified scaffold routing
+
+Current splicer = naive cut+weld. PI direction is *unified routing*: treat
+the chimera as one graph (hemi dsDNA edges + rotunda dsDNA edges + bridge
+edges at contact nodes), then run a DAEDALUS-style Eulerian routing across
+the whole structure. 4-phase plan:
+  Phase 1 ✓ Identify contact nodes (19 found in chimera_v4_upper, commit 6466c59)
+  Phase 2 → Snap hemi scaffold-pass to each contact node (or re-route hemi)
+  Phase 3 → Build unified graph + Hierholzer Eulerian circuit
+  Phase 4 → Convert circuit → physical scaffold positions
+
 ## Current Priorities (refreshed 2026-05-10 — sequence + tests landed)
 
 POST-SPLICE STATE: 6 verifier-pass chimeras exist as single oxDNA-loadable files
