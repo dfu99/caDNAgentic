@@ -5308,8 +5308,7 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pend
-ng
+  status: pending
   added: 2026-05-08 08:17
   source: manual
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
