@@ -1,5 +1,11 @@
 # Planning -- caDNAgentic
 
+## NEW top-heavy 3-tier chimera (2026-05-11, commit ff898b8)
+
+Substitute icosahedron (5580 nt) for tetrahedron (1116 nt) as the cap on
+hemi+J34. First chimera where cap > dome. 13506 nt total, scaffold 6039 nt
+single closed loop, fits M13+p8064. Library: 32 variants.
+
 ## v6 SMART SELECTOR — swap-cut bond near-canonical, BUT glue bonds remain
    (2026-05-11, commits 50d2bfa + reality check)
 
