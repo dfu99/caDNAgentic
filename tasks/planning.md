@@ -1,6 +1,15 @@
 # Planning -- caDNAgentic
 
-## NEW DIRECTION (PI 2026-05-10): unified scaffold routing
+## NEW DIRECTION (PI 2026-05-10): unified scaffold routing — heuristic mode
+
+PI: "Approach this heuristically and automatically. I don't know what will work."
+8 AFK tasks queued (K-sweep, true graph routing, multi-dome, README, etc.).
+WIP: splice_chimera_v5_K.py (K-contact-node splice). First attempt against
+raw J34 broke (full-sphere bottom = south pole, not waist → 0 contact
+pairs in splice band). Commit 9f148c8. Next try: glue v4 upper-rotunda
+14 scaffold fragments into one closed loop, then K-splice.
+
+
 
 Current splicer = naive cut+weld. PI direction is *unified routing*: treat
 the chimera as one graph (hemi dsDNA edges + rotunda dsDNA edges + bridge
