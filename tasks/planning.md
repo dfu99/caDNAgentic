@@ -1,5 +1,13 @@
 # Planning -- caDNAgentic
 
+## Bond-length diagnostic (2026-05-10, commit 24fed5a)
+
+Backbone bond-length distributions per chimera variant reveal the splicer
+trade-off: v1 (full-sphere J34, single equator splice) achieves max bond
+4.8–10.5 nm; v2/v3/v4 (upper-trim) all hit 34–38 nm because the upper-trim
+forces a long bridge bond from waist-start to waist-end. K-splice was meant
+to fix this; v5 implementation didn't deliver. See figures/chimera_bond_lengths_2026-05-10.png.
+
 ## NEW DIRECTION (PI 2026-05-10): unified scaffold routing — heuristic mode
 
 PI: "Approach this heuristically and automatically. I don't know what will work."
