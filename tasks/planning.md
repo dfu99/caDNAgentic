@@ -43,6 +43,10 @@ R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10 (latest): NEW 3-tier variant — hemi + ICOSA + tetra (substitutes
+  icosa for J34 as middle layer). 9632 nt, scaffold 5415 nt single closed
+  loop. Demonstrates splicer composition free-knob (any 2-tier base). Library
+  now: 16 verifier-pass variants. Commit 700a972.
 - 2026-05-10 (latest): validate-all script + NEW chimera_tetra variant
   (hemi R=20 + tetrahedron-only dome, 5235 nt, smallest viable hemi+dome
   chimera at 72% of M13). All 14 prior + 1 new chimera = 15 verifier-pass
