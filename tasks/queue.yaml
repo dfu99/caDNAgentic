@@ -603,17 +603,42 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 02:47
   source: afk
   started: 2026-05-10 22:51
+  completed: 2026-05-10 23:03
+  commits: 3
+  notes: '8 AFK tasks queued. Started Phase 2-3 K-splice (splice_chimera_v5_K.py).
+
+    First implementation broke against raw J34: full-sphere J34''s bottom face
+
+    is the south pole, not the waist, so 0 contact pairs in the splice-plane
+
+    band. Code committed as WIP (chimera_v5_K{2,3,4,5} dirs). Next attempt
+
+    will operate on v4-trimmed upper rotunda with arc-gluing first to give
+
+    a single J34 scaffold loop. Slack-staged the heuristic-mode acknowledgement
+
+    earlier this turn. Commit + push completed.'
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 03:17
   source: manual
+  started: 2026-05-10 23:03
+  completed: 2026-05-10 23:05
+  commits: 4
+  notes: "Picked up where left off (v5 K-splice WIP). Tackled the queued\nbond-length\
+    \ diagnostic instead, since it's the empirical complement to\nthe splicer iteration:\n\
+    \nbond_length_histograms.py walks all 20 chimera_*/ dirs and computes\nbackbone\
+    \ bond lengths. Findings:\n  - median bond = 0.36-0.40 nm (canonical) for ALL\
+    \ variants\n  - max bond:\n      v1 R15+J34:    4.8 nm  (best)\n      v1 R20+J34:\
+    \    7.7 nm\n      v1 R25+J34:   10.5 nm\n      tetra:        11.5 nm\n      3tier_icosa:\
+    \  11.7 nm\n      v2/v3/v4:    "
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -8733,63 +8758,743 @@ queue:
   source: afk-plan
 - objective: 'Phase 2-3 K=2 splice: pick 2 contact nodes far apart on hemi scaffold
     walk, cut both halves, 4-way reconnect → single closed scaffold. Compare to v4
-    (number of demoted fragments + total splice-bond length). Output:
-    iterations/chimera_v5_K2/. Success = single closed scaffold + fragments < v4.'
+    (number of demoted fragments + total splice-bond length). Output: iterations/chimera_v5_K2/.
+    Success = single closed scaffold + fragments < v4.'
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'K-sweep over routing splice: K=3, K=4, K=5 contact-node splices.
-    Iterations/chimera_v5_K{3,4,5}/. Pick K-value that minimizes (demoted fragments)
-    + (total splice-bond length). Render comparison panel. Success = report best K
-    + total scaffold + bond lengths.'
+- objective: 'K-sweep over routing splice: K=3, K=4, K=5 contact-node splices. Iterations/chimera_v5_K{3,4,5}/.
+    Pick K-value that minimizes (demoted fragments) + (total splice-bond length).
+    Render comparison panel. Success = report best K + total scaffold + bond lengths.'
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'Build true unified-graph Hierholzer Eulerian routing if K-sweep stalls.
-    Build edge list from hemi ds-DNA backbone runs + J34 ds-DNA backbone runs +
-    bridge edges at contact nodes. Run Hierholzer on combined graph. Success = single
-    Eulerian circuit covering all edges; converted to chimera.{top,oxdna}.'
+- objective: Build true unified-graph Hierholzer Eulerian routing if K-sweep stalls.
+    Build edge list from hemi ds-DNA backbone runs + J34 ds-DNA backbone runs + bridge
+    edges at contact nodes. Run Hierholzer on combined graph. Success = single Eulerian
+    circuit covering all edges; converted to chimera.{top,oxdna}.
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'M13 wrap + WC complement assignment for the best K-splice chimera.
-    Output: chimera_v5_K<best>/chimera_full_seq.top with all bases real. Success =
-    >97% staples paired, base composition mirrors scaffold.'
+- objective: 'M13 wrap + WC complement assignment for the best K-splice chimera. Output:
+    chimera_v5_K<best>/chimera_full_seq.top with all bases real. Success = >97% staples
+    paired, base composition mirrors scaffold.'
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'Multi-dome chimera with K-splice: place TWO J34 upper rotundas at
-    opposite hemi equator points, build contact nodes for each, K=2 per dome (=4
-    splices total). Output: iterations/chimera_2dome_routed/. Verify single closed
-    scaffold.'
+- objective: 'Multi-dome chimera with K-splice: place TWO J34 upper rotundas at opposite
+    hemi equator points, build contact nodes for each, K=2 per dome (=4 splices total).
+    Output: iterations/chimera_2dome_routed/. Verify single closed scaffold.'
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'Bond-length histogram comparison across all splicer versions
-    (v1/v2/v3/v4/v5_K*). Render figures/chimera_bond_lengths_2026-05-10.png with
-    backbone bond-length distributions per chimera. Success = figure shows v5
-    achieves narrower bond-length distribution than v4.'
+- objective: Bond-length histogram comparison across all splicer versions (v1/v2/v3/v4/v5_K*).
+    Render figures/chimera_bond_lengths_2026-05-10.png with backbone bond-length distributions
+    per chimera. Success = figure shows v5 achieves narrower bond-length distribution
+    than v4.
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'Refresh validate_all_chimeras.py to include all v5 K-splice variants.
-    Re-render figures/chimera_validation_2026-05-10.{png,csv}. Success = updated
-    table covers all >=20 chimera variants.'
+- objective: Refresh validate_all_chimeras.py to include all v5 K-splice variants.
+    Re-render figures/chimera_validation_2026-05-10.{png,csv}. Success = updated table
+    covers all >=20 chimera variants.
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
-- objective: 'Public README first draft. Describe orchestrator vision, setup,
-    chimera as the demonstration of the cross-tool technique. Include a figure
-    walkthrough: hemi → J34 → splice → unified routing. Success = README.md at
-    repo root, references existing figures.'
+- objective: 'Public README first draft. Describe orchestrator vision, setup, chimera
+    as the demonstration of the cross-tool technique. Include a figure walkthrough:
+    hemi → J34 → splice → unified routing. Success = README.md at repo root, references
+    existing figures.'
   priority: 3
   status: pending
   added: 2026-05-10 13:30
   source: afk-plan
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-10 23:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 00:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 01:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 02:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 03:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 04:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 05:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 06:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 07:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 08:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:47
+  source: afk
