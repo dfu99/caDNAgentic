@@ -1,5 +1,11 @@
 # Planning -- caDNAgentic
 
+## v4 R-sweep done (2026-05-11, commit 5e2355c)
+
+5 pair-aware chimera variants now exist (R={15,18,20,22,25}+J34_upper),
+all verifier-pass single-closed-scaffold. Library: 25 variants total.
+Figure: figures/chimera_v4_R_sweep_2026-05-11.png.
+
 ## CHECKPOINT 2026-05-11
 
 Library now: 21 verifier-pass chimera variants. Latest: chimera_R15_tetra
