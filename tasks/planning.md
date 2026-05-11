@@ -1,12 +1,22 @@
 # Planning -- caDNAgentic
 
-## v6 SMART SELECTOR — all 5 R variants <1.1 nm max bond
-   (2026-05-11, commit 50d2bfa)
+## v6 SMART SELECTOR — swap-cut bond near-canonical, BUT glue bonds remain
+   (2026-05-11, commits 50d2bfa + reality check)
 
-Smart selector picks contact that minimizes POST-SWAP-CUT max bond
-(not just contact distance). All 5 v6 variants now near-canonical:
-  R=15 1.04 nm, R=18 1.04, R=20 1.04, R=22 0.65, R=25 1.04 nm.
-v6 chimeras are now genuinely simulation-ready by max-bond standards.
+Smart selector picks contact that minimizes POST-SWAP-CUT max bond.
+All 5 v6 variants have swap-cut max ≤1.04 nm.
+
+HOWEVER: bond-length diagnostic shows v6 chimeras still have ~35 nm max
+bond TOTAL — because Phase 2 (fragment glue) introduces 12 long bonds
+(median 7.9, max 35.5) WITHIN the J34 upper-rotunda loop. The K-splice
+only addresses the BRIDGE between hemi and J34, not the J34-internal glue.
+
+True splicer ranking (max across ALL backbone bonds): v1 R=15 still wins
+at 4.8 nm. v6 didn't move the needle on max bond globally.
+
+NEXT: avoid Phase 2 entirely. Either (a) K-splice EACH unglued fragment
+separately to hemi (no glue), or (b) use DAEDALUS-edge-aware J34 trim
+that doesn't fragment the scaffold in the first place.
 
 ## v6 R-sweep DONE — 5/5 variants with max bond <30 nm, 4/5 <6 nm
    (2026-05-11, commit 96b5c44)
