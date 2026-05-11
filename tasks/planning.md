@@ -1,11 +1,13 @@
 # Planning -- caDNAgentic
 
-## Phase 2 partial — fragment glue (2026-05-11, commit 7bdf5e5)
+## Phase 2 DONE — fragment glue (2026-05-11, commit 021d196)
 
-glue_v4_fragments.py applies nearest-neighbor TSP to the 13 demoted v4
-J34 scaffold fragments. Currently glues 11 of 13 (length-1 isolated nt
-skipped) → 5-component fragment-loop, not the target 1. Need to handle
-length-1 edge case before Phase 3 K-splice can proceed cleanly.
+Fixed the per-nt-slice quirk where a single demoted "fragment sid" can
+contain multiple sub-arcs. Now walks each sub-arc independently and
+absorbs isolated nt as singletons. 15 fragments → 15 glue bonds → 1
+closed J34 loop (424 nt). chimera_v4_glued now has 2 closed scaffold
+loops (sid=60 hemi+main_arc + sid=131 glued_J34) ready for Phase 3
+K-splice merge.
 
 ## v4 R-sweep done (2026-05-11, commit 5e2355c)
 
