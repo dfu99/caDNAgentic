@@ -1,5 +1,13 @@
 # Planning -- caDNAgentic
 
+## Phase 3 K-splice DONE — v6 K=1 (2026-05-11, commit cf1d73f)
+
+splice_chimera_v6_K.py merges chimera_v4_glued's 2 closed loops via 1
+swap-cut. Result: chimera_v6_K1 — 3724 nt SINGLE closed scaffold loop,
+max bond 22.7 nm (vs v4's 34 nm = 32% reduction). First concrete payoff
+of the unified-routing direction. Render:
+figures/chimera_v6_K1_2026-05-11.png.
+
 ## Phase 2 DONE — fragment glue (2026-05-11, commit 021d196)
 
 Fixed the per-nt-slice quirk where a single demoted "fragment sid" can
