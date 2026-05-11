@@ -231,6 +231,129 @@ objectives:
       cross-section (35 nm) due to smaller icosa dome.
     connects_to: O2
 
+  - id: O11
+    date: 2026-05-10
+    statement: Splicer v2 — proper J34 upper-rotunda trim (orphans staples, superseded).
+    methodology: |
+      User feedback rejected v1's full-sphere J34 visual. v2 (`splice_chimera_v2.py`)
+      trims J34 scaffold to its longest contiguous upper arc + drops lower-half
+      staples. Splice into hemi via single hemi cut + two endpoint links.
+    metrics:
+      n_chimera_variants_built: 5  # R-sweep
+      r20_total_nt: 7926
+      r20_scaffold_len: 3399
+      splice_bond_lengths_nm: [3.4, 3.7]
+    figures:
+      - figures/chimera_v2_R_sweep_2026-05-10.png
+    conclusions: |
+      Topologically valid (single closed scaffold) but orphans upper-half
+      staples whose scaffold partners were dropped → broken local dsDNA.
+      Superseded by v4 pair-aware slice.
+    connects_to: O12
+
+  - id: O12
+    date: 2026-05-10
+    statement: Splicer v4 — pair-aware slice, no ssDNA orphans (PI-confirmed).
+    methodology: |
+      v3 per-nt z-slice broke pair partners; v4 (`splice_chimera_v4.py`)
+      infers base-pair partners via 3D NN search (1.5 nm window) and slices
+      by pair midpoint — both members of a pair always move together.
+      Longest scaffold arc spliced into hemi, others demoted to fresh strand IDs.
+    metrics:
+      pair_coverage_pct: 98.7
+      ssdna_orphans: 1
+      total_nt: 8752
+      scaffold_len: 3300
+      n_demoted_fragments: 13
+    figures:
+      - figures/chimera_v4_no_ssDNA_2026-05-10.png
+    conclusions: |
+      PI confirmed "this is what I wanted." Upper rotunda has full dsDNA,
+      no orphans. Set up the unified-routing direction (Phase 1+).
+    connects_to: O13
+
+  - id: O13
+    date: 2026-05-10
+    statement: 3-tier chimera composition — bowl + dome + cap in one .oxdna.
+    methodology: |
+      `splice_chimera_3tier.py` composes a 2-tier chimera with a tetrahedron
+      cap via swap-cut at single point. Built two variants: hemi+J34_upper+tetra
+      and hemi+icosa+tetra.
+    metrics:
+      hemi_J34_tetra_total_nt: 9042
+      hemi_icosa_tetra_total_nt: 9632
+      both_pass_single_closed_scaffold: true
+    figures:
+      - figures/chimera_3tier_2026-05-10.png
+      - figures/chimera_3tier_icosa_2026-05-10.png
+    conclusions: |
+      Splicer composes — middle layer is a free knob. Library now has 3-tier
+      structures fusing 3 CAD-tool outputs into single .oxdna with continuous
+      scaffold. Path to multi-dome / multi-tier chimeras open.
+    connects_to: O14
+
+  - id: O14
+    date: 2026-05-10
+    statement: Phase-1 contact-node identification for unified scaffold routing.
+    methodology: |
+      Per PI direction (replace naive splice with DAEDALUS-style unified
+      Eulerian routing). `identify_contact_nodes.py` finds nucleotides
+      where J34 upper-rotunda floor meets hemi rim within 1.0 nm.
+    metrics:
+      n_contact_nodes_identified: 19
+      pair_distance_min_nm: 0.52
+      pair_distance_median_nm: 0.94
+      pair_distance_max_nm: 0.99
+    figures:
+      - figures/chimera_v4_contact_nodes_2026-05-10.png
+    conclusions: |
+      Phase 1 of 4-phase unified-routing plan. Provides candidate routing
+      nodes for Phase 3 graph builder. Phase 2/3 K-splice attempts (v5)
+      were WIP; broken on full-sphere J34 because south-pole sits at the
+      splice plane band, not the waist.
+    connects_to: O15
+
+  - id: O15
+    date: 2026-05-10
+    statement: Backbone bond-length diagnostic across 20 chimera variants.
+    methodology: |
+      `bond_length_histograms.py` walks every chimera_*/ dir and computes
+      backbone bond lengths between consecutive 5'/3' neighbors.
+    metrics:
+      n_variants_analyzed: 20
+      median_bond_nm_all_variants: 0.36-0.40  # canonical oxDNA
+      max_bond_v1_R15: 4.8
+      max_bond_v1_R20: 7.7
+      max_bond_v2_v3_v4: "34-38"  # upper-trim long-bridge pathology
+      max_bond_tetra: 11.5
+    figures:
+      - figures/chimera_bond_lengths_2026-05-10.png
+    conclusions: |
+      Quantifies the splicer trade-off: v1 single-equator splice has
+      shorter max bonds (5-10 nm) than v2/v3/v4 upper-trim (34-38 nm).
+      Upper-trim forces a long bridge bond from waist-start to waist-end.
+      This is the exact pathology proper K-splice or Hierholzer should fix.
+    connects_to: O2
+
+  - id: O16
+    date: 2026-05-11
+    statement: Smallest hemi+dome chimera — R=15 hemi + tetrahedron cap.
+    methodology: |
+      Combined the smallest hemi (R=15, 2436 nt) with the smallest dome
+      (tetrahedron, 1116 nt) using v1 splicer.
+    metrics:
+      total_nt: 3177
+      scaffold_len: 1746
+      pct_of_M13: 24
+      bbox_nm: "31×30×28"
+    figures:
+      - figures/chimera_R15_tetra_2026-05-11.png
+    conclusions: |
+      New extreme of the chimera library: 21 verifier-pass variants now
+      span 3177 (R15+tetra) → 12876 (R25+J34) nt. Demonstrates the splicer
+      handles small-scale assemblies cleanly.
+    connects_to: O2
+
   - id: O2
     date: 2026-04-22
     statement: Autonomous loop ran 23 iterations exploring 8 top-cap variants.

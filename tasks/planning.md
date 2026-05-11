@@ -1,5 +1,11 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-05-11
+
+Library now: 21 verifier-pass chimera variants. Latest: chimera_R15_tetra
+(3177 nt, 24% of M13, smallest hemi+dome variant). Objectives O11–O16
+backfilled. Lessons 61–67 added.
+
 ## Bond-length diagnostic (2026-05-10, commit 24fed5a)
 
 Backbone bond-length distributions per chimera variant reveal the splicer
