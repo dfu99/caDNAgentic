@@ -132,25 +132,26 @@ def main():
         K = len(pairs)
         print(f"  reducing K to {K} (max available pairs)")
 
-    # Greedy max-spread by main-loop walk-order
+    # Smarter selector: for each candidate (M, F), compute the TWO post-swap-cut
+    # bond lengths (M→F_next and F→M_next) and pick candidate(s) that minimize
+    # the MAX of those. Replaces the closest-contact-only greedy.
     main_walk = walk_loop(rows, main_sid)
     main_pos = {idx: k for k, idx in enumerate(main_walk)}
-    L = len(main_walk)
     pairs = [p for p in pairs if p[0] in main_pos]
-    pairs.sort(key=lambda p: main_pos[p[0]])
-    chosen = [pairs[0]]
-    while len(chosen) < K:
-        best, best_d = None, -1
-        for p in pairs:
-            if p in chosen:
-                continue
-            md = min(min(
-                abs(main_pos[p[0]] - main_pos[c[0]]),
-                L - abs(main_pos[p[0]] - main_pos[c[0]]),
-            ) for c in chosen)
-            if md > best_d:
-                best_d, best = md, p
-        chosen.append(best)
+
+    def post_swap_max_bond(M, F):
+        M_next = rows[M][3]
+        F_next = rows[F][3]
+        b1 = float(np.linalg.norm(pos[M] - pos[F_next])) if F_next != -1 else 0.0
+        b2 = float(np.linalg.norm(pos[F] - pos[M_next])) if M_next != -1 else 0.0
+        return max(b1, b2)
+
+    pairs_with_cost = [(M, F, d, post_swap_max_bond(M, F)) for (M, F, d) in pairs]
+    pairs_with_cost.sort(key=lambda x: x[3])  # ascending post-swap max bond
+    print(f"top 5 pairs by post-swap-cut max bond:")
+    for k, p in enumerate(pairs_with_cost[:5]):
+        print(f"  main[{p[0]}] ↔ frag[{p[1]}] contact={p[2]:.2f} post-swap-max={p[3]:.2f} nm")
+    chosen = [(p[0], p[1], p[2]) for p in pairs_with_cost[:K]]
     chosen.sort(key=lambda p: main_pos[p[0]])
     print(f"chosen K={K} cross-loop contacts:")
     for c in chosen:
