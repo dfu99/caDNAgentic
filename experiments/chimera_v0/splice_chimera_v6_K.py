@@ -26,7 +26,8 @@ import numpy as np
 
 OXDNA_NM = 0.8518
 PAIR_MAX_NM = 1.5
-SRC = Path("experiments/chimera_v0/iterations/chimera_v4_glued")
+import os as _os
+SRC = Path(_os.environ.get("V6_SRC", "experiments/chimera_v0/iterations/chimera_v4_glued"))
 
 
 def load_top(p):
@@ -82,12 +83,33 @@ def main():
     pos = np.array([p for p, _ in conf_rows]) * OXDNA_NM
     print(f"loaded {SRC.name}: {n_nt} nt, {n_strands} strands")
 
-    counts = Counter(r[0] for r in rows)
-    main_sid, main_len = counts.most_common(2)[0]
-    frag_sid, frag_len = -1, 0
-    for sid, ln in counts.most_common():
-        if sid >= 131 and sid <= 143 and ln > frag_len:
-            frag_sid, frag_len = sid, ln
+    # Identify the two scaffold loops: walk every strand and find closed loops
+    # by checking if the walk returns to start. Pick the two largest CLOSED loops.
+    closed_loops: list[tuple[int, int]] = []  # (sid, length)
+    seen_strands = set()
+    for sid in set(r[0] for r in rows):
+        if sid in seen_strands:
+            continue
+        seen_strands.add(sid)
+        idxs = [i for i, r in enumerate(rows) if r[0] == sid]
+        # Walk from idxs[0]
+        start = idxs[0]
+        cur = rows[start][3]
+        seq = [start]
+        is_circular = False
+        while cur != -1 and cur not in seq:
+            seq.append(cur)
+            cur = rows[cur][3]
+        if cur == start:
+            is_circular = True
+        if is_circular and len(seq) >= 100:  # filter out staples
+            closed_loops.append((sid, len(seq)))
+    closed_loops.sort(key=lambda x: -x[1])
+    print(f"closed scaffold-like loops: {closed_loops[:3]}")
+    if len(closed_loops) < 2:
+        raise SystemExit("need >= 2 closed loops to merge; found {}".format(len(closed_loops)))
+    main_sid, main_len = closed_loops[0]
+    frag_sid, frag_len = closed_loops[1]
     print(f"main loop sid={main_sid} (len {main_len})")
     print(f"frag loop sid={frag_sid} (len {frag_len})")
 

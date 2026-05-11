@@ -37,8 +37,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 OXDNA_NM = 0.8518
-SRC = Path("experiments/chimera_v0/iterations/chimera_v4_upper")
-OUT = Path("experiments/chimera_v0/iterations/chimera_v4_glued")
+import os as _os
+SRC = Path(_os.environ.get("GLUE_SRC", "experiments/chimera_v0/iterations/chimera_v4_upper"))
+OUT = Path(_os.environ.get("GLUE_OUT", "experiments/chimera_v0/iterations/chimera_v4_glued"))
 
 
 def load_top(p):
@@ -88,13 +89,15 @@ def main():
     for i, r in enumerate(rows):
         by_sid.setdefault(r[0], []).append(i)
 
-    # Demoted fragments per v4 splicer: sids in [131, 131+12] = [131, 143].
-    # (jS=121, splicer sets next_sid = jS+10 = 131 and increments per fragment.)
-    # Other strands with sid >= 131 are J34 staples (sid+hS offset, hS=60 → 121+).
-    # We rely on the explicit demoted range, not "sid >= threshold".
-    DEMOTED_RANGE = range(131, 144)
+    # Demoted fragments per v4 splicer: pre-merge sid = jS+10 = 131, then merge
+    # offsets by hS. So merged sid = 131+hS. We detect the OFFSET by reading
+    # the env var DEMOTED_HS (= hS) or default 60 (R=20).
+    hS = int(_os.environ.get("DEMOTED_HS", 60))
+    LO = 131 + hS
+    HI = LO + 14  # at most 13 demoted fragments
+    DEMOTED_RANGE = range(LO, HI)
     frag_sids = sorted([sid for sid in by_sid if sid in DEMOTED_RANGE])
-    print(f"demoted scaffold fragments (sid 131..143): {len(frag_sids)} strands")
+    print(f"demoted scaffold fragments (sid {LO}..{HI - 1}): {len(frag_sids)} strands")
 
     if not frag_sids:
         print("no fragments to glue — exiting")
