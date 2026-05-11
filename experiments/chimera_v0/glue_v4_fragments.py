@@ -100,22 +100,33 @@ def main():
         print("no fragments to glue — exiting")
         return
 
-    # Walk each fragment to get its ordered nt sequence
+    # Walk each fragment to get its ordered nt sequence. A "fragment sid" may
+    # actually contain multiple sub-arcs if the per-nt slicer broke an arc
+    # internally — split each sub-arc as its own fragment for gluing.
     fragments = []  # list of (sid, ordered_nt_indices)
     for sid in frag_sids:
         idxs = by_sid[sid]
-        # Find 3'-end (prev = -1) → walk forward via 5'-next
+        idx_set = set(idxs)
+        # Find ALL 3'-end starts (prev=-1) within this sid
         starts = [i for i in idxs if rows[i][2] == -1]
-        if len(starts) != 1:
-            print(f"  WARNING: fragment sid={sid} has {len(starts)} starts; skipping")
-            continue
-        s = starts[0]
-        seq = [s]
-        cur = rows[s][3]
-        while cur != -1 and cur in idxs:
-            seq.append(cur)
-            cur = rows[cur][3]
-        fragments.append((sid, seq))
+        # Also length-1 (both prev and next = -1): treat as singleton sub-frag
+        # Walk each start forward via 5'-next, stopping when we leave idx_set
+        walked = set()
+        for s in starts:
+            if s in walked:
+                continue
+            seq = [s]
+            walked.add(s)
+            cur = rows[s][3]
+            while cur != -1 and cur in idx_set and cur not in walked:
+                seq.append(cur)
+                walked.add(cur)
+                cur = rows[cur][3]
+            fragments.append((sid, seq))
+        # Any remaining isolated nt (no prev=-1, no walk reach) — singletons
+        unreached = [i for i in idxs if i not in walked]
+        for i in unreached:
+            fragments.append((sid, [i]))
     print(f"walked {len(fragments)} fragments, lengths: {sorted([len(f[1]) for f in fragments], reverse=True)}")
 
     # Each fragment has an "in" (3'-end = idxs[0]) and "out" (5'-end = idxs[-1])

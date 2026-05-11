@@ -674,29 +674,61 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 03:17
   source: afk
   started: 2026-05-11 11:22
+  completed: 2026-05-11 11:24
+  commits: 2
+  notes: "8 AFK tasks queued. Tackled task #1: v4 R-sweep.\n\nBuilt 4 new v4 chimera\
+    \ variants (R={15,18,22,25}) using the pair-aware\nsplicer. Combined with chimera_v4_upper\
+    \ (R=20), full v4 R-sweep:\n  v4_R15: 6694 nt   v4_R18: 7828 nt   v4_R20: 8752\
+    \ nt\n  v4_R22: 9382 nt   v4_R25: 10894 nt\nAll 5 verifier-pass single-closed-scaffold.\
+    \ Comparison panel rendered\nat figures/chimera_v4_R_sweep_2026-05-11.png.\n\n\
+    Library now: 25 verifier-pass chimera variants (was 21).\nCommits 5e2355c + planning\
+    \ update pushed."
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 03:47
   source: manual
+  started: 2026-05-11 11:24
+  completed: 2026-05-11 11:27
+  commits: 30
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 03:47
   source: manual
+  started: 2026-05-11 11:27
+  completed: 2026-05-11 11:27
+  notes: 'Continued chimera work — picked up Phase 2 (fragment glue prereq for
+
+    K-splice). Built glue_v4_fragments.py with nearest-neighbor TSP heuristic.
+
+    Glued 11 of 13 demoted J34 scaffold fragments in chimera_v4_upper into
+
+    sutures (median 7.5 nm, max 15.3 nm). Length-1 isolated nt fragments need
+
+    special handling — currently fragment-loop is 5 components, not 1.
+
+
+    Main chimera scaffold (sid=60, hemi+longest-J34-arc) UNCHANGED — still
+
+    passes single-closed-scaffold check. Output: iterations/chimera_v4_glued'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 03:47
   source: manual
+  started: 2026-05-11 11:27
+  completed: 2026-05-11 11:28
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -706,16 +738,36 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 03:47
   source: afk
+  started: 2026-05-11 11:28
+  completed: 2026-05-11 11:28
+  notes: 'Re-ran validate_all_chimeras.py: 26 chimera variants total.
+
+    22 verifier-pass (single-closed-scaffold); 4 v5_K{2,3,4,5} fail
+
+    (known broken K-splice WIP from earlier — see lessons.md #67).
+
+
+    Range: chimera_R15_tetra (3177 nt) → chimera_R25 (12876 nt).
+
+    v4 R-sweep (R={15,18,20,22,25}) all clean.
+
+    chimera_v4_glued''s main scaffold still passes despite partial fragment glue.
+
+
+    Validation CSV + figure refreshed at figures/chimera_validation_2026-05-10.{csv,png}.
+
+    No new commit needed (validation script unch'
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 04:17
   source: manual
+  started: 2026-05-11 11:28
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -9613,34 +9665,32 @@ queue:
   status: pending
   added: 2026-05-11 09:00
   source: afk-plan
-- objective: 'Glue v4 J34 scaffold fragments — for chimera_v4_upper, link the 13
-    demoted scaffold-fragment strands end-to-end via TSP-like cheapest-pairing of
-    fragment endpoints, building one closed J34-upper-rotunda loop. Output:
-    iterations/chimera_v4_glued/. Success = scaffold = 1 closed loop + report
-    glue-bond max length.'
+- objective: 'Glue v4 J34 scaffold fragments — for chimera_v4_upper, link the 13 demoted
+    scaffold-fragment strands end-to-end via TSP-like cheapest-pairing of fragment
+    endpoints, building one closed J34-upper-rotunda loop. Output: iterations/chimera_v4_glued/.
+    Success = scaffold = 1 closed loop + report glue-bond max length.'
   priority: 3
   status: pending
   added: 2026-05-11 09:00
   source: afk-plan
-- objective: 'K-splice on chimera_v4_glued — apply v5 K-splice (K=2,4) to the
-    glued v4. This addresses the south-pole bug from raw J34 attempt. Output:
-    iterations/chimera_v5g_K{2,4}/. Success = max bond < v4 (34 nm), single
-    closed scaffold preserved.'
+- objective: 'K-splice on chimera_v4_glued — apply v5 K-splice (K=2,4) to the glued
+    v4. This addresses the south-pole bug from raw J34 attempt. Output: iterations/chimera_v5g_K{2,4}/.
+    Success = max bond < v4 (34 nm), single closed scaffold preserved.'
   priority: 3
   status: pending
   added: 2026-05-11 09:00
   source: afk-plan
-- objective: 'PCA refresh on all 21 variants. Extend chimera_pca CSV/figure to
-    include v3, v4, 3tier (J34+icosa), tetra, R15+tetra, v4-R-sweep. Re-render
-    figures/chimera_pca_2026-05-11.png. Success = bar chart spans all variants.'
+- objective: PCA refresh on all 21 variants. Extend chimera_pca CSV/figure to include
+    v3, v4, 3tier (J34+icosa), tetra, R15+tetra, v4-R-sweep. Re-render figures/chimera_pca_2026-05-11.png.
+    Success = bar chart spans all variants.
   priority: 3
   status: pending
   added: 2026-05-11 09:00
   source: afk-plan
 - objective: 'Build 2-dome chimera using v4 splicer. Place 2 J34 upper rotundas at
-    opposite hemi equator points (xy=(15,0) and xy=(-15,0)). Splice each via
-    pair-aware slice. Output: iterations/chimera_2dome/. Success = 2 domes visible
-    on hemi + single closed scaffold loop.'
+    opposite hemi equator points (xy=(15,0) and xy=(-15,0)). Splice each via pair-aware
+    slice. Output: iterations/chimera_2dome/. Success = 2 domes visible on hemi +
+    single closed scaffold loop.'
   priority: 3
   status: pending
   added: 2026-05-11 09:00
@@ -9653,19 +9703,81 @@ queue:
   status: pending
   added: 2026-05-11 09:00
   source: afk-plan
+- objective: oxDNA build attempt — clone https://github.com/lorenzo-rovigatti/oxDNA
+    to .repos/oxDNA, attempt cmake build per CLAUDE.md (CMP0037 NEW + DCMAKE_POLICY_VERSION_MINIMUM=3.5).
+    Success = oxDNA binary at .repos/oxDNA/build/bin/oxDNA OR documented build blocker
+    in lessons.md.
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:00
+  source: afk-plan
+- objective: README first draft. Document orchestrator vision, setup steps, chimera
+    as the canonical cross-tool technique demo. Reference 5 key figures (validation,
+    bond-lengths, R-sweep, v4, contact nodes). Success = README.md at repo root, 150-300
+    lines, references real artifacts.
+  priority: 3
+  status: pending
+  added: 2026-05-11 09:00
+  source: afk-plan
+- objective: 'Fix glue_v4_fragments length-1 fragment edge case. Length-1 fragments
+    (isolated nt with prev=-1 AND next=-1) cause "2 starts" walk warnings and get
+    skipped, leaving holes in the loop. Either absorb each length-1 nt into the
+    nearest non-length-1 fragment endpoint, or treat it as both in/out simultaneously.
+    Success = chimera_v4_glued fragment-loop becomes 1 component (was 5).'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
+- objective: 'K-splice retry (Phase 3) — apply v5 K-splice to fixed chimera_v4_glued
+    (now 2 closed scaffold loops: hemi+main_arc + glued_J34_loop). Pick K=2 contact
+    nodes from contact_nodes.csv, swap-cut both loops to merge into 1 closed loop
+    with K crossings. Output: iterations/chimera_v6_K2/. Success = 1 closed scaffold
+    + max bond < 30 nm (better than v4 single-bridge 34 nm).'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
+- objective: 'M13 wrap on chimera_v4_upper. Currently only v1 has it. Walk merged
+    scaffold loop, write M13[k] at walk pos k. Output: chimera_v4_upper/chimera_M13.top
+    + GC-content figure. Success = continuous M13 wrap, 3300 nt = 45.5% of M13.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
+- objective: 'Staple WC-complement assignment for v4 chimera. After M13 wrap.
+    Output: chimera_v4_upper/chimera_full_seq.top with all bases real. Success
+    >97% staples paired via 3D NN.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
+- objective: 'PCA refresh across all 22 valid chimera variants. Re-render
+    figures/chimera_pca_2026-05-11.png with bars covering v1, v2, v3, v4 R-sweeps
+    + 3-tier (J34 + icosa) + tetra + R15+tetra + v4_glued. CSV table updated.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
+- objective: '2-dome chimera using v4 splicer. Place 2 J34 upper rotundas at
+    opposite hemi equator points (xy=(15,0) and xy=(-15,0)). Splice each. Output:
+    iterations/chimera_2dome/. Success = 2 visible domes on hemi + verifier-pass.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
+- objective: 'README first draft. Document orchestrator vision, setup steps, chimera
+    as the canonical cross-tool technique demo. Reference 6 key figures (validation,
+    bond-lengths, R-sweep v1+v4, v4-pair-aware, contact-nodes, smallest-variant).
+    Success = README.md at repo root, 200-400 lines, references real artifacts.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 11:00
+  source: afk-plan
 - objective: 'oxDNA build attempt — clone https://github.com/lorenzo-rovigatti/oxDNA
     to .repos/oxDNA, attempt cmake build per CLAUDE.md (CMP0037 NEW + DCMAKE_POLICY_VERSION_MINIMUM=3.5).
     Success = oxDNA binary at .repos/oxDNA/build/bin/oxDNA OR documented build
     blocker in lessons.md.'
   priority: 3
   status: pending
-  added: 2026-05-11 09:00
-  source: afk-plan
-- objective: 'README first draft. Document orchestrator vision, setup steps, chimera
-    as the canonical cross-tool technique demo. Reference 5 key figures (validation,
-    bond-lengths, R-sweep, v4, contact nodes). Success = README.md at repo root,
-    150-300 lines, references real artifacts.'
-  priority: 3
-  status: pending
-  added: 2026-05-11 09:00
+  added: 2026-05-11 11:00
   source: afk-plan
