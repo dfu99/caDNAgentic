@@ -32,6 +32,23 @@ R=20+J34 has one continuous M13 wrap (6207 nt = 85.6% of M13).
 
 ## Recently Completed (2026-05)
 
+- 2026-05-10 (latest): validate-all script + NEW chimera_tetra variant
+  (hemi R=20 + tetrahedron-only dome, 5235 nt, smallest viable hemi+dome
+  chimera at 72% of M13). All 14 prior + 1 new chimera = 15 verifier-pass
+  variants. Validation chart: chimera_validation_2026-05-10.{png,csv}.
+  Commit 9712261.
+- 2026-05-10 (latest): v4 splicer — pair-aware slicing solves ssDNA
+  orphan issue from v3 (98.7% pair coverage, 1 orphan vs many).
+  chimera_v4_upper: 8752 nt single closed scaffold, full dsDNA in upper
+  rotunda. PI confirmed: "this is what I wanted." Commit cd89080.
+- 2026-05-10 (latest): v3 splicer — per-nt z-slice preserves dsDNA mass
+  in upper rotunda (8822 nt, 4328 J34-upper) but introduces ssDNA orphans
+  at slice boundary. Superseded by v4. Commit fc64235.
+- 2026-05-10 (latest): v2 splicer — proper J34 upper-arc trim (7926 nt
+  but orphans staples). Superseded by v4. Commit dc457c0.
+- 2026-05-10 (latest): 3-tier chimera — hemi + J34 upper + tetra cap
+  (9042 nt, single closed scaffold). First evidence the splicer composes.
+  Commit 90d062f.
 - 2026-05-10 (latest): staple WC-complement assignment via 3D NN search.
   4429/4527 staples paired (97.8%) in chimera_spliced/chimera_full_seq.top.
   Median pair distance 0.75 nm (> canonical 0.4 nm) — confirms relaxation
