@@ -1,5 +1,13 @@
 # Planning -- caDNAgentic
 
+## v6 SMART SELECTOR — all 5 R variants <1.1 nm max bond
+   (2026-05-11, commit 50d2bfa)
+
+Smart selector picks contact that minimizes POST-SWAP-CUT max bond
+(not just contact distance). All 5 v6 variants now near-canonical:
+  R=15 1.04 nm, R=18 1.04, R=20 1.04, R=22 0.65, R=25 1.04 nm.
+v6 chimeras are now genuinely simulation-ready by max-bond standards.
+
 ## v6 R-sweep DONE — 5/5 variants with max bond <30 nm, 4/5 <6 nm
    (2026-05-11, commit 96b5c44)
 
