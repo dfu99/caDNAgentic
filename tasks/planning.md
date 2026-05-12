@@ -3,14 +3,25 @@
 ## AFK PLAN T1-T8 (2026-05-12 01:32) — chimera library expansion + sequence
 
 8-task chain queued for unattended work:
-  T1: chimera_cube_dome      (NEW polyhedron — cube)        ← in progress
-  T2: chimera_dodeca_dome    (NEW polyhedron — dodecahedron)
-  T3: chimera_octa_icosa     (NEW pure-polyhedral combo)
-  T4: chimera_v6_octa_K1     (canonical-bond octa via K-splice)
+  T1: chimera_cube_dome      (NEW polyhedron — cube)        DONE
+  T2: chimera_dodeca_dome    (NEW polyhedron — dodecahedron) DONE
+  T3: chimera_octa_icosa     (NEW pure-polyhedral combo)    DONE
+  T4: chimera_v6_octa_K1     (canonical-bond octa via K-splice) PIVOT (v4 winner)
   T5: chimera_octa_dome WC   (M13 wrap + WC complements)
-  T6: validate_all refresh
+  T6: validate_all refresh                                  DONE (T6 advance, 2026-05-12)
   T7: bond_lengths refresh
   T8: PCA refresh + AFK_COMPLETE
+
+## Splicer validation refresh #2 — 45 variants (T6 done, 2026-05-12)
+
+Re-ran validate_all_chimeras after T4 pivot — full library scan.
+  45 chimera variants total (added octa_icosa since prior refresh)
+  41/45 pass single-closed-loop scaffold
+  4/45 fail: chimera_v5_K{2,3,4,5} (intentional fragmentation, lessons #67)
+Largest fits-in-M13 (≤7249 nt): chimera_dodeca_dome at 8604 nt FAILS M13
+                                  fits M13+p8064 (15313 nt) instead
+Smallest: chimera_R15_tetra at 3177 nt
+Outputs: figures/chimera_validation_2026-05-12.{csv,png}
 
 ## AFK-T4 PIVOT: octa splicer comparison (v6 K not applicable)
    (2026-05-12)
