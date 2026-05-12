@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_dodeca_tetra -- AFK7-T2 done, lesson #82 (mismatch RATIO)
+
+11th pure-poly. Built via V6 with --ignore-symmetry-warning. Dodeca
+(5-fold) + tetra (3-fragment): mismatch BUT only 7.71 nm — much less
+penalty than octa+tetra (11.35 nm).
+
+Stats:
+  total nt:    6057 (FITS M13)
+  strands:     60
+  scaffold:    2717 nt 1 closed loop ✓ (V6 picked v4)
+  bbox:        40.0 x 40.4 x 51.3 nm
+  max bond:    7.71 nm  (260 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+REFINES lesson #80 → lesson #82: mismatch penalty depends on
+RATIO of folds:
+
+  tetra(3) + octa(4)   4.94 nm  (3:4 cross-match works)
+  octa(4)  + tetra(3) 11.35 nm  (4:3 too tight)
+  dodeca(5)+ tetra(3)  7.71 nm  ← NEW (5:3 has slack)
+
+Reason: larger base-fold gives splicer MORE candidate vertices.
+Dodeca (5 vertices) can skip 2 and pick the best-positioned 3 for
+3 tetra fragments. Octa (4 vertices) can only skip 1 — less choice,
+forced longer bridges.
+
+Implication: when mismatched, prefer LARGER-fold base.
+
+Render: figures/chimera_dodeca_tetra_2026-05-12.png. Library: 66 variants.
+
 ## AFK7 PLAN T1-T8 (2026-05-12 05:30) — V6 + symmetry tests + manifest
 
 8-task chain:
