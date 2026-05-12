@@ -36,6 +36,40 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## Splicer iteration: full library re-validation at 62 variants (2026-05-12)
+
+Re-ran validate_all_chimeras + bond_length_histograms after recent
+NEW additions. Library now 62 top-level chimera_*/ + 4 z-sweep
+subdirectories = 66 total variants.
+
+  58/62 pass single-closed-loop scaffold
+  4/62 fail (v5_K{2..5} intentional fragmentation, lessons #67)
+
+Pure-poly variants now 11 (all from this session):
+  tetra_octa     4.94 nm  2760 nt  ← LEADER
+  tetra_tetra    5.10 nm  1857 nt  ← SMALLEST
+  octa_octa      5.15 nm  3876 nt
+  tetra_icosa    5.45 nm  5138 nt
+  cube_icosa     5.45 nm  6254 nt
+  octa_icosa     5.70 nm  6254 nt
+  icosa_octa     5.88 nm  7224 nt  (NEW today)
+  dodeca_octa    6.05 nm  7224 nt
+  cube_octa      6.08 nm  3876 nt
+  dodeca_dodeca  6.90 nm  9690 nt
+  dodeca_tetra   7.71 nm  6057 nt  (NEW today, mismatch)
+  octa_tetra    11.35 nm  2709 nt  (NEW today, mismatch)
+
+Library leaderboards refreshed:
+  smallest:  chimera_tetra_tetra      1857 nt
+  largest:   chimera_3tier_J34_icosa_cap 13506 nt
+  cleanest:  tetra_octa = R15_octa_v4   4.94 nm (TIED)
+  fits-M13:  37/62 fit pure M13
+
+Outputs:
+  figures/chimera_validation_2026-05-12.{csv,png}
+  figures/chimera_bond_lengths_2026-05-12.png
+  figures/chimera_bond_lengths.csv
+
 ## NEW chimera_dodeca_tetra -- AFK7-T2 done, lesson #82 (mismatch RATIO)
 
 11th pure-poly. Built via V6 with --ignore-symmetry-warning. Dodeca
