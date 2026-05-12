@@ -12,6 +12,17 @@
   T7: bond_lengths refresh
   T8: PCA refresh + AFK_COMPLETE
 
+## NEW chimera_octa_icosa — 2nd pure-polyhedral chimera (AFK-T3, 2026-05-12)
+
+Second pure-polyhedral after chimera_tetra_icosa: octahedron base +
+icosahedron upper-half. DAEDALUS+DAEDALUS, no curved-surface hemi.
+  total nt:    6254
+  scaffold:    3696 nt 1 closed loop ✓ (v1 splicer)
+  octa base:   2232 nt (full octahedron)
+  icosa upper: 4022 nt (from 5580 full)
+  bbox:        71.4 cubed nm; fits in M13 ✓
+Render: figures/chimera_octa_icosa_2026-05-12.png. Library: 45 variants.
+
 ## Splicer validation refresh — 44 variants (autochain 8/10, 2026-05-12)
 
 Refreshed validate_all_chimeras across the full library after T1+T2:
