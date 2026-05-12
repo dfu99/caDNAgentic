@@ -36,6 +36,51 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK7 PLAN T1-T8 (2026-05-12 05:30) — V6 + symmetry tests + manifest
+
+8-task chain:
+  T1: Splicer V6 with fold-count detection                      DONE
+  T2: NEW chimera_dodeca_tetra (test mismatch)
+  T3: NEW chimera_icosa_tetra (test mismatch)
+  T4: Update R x dome heatmap with all NEW pure-poly
+  T5: Refresh PCA + bond histograms on 65+ variants
+  T6: LIBRARY_MANIFEST.md (FINALLY)
+  T7: Cumulative session-summary figure
+  T8: AFK_COMPLETE marker + final report
+
+## AFK7-T1 done: Splicer V6 SMART (autopicker + symmetry-mismatch warning)
+
+Built experiments/chimera_v0/splice_chimera_v6_smart.py: extends V5
+(avg-staple-length splicer-picker) with rotational fold-count detection.
+
+KNOWN_POLYS lookup table maps (n_nt, n_strands) -> (name, fold_count):
+  (1116, 11):  tetra,  3-fold
+  (2232, 25):  octa,   4-fold
+  (2232, 21):  cube,   4-fold
+  (5580, 51):  dodeca, 5-fold
+  (5580, 55):  icosa,  5-fold
+  (8520, 121): J34,    5-fold
+
+Detection: 6/6 correct on tested polyhedra.
+
+Symmetry-mismatch handling:
+  - If base.fold != upper.fold: WARN + block (per lesson #80, 2x penalty)
+  - --ignore-symmetry-warning to override
+  - Picks v4 (Platonic upper) or v1 (J34 rotunda upper) per lesson #79
+
+Tested on 3 cases:
+  octa+tetra: WARNING fires (4-fold + 3-fold mismatch) -- BLOCKED
+  octa+octa:  no warning (4+4 match) -- v4 picked, splice succeeds
+  dodeca+J34: no warning (5+5 match) -- v1 picked, splice succeeds
+
+Lesson #81 added.
+
+Usage:
+  python experiments/chimera_v0/splice_chimera_v6_smart.py \\
+    --base-oxdna <base.oxdna> --base-top <base.top> \\
+    --upper-oxdna <upper.oxdna> --upper-top <upper.top> \\
+    --out-dir <output_dir>
+
 ## NEW chimera_octa_tetra via V5 autopicker -- lesson #80 (2026-05-12)
 
 10th pure-poly. Built via splice_chimera_v5_auto.py (FIRST PRODUCTION
