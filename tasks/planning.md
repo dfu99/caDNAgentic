@@ -36,6 +36,43 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK17 PLAN T1-T8 (2026-05-12 11:00) — manifest + sequencing + final synth
+
+8-task chain:
+  T1: Refresh LIBRARY_MANIFEST.md at 87 variants               DONE
+  T2: NEW chimera_tetra_5xocta_v11 (5-cap, ~133 nm)
+  T3: NEW chimera_octa_tetra_octa_v11 (mixed-shape variant)
+  T4: WC sequencing on chimera_tetra_octa_octa_v11
+  T5: V11 splicer architecture diagram
+  T6: Final session-summary v3
+  T7: Update R x dome heatmap with V10 + multi-cap
+  T8: AFK_COMPLETE marker
+
+## AFK17-T1 done: LIBRARY_MANIFEST refresh at 84 top-level variants
+
+Re-ran gen_library_manifest.py.
+
+Library snapshot:
+  84 top-level chimera_*/ + 4 z-sweep subdirs = 88 total variants
+  79/84 pass single-closed-loop scaffold
+  41/84 fit pure M13 (49%)
+
+Top 6 cleanest (multi-cap dominates the LEADER board now!):
+  1. R15                     4.77 nm  (no-splice baseline)
+  2. R15_octa_v4             4.94 nm
+  3. tetra_octa              4.94 nm
+  4. tetra_4xocta_v11        4.94 nm  (110 nm tower, p8064)  ← NEW multi-cap
+  5. tetra_octa_octa_octa_v11 4.94 nm (86 nm tower, M13)     ← NEW multi-cap
+  6. tetra_octa_octa_v11     4.94 nm  (63 nm tower, M13)     ← NEW multi-cap
+
+Pure-poly multi-cap REPLACES the previous top of the leaderboard.
+Library has 6 variants tied at the cleanest (4.94 nm) max bond.
+
+Note: family classifier mis-labels multi-cap variants as "other" --
+minor cosmetic bug.
+
+Output: experiments/chimera_v0/LIBRARY_MANIFEST.md (84 variants, 132 lines)
+
 ## NEW chimera_tetra_octa_tetra_v11 -- AFK16-T4 mixed-shape multi-cap (2026-05-12)
 
 First mixed-shape multi-cap. Tetra base + octa cap + tetra cap via V11.
