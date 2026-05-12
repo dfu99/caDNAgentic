@@ -36,6 +36,33 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_octa_dodeca_v1 -- AFK10-T3 done, V9 rule confirmed (2026-05-12)
+
+20th pure-poly. Octa base + dodeca upper, EXPLICIT v1 splicer.
+
+Stats:
+  total nt:    6342 (FITS M13)
+  strands:     50
+  scaffold:    3696 nt 1 closed loop ✓ (forced v1)
+  bbox:        38.7 x 40.4 x 66.1 nm
+  max bond:    8.73 nm  (262 anomalous > 1 nm)  ← v1 RESCUES
+  median bond: 0.364 nm
+
+V9 RULE CONFIRMED — v1 reduces max bond from 20.89 → 8.73 nm
+(2.4x improvement vs v4):
+
+  octa+dodeca   v4: 20.89 nm  vs v1: 8.73 nm  ← 2.4x BETTER
+  octa+octa     v4:  6.28 nm  vs v1: 5.15 nm  ← v1 wins
+  dodeca+dodeca v4: 15.58 nm  vs v1: 6.90 nm  ← v1 wins
+
+V9 rule (POLY base + ANY upper -> v1) wins in ALL 3 tested
+poly+poly cases. Confirms lessons #92 + #93.
+
+V9 is the correct production splicer. avoids the catastrophic
+20.89 nm regime that V5 autopicker was producing.
+
+Render: figures/chimera_octa_dodeca_v1_2026-05-12.png. Library: 75 variants.
+
 ## Splicer V9: HEMI vs POLY base detection (FINAL composed rule, 2026-05-12)
 
 Built experiments/chimera_v0/splice_chimera_v9_base_aware.py: extends
