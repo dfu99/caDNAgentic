@@ -32,7 +32,8 @@ WC = {"A": "T", "T": "A", "G": "C", "C": "G", "N": "N"}
 PAIR_MIN_NM = 0.20
 PAIR_MAX_NM = 1.20
 
-CHIMERA_DIR = Path("experiments/chimera_v0/iterations/chimera_spliced")
+import os as _os
+CHIMERA_DIR = Path(_os.environ.get("CHIM_DIR", "experiments/chimera_v0/iterations/chimera_spliced"))
 IN_TOP = CHIMERA_DIR / "chimera_M13.top"
 IN_CONF = CHIMERA_DIR / "chimera.conf"
 OUT_TOP = CHIMERA_DIR / "chimera_full_seq.top"

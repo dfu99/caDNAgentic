@@ -26,7 +26,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-CHIMERA_DIR = Path("experiments/chimera_v0/iterations/chimera_spliced")
+import os as _os
+CHIMERA_DIR = Path(_os.environ.get("CHIM_DIR", "experiments/chimera_v0/iterations/chimera_spliced"))
 M13_PATH = Path(".repos/pyDAEDALUS/pyDAEDALUS/M13.txt")
 OUT_TOP = CHIMERA_DIR / "chimera_M13.top"
 
@@ -103,7 +104,7 @@ def main():
     ax.set_ylim(0, 1)
     ax.grid(alpha=0.3)
     # Mark splice region (around merged idx position)
-    n_hemi_in_walk = sum(1 for i in scaf_walk if i < 4494)
+    n_hemi_in_walk = sum(1 for i in scaf_walk if i < int(_os.environ.get("N_HEMI", "4494")))
     ax.axvline(n_hemi_in_walk, color="black", linestyle="--", alpha=0.5,
                label=f"approx. splice transition (~idx {n_hemi_in_walk})")
     ax.legend(loc="upper right", fontsize=9)
