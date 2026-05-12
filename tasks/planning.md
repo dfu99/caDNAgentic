@@ -36,6 +36,29 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R15_tetra_v4 -- V10 confirmed across R-sweep for tetra (2026-05-12)
+
+R=15 hemi + tetra upper + v4 splicer (smallest R for HEMI+tetra).
+
+Stats:
+  total nt:    2913 (FITS M13)
+  strands:     42
+  scaffold:    1295 nt 1 closed loop ✓ (forced v4)
+  bbox:        25.6 x 25.6 x 19.6 nm
+  max bond:    16.00 nm  (26 anomalous > 1 nm)  ← v4 LOSES
+  median bond: 0.396 nm
+
+R + tetra splicer comparison (now 2 R-points):
+  R=15+tetra+v1 (chimera_R15_tetra):     7.70 nm  ← winner
+  R=15+tetra+v4 (chimera_R15_tetra_v4): 16.00 nm  ← NEW (loses by 8.3)
+  R=20+tetra+v1 (chimera_tetra):         7.70 nm  ← winner
+  R=20+tetra+v4 (chimera_v4_tetra):     18.77 nm  (loses by 11)
+
+V10 CONFIRMED: HEMI+tetra ALWAYS uses v1 regardless of R. v1 baseline
+~7.70 nm at both R=15 and R=20. v4 worsens with R but always loses.
+
+Render: figures/chimera_R15_tetra_v4_2026-05-12.png. Library: 79 variants.
+
 ## V10 splicer-rule evidence figure built (2026-05-12)
 
 Built render_v10_evidence.py: comprehensive 4-panel synthesis of
