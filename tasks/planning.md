@@ -24,6 +24,38 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK4-T7 done: R x dome splicer-quality heatmap + lesson #77 (2026-05-12)
+
+Cross-cutting visualization of (max bond) x (hemi R in {15,18,20,22,25})
+x (dome shape in {tetra,octa,cube,icosa,dodeca,J34}) x (v1 vs v4 splicer).
+
+Output: figures/R_x_dome_heatmap_2026-05-12.png (3-panel: v1 grid,
+v4 grid, v4-v1 difference grid).
+
+KEY SYNTHESIS FINDING (lesson #77):
+v4 splicer wins ONLY for octa upper. v4 LOSES BADLY for J34 upper.
+
+Per-dome best splicer:
+  octa  upper: v4 wins (R=20: 6.95 vs v1's 12.84 nm)
+  J34   upper: v1 wins (R=20: 7.67 vs v4's 34.34 nm — v4 is 4.5x worse!)
+  cube  upper: v1 wins at R=20 (8.39 vs v4@R22=17.27 nm)
+  dodeca upper: v1 wins at R=20 (9.40 vs v4@R15=16.79 nm)
+
+Reason: v4 pair-aware splicing keeps both base-paired nucleotides
+together, but J34 (Johnson solid with internal rotunda loops) has
+high local pair density -- v4 keeps too many nt and forces a long
+bridge across the rotunda. Octa has no such loops; pair-aware
+works perfectly.
+
+REFINEMENT to design rules:
+  - For OCTA upper: use v4 splicer
+  - For J34 upper: use v1 splicer
+  - For ANY base + clean upper: lesson #75 still holds
+  - Splicer V5 should auto-detect upper-cap loop count and pick
+    v1 vs v4 accordingly.
+
+The clean BREAKTHROUGH zone is R<=18 + octa + v4 (max bond ~5 nm).
+
 ## NEW chimera_dodeca_octa -- pure-poly with octa as UPPER (2026-05-12)
 
 LARGEST single-M13 chimera in the library: 7224 nt fits M13 (7249)
