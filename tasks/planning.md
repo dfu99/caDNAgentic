@@ -36,6 +36,48 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK9 PLAN T1-T8 (2026-05-12 06:30) — matched homos + V8 + manifest
+
+8-task chain:
+  T1: NEW chimera_cube_cube (matched 4+4)              DONE
+  T2: NEW chimera_icosa_icosa (matched 5+5)
+  T3: Splicer V8 with regime classifier
+  T4: LIBRARY_MANIFEST.md (FINALLY)
+  T5: WC sequencing on chimera_tetra_octa
+  T6: Refresh PCA + bond histograms on 70 variants
+  T7: NEW chimera_dodeca_dodeca_v4 (compare to v1's 6.90 nm)
+  T8: AFK_COMPLETE
+
+## NEW chimera_cube_cube -- AFK9-T1 done, lesson #88 (cube fails as upper)
+
+16th pure-poly. Cube + cube symmetric homo (matched 4+4). Per #87,
+matched-fold should give regime A (~5 nm). ACTUAL: 12.15 nm.
+
+Stats:
+  total nt:    3356 (FITS M13)
+  strands:     36
+  scaffold:    1321 nt 1 closed loop ✓ (V7 picked v4)
+  bbox:        21.5 x 21.5 x 32.2 nm
+  max bond:    12.15 nm  (146 anomalous > 1 nm)  ← REGIME A FAILS
+  median bond: 0.364 nm
+
+Matched homo-poly comparison:
+  tetra_tetra (3+3): 5.10 nm  ✓ regime A clean
+  octa_octa   (4+4): 5.15 nm  ✓ regime A clean
+  cube_cube   (4+4): 12.15 nm ← NEW (regime A FAILS)
+  dodeca_dodeca(5+5): 6.90 nm ✓ regime A clean
+
+LESSON #88 added: matched-fold is NOT SUFFICIENT. Cube's pyDAEDALUS
+upper-half slice [265, 89, 89, 89] -- bimodal -- still causes
+penalty. Refined regime A: matched-fold AND uniform-upper-fragments
+(max/min ~ 1).
+
+Implication: avoid CUBE as UPPER cap regardless of base. Cube as
+BASE is fine (lesson #75: no slicing penalty); cube as UPPER fails
+(asymmetric fragments).
+
+Render: figures/chimera_cube_cube_2026-05-12.png. Library: 71 variants.
+
 ## NEW chimera_octa_dodeca -- AFK8-T2 done, lesson #87 (slack=1 mismatch)
 
 15th pure-poly. Octa (4-fold, 6 vert) + dodeca (5-frag) upper.
