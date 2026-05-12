@@ -1028,29 +1028,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 05:47
   source: afk
   started: 2026-05-12 01:32
+  completed: 2026-05-12 01:35
+  commits: 1
+  notes: "AFK plan written + T1 done.\n\n8-task chain queued (queue.yaml):\n  T1:\
+    \ chimera_cube_dome      (NEW polyhedron - cube)        [DONE]\n  T2: chimera_dodeca_dome\
+    \    (NEW polyhedron - dodecahedron)\n  T3: chimera_octa_icosa     (NEW pure-polyhedral\
+    \ combo)\n  T4: chimera_v6_octa_K1     (canonical-bond octa via K-splice)\n  T5:\
+    \ chimera_octa_dome WC   (M13 wrap + WC complements)\n  T6: validate_all refresh\n\
+    \  T7: bond_lengths refresh\n  T8: PCA refresh + AFK_COMPLETE\n\nT1 result (chimera_cube_dome):\n\
+    \  upstream c"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 06:17
   source: manual
+  started: 2026-05-12 01:35
+  completed: 2026-05-12 01:37
+  commits: 1
+  notes: "AFK-T2 done: NEW chimera_dodeca_dome (first dodecahedron chimera).\n\nResult:\n\
+    \  upstream dodeca: 5580 nt, 51 strands  (NEW pyDAEDALUS run on 04_dodecahedron.ply)\n\
+    \  chimera total:   8604 nt, 85 strands\n  scaffold:        4887 nt, 1 closed\
+    \ loop  (v1 centroid splicer)\n  hemi R=20:       4494 nt\n  dodeca upper:   \
+    \ 4110 nt (from 5580 full)\n  bbox:            66.3 nm cubed -- biggest variant\
+    \ in library so far\n\nNote: 8604 > M13 (7249) -- needs M13+p8064 scaffold pair\
+    \ for stapling.\n\nOutputs:\n  experiments"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 06:17
   source: manual
+  started: 2026-05-12 01:37
+  completed: 2026-05-12 01:39
+  commits: 2
+  notes: "Splicer validation refresh + dome-shapes side-by-side render.\n\nValidation\
+    \ (validate_all_chimeras across full library):\n  44 chimera variants (was 40;\
+    \ +cube_dome, dodeca_dome, octa_dome, v4_octa)\n  40/44 pass single-closed-scaffold\n\
+    \   4/44 fail (v5_K{2..5} known south-pole bug, lessons #67)\n\nSurprise: chimera_v4_octa\
+    \ has 1 closed scaffold loop (2379 nt circular)\ndespite splicer reporting 4 J34\
+    \ fragments -- octa pyDAEDALUS scaffold\nloop merged into hemi loop, fragments\
+    \ became orphan strands.\n\nNEW "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 06:17
   source: manual
+  started: 2026-05-12 01:39
+  completed: 2026-05-12 01:41
+  commits: 1
+  notes: "AFK-T3 done: NEW chimera_octa_icosa (2nd pure-polyhedral chimera).\n\nDifferent\
+    \ from existing variants:\n  - 2nd pure-polyhedral (after chimera_tetra_icosa)\n\
+    \  - DAEDALUS+DAEDALUS composition: octahedron base + icosahedron upper\n  - Different\
+    \ splice strategy: octa plays the \"hemi\" role (z-flipped),\n    icosa plays\
+    \ the \"J34\" role (upper-half + translated above)\n\nResult:\n  total nt:   \
+    \  6254\n  strands:      50\n  scaffold:     3696 nt, 1 closed loop  (v1 splicer)\n\
+    \  octa base:    2232 nt (full octahedro"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1060,28 +1099,61 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-05 06:17
   source: afk
+  started: 2026-05-12 01:41
+  completed: 2026-05-12 02:49
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 06:47
   source: manual
+  started: 2026-05-12 02:49
+  completed: 2026-05-12 02:52
+  commits: 1
+  notes: "AFK-T4 pivot: octa splicer comparison (v6 K not applicable on octa).\n\n\
+    Cannot run v6 K-splice on chimera_v4_octa: it has only 1 closed scaffold\nloop,\
+    \ so v6 K-splicer errors with \"need >= 2 closed loops\" (lessons #68).\nPivoted\
+    \ to a useful adjacent task: max-bond comparison across octa variants.\n\nBond-length\
+    \ results:\n  chimera_octa_dome   (v1 splice):           max 12.84 nm,  82 bonds\
+    \ > 1 nm\n  chimera_v4_octa     (v4 pair-aware):       max  6.95 nm,  50 bonds\
+    \ > 1 nm  WINNER\n  chimera_octa_icosa  (v"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 06:47
   source: manual
+  started: 2026-05-12 02:52
+  completed: 2026-05-12 02:56
+  commits: 1
+  notes: "T6 done: validate_all refresh -- 45 variants, 41 pass single-loop scaffold\n\
+    \nSplicer iteration update (validation pass on existing chimera.oxdna):\n- Walked\
+    \ all 45 iterations/chimera_*/chimera.{top,conf} files\n- 41/45 pass: 1 closed\
+    \ scaffold loop, finite bbox, ATGC+placeholder mix\n- 4/45 fail (expected): chimera_v5_K{2,3,4,5}\
+    \ -- intentional fragmentation\n  for K-swap-cut validation, NOT a regression\
+    \ (lessons #67)\n\nOutputs:\n  figures/chimera_validation_2026-05-12.csv  (per-variant\
+    \ table)\n  figures/"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 06:47
   source: manual
+  started: 2026-05-12 02:56
+  completed: 2026-05-12 02:59
+  commits: 1
+  notes: "NEW chimera_R25_octa_v4 -- first R=25 + polyhedral + v4 splicer combo\n\n\
+    Three never-paired choices in one variant:\n  - hemi R=25  (largest curved cap;\
+    \ previously only with J34/icosa domes)\n  - octahedron (smallest poly dome; previously\
+    \ only on R=20 hemi)\n  - v4 splicer (pair-aware; never run on octa with non-default\
+    \ R)\n\nStats:\n  total nt:    7752 (does NOT fit M13, fits M13+p8064)\n  strands:\
+    \     110\n  scaffold:    3450 nt 1 closed loop  (v4 pair-aware, 0 ssDNA orphans)\n\
+    \  bbox:        42.6 x 42.6 "
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1091,9 +1163,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 06:47
   source: afk
+  started: 2026-05-12 02:59
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -10887,4 +10960,165 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 01:32
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 01:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 01:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-12 01:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 01:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 02:47
+  source: afk
+- objective: 'AFK2-T1: Refresh bond_length_histograms.py across all 46 chimera variants.
+    Compute bond-length distribution per variant, identify cleanest variant per family
+    (octa, cube, dodeca, J34/spliced, icosa, tetra, pure-poly, v6/K). Render to
+    figures/bond_lengths_2026-05-12.png. Success = all 46 variants processed, summary
+    table with max/median per variant, commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T2: Refresh pca_chimera.py across all 46 chimera variants. PC1=length,
+    PC2=cross-section, PC3=thickness, flatness ratio = thickness/length. Identify the
+    most-flat / most-spherical / most-elongated variants. Render to figures/chimera_pca_2026-05-12.png
+    + .csv. Success = all 46 variants processed, family-clustered PC1xPC2 scatter, commit
+    + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T3: WC-complement assignment on chimera_octa_dome -- run assign_m13_to_chimera.py
+    + assign_staple_sequences.py with CHIM_DIR=iterations/chimera_octa_dome and N_HEMI=4494.
+    Make octa_dome the second fully-sequenced chimera in library. Render base composition
+    + pair distance to figures/chimera_octa_full_seq_2026-05-12.png. Success = >= 95%
+    staples WC-paired, chimera_M13.top + chimera_full_seq.top exist, commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T4: Build NEW chimera_R18_dodeca_v4 -- pyDAEDALUS dodeca on R=18 hemi
+    via v4 pair-aware splicer. Test if v4-wins-on-bond holds at smaller R. Render to
+    figures/chimera_R18_dodeca_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    exist, 1 closed scaffold loop, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T5: Build NEW chimera_R22_cube_v4 -- pyDAEDALUS cube on R=22 hemi via
+    v4 pair-aware splicer. R=22 is mid-range. Render to figures/chimera_R22_cube_v4_2026-05-12.png.
+    Success = chimera.{top,conf,oxdna} exist, 1 closed scaffold loop, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T6: Build NEW pure-polyhedral chimera_dodeca_dodeca -- splice DAEDALUS
+    dodeca-base + dodeca-upper-half. First symmetric pure-poly variant (homo-dodeca, no
+    hemi). Render to figures/chimera_dodeca_dodeca_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    exist, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T7: Cross-cutting heatmap of (max bond) x (hemi R) x (dome shape) across
+    full library. Validates whether v4-wins-on-bond is dome-size-coupled (per chimera_R25_octa_v4
+    finding: 6.95 -> 11.14 nm 60% increase from R=20 to R=25 with octa). Render to
+    figures/bond_vs_R_vs_dome_heatmap_2026-05-12.png. Success = heatmap PNG, family-color-coded,
+    commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK2-T8: Library manifest table + AFK_COMPLETE marker. Generate experiments/chimera_v0/LIBRARY_MANIFEST.md
+    with all 50+ variants, each with: name, hemi-R/dome/splicer combination, nt count,
+    fits-M13, max bond, scaf loop count. Update tasks/planning.md with AFK2 plan summary.
+    Write AFK_COMPLETE to /tmp/mc-task-done/caDNAgentic/done.txt. Success = manifest.md
+    committed, planning.md updated, AFK_COMPLETE marker written.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:00
   source: afk

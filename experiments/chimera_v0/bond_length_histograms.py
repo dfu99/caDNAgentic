@@ -7,13 +7,12 @@ splicer welded two scaffolds) tend to be much longer (3–35 nm) and show as
 right-tail outliers.
 
 Outputs:
-  figures/chimera_bond_lengths_2026-05-10.png  (overlaid histograms +
+  figures/chimera_bond_lengths_2026-05-12.png  (overlaid histograms +
                                                  max-bond per variant bar chart)
   figures/chimera_bond_lengths.csv             (per-variant stats table)
 """
 
 import csv
-import os
 from pathlib import Path
 
 import matplotlib
@@ -28,7 +27,7 @@ FIG_DIR = Path("figures")
 
 def load_top(p):
     with open(p) as f:
-        h = f.readline().strip().split()
+        f.readline()
         rows = []
         for line in f:
             v = line.strip().split()
@@ -100,7 +99,7 @@ def main():
 
     # Plot: 2 panels
     # Panel 1: log-y histogram overlay (only "good" variants — not v5 broken)
-    fig, axes = plt.subplots(2, 1, figsize=(15, 10))
+    _, axes = plt.subplots(2, 1, figsize=(15, 10))
 
     ax = axes[0]
     palette = {
@@ -161,7 +160,7 @@ def main():
     plt.suptitle("Splicer quality: backbone-bond-length distributions across chimera variants",
                  fontsize=14, fontweight="bold")
     plt.tight_layout()
-    out = FIG_DIR / "chimera_bond_lengths_2026-05-10.png"
+    out = FIG_DIR / "chimera_bond_lengths_2026-05-12.png"
     plt.savefig(out, dpi=130, bbox_inches="tight")
     print(f"Wrote {out}")
 

@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## AFK2 PLAN T1-T8 (2026-05-12 03:00) — bond/PCA/sequence/NEW-variants/manifest
+
+8-task chain:
+  T1: refresh bond_length_histograms.py across 46 variants  ← in progress (DONE this turn)
+  T2: refresh pca_chimera.py across 46 variants
+  T3: WC-complement assignment on chimera_octa_dome
+  T4: NEW chimera_R18_dodeca_v4 (med-hemi + dodeca + v4)
+  T5: NEW chimera_R22_cube_v4 (mid-hemi + cube + v4)
+  T6: NEW chimera_dodeca_dodeca pure-polyhedral
+  T7: heatmap (max bond) x (hemi R) x (dome shape)
+  T8: LIBRARY_MANIFEST.md + AFK_COMPLETE marker
+
+## AFK2-T1 done: bond_length_histograms refresh (2026-05-12)
+
+Ran across all 46 chimera variants. Best per family (max bond, lower=cleaner):
+  R-sweep (no splice):     chimera_R15           4.77 nm
+  Pure-polyhedral:         chimera_tetra_icosa   5.45 nm  ← LIBRARY-CLEANEST
+  Pure-poly (octa+icosa):  chimera_octa_icosa    5.70 nm
+  R=20 + polyhedral:       chimera_v4_octa       6.95 nm  (v4 wins for R=20+octa)
+  R=20+J34 single splice:  chimera_spliced       7.67 nm  (v1 wins for R=20+J34)
+  R=20+cube:               chimera_cube_dome     8.39 nm
+  R=20+dodeca:             chimera_dodeca_dome   9.40 nm
+  R=20+icosa:              chimera_icosa        11.68 nm
+  3-tier family:           chimera_3tier_icosa  11.68 nm
+  R=25 + octa + v4:        chimera_R25_octa_v4  11.14 nm
+  v2/v3/v4_glued/v6 family: ~30-37 nm (splice bonds remain)
+
+Key finding: pure-polyhedral splices (no curved hemi) beat anything
+with a hemisphere — chimera_tetra_icosa is the cleanest in the library
+at 5.45 nm. Curved-surface hemi introduces 2-5 nm extra max-bond
+penalty even with v4 pair-aware splicer.
+
+Outputs: figures/chimera_bond_lengths_2026-05-12.png, figures/chimera_bond_lengths.csv
+
 ## NEW chimera_R25_octa_v4 — first R=25 + polyhedral + v4 combo (2026-05-12)
 
 Three never-paired choices in one variant:
