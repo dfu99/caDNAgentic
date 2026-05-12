@@ -24,6 +24,34 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_dodeca_octa -- pure-poly with octa as UPPER (2026-05-12)
+
+LARGEST single-M13 chimera in the library: 7224 nt fits M13 (7249)
+with only 25 nt to spare. Tests lesson #75 prediction directly:
+LARGEST base (dodeca, 5580 nt) + SMALLEST upper (octa, 1116 nt).
+
+Stats:
+  total nt:    7224 (FITS M13 with 25 nt to spare!)
+  strands:     63
+  scaffold:    3696 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        40.0 x 40.4 x 65.0 nm
+  max bond:    6.05 nm  (312 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+CONFIRMS LESSON #75: octa upper produces clean splice (6.05 nm)
+even paired with large dodeca base. Just 0.6 nm above leader
+(tetra_icosa = 5.45 nm) — the gap is from dodeca base's pre-existing
+pentagonal-edge anomalies (lesson #71), NOT from the splice.
+
+Pure-poly leaderboard updated:
+  1. tetra_icosa     5.45 nm
+  1. cube_icosa      5.45 nm
+  3. octa_icosa      5.70 nm
+  4. dodeca_octa     6.05 nm  ← NEW
+  5. dodeca_dodeca   6.90 nm
+
+Render: figures/chimera_dodeca_octa_2026-05-12.png. Library: 59 variants.
+
 ## AFK4-T6 done: z-min splicer sweep on chimera_R15_octa_v4 (2026-05-12)
 
 Re-ran v4 splicer with --z-min in {-2.0, -1.0, 0.0, 1.0, 2.0} on the
