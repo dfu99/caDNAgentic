@@ -12,6 +12,27 @@
   T7: heatmap (max bond) x (hemi R) x (dome shape)
   T8: LIBRARY_MANIFEST.md + AFK_COMPLETE marker
 
+## NEW chimera_R18_dodeca_v4 -- AFK2-T4 done (2026-05-12)
+
+First time R=18 hemi has been combined with a polyhedral dome (existing
+R=18 chimeras were R18+J34 only) AND first time dodeca via v4 splicer.
+
+Stats:
+  total nt:  6360 (FITS M13 ✓)
+  strands:   81
+  scaffold:  2090 nt 1 closed loop ✓ (v4 pair-aware, 0 ssDNA orphans)
+  bbox:      38.0 x 40.4 x 32.9 nm
+  max bond:  16.26 nm  (128 anomalous bonds > 1 nm)
+  median:    0.399 nm
+
+The dodeca cap (2790 nt) is nearly as massive as the R=18 hemi (3570 nt).
+Splicer fragmented dodeca into 6 pieces (3+3 of upper-half) before
+gluing into hemi. Higher max-bond (16.26 nm) than chimera_R25_octa_v4
+(11.14 nm) -- makes sense: dodeca has 12 pentagonal faces vs octa's 8
+triangular faces, so more boundary candidates and more spread.
+
+Render: figures/chimera_R18_dodeca_v4_2026-05-12.png. Library: 47 variants.
+
 ## Equator splicer iteration: chimera_R25_octa_v4 anomalous-bond audit (2026-05-12)
 
 Per-bond classification of all 52 anomalous (>1 nm) bonds in chimera_R25_octa_v4:
