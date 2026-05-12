@@ -12,6 +12,24 @@
   T7: bond_lengths refresh
   T8: PCA refresh + AFK_COMPLETE
 
+## Splicer validation refresh — 44 variants (autochain 8/10, 2026-05-12)
+
+Refreshed validate_all_chimeras across the full library after T1+T2:
+  44 chimera variants (was 40) — added cube_dome, dodeca_dome,
+  octa_dome, v4_octa
+  40/44 pass single-closed-scaffold
+  4/44 fail (v5_K{2..5}, known south-pole bug, lessons #67)
+
+Surprising find: chimera_v4_octa actually has 1 closed scaffold loop
+(2379 nt, circular) despite the splicer reporting 4 J34 fragments —
+pyDAEDALUS's octa scaffold loop got merged with the hemi loop, and the
+fragments became orphan strands rather than scaffold components.
+
+NEW figure: figures/dome_shapes_comparison_2026-05-12.png — all 6
+dome topologies (tetra, octa, cube, J34, icosa, dodeca) side-by-side.
+Demonstrates the splicer is shape-agnostic across the Platonic solids
+plus J34 Johnson solid.
+
 ## NEW chimera_dodeca_dome — first DODECAHEDRON dome (AFK-T2, 2026-05-12)
 
 First chimera using dodecahedron (PLY 04_dodecahedron). 12 pentagonal faces,
