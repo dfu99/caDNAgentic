@@ -36,6 +36,25 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## V10 splicer-rule evidence figure built (2026-05-12)
+
+Built render_v10_evidence.py: comprehensive 4-panel synthesis of
+all v1 vs v4 paired comparisons measured this session.
+
+Panels:
+  1. HEMI base × upper × {v1, v4} -- 6 cases, only HEMI+OCTA wins for v4
+  2. POLY base × upper × {v1, v4} -- 3 cases, all win for v1
+  3. V10 decision tree + splicer-iteration history
+  4. Top-12 cleanest variants leaderboard with notes
+
+EVIDENCE BASE for V10:
+  HEMI cases: 6/6 confirmed (only octa wins for v4)
+  POLY cases: 3/3 confirmed (v1 always wins)
+
+Total: 9 paired (v1, v4) measurements supporting V10 rule.
+
+Output: figures/v10_evidence_2026-05-12.png (Slack-ready synthesis).
+
 ## NEW chimera_R22_octa_v4 -- R+octa+v4 sweep COMPLETE (2026-05-12)
 
 R=22 hemi + octa + v4. Fills R-sweep gap between R20 (6.95 nm) and
