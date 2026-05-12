@@ -24,6 +24,33 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R15_octa_v4 -- AFK3-T5 done, BREAKTHROUGH (2026-05-12)
+
+Smallest hemi (R=15, 2436 nt) + smallest poly (octa, 2232 nt full ->
+1116 upper) + v4 pair-aware splicer. First R=15 + polyhedral combo.
+
+Stats:
+  total nt:    3552 (FITS M13 with 3697 nt to spare)
+  strands:     52
+  scaffold:    1350 nt 1 closed loop ✓ (v4 pair-aware)
+  bbox:        25.6 x 25.6 x 21.8 nm  (TINY)
+  max bond:    4.94 nm  (46 anomalous > 1 nm)
+  median bond: 0.392 nm  (canonical 0.4)
+
+BREAKTHROUGH: max bond 4.94 nm is only 0.17 nm worse than
+chimera_R15 (4.77 nm, NO splice baseline). This is the LIBRARY-
+CLEANEST hemi-bearing splice — basically the v4 splicer adds
+zero penalty when the hemi and dome are small and well-matched.
+
+R + octa + v4 trend (max bond):
+  R=15: 4.94 nm  ← NEW
+  R=20: 6.95 nm
+  R=25: 11.14 nm
+Roughly +2-4 nm per +5 R increment. Lesson #72 added.
+
+Render: figures/chimera_R15_octa_v4_2026-05-12.png (4-panel: 3D + side
+view + bond histogram + R-trend curve). Library: 50 variants.
+
 ## Splicer iteration: full library re-validation at 49 variants (2026-05-12)
 
 Re-ran validate_all_chimeras after today's 4 NEW additions:
