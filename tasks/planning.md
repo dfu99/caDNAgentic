@@ -36,6 +36,20 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK8-T3 done: cumulative session-summary figure (2026-05-12)
+
+Built render_session_summary.py: 4-panel synthesis of all session
+lessons #71-#86 in one figure.
+
+Panels:
+  1. Top-15 cleanest variants leaderboard
+  2. Splicer-choice rule (lesson #79): avg-staple-length picks v1 vs v4
+  3. Bases × octa-upper ranking (lessons #75, #78): face geometry
+  4. Mismatch curve (lessons #82, #85, #86): 3-regime non-monotonic
+
+Output: figures/session_summary_2026-05-12.png
+Suitable for Slack/PR-deck handoff to project lead.
+
 ## AFK8 PLAN T1-T8 (2026-05-12 06:00) — synthesis + manifest
 
 8-task chain:
