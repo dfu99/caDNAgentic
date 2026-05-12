@@ -36,6 +36,33 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK12-T4+T7 done: validator + manifest refresh at 73 variants (2026-05-12)
+
+Re-ran validate_all_chimeras + gen_library_manifest after AFK12 NEW
+additions (R20_dodeca_v4, R20_icosa_v4, octa_dodeca_v1, octa_octa_v4,
+plus the cube_cube, dodeca_dodeca_v4, icosa_icosa from AFK9).
+
+Library: 73 top-level chimera_*/ + 4 z-sweep subdirs = 77 total variants.
+  68/73 pass single-closed-loop scaffold
+  5/73 fail (4 v5_K* intentional + 1 v6_K3 with 3 components by design)
+  35/73 fit pure M13
+
+Refreshed outputs:
+  experiments/chimera_v0/LIBRARY_MANIFEST.md (73 variants, 121 lines)
+  figures/chimera_validation_2026-05-12.{csv,png}
+
+Top 10 cleanest unchanged from prior:
+  1. R15            4.77 nm  (no splice baseline)
+  2. R15_octa_v4    4.94 nm  (BREAKTHROUGH hemi+poly)
+  3. tetra_octa     4.94 nm  (LEADER pure-poly)
+  4. tetra_tetra    5.10 nm  (SMALLEST in library)
+  5. octa_octa      5.15 nm
+  6. R18_octa_v4    5.37 nm
+  7. tetra_icosa    5.45 nm
+  8. cube_icosa     5.45 nm
+  9. octa_icosa     5.69 nm
+ 10. icosa_octa     5.88 nm
+
 ## NEW chimera_R20_icosa_v4 -- AFK12-T2 done, V10 fully confirmed (2026-05-12)
 
 R=20 hemi base + icosa upper, EXPLICIT v4 splicer.
