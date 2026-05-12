@@ -2477,16 +2477,35 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 17:17
   source: manual
   started: 2026-05-12 05:31
+  completed: 2026-05-12 05:33
+  commits: 3
+  notes: "AFK17-T4 done: WC sequencing on chimera_tetra_octa_octa_v11\n\nTHIRD fully-sequenced\
+    \ chimera in the library\n(after chimera_v6_R22_K1 and chimera_tetra_octa).\n\
+    FIRST multi-cap chimera fully sequenced.\n\nPipeline (assign_m13 + assign_staples):\n\
+    \  scaffold:        2640 nt walked around closed loop\n  M13 assignment:  A:634\
+    \ T:854 G:595 C:557 (45% AT-rich)\n  staple sequences: 1764 nt total\n  WC pairing:\
+    \      1687/1764 = 95.6%  -- ABOVE 95% target\n  unpaired:        77 (likely at\
+    \ splice region)\n  pair dista"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 17:17
   source: manual
+  started: 2026-05-12 05:33
+  completed: 2026-05-12 05:35
+  commits: 3
+  notes: "NEW chimera_octa_octa_octa_v11 -- 3-element homo-octa tower (5.15 nm)\n\n\
+    3-element pure-octa multi-cap (octa base + 2 octa caps via V11).\n\nStats:\n \
+    \ total nt:    5520 (FITS M13)\n  strands:     49\n  scaffold:    3168 nt 1 closed\
+    \ loop\n  bbox:        25.2 x 25.2 x 72.0 nm (72 nm tall)\n  max bond:    5.15\
+    \ nm  -- IDENTICAL to base chimera_octa_octa\n  median bond: 0.364 nm\n\nKEY FINDING:\
+    \ max bond IDENTICAL to base chimera_octa_octa (5.15 nm).\nConfirms multi-cap\
+    \ \"worst-splice propagates\" rule for homo-octa"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2496,9 +2515,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 17:17
   source: afk
+  started: 2026-05-12 05:35
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -12713,4 +12733,50 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 11:00
+  source: afk
+- objective: 'AFK18-T1: V11/multi-cap architecture diagram. Single-page figure
+    showing V11 compose pipeline + multi-cap topology classes. PNG.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T2: NEW chimera_dodeca_dodeca_dodeca_v11 (3-element homo-dodeca,
+    matched 5+5+5). Tests if dodeca multi-cap preserves base 6.90 nm.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T3: Refresh LIBRARY_MANIFEST.md at 90+ variants.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T4: V1 -> V11 splicer-iteration history visualization.
+    Timeline figure showing each splicer version + lessons addressed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T5: NEW chimera_R15_octa_octa_v11 (smallest R hemi + 2 octa
+    caps). Tests if BREAKTHROUGH-base extends to multi-cap.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T6: WC sequencing on chimera_R15_octa_v4 (BREAKTHROUGH variant,
+    3552 nt). 4th fully-sequenced chimera.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T7: Slack-ready PI report. Stage final session summary with
+    /slack-respond. Attach session_summary + multicap_synthesis figures.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
+  source: afk
+- objective: 'AFK18-T8: AFK_COMPLETE marker + cumulative session report.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 11:30
   source: afk

@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK18 PLAN T1-T8 (2026-05-12 11:30) — final architecture + sequencing + report
+
+8-task chain:
+  T1: V11/multi-cap architecture diagram                        DONE
+  T2: NEW chimera_dodeca_dodeca_dodeca_v11 (matched 5+5+5)
+  T3: Refresh manifest at 90+ variants
+  T4: V1->V11 splicer iteration history visualization
+  T5: NEW chimera_R15_octa_octa_v11 (BREAKTHROUGH base + multi-cap)
+  T6: WC sequencing on chimera_R15_octa_v4 BREAKTHROUGH
+  T7: Slack-ready PI report
+  T8: AFK_COMPLETE marker
+
+## AFK18-T1 done: V11/multi-cap architecture diagram (2026-05-12)
+
+Built render_v11_architecture.py: single-page synthesis figure.
+
+4 panels:
+  1. Splicer iteration history (v1 -> V11 with brief descriptions)
+  2. V10 decision tree (HEMI+OCTA -> v4, else v1) + evidence base
+  3. V11 compose pipeline algorithm (auto-chain N caps)
+  4. Multi-cap topology classes + production recommendations
+
+Output: figures/v11_architecture_2026-05-12.png (Slack-ready synthesis).
+
+Captures the cumulative session:
+  - 11 splicer iterations (v1, v4, V5-V11)
+  - 97 lessons (#71-#97)
+  - 90 variants
+  - micron-scale DNA tower capability via V11
+
 ## NEW chimera_octa_octa_octa_v11 -- homo-octa 3-element tower (2026-05-12)
 
 3-element pure-octa multi-cap (octa base + 2 octa caps via V11).
