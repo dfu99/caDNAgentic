@@ -36,6 +36,35 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_octa_dodeca -- AFK8-T2 done, lesson #87 (slack=1 mismatch)
+
+15th pure-poly. Octa (4-fold, 6 vert) + dodeca (5-frag) upper.
+Slack = 6 - 5 = 1, BUT base.fold (4) != upper.fold (5).
+
+Stats:
+  total nt:    5022 (FITS M13)
+  strands:     58
+  scaffold:    1361 nt 1 closed loop ✓ (V7 picked v4)
+  bbox:        38.0 x 40.4 x 46.0 nm
+  max bond:    20.89 nm  ← WORST hemi+poly in library!
+  median bond: 0.364 nm
+
+REVEALS catastrophic regime: slack=1 + MISMATCH = 4x worse than
+slack=1 + MATCHED.
+
+  tetra+tetra (slack=1, MATCHED):    5.10 nm  -- great
+  octa+dodeca (slack=1, MISMATCHED): 20.89 nm -- catastrophic
+
+LESSON #87 added: regime A in lesson #85 only applies when
+fold-MATCHED. When mismatched and low-slack, splicer uses almost
+every base vertex with NO flexibility to skip poorly-positioned
+ones. Refined rule: regime_A iff (slack <= 2 AND base.fold == upper.fold).
+
+For mismatched configs: REQUIRE slack >= 3 minimum, prefer slack
+>= 17 (regime C) with low-fragment-count upper.
+
+Render: figures/chimera_octa_dodeca_2026-05-12.png. Library: 70 variants.
+
 ## AFK8-T3 done: cumulative session-summary figure (2026-05-12)
 
 Built render_session_summary.py: 4-panel synthesis of all session
