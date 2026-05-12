@@ -12,6 +12,17 @@
   T7: bond_lengths refresh
   T8: PCA refresh + AFK_COMPLETE
 
+## NEW chimera_dodeca_dome — first DODECAHEDRON dome (AFK-T2, 2026-05-12)
+
+First chimera using dodecahedron (PLY 04_dodecahedron). 12 pentagonal faces,
+20 vertices, 30 edges. Largest dome to date.
+  total nt:    8604  (NEEDS M13+p8064; doesn't fit M13 alone)
+  scaffold:    4887 nt 1 closed loop ✓ (v1 splicer)
+  hemi R=20:   4494 nt
+  dodeca upper:4110 nt (from 5580 full dodecahedron)
+  bbox:        66.3 cubed nm — biggest variant in the library
+Render: figures/chimera_dodeca_dome_2026-05-12.png. Library: 44 variants.
+
 ## NEW chimera_cube_dome — first CUBE dome (AFK-T1, 2026-05-12)
 
 First chimera using cube (PLY 02_cube). Cube also new to pyDAEDALUS.
