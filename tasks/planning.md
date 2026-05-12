@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_tetra_octa_octa_v11 -- AFK15-T2 BREAKTHROUGH + lesson #97
+
+First pure-poly multi-cap (tetra base + 2 octa caps) via V11.
+
+Stats:
+  total nt:    4404 (FITS M13!)
+  strands:     35
+  scaffold:    2640 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 63.1 nm  (63 nm TALL tower in M13!)
+  max bond:    4.94 nm  (190 anomalous > 1 nm)  ← TIES LIBRARY LEADER
+  median bond: 0.364 nm
+
+Now THREE variants TIED at 4.94 nm max bond:
+  chimera_R15:                   4.77 nm (no-splice baseline)
+  chimera_R15_octa_v4:           4.94 nm (BREAKTHROUGH hemi+poly)
+  chimera_tetra_octa:            4.94 nm (LEADER pure-poly 1-cap)
+  chimera_tetra_octa_octa_v11:   4.94 nm ← NEW (pure-poly 2-cap)
+
+LESSON #97 added: PURE-POLY multi-cap preserves splice quality.
+Adding octa caps to a pure-poly base via V11 does NOT degrade max
+bond. Compare hemi+multi-cap which jumped 6.95 -> 9.29 nm when
+adding a second cap.
+
+Pure-poly composition is BETTER than hemi-bearing composition.
+The clean splice pattern stays clean as you stack more caps.
+
+Implication: for micron-scale DNA towers, pure-poly base + multi-octa
+caps is the OPTIMAL route. M13 supports up to ~3 octa caps on tetra
+base (1380 + 3*1116 = 4728 nt, fits with ~2500 nt scaffold overhead).
+
 ## AFK15 PLAN T1-T8 (2026-05-12 10:00) — multi-cap scaling + V11 demos
 
 8-task chain:
