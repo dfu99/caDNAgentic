@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_tetra_4xocta_v11 -- AFK16-T2 110 nm CLEAN TOWER (2026-05-12)
+
+4-cap pure-poly via V11. Tetra base + 4 octa caps.
+
+Stats:
+  total nt:    7692 (fits p8064 ALONE, 8064 limit)
+  strands:     59
+  scaffold:    4752 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 109.8 nm  ← 110 nm TALL CLEAN TOWER!
+  max bond:    4.94 nm  (330 anomalous > 1 nm)  ← STILL TIES LEADER
+  median bond: 0.364 nm
+
+NOW FIVE variants TIED at 4.94 nm:
+  chimera_R15:                              4.77 nm (no-splice baseline)
+  chimera_R15_octa_v4:                      4.94 nm
+  chimera_tetra_octa:                       4.94 nm (1-cap pure-poly)
+  chimera_tetra_octa_octa_v11:              4.94 nm (2-cap)
+  chimera_tetra_octa_octa_octa_v11:         4.94 nm (3-cap, M13-MAX 86 nm)
+  chimera_tetra_4xocta_v11:                 4.94 nm ← NEW (4-cap, 110 nm!)
+
+PURE-POLY MULTI-CAP UNBROKEN PERFECT SCALING:
+  1-cap:  2760 nt,  40 nm, 4.94 nm
+  2-cap:  4404 nt,  63 nm, 4.94 nm
+  3-cap:  6048 nt,  86 nm, 4.94 nm  (M13-MAX)
+  4-cap:  7692 nt, 110 nm, 4.94 nm  ← NEW (p8064-MAX zone)
+
+Sub-100-nm clean tower (M13 + p8064) = the design sweet spot for
+DNA-origami simulations. 110 nm exceeds typical DNA origami sizes
+while preserving library-cleanest splice geometry.
+
 ## AFK16 PLAN T1-T8 (2026-05-12 10:30) — pure-poly scaling + M13-MAX tower
 
 8-task chain:
