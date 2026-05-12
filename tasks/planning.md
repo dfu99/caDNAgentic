@@ -36,6 +36,34 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R20_dodeca_v4 -- AFK11-T3 done, V9 confirmed for HEMI+dodeca
+
+R=20 hemi base + dodeca upper, EXPLICIT v4 splicer (forced to test V9).
+
+Stats:
+  total nt:    7284 (does NOT fit M13)
+  strands:     93
+  scaffold:    2552 nt 1 closed loop ✓ (forced v4)
+  bbox:        38.0 x 40.4 x 35.1 nm
+  max bond:    16.76 nm  (130 anomalous > 1 nm)  ← v4 LOSES
+  median bond: 0.395 nm
+
+V9 RULE CONFIRMED for HEMI+dodeca:
+  v1 (chimera_dodeca_dome):    9.40 nm  ← winner
+  v4 (chimera_R20_dodeca_v4): 16.76 nm  ← NEW (loses by 7.4 nm)
+
+Updated FINAL HEMI+upper rule (v1 vs v4):
+  HEMI+octa:    v1 12.84  vs v4  6.95  (v4 wins by 5.9 nm)  ← only octa wins
+  HEMI+J34:     v1  7.67  vs v4 34.34  (v1 wins by 26.7 nm)
+  HEMI+cube:    v1  8.39  vs v4 17.27  (v1 wins, R22)
+  HEMI+dodeca:  v1  9.40  vs v4 16.76  (v1 wins by 7.4 nm)  ← NEW
+  HEMI+tetra:   v1  7.70  vs v4 18.77  (v1 wins by 11 nm)
+
+So ONLY HEMI+OCTA benefits from v4. All other HEMI+upper combos
+should use v1. V9 rule fully confirmed.
+
+Render: figures/chimera_R20_dodeca_v4_2026-05-12.png. Library: 76 variants.
+
 ## AFK11-T2 done: PCA + bond histograms refresh on 71 variants (2026-05-12)
 
 Refreshed both aggregates after this session's expansion (45 -> 71 variants).
