@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_dodeca_dodeca_v4 -- AFK9-T7 done, lesson #90 (V5 autopicker wrong)
+
+18th pure-poly. Dodeca + dodeca matched homo, EXPLICIT v4 splicer.
+
+Stats:
+  total nt:    8370 (does NOT fit M13)
+  strands:     84
+  scaffold:    2945 nt 1 closed loop ✓ (forced v4)
+  bbox:        40.0 x 40.4 x 62.4 nm
+  max bond:    15.58 nm  (360 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+Splicer comparison (matched dodeca+dodeca):
+  v1 (chimera_dodeca_dodeca):    6.90 nm  ← clean
+  v4 (chimera_dodeca_dodeca_v4): 15.58 nm ← NEW (2.3x WORSE)
+
+LESSON #90 added: V5 autopicker is WRONG for cube/dodeca/icosa upper.
+Only OCTA + TETRA upper actually benefit from v4. Refined splicer-
+choice rule:
+
+  octa upper            -> v4 (4 EQ frags, lesson #77)
+  tetra upper           -> v4 (3 EQ frags, predicted)
+  cube/dodeca/icosa upper -> v1 (asymmetric, v1's centroid better)
+  J34 upper             -> v1 (rotunda, lesson #77)
+
+V8 splicer should add upper-cap-name lookup: v4 only if
+upper.name in ('octa', 'tetra').
+
+Render: figures/chimera_dodeca_dodeca_v4_2026-05-12.png. Library: 73 variants.
+
 ## NEW chimera_icosa_icosa -- AFK9-T2 done, lesson #89 (icosa upper fails)
 
 17th pure-poly. Icosa + icosa symmetric homo (matched 5+5). Per
