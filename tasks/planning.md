@@ -36,6 +36,33 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## Splicer V9: HEMI vs POLY base detection (FINAL composed rule, 2026-05-12)
+
+Built experiments/chimera_v0/splice_chimera_v9_base_aware.py: extends
+V8 with KNOWN_HEMIS lookup for dnaxis hemisphere detection.
+
+KNOWN_HEMIS by (n_nt, n_strands):
+  (2436, 33):  hemi_R15
+  (3570, 48):  hemi_R18
+  (4494, 60):  hemi_R20
+  (5124, 71):  hemi_R22
+  (6636, 91):  hemi_R25
+
+FINAL composed splicer-choice rule (all session lessons):
+  HEMI base + octa/tetra upper        -> v4 (lessons #77+#92)
+  HEMI base + cube/dodeca/icosa upper -> v1 (lessons #88-#90)
+  HEMI base + J34 upper               -> v1 (lesson #77)
+  POLY base + ANY upper               -> v1 (lesson #92, NEW)
+  Unknown base                        -> v1 (conservative default)
+
+Test: 4/4 correct on (HEMI+octa->v4, HEMI+J34->v1, POLY+octa->v1,
+POLY+dodeca+octa->v1).
+
+V9 also keeps V6's symmetry-mismatch warning (poly+poly only).
+
+LESSON #93 added: V9 = production-ready splicer interface composing
+all 23 splicer-related lessons (#71-#93).
+
 ## NEW chimera_octa_octa_v4 -- AFK10-T2 done, lesson #92 (HEMI vs POLY base)
 
 19th pure-poly. Octa+octa matched homo, EXPLICIT v4 splicer.
