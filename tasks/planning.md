@@ -24,6 +24,38 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_cube_icosa -- AFK4-T4 done, TIED LIBRARY-CLEANEST (2026-05-12)
+
+4th pure-polyhedral. Cube as BASE (z-flipped) + icosa upper-half via v1
+splicer.
+
+Stats:
+  total nt:    6254 (FITS M13 ✓)
+  strands:     46
+  scaffold:    3696 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        34.4 x 33.8 x 55.8 nm
+  max bond:    5.45 nm  (266 anomalous)  ← TIED with tetra_icosa for cleanest!
+  median bond: 0.364 nm
+
+UPDATED pure-polyhedral leaderboard:
+  1. chimera_tetra_icosa     5.45 nm  (tetra base)
+  1. chimera_cube_icosa      5.45 nm  ← NEW (cube base, TIE!)
+  3. chimera_octa_icosa      5.70 nm  (octa base)
+  4. chimera_dodeca_dodeca   6.90 nm  (dodeca base)
+
+LESSON #75: splicer-quality is controlled by the UPPER cap's
+fragment-uniformity, NOT the base's. As the base, the cube is just
+z-flipped (no slicing) so its asymmetric upper-half geometry never
+matters. As the UPPER cap (chimera_R15_cube_v4: 14.17 nm), the cube
+must be sliced and the asymmetric arc lengths force a long splice
+bridge.
+
+Implication: ANY high-symmetry base + icosa/tetra upper -> clean
+chimera. Choose base for aesthetics/extensibility; choose upper for
+splice quality.
+
+Render: figures/chimera_cube_icosa_2026-05-12.png. Library: 54 variants.
+
 ## NEW chimera_R15_dodeca_v4 -- AFK4-T3 done (fragment-uniformity rules)
 
 R=15 hemi (2436 nt, smallest) + dodeca upper (2790 nt, dome bigger
