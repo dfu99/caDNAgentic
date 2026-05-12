@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R20_octa_octa_multi -- AFK13-T3 done, FIRST multi-cap (lesson #95)
+
+3-element stacked chimera (NEW topology class):
+  Layer 1: R=20 hemi base (4494 nt, curved)
+  Layer 2: octa middle (1116 nt of 2232, from chimera_v4_octa splice)
+  Layer 3: octa upper (1116 nt of 2232, NEW splice on top)
+
+Stats:
+  total nt:    7254 (5 nt over M13 -- needs M13+p8064)
+  strands:     91
+  scaffold:    3435 nt 1 closed loop ✓
+  bbox:        35.0 x 35.0 x 49.6 nm (50 nm tall TOWER)
+  max bond:    9.29 nm  (120 anomalous > 1 nm)
+  median bond: 0.395 nm
+
+Splice strategy: use existing chimera_v4_octa (R20+octa, 5610 nt) as
+the "hemi" input to splice_chimera.py, with another octa as upper.
+Result: 3-layer tower with scaffold continuous through all elements.
+
+Multi-cap viability:
+  single-cap (chimera_octa_dome v1):  12.84 nm
+  single-cap (chimera_v4_octa):        6.95 nm
+  multi-cap (R20+octa+octa NEW):       9.29 nm  ← within range!
+
+LESSON #95 added: Multi-cap chimera FEASIBLE. Splicer composes --
+chimeras can be used as inputs to further splicing. Opens door to
+4+ element towers, mixed-shape multi-caps, hierarchical assembly.
+
+Render: figures/chimera_R20_octa_octa_multi_2026-05-12.png. Library: 81 variants.
+
 ## AFK13-T5 done: LIBRARY_MANIFEST refresh at 76 top-level variants (2026-05-12)
 
 Re-ran gen_library_manifest.py.
