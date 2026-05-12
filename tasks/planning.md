@@ -12,6 +12,24 @@
   T7: bond_lengths refresh
   T8: PCA refresh + AFK_COMPLETE
 
+## AFK-T4 PIVOT: octa splicer comparison (v6 K not applicable)
+   (2026-05-12)
+
+T4 originally planned chimera_v6_octa_K1 via v6 K-splice on chimera_v4_octa.
+Cannot run: v4_octa has only 1 closed scaffold loop, so v6 K-splicer
+errors with "need >= 2 closed loops to merge" (lessons #68).
+
+Pivoted to bond-length comparison across the OCTA family:
+  chimera_octa_dome   (v1 splice):           max 12.84 nm  82 bonds > 1 nm
+  chimera_v4_octa     (v4 pair-aware):       max  6.95 nm  50 bonds > 1 nm  ← winner
+  chimera_octa_icosa  (v1 octa+icosa):       max  5.69 nm 266 bonds > 1 nm
+  chimera_v6_R22_K1   (v6 hemi+J34 P2 glue): max 35.52 nm (reference)
+
+Finding (lessons #69): v4 pair-aware splicer reduces max bond by 46%
+vs v1 centroid splice for octa, even though both produce single-loop
+scaffold. Pair-aware geometry beats centroid even when loop topology
+already converged. Render: figures/octa_splicer_comparison_2026-05-12.png.
+
 ## NEW chimera_octa_icosa — 2nd pure-polyhedral chimera (AFK-T3, 2026-05-12)
 
 Second pure-polyhedral after chimera_tetra_icosa: octahedron base +
