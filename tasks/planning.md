@@ -24,6 +24,30 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK4-T6 done: z-min splicer sweep on chimera_R15_octa_v4 (2026-05-12)
+
+Re-ran v4 splicer with --z-min in {-2.0, -1.0, 0.0, 1.0, 2.0} on the
+BREAKTHROUGH variant.
+
+  z-min=-2.0:  max 11.50 nm  3924 nt  (kept too much octa, degraded)
+  z-min=-1.0:  max  4.94 nm  3554 nt  (in window)
+  z-min= 0.0:  max  4.94 nm  3552 nt  (BASELINE)
+  z-min= 1.0:  max  4.94 nm  3550 nt  (in window)
+  z-min= 2.0:  max 14.30 nm  3180 nt  (kept too little octa, degraded)
+
+KEY FINDING: ±1 nm robust tolerance window around z-min=0. Inside,
+max bond locked at 4.94 nm. Outside, 2.3-2.9x degradation.
+
+Reason (lesson #76): octahedron's natural equator band is ~2 nm
+wide. Slicing anywhere in that band produces the same 4 EQUAL
+fragments [132,132,132,132]. Outside, slice crosses face boundaries,
+producing asymmetric fragment sets.
+
+Design implication: z-min=0.0 default is ROBUST. Splicer V5 could
+auto-detect the equator band and snap z-min into it.
+
+Render: figures/zmin_sweep_R15_octa_v4_2026-05-12.png. Library: 58 variants.
+
 ## NEW chimera_cube_icosa -- AFK4-T4 done, TIED LIBRARY-CLEANEST (2026-05-12)
 
 4th pure-polyhedral. Cube as BASE (z-flipped) + icosa upper-half via v1
