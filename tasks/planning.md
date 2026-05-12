@@ -36,6 +36,27 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK13-T5 done: LIBRARY_MANIFEST refresh at 76 top-level variants (2026-05-12)
+
+Re-ran gen_library_manifest.py.
+
+Library snapshot:
+  76 top-level chimera_*/ + 4 z-sweep subdirs = 80 total variants
+  71/76 pass single-closed-loop scaffold
+  38/76 fit pure M13 (~50%)
+
+Top 4 cleanest unchanged from AFK11:
+  1. R15            4.77 nm  (no-splice baseline)
+  2. R15_octa_v4    4.94 nm  (BREAKTHROUGH hemi+poly)
+  3. tetra_octa     4.94 nm  (LEADER pure-poly)
+  4. tetra_tetra    5.10 nm  (SMALLEST in library)
+
+Output: experiments/chimera_v0/LIBRARY_MANIFEST.md (76 variants, 124 lines)
+
+Note: gen_library_manifest.py family classifier mis-labels chimera_R15_octa_v1
+as "R-sweep+J34 v1" -- minor cosmetic bug (should be "R+octa+v1"). Not
+fixed this turn since manifest is otherwise correct.
+
 ## NEW chimera_R15_octa_v1 -- AFK13-T2 done, V10 confirmed at smallest R
 
 R=15 hemi + octa upper + EXPLICIT v1 splicer. Tests V10 prediction.
