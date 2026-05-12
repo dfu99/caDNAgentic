@@ -36,6 +36,38 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_tetra_5xocta_v11 -- AFK17-T2 133 nm CLEAN TOWER (2026-05-12)
+
+5-cap pure-poly multi-cap via V11. Tetra base + 5 octa caps.
+
+Stats:
+  total nt:    9336 (needs M13+p8064 dual scaffold)
+  strands:     71
+  scaffold:    5808 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 133.2 nm  ← 133 nm CLEAN TOWER!
+  max bond:    4.94 nm  (400 anomalous > 1 nm)  ← STILL TIES LEADER
+  median bond: 0.364 nm
+
+NOW SEVEN VARIANTS TIED at 4.94 nm:
+  chimera_R15                                4.77 nm (baseline)
+  chimera_R15_octa_v4                        4.94 nm
+  chimera_tetra_octa                         4.94 nm (1-cap)
+  chimera_tetra_octa_octa_v11                4.94 nm (2-cap, 63 nm)
+  chimera_tetra_octa_octa_octa_v11           4.94 nm (3-cap, 86 nm M13-MAX)
+  chimera_tetra_4xocta_v11                   4.94 nm (4-cap, 110 nm p8064-MAX)
+  chimera_tetra_5xocta_v11                   4.94 nm ← NEW (5-cap, 133 nm)
+
+PURE-POLY MULTI-CAP UNBROKEN PERFECT SCALING (5 N values):
+  1-cap:  2760 nt,  40 nm, 4.94 nm
+  2-cap:  4404 nt,  63 nm, 4.94 nm
+  3-cap:  6048 nt,  86 nm, 4.94 nm
+  4-cap:  7692 nt, 110 nm, 4.94 nm
+  5-cap:  9336 nt, 133 nm, 4.94 nm  ← NEW
+
+133 nm DNA TOWER with library-cleanest splice quality. Approaching
+membrane-spanning length scales (lipid bilayer ~5 nm thick, transmembrane
+proteins ~5-10 nm). 133 nm could span entire vesicles.
+
 ## AFK17 PLAN T1-T8 (2026-05-12 11:00) — manifest + sequencing + final synth
 
 8-task chain:
