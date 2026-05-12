@@ -1869,29 +1869,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 12:17
   source: afk
   started: 2026-05-12 04:32
+  completed: 2026-05-12 04:34
+  commits: 1
+  notes: "AFK10 plan added (T1-T8) + T1 done: Splicer V8 refined + lesson #91\n\n\
+    AFK10 PLAN T1-T8 appended:\n  T1 Splicer V8 refined rules                    \
+    \   DONE\n  T2 NEW chimera_octa_octa_v4 explicit\n  T3 NEW chimera_dodeca_octa_v1\
+    \ explicit\n  T4 LIBRARY_MANIFEST.md (FINALLY)\n  T5 Refresh PCA + bond histograms\
+    \ on 73 variants\n  T6 WC sequencing on chimera_tetra_octa\n  T7 Final cumulative\
+    \ session-summary v2\n  T8 AFK_COMPLETE\n\nT1 result: built experiments/chimera_v0/splice_chimera_v8_refined.py.\n\
+    \nREFINED SP"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 12:47
   source: manual
+  started: 2026-05-12 04:34
+  completed: 2026-05-12 04:36
+  commits: 1
+  notes: "NEW chimera_octa_octa_v4 -- lesson #92 (v4 wins ONLY for HEMI base)\n\n\
+    19th pure-poly. Octa+octa matched homo, EXPLICIT v4 splicer.\n\nStats:\n  total\
+    \ nt:    3348 (FITS M13)\n  strands:     44\n  scaffold:    1188 nt 1 closed loop\
+    \ (forced v4)\n  bbox:        25.2 x 25.2 x 37.1 nm\n  max bond:    6.28 nm --\
+    \ v4 LOSES vs v1 (5.15 nm)\n  median bond: 0.364 nm\n\nV8 RULE WAS WRONG. octa+octa\
+    \ matched comparison:\n  v1 (chimera_octa_octa):    5.15 nm  -- clean\n  v4 (chimera_octa_octa_v4):\
+    \ 6.28 nm  -- NEW (loses)\n\nL"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 12:47
   source: manual
+  started: 2026-05-12 04:36
+  completed: 2026-05-12 04:38
+  commits: 2
+  notes: "Splicer V9: HEMI vs POLY base detection (FINAL composed rule)\n\nSPLICER\
+    \ ITERATION: built experiments/chimera_v0/splice_chimera_v9_base_aware.py.\n\n\
+    Extends V8 with KNOWN_HEMIS lookup for dnaxis hemisphere detection.\n\nKNOWN_HEMIS\
+    \ by (n_nt, n_strands):\n  (2436, 33):  hemi_R15\n  (3570, 48):  hemi_R18\n  (4494,\
+    \ 60):  hemi_R20\n  (5124, 71):  hemi_R22\n  (6636, 91):  hemi_R25\n\nFINAL composed\
+    \ splicer-choice rule (all session lessons):\n  HEMI base + octa/tetra upper \
+    \       -> v4 (lessons #77+#92)\n  HEMI base"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 12:47
   source: manual
+  started: 2026-05-12 04:38
+  completed: 2026-05-12 04:41
+  commits: 50
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1901,16 +1934,26 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 12:47
   source: afk
+  started: 2026-05-12 04:41
+  completed: 2026-05-12 04:41
+  notes: "NEW chimera_octa_dodeca_v1 -- V9 rule confirmed (2.4x improvement)\n\n20th\
+    \ pure-poly. Octa base + dodeca upper, EXPLICIT v1 splicer\n(forced to test V9\
+    \ prediction per lesson #92).\n\nStats:\n  total nt:    6342 (FITS M13)\n  strands:\
+    \     50\n  scaffold:    3696 nt 1 closed loop (forced v1)\n  bbox:        38.7\
+    \ x 40.4 x 66.1 nm\n  max bond:    8.73 nm  -- v1 RESCUES v4's 20.89 nm catastrophe\n\
+    \  median bond: 0.364 nm\n\nV9 RULE CONFIRMED on all 3 tested poly+poly cases:\n\
+    \  octa+dodeca:   v4 20.89 nm  vs v1 8.73"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 13:17
   source: manual
+  started: 2026-05-12 04:41
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -12000,15 +12043,15 @@ queue:
   added: 2026-05-12 07:00
   source: afk
 - objective: 'AFK10-T2: NEW chimera_octa_octa_v4 explicit. Compare to v1 (5.15 nm).
-    Tests if v4 actually helps for matched 4+4 octa (V5 picked v4 originally for
-    octa_octa, validating). Render committed.'
+    Tests if v4 actually helps for matched 4+4 octa (V5 picked v4 originally for octa_octa,
+    validating). Render committed.'
   priority: 3
   status: pending
   added: 2026-05-12 07:00
   source: afk
 - objective: 'AFK10-T3: NEW chimera_dodeca_octa_v1 explicit (force v1). Compare to
-    chimera_dodeca_octa (V5 auto-v4: 6.05 nm). Tests if v1 even better for octa
-    upper paired with non-matched base.'
+    chimera_dodeca_octa (V5 auto-v4: 6.05 nm). Tests if v1 even better for octa upper
+    paired with non-matched base.'
   priority: 3
   status: pending
   added: 2026-05-12 07:00
@@ -12020,15 +12063,15 @@ queue:
   status: pending
   added: 2026-05-12 07:00
   source: afk
-- objective: 'AFK10-T5: Refresh PCA + bond histograms on 73 variants. Re-run
-    pca_chimera.py + bond_length_histograms.py.'
+- objective: 'AFK10-T5: Refresh PCA + bond histograms on 73 variants. Re-run pca_chimera.py
+    + bond_length_histograms.py.'
   priority: 3
   status: pending
   added: 2026-05-12 07:00
   source: afk
 - objective: 'AFK10-T6: WC-complement assignment on chimera_tetra_octa (LIBRARY-CLEANEST,
-    1857 nt). Run assign_m13_to_chimera.py + assign_staple_sequences.py with
-    N_HEMI=1380. Make tetra_octa second fully-sequenced chimera.'
+    1857 nt). Run assign_m13_to_chimera.py + assign_staple_sequences.py with N_HEMI=1380.
+    Make tetra_octa second fully-sequenced chimera.'
   priority: 3
   status: pending
   added: 2026-05-12 07:00
@@ -12046,4 +12089,57 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 07:00
+  source: afk
+- objective: 'AFK11-T1: Generate experiments/chimera_v0/LIBRARY_MANIFEST.md table of
+    all 75+ variants. Sorted by max bond ascending. Markdown columns: name, base, upper,
+    splicer, nt, fits-M13, max bond, scaf loops, notes. Success = manifest committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T2: Refresh PCA + bond histograms on 75 variants. Re-run pca_chimera.py
+    + bond_length_histograms.py. Update figures committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T3: NEW chimera_R20_dodeca_v4 explicit -- test V9 prediction that
+    HEMI+dodeca with v4 loses to chimera_dodeca_dome (R20+dodeca v1: 9.40 nm).'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T4: NEW chimera_R20_icosa_v4 explicit -- test V9 prediction that
+    HEMI+icosa with v4 loses to chimera_icosa (R20+icosa v1: 11.68 nm).'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T5: WC-complement assignment on chimera_tetra_octa (LIBRARY-CLEANEST).
+    Run assign_m13_to_chimera.py + assign_staple_sequences.py with N_HEMI=1380. Make
+    tetra_octa second fully-sequenced chimera. Success = >=95% staples WC-paired.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T6: Update R x dome heatmap to include all V9-corrected splicer
+    choices. Show v1 vs v4 cells per (base type) x (upper). Render to
+    figures/full_splicer_landscape_v9_2026-05-12.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T7: Final V9-rule validation table figure showing all V8/V9 picker
+    decisions vs measured max bonds. Confirm V9 picks correct splicer for >=85% of
+    variants in library. Render to figures/v9_validation_2026-05-12.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
+  source: afk
+- objective: 'AFK11-T8: AFK_COMPLETE marker + final cumulative session report. Update
+    planning.md with cumulative stats (11 plans, 93 lessons, 75 variants, 9 splicer
+    versions). Write AFK_COMPLETE to /tmp/mc-task-done/caDNAgentic/done.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 07:30
   source: afk
