@@ -36,6 +36,34 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R15_octa_v1 -- AFK13-T2 done, V10 confirmed at smallest R
+
+R=15 hemi + octa upper + EXPLICIT v1 splicer. Tests V10 prediction.
+
+Stats:
+  total nt:    4080 (FITS M13)
+  strands:     45
+  scaffold:    2274 nt 1 closed loop ✓ (forced v1)
+  bbox:        25.6 x 25.6 x 33.3 nm
+  max bond:    8.51 nm  (78 anomalous > 1 nm)  ← v1 LOSES
+  median bond: 0.390 nm
+
+V10 CONFIRMED at smallest R:
+  R=15 + octa + v1 (NEW):       8.51 nm
+  R=15 + octa + v4 (BREAKTHROUGH): 4.94 nm  (v4 wins by 3.57 nm)
+  R=20 + octa + v1 (octa_dome): 12.84 nm
+  R=20 + octa + v4 (v4_octa):    6.95 nm  (v4 wins by 5.89 nm)
+
+v4 advantage GROWS with R for HEMI+octa:
+  R=15: 3.57 nm gap
+  R=20: 5.89 nm gap
+
+So v4 advantage scales: bigger hemi → larger v4-vs-v1 gap. Consistent
+with v4's pair-aware matching working better when there's more
+equator circumference to navigate.
+
+Render: figures/chimera_R15_octa_v1_2026-05-12.png. Library: 80 variants.
+
 ## AFK13 PLAN T1-T8 (2026-05-12 09:00) — sequencing + multi-cap + final report
 
 8-task chain:
