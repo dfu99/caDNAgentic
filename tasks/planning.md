@@ -36,6 +36,29 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK11-T2 done: PCA + bond histograms refresh on 71 variants (2026-05-12)
+
+Refreshed both aggregates after this session's expansion (45 -> 71 variants).
+
+PCA findings (UPDATED with new pure-poly):
+  Most flat (lowest PC3/PC1):
+    chimera_3tier_J34_icosa_cap  0.502
+    chimera_dodeca_dodeca         0.503  ← NEW
+    chimera_octa_octa             0.512  ← NEW
+  Most spherical:
+    chimera_v2_R22                1.080
+  Most elongated (PC1/PC2):
+    chimera_dodeca_dodeca         1.99   ← NEW (tower beats 3-tier!)
+    chimera_octa_octa             1.95   ← NEW
+    chimera_tetra_octa            1.93   ← NEW
+
+Bond histograms refreshed: figures/chimera_bond_lengths_2026-05-12.png
++ csv. All 71 variants.
+
+Outputs:
+  figures/chimera_pca_2026-05-12.png + chimera_pca.csv
+  figures/chimera_bond_lengths_2026-05-12.png + chimera_bond_lengths.csv
+
 ## NEW chimera_octa_dodeca_v1 -- AFK10-T3 done, V9 rule confirmed (2026-05-12)
 
 20th pure-poly. Octa base + dodeca upper, EXPLICIT v1 splicer.
