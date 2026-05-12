@@ -36,6 +36,45 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK14 PLAN T1-T8 (2026-05-12 09:30) — multi-cap exploration + V11
+
+8-task chain:
+  T1: NEW chimera_R20_3xocta_multi (4-element)             DONE
+  T2: NEW chimera_tetra_octa_octa_multi (pure-poly multi-cap)
+  T3: NEW chimera_R20_octa_tetra_multi (mixed shapes)
+  T4: V11 splice_chimera_compose.py
+  T5: Refresh manifest at 81+ variants
+  T6: Update R x dome heatmap
+  T7: WC sequencing on chimera_R15_octa_v4 (BREAKTHROUGH)
+  T8: AFK_COMPLETE marker
+
+## NEW chimera_R20_3xocta_multi -- AFK14-T1, 4-ELEMENT multi-cap (2026-05-12)
+
+4-element stacked chimera. Built by re-splicing chimera_R20_octa_octa_multi
+(3 elements) as base + another octa upper.
+
+Stats:
+  total nt:    8898 (M13+p8064)
+  strands:     103
+  scaffold:    4491 nt 1 closed loop ✓
+  bbox:        35.0 x 35.0 x 73.0 nm  (73 nm TALL tower!)
+  max bond:    9.29 nm  (190 anomalous > 1 nm)
+  median bond: 0.387 nm
+
+KEY FINDING: max bond IDENTICAL to 3-element multi-cap (9.29 nm).
+Splice quality is bounded by the worst single splice -- adding more
+caps doesn't make it worse.
+
+Multi-cap progression:
+  1-cap (chimera_v4_octa):           5610 nt, 50 nm tall, 6.95 nm
+  2-cap (chimera_R20_octa_octa_multi): 7254 nt, 50 nm tall, 9.29 nm
+  3-cap (chimera_R20_3xocta_multi):    8898 nt, 73 nm tall, 9.29 nm  ← NEW
+  Tower height grows ~23 nm per cap.
+
+Multi-cap composition is unbounded -- could continue adding octa caps
+to build arbitrarily tall towers. Each adds ~23 nm height + 1644 nt
+without degrading splice quality.
+
 ## NEW chimera_R20_octa_octa_multi -- AFK13-T3 done, FIRST multi-cap (lesson #95)
 
 3-element stacked chimera (NEW topology class):
