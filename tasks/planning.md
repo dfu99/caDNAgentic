@@ -12,6 +12,23 @@
   T7: heatmap (max bond) x (hemi R) x (dome shape)
   T8: LIBRARY_MANIFEST.md + AFK_COMPLETE marker
 
+## Equator splicer iteration: chimera_R25_octa_v4 anomalous-bond audit (2026-05-12)
+
+Per-bond classification of all 52 anomalous (>1 nm) bonds in chimera_R25_octa_v4:
+  splice (hemi-octa boundary):    2 bonds (10.94 + 11.14 nm)
+  hemi-hemi internal anomalous:  14 (pre-existing in dnaxis hemi output)
+  octa-octa internal anomalous:  36 (pre-existing in pyDAEDALUS octa output)
+
+KEY FINDING: v4 splicer only causes ~4% (2/52) of the anomalous bonds.
+The other 96% are pre-existing in the upstream pyDAEDALUS/dnaxis sources.
+Future splicer iterations should target the ~2 boundary bonds, NOT blame
+v4 for the internal long tail. To reduce the other 50, fix upstream OR
+run oxDNA relaxation. Lesson #71 added.
+
+Render: figures/splice_region_R25_octa_v4_2026-05-12.png (6-panel audit:
+3D w/ red anom-bond arrows, top-down splice reach, bond-length-vs-z,
+splice-bond histogram, per-strand affected-counts, worst-bond table).
+
 ## AFK2-T2 done: PCA refresh -- 46 variants (2026-05-12)
 
 Refreshed pca_chimera.py to auto-scan iterations/. Per-family scatter
