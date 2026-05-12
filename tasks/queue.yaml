@@ -2391,29 +2391,56 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 16:17
   source: afk
   started: 2026-05-12 05:25
+  completed: 2026-05-12 05:27
+  commits: 56
+  notes: Recovered completion from AFK COMPLETE commit after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 16:47
   source: manual
+  started: 2026-05-12 05:27
+  completed: 2026-05-12 05:27
+  commits: 1
+  notes: "AFK17 plan added (T1-T8) + T1 done: manifest at 84 variants\n\nAFK17 PLAN\
+    \ T1-T8:\n  T1 Refresh LIBRARY_MANIFEST.md at 87 variants            DONE\n  T2\
+    \ NEW chimera_tetra_5xocta_v11 (5-cap, ~133 nm)\n  T3 NEW chimera_octa_tetra_octa_v11\
+    \ (mixed-shape)\n  T4 WC sequencing on chimera_tetra_octa_octa_v11\n  T5 V11 splicer\
+    \ architecture diagram\n  T6 Final session-summary v3\n  T7 Update R x dome heatmap\
+    \ with V10 + multi-cap\n  T8 AFK_COMPLETE\n\nT1 result: re-ran gen_library_manifest.py.\n\
+    \nLibrary snapshot:\n  84 t"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 16:47
   source: manual
+  started: 2026-05-12 05:27
+  completed: 2026-05-12 05:29
+  commits: 66
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 16:47
   source: manual
+  started: 2026-05-12 05:29
+  completed: 2026-05-12 05:29
+  commits: 1
+  notes: "NEW chimera_tetra_5xocta_v11 -- 133 nm CLEAN TOWER (5-cap pure-poly)\n\n\
+    5-cap pure-poly multi-cap via V11. Tetra base + 5 octa caps.\nM13+p8064 dual-scaffold\
+    \ required.\n\nStats:\n  total nt:    9336 (needs M13+p8064)\n  strands:     71\n\
+    \  scaffold:    5808 nt 1 closed loop\n  bbox:        25.2 x 25.2 x 133.2 nm \
+    \ -- 133 nm CLEAN TOWER!\n  max bond:    4.94 nm  -- STILL TIES LIBRARY LEADER\n\
+    \  median bond: 0.364 nm\n\nNOW SEVEN VARIANTS TIED AT 4.94 nm MAX BOND:\n  chimera_R15\
+    \                                4.77"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2423,22 +2450,37 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 16:47
   source: afk
+  started: 2026-05-12 05:29
+  completed: 2026-05-12 05:31
+  commits: 63
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 17:17
   source: manual
+  started: 2026-05-12 05:31
+  completed: 2026-05-12 05:31
+  commits: 1
+  notes: "NEW chimera_octa_tetra_octa_v11 -- 3-element sandwich (worst-splice propagates)\n\
+    \n3-element mixed-shape sandwich built via V11. Octa base + tetra\nmiddle + octa\
+    \ upper.\n\nStats:\n  total nt:    4353 (FITS M13)\n  strands:     46\n  scaffold:\
+    \    2189 nt 1 closed loop\n  bbox:        25.2 x 25.2 x 58.3 nm (58 nm tall)\n\
+    \  max bond:    11.35 nm (186 anomalous > 1 nm)\n  median bond: 0.364 nm\n\nKEY\
+    \ FINDING: max bond IDENTICAL to base chimera_octa_tetra (11.35 nm).\nThe octa+tetra\
+    \ mismatch (lesson #80, 4-fold + 3"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 17:17
   source: manual
+  started: 2026-05-12 05:31
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -12624,20 +12666,20 @@ queue:
   status: pending
   added: 2026-05-12 10:30
   source: afk
-- objective: 'AFK17-T1: Refresh LIBRARY_MANIFEST.md at 87 variants. Re-run
-    gen_library_manifest.py to capture AFK16 multi-cap + mixed-shape additions.'
+- objective: 'AFK17-T1: Refresh LIBRARY_MANIFEST.md at 87 variants. Re-run gen_library_manifest.py
+    to capture AFK16 multi-cap + mixed-shape additions.'
   priority: 3
   status: pending
   added: 2026-05-12 11:00
   source: afk
-- objective: 'AFK17-T2: NEW chimera_tetra_5xocta_v11 (5-cap pure-poly, ~9336 nt
-    needs M13+p8064). Predict ~133 nm tall, max bond stable at 4.94 nm.'
+- objective: 'AFK17-T2: NEW chimera_tetra_5xocta_v11 (5-cap pure-poly, ~9336 nt needs
+    M13+p8064). Predict ~133 nm tall, max bond stable at 4.94 nm.'
   priority: 3
   status: pending
   added: 2026-05-12 11:00
   source: afk
-- objective: 'AFK17-T3: NEW chimera_octa_tetra_octa_v11 (octa base + tetra middle +
-    octa upper). Tests if octa-octa cap-cap connection in middle is OK.'
+- objective: 'AFK17-T3: NEW chimera_octa_tetra_octa_v11 (octa base + tetra middle
+    + octa upper). Tests if octa-octa cap-cap connection in middle is OK.'
   priority: 3
   status: pending
   added: 2026-05-12 11:00
@@ -12654,8 +12696,8 @@ queue:
   status: pending
   added: 2026-05-12 11:00
   source: afk
-- objective: 'AFK17-T6: Final cumulative session-summary v3 with multi-cap class
-    +V11 history. Slack-ready.'
+- objective: 'AFK17-T6: Final cumulative session-summary v3 with multi-cap class +V11
+    history. Slack-ready.'
   priority: 3
   status: pending
   added: 2026-05-12 11:00
@@ -12666,8 +12708,8 @@ queue:
   status: pending
   added: 2026-05-12 11:00
   source: afk
-- objective: 'AFK17-T8: AFK_COMPLETE marker + cumulative report (17 plans, 97+
-    lessons, 87+ variants).'
+- objective: 'AFK17-T8: AFK_COMPLETE marker + cumulative report (17 plans, 97+ lessons,
+    87+ variants).'
   priority: 3
   status: pending
   added: 2026-05-12 11:00
