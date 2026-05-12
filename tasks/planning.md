@@ -36,6 +36,33 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK6-T5 done: Splicer V5 autopicker built + lesson #79 (2026-05-12)
+
+Built splice_chimera_v5_auto.py: autopicker that selects v1 or v4 splicer
+based on upper-cap topology (per lesson #77).
+
+Heuristic: AVG STAPLE LENGTH discriminates J34 from Platonics:
+  octa:   49.0 nt -> platonic -> v4 ✓
+  J34:    38.0 nt -> rotunda  -> v1 ✓
+  icosa:  54.4 nt -> platonic -> v4 ✓
+  cube:   58.8 nt -> platonic -> v4 ✓
+  tetra:  58.8 nt -> platonic -> v4 ✓
+  dodeca: 58.8 nt -> platonic -> v4 ✓
+
+6/6 correct. Threshold = 45 nt cleanly separates J34 from all Platonics.
+
+Reason: J34 rotunda's internal crossover loops require many SHORT
+staples to wind through them (38 nt avg). Platonics have face-aligned
+staples that are naturally LONGER (49+ nt).
+
+Removes need for users to know which splicer matches which dome:
+  python splice_chimera_v5_auto.py \\
+    --hemi-conf <hemi.conf> --hemi-top <hemi.top> \\
+    --upper-oxdna <upper.oxdna> --upper-top <upper.top> \\
+    --out-dir <output_dir>
+
+Lesson #79 added: avg-staple-length is the V5 discriminator.
+
 ## AFK6 PLAN T1-T8 (2026-05-12 05:00) — refined-base + sequencing + manifest
 
 8-task chain:
