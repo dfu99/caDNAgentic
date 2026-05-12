@@ -36,6 +36,35 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK10 PLAN T1-T8 (2026-05-12 07:00) — V8 + manifest + sequencing
+
+8-task chain:
+  T1: Splicer V8 refined rules (only octa/tetra upper -> v4)  DONE
+  T2: NEW chimera_octa_octa_v4 explicit
+  T3: NEW chimera_dodeca_octa_v1 explicit
+  T4: LIBRARY_MANIFEST.md (FINALLY)
+  T5: Refresh PCA + bond histograms on 73 variants
+  T6: WC sequencing on chimera_tetra_octa
+  T7: Final cumulative session-summary v2
+  T8: AFK_COMPLETE marker + final report
+
+## AFK10-T1 done: Splicer V8 refined rules (lesson #91, 6/6 correct)
+
+Built experiments/chimera_v0/splice_chimera_v8_refined.py: refined
+splicer-choice rule from lessons #79+#88+#89+#90.
+
+Rule:
+  V4_FRIENDLY_UPPER = {'octa', 'tetra'}     -> v4
+  V1_FRIENDLY_UPPER = {'cube','dodeca','icosa','J34'}  -> v1
+  unknown -> fallback to V5 avg-staple-length
+
+Test: 6/6 correct on all known polyhedra.
+
+V8 also keeps V6's symmetry-mismatch warning + V7's vertex-rank
+ranking. Composed splicer interface ready for production.
+
+Lesson #91 added: V8 = composed splicer with all session lessons.
+
 ## NEW chimera_dodeca_dodeca_v4 -- AFK9-T7 done, lesson #90 (V5 autopicker wrong)
 
 18th pure-poly. Dodeca + dodeca matched homo, EXPLICIT v4 splicer.
