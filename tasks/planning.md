@@ -36,6 +36,38 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_octa_octa_v4 -- AFK10-T2 done, lesson #92 (HEMI vs POLY base)
+
+19th pure-poly. Octa+octa matched homo, EXPLICIT v4 splicer.
+
+Stats:
+  total nt:    3348 (FITS M13)
+  strands:     44
+  scaffold:    1188 nt 1 closed loop ✓ (forced v4)
+  bbox:        25.2 x 25.2 x 37.1 nm
+  max bond:    6.28 nm  (136 anomalous > 1 nm)  ← v4 LOSES
+  median bond: 0.364 nm
+
+V8 RULE WAS WRONG: octa+octa matched homo:
+  v1 (chimera_octa_octa):    5.15 nm  ← clean
+  v4 (chimera_octa_octa_v4): 6.28 nm  ← NEW (loses)
+
+LESSON #92 added (FINAL splicer rule):
+  v4's pair-aware advantage applies ONLY to HEMI+POLY combos.
+  For PURE-POLY base, v1 wins.
+
+  HEMI base + octa upper:  v4 wins (chimera_v4_octa: 6.95 vs v1: 12.84)
+  POLY base + octa upper:  v1 wins (chimera_octa_octa: 5.15 vs v4: 6.28)
+
+FINAL refined rule:
+  HEMI base + octa/tetra upper -> v4
+  POLY base + octa/tetra upper -> v1
+  ANY base + cube/dodeca/icosa/J34 upper -> v1
+
+V9 splicer should add base-type detection (hemi vs poly).
+
+Render: figures/chimera_octa_octa_v4_2026-05-12.png. Library: 74 variants.
+
 ## AFK10 PLAN T1-T8 (2026-05-12 07:00) — V8 + manifest + sequencing
 
 8-task chain:
