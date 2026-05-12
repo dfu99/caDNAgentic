@@ -24,6 +24,33 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_dodeca_dodeca -- AFK3-T2 done (2026-05-12)
+
+3rd pure-polyhedral chimera, FIRST symmetric homo-polyhedral
+(dodeca-base + dodeca-upper, both pyDAEDALUS, no curved hemi).
+
+Stats:
+  total nt:    9690 (NOT M13, fits M13+p8064)
+  strands:     76
+  scaffold:    5280 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        40.0 x 40.4 x 82.5 nm  -- TALL lozenge tower
+  max bond:    6.90 nm  (406 anomalous > 1 nm)
+  median bond: 0.364 nm  -- exceptionally clean main bulk
+
+Pure-polyhedral leaderboard (max bond, lower=cleaner):
+  1. chimera_tetra_icosa     5.45 nm
+  2. chimera_octa_icosa      5.70 nm
+  3. chimera_dodeca_dodeca   6.90 nm  ← NEW
+  ...
+  any hemi-bearing variant   >= 6.95 nm
+
+The 406 anomalous bonds are MOSTLY internal to the dodeca halves
+(per lesson #71 -- pyDAEDALUS dodeca already had longer edges due to
+pentagonal-face geometry). The splicer itself adds only 2-3 boundary
+bonds. Confirms pure-poly route remains the cleanest splicer regime.
+
+Render: figures/chimera_dodeca_dodeca_2026-05-12.png. Library: 49 variants.
+
 ## NEW chimera_R22_cube_v4 -- AFK3-T1 done (2026-05-12)
 
 R-sweep × cube × v4 splicer at mid-range. R=22 had only J34 dome before.
