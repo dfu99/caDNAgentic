@@ -36,6 +36,39 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_octa_tetra via V5 autopicker -- lesson #80 (2026-05-12)
+
+10th pure-poly. Built via splice_chimera_v5_auto.py (FIRST PRODUCTION
+USE OF V5). V5 picked v4 splicer (correct: tetra upper avg staple
+58.8 nt -> Platonic).
+
+Stats:
+  total nt:    2709 (FITS M13)
+  strands:     34
+  scaffold:    1133 nt 1 closed loop ✓ (V5 picked v4)
+  bbox:        25.2 x 25.2 x 34.9 nm
+  max bond:    11.35 nm  (116 anomalous > 1 nm)  ← SURPRISE 2.3x worse
+  median bond: 0.364 nm
+
+KEY FINDING (lesson #80): SAME COMPONENTS SWAPPED, 2.3x splice penalty:
+  tetra_octa (3-fold base + 4-fragment upper):  4.94 nm  ✓
+  octa_tetra (4-fold base + 3-fragment upper): 11.35 nm  ✗
+
+Rotational SYMMETRY MISMATCH dominates over splicer choice. Even
+though V5 correctly picked v4, the geometry forces a long bridge
+because 3 tetra fragments can't wrap 4-fold octa equator.
+
+NEW DESIGN RULE: pick base+upper with COMPATIBLE rotational symmetry.
+Same-fold pairs (octa+octa, dodeca+dodeca) automatically work. Cross-
+fold pairs need careful matching: (tetra-base, octa-upper) works
+because 3 of 4 octa fragments map to tetra; reverse FAILS.
+
+V5 autopicker is correctly invoking v4 but cannot fix symmetry mismatch.
+Next splicer iteration (V6) could detect fold count and warn / pick
+matching combos.
+
+Render: figures/chimera_octa_tetra_2026-05-12.png. Library: 65 variants.
+
 ## AFK6-T5 done: Splicer V5 autopicker built + lesson #79 (2026-05-12)
 
 Built splice_chimera_v5_auto.py: autopicker that selects v1 or v4 splicer
