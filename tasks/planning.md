@@ -36,6 +36,39 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_tetra_tetra -- AFK5-T2 done, NEW SMALLEST (2026-05-12)
+
+7th pure-polyhedral. Symmetric homo-tetra: tetra base (1380 nt) +
+tetra upper-half (~477 nt). Smallest possible pure-poly.
+
+Stats:
+  total nt:    1857  -- NEW LIBRARY SMALLEST (was 2760)
+  strands:     15   -- NEW LIBRARY SMALLEST (was 23)
+  scaffold:    1056 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        17.3 x 20.0 x 30.9 nm  (TINIEST)
+  max bond:    5.10 nm  (81 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+Slightly higher max bond than tetra_octa (4.94 nm). Why?
+  - tetra UPPER produces 3 fragments per slice (3 triangular faces)
+  - octa UPPER produces 4 EQUAL fragments per slice
+  4-equal arcs wrap equator more uniformly than 3.
+
+Updated pure-poly leaderboard (small + clean):
+  1. tetra_octa     4.94 nm  2760 nt
+  2. tetra_tetra    5.10 nm  1857 nt  ← NEW SMALLEST
+  3. octa_octa      5.15 nm  3876 nt
+  4. tetra_icosa    5.45 nm  5138 nt
+  4. cube_icosa     5.45 nm  6254 nt
+  6. octa_icosa     5.70 nm  6254 nt
+  7. dodeca_octa    6.05 nm  7224 nt
+  8. dodeca_dodeca  6.90 nm  9690 nt
+
+Useful: smallest clean unit cell for higher-order assembly, or for
+solving the minimal hemi+dome+splice DNA origami problem.
+
+Render: figures/chimera_tetra_tetra_2026-05-12.png. Library: 62 variants.
+
 ## NEW chimera_octa_octa -- AFK5-T1 done, 6th pure-poly (2026-05-12)
 
 Symmetric homo-octa: octa base (2232 nt) + octa upper (1116 nt).
