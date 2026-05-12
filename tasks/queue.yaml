@@ -1163,29 +1163,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 06:47
   source: afk
   started: 2026-05-12 02:59
+  completed: 2026-05-12 03:02
+  commits: 2
+  notes: "AFK2 plan added (T1-T8) + T1 done: bond_length_histograms refresh\n\nAFK2\
+    \ PLAN T1-T8 appended to tasks/queue.yaml:\n  T1 refresh bond_length_histograms.py\
+    \            DONE\n  T2 refresh pca_chimera.py\n  T3 WC-complement assignment\
+    \ on chimera_octa_dome\n  T4 NEW chimera_R18_dodeca_v4\n  T5 NEW chimera_R22_cube_v4\n\
+    \  T6 NEW chimera_dodeca_dodeca pure-polyhedral\n  T7 heatmap (max bond) x (hemi\
+    \ R) x (dome shape)\n  T8 LIBRARY_MANIFEST.md + AFK_COMPLETE marker\n\nT1 result:\
+    \ ran bond_length_histograms.py on all "
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 07:17
   source: manual
+  started: 2026-05-12 03:02
+  completed: 2026-05-12 03:05
+  commits: 2
+  notes: "AFK2-T2 done: pca_chimera.py refresh on 46 variants + lesson #70\n\nRefreshed\
+    \ PCA shape analysis to auto-scan the full library (was\nhardcoded 12 variants,\
+    \ now 46). Added family-colored PC1xPC2 scatter\nshowing where each variant lives\
+    \ in shape-space.\n\nEXTREMA across the library:\n\nMost-FLAT (lowest PC3/PC1,\
+    \ most 2D-like):\n  chimera_3tier_J34_icosa_cap    0.502  (74.6 nm tower)\n  chimera_3tier_icosa\
+    \            0.530\n  chimera_octa_icosa             0.578  (pure-polyhedral)\n\
+    \nMost-SPHERICAL (PC3>=PC1, "
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 07:17
   source: manual
+  started: 2026-05-12 03:05
+  completed: 2026-05-12 03:08
+  commits: 2
+  notes: "Splicer iteration: chimera_R25_octa_v4 anomalous-bond audit + lesson #71\n\
+    \nPer-bond classification of all 52 anomalous (>1 nm) bonds in the\nnew chimera_R25_octa_v4\
+    \ (R=25 hemi + octahedron + v4 splicer):\n\n  splice (hemi-octa boundary):   \
+    \ 2 bonds  (10.94 + 11.14 nm)\n  hemi-hemi internal anomalous:  14        (pre-existing\
+    \ in dnaxis hemi output)\n  octa-octa internal anomalous:  36        (pre-existing\
+    \ in pyDAEDALUS octa output)\n\nKEY FINDING: the v4 splicer is responsible for\
+    \ only ~4% (2/52) of\nthe "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 07:17
   source: manual
+  started: 2026-05-12 03:08
+  completed: 2026-05-12 03:10
+  commits: 2
+  notes: "NEW chimera_R18_dodeca_v4 -- AFK2-T4 done (R=18 + dodeca + v4 splicer)\n\
+    \nThree never-paired-before in this combination:\n  - hemi R=18 (small curved\
+    \ cap; previously only R18+J34 existed)\n  - dodecahedron upper (LARGE polyhedral\
+    \ cap, 2790 nt -- never via v4)\n  - v4 pair-aware splicer (first time on dodeca\
+    \ at any R)\n\nStats:\n  total nt:    6360 (FITS M13 7249)\n  strands:     81\n\
+    \  scaffold:    2090 nt 1 closed loop (v4 pair-aware, 0 ssDNA orphans)\n  bbox:\
+    \        38.0 x 40.4 x 32.9 nm\n  max bond:    16"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1195,9 +1234,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 07:17
   source: afk
+  started: 2026-05-12 03:10
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -11056,18 +11096,18 @@ queue:
   source: afk
 - objective: 'AFK2-T1: Refresh bond_length_histograms.py across all 46 chimera variants.
     Compute bond-length distribution per variant, identify cleanest variant per family
-    (octa, cube, dodeca, J34/spliced, icosa, tetra, pure-poly, v6/K). Render to
-    figures/bond_lengths_2026-05-12.png. Success = all 46 variants processed, summary
-    table with max/median per variant, commit + push.'
+    (octa, cube, dodeca, J34/spliced, icosa, tetra, pure-poly, v6/K). Render to figures/bond_lengths_2026-05-12.png.
+    Success = all 46 variants processed, summary table with max/median per variant,
+    commit + push.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
   source: afk
 - objective: 'AFK2-T2: Refresh pca_chimera.py across all 46 chimera variants. PC1=length,
-    PC2=cross-section, PC3=thickness, flatness ratio = thickness/length. Identify the
-    most-flat / most-spherical / most-elongated variants. Render to figures/chimera_pca_2026-05-12.png
-    + .csv. Success = all 46 variants processed, family-clustered PC1xPC2 scatter, commit
-    + push.'
+    PC2=cross-section, PC3=thickness, flatness ratio = thickness/length. Identify
+    the most-flat / most-spherical / most-elongated variants. Render to figures/chimera_pca_2026-05-12.png
+    + .csv. Success = all 46 variants processed, family-clustered PC1xPC2 scatter,
+    commit + push.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
@@ -11075,40 +11115,41 @@ queue:
 - objective: 'AFK2-T3: WC-complement assignment on chimera_octa_dome -- run assign_m13_to_chimera.py
     + assign_staple_sequences.py with CHIM_DIR=iterations/chimera_octa_dome and N_HEMI=4494.
     Make octa_dome the second fully-sequenced chimera in library. Render base composition
-    + pair distance to figures/chimera_octa_full_seq_2026-05-12.png. Success = >= 95%
-    staples WC-paired, chimera_M13.top + chimera_full_seq.top exist, commit + push.'
+    + pair distance to figures/chimera_octa_full_seq_2026-05-12.png. Success = >=
+    95% staples WC-paired, chimera_M13.top + chimera_full_seq.top exist, commit +
+    push.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
   source: afk
-- objective: 'AFK2-T4: Build NEW chimera_R18_dodeca_v4 -- pyDAEDALUS dodeca on R=18 hemi
-    via v4 pair-aware splicer. Test if v4-wins-on-bond holds at smaller R. Render to
-    figures/chimera_R18_dodeca_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+- objective: 'AFK2-T4: Build NEW chimera_R18_dodeca_v4 -- pyDAEDALUS dodeca on R=18
+    hemi via v4 pair-aware splicer. Test if v4-wins-on-bond holds at smaller R. Render
+    to figures/chimera_R18_dodeca_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
     exist, 1 closed scaffold loop, render committed.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
   source: afk
-- objective: 'AFK2-T5: Build NEW chimera_R22_cube_v4 -- pyDAEDALUS cube on R=22 hemi via
-    v4 pair-aware splicer. R=22 is mid-range. Render to figures/chimera_R22_cube_v4_2026-05-12.png.
+- objective: 'AFK2-T5: Build NEW chimera_R22_cube_v4 -- pyDAEDALUS cube on R=22 hemi
+    via v4 pair-aware splicer. R=22 is mid-range. Render to figures/chimera_R22_cube_v4_2026-05-12.png.
     Success = chimera.{top,conf,oxdna} exist, 1 closed scaffold loop, render committed.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
   source: afk
 - objective: 'AFK2-T6: Build NEW pure-polyhedral chimera_dodeca_dodeca -- splice DAEDALUS
-    dodeca-base + dodeca-upper-half. First symmetric pure-poly variant (homo-dodeca, no
-    hemi). Render to figures/chimera_dodeca_dodeca_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    dodeca-base + dodeca-upper-half. First symmetric pure-poly variant (homo-dodeca,
+    no hemi). Render to figures/chimera_dodeca_dodeca_2026-05-12.png. Success = chimera.{top,conf,oxdna}
     exist, render committed.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
   source: afk
-- objective: 'AFK2-T7: Cross-cutting heatmap of (max bond) x (hemi R) x (dome shape) across
-    full library. Validates whether v4-wins-on-bond is dome-size-coupled (per chimera_R25_octa_v4
-    finding: 6.95 -> 11.14 nm 60% increase from R=20 to R=25 with octa). Render to
-    figures/bond_vs_R_vs_dome_heatmap_2026-05-12.png. Success = heatmap PNG, family-color-coded,
-    commit + push.'
+- objective: 'AFK2-T7: Cross-cutting heatmap of (max bond) x (hemi R) x (dome shape)
+    across full library. Validates whether v4-wins-on-bond is dome-size-coupled (per
+    chimera_R25_octa_v4 finding: 6.95 -> 11.14 nm 60% increase from R=20 to R=25 with
+    octa). Render to figures/bond_vs_R_vs_dome_heatmap_2026-05-12.png. Success = heatmap
+    PNG, family-color-coded, commit + push.'
   priority: 3
   status: pending
   added: 2026-05-12 03:00
@@ -11121,4 +11162,70 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 03:00
+  source: afk
+- objective: 'AFK3-T1: Build NEW chimera_R22_cube_v4 -- pyDAEDALUS cube on R=22 hemi via
+    v4 pair-aware splicer (mid-range hemi, small poly). Tests middle of R-sweep with
+    cube. Render to figures/chimera_R22_cube_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    exist, 1 closed scaffold loop, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T2: Build NEW pure-polyhedral chimera_dodeca_dodeca -- splice DAEDALUS
+    dodeca-base + dodeca-upper-half. First symmetric (homo-dodeca) pure-poly variant.
+    Render to figures/chimera_dodeca_dodeca_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    exist, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T3: WC-complement assignment on chimera_octa_dome -- run assign_m13_to_chimera.py
+    + assign_staple_sequences.py with CHIM_DIR=iterations/chimera_octa_dome and N_HEMI=4494.
+    Make octa_dome second fully-sequenced chimera in library. Render base composition + pair
+    distance to figures/chimera_octa_full_seq_2026-05-12.png. Success = >= 95% staples
+    WC-paired, chimera_M13.top + chimera_full_seq.top exist, commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T4: Cross-cutting heatmap of (max bond) x (hemi R) x (dome shape) across
+    library. Validates whether v4-wins-on-bond is dome-size-coupled (per chimera_R25_octa_v4
+    finding, 60% bond-length increase from R=20 to R=25). Render to figures/bond_vs_R_vs_dome_heatmap_2026-05-12.png.
+    Success = heatmap PNG, family-color-coded, commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T5: Build NEW chimera_R15_octa_v4 -- smallest hemi (R=15) + smallest poly
+    (octa) + v4 splicer. Extreme small-cap test: should have lowest bonds since both halves
+    are minimal. Render to figures/chimera_R15_octa_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    exist, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T6: Build NEW pure-polyhedral chimera_cube_icosa -- DAEDALUS cube base
+    + icosa upper-half. Third pure-polyhedral after tetra_icosa + octa_icosa. Render to
+    figures/chimera_cube_icosa_2026-05-12.png. Success = chimera.{top,conf,oxdna} exist, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T7: Splicer accountability table across full library -- apply lesson #71
+    classification (splice/hemi-internal/dome-internal) to all chimera variants with hemi+dome
+    structure. Identify which variants have the highest splicer-attributable bond count.
+    Render to figures/splicer_accountability_2026-05-12.png. Success = per-variant table CSV
+    + figure, commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
+  source: afk
+- objective: 'AFK3-T8: Library manifest + AFK_COMPLETE marker. Generate experiments/chimera_v0/LIBRARY_MANIFEST.md
+    with all 50+ variants, each with: name, hemi-R / dome / splicer combination, nt count,
+    fits-M13, max bond, scaf loop count, family classification. Update tasks/planning.md
+    with AFK3 plan summary. Write AFK_COMPLETE to /tmp/mc-task-done/caDNAgentic/done.txt.
+    Success = manifest.md committed, planning.md updated, AFK_COMPLETE marker.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 03:30
   source: afk

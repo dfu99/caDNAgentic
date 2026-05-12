@@ -12,6 +12,41 @@
   T7: heatmap (max bond) x (hemi R) x (dome shape)
   T8: LIBRARY_MANIFEST.md + AFK_COMPLETE marker
 
+## AFK3 PLAN T1-T8 (2026-05-12 03:30) — variants + heatmap + manifest
+
+8-task chain (carryovers from AFK2 + new explorations):
+  T1: NEW chimera_R22_cube_v4 (mid hemi + cube + v4)        DONE
+  T2: NEW chimera_dodeca_dodeca pure-polyhedral
+  T3: WC-complement assignment on chimera_octa_dome
+  T4: heatmap (max bond) x (hemi R) x (dome shape)
+  T5: NEW chimera_R15_octa_v4 (smallest+smallest extreme)
+  T6: NEW chimera_cube_icosa pure-polyhedral
+  T7: splicer accountability table (apply lesson #71 across library)
+  T8: LIBRARY_MANIFEST + AFK_COMPLETE
+
+## NEW chimera_R22_cube_v4 -- AFK3-T1 done (2026-05-12)
+
+R-sweep × cube × v4 splicer at mid-range. R=22 had only J34 dome before.
+  total nt:  6248 (FITS M13 ✓)
+  strands:   86
+  scaffold:  2827 nt 1 closed loop ✓ (v4 pair-aware)
+  bbox:      36.9 x 36.9 x 25.1 nm  (compact: cube cap is short)
+  max bond:  17.27 nm  (60 anomalous > 1 nm)
+  median:    0.419 nm (slightly above canonical 0.4)
+  v4 fragments: 4 (1+3 of cube-upper)
+
+R-sweep + cube v4 trend forming:
+  R=20+cube (v1):  8.39 nm
+  R=22+cube (v4): 17.27 nm  ← worse despite v4 winning
+  R=25+octa (v4): 11.14 nm
+
+Notable: R22+cube produces WORSE max bond than R20+cube even
+with v4 splicer. Confirms lesson #71 finding -- dome size and hemi
+size mismatch matters more than splicer choice once you exceed
+some equator-to-cap-circumference ratio.
+
+Render: figures/chimera_R22_cube_v4_2026-05-12.png. Library: 48 variants.
+
 ## NEW chimera_R18_dodeca_v4 -- AFK2-T4 done (2026-05-12)
 
 First time R=18 hemi has been combined with a polyhedral dome (existing
