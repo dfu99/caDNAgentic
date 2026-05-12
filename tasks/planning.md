@@ -36,6 +36,43 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_icosa_icosa -- AFK9-T2 done, lesson #89 (icosa upper fails)
+
+17th pure-poly. Icosa + icosa symmetric homo (matched 5+5). Per
+lesson #87+#88, matched-fold + uniform upper should give regime A
+(~6 nm). ACTUAL: 20.30 nm — TERRIBLE.
+
+Stats:
+  total nt:    8370 (does NOT fit M13)
+  strands:     96
+  scaffold:    3109 nt 1 closed loop ✓ (V7 picked v4)
+  bbox:        35.9 x 36.4 x 53.6 nm
+  max bond:    20.30 nm  (366 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+Matched homo-poly results (final table):
+  tetra+tetra (3+3 EQ):       5.10 nm  ✓
+  octa+octa   (4+4 EQ):       5.15 nm  ✓ BEST
+  cube+cube   (4+4 1L+3sh):  12.15 nm ✗ (lesson #88)
+  icosa+icosa (5+5 asym):    20.30 nm ✗ NEW (lesson #89)
+  dodeca+dodeca(5+5 3+3):     6.90 nm ✓ OK with v1
+
+LESSON #89 added: ONLY TETRA + OCTA have uniform pyDAEDALUS
+upper-half-slice fragments. Cube/icosa/dodeca all fragment
+asymmetrically. Despite matched-fold, asymmetric upper fragments
+still cause splice penalty.
+
+Final upper-cap suitability:
+  tetra (3 EQ):     ✓ uniform
+  octa  (4 EQ):     ✓ uniform (BEST)
+  cube  (1L+3sh):   ✗ AVOID as upper
+  icosa (asym):     ✗ AVOID as upper (NEW)
+  dodeca (3+3):     ✓ OK only via v1 at matched-fold base
+
+Implication: when picking upper, restrict to tetra or octa.
+
+Render: figures/chimera_icosa_icosa_2026-05-12.png. Library: 72 variants.
+
 ## AFK9 PLAN T1-T8 (2026-05-12 06:30) — matched homos + V8 + manifest
 
 8-task chain:
