@@ -1,5 +1,27 @@
 # Planning -- caDNAgentic
 
+## AFK PLAN T1-T8 (2026-05-12 01:32) — chimera library expansion + sequence
+
+8-task chain queued for unattended work:
+  T1: chimera_cube_dome      (NEW polyhedron — cube)        ← in progress
+  T2: chimera_dodeca_dome    (NEW polyhedron — dodecahedron)
+  T3: chimera_octa_icosa     (NEW pure-polyhedral combo)
+  T4: chimera_v6_octa_K1     (canonical-bond octa via K-splice)
+  T5: chimera_octa_dome WC   (M13 wrap + WC complements)
+  T6: validate_all refresh
+  T7: bond_lengths refresh
+  T8: PCA refresh + AFK_COMPLETE
+
+## NEW chimera_cube_dome — first CUBE dome (AFK-T1, 2026-05-12)
+
+First chimera using cube (PLY 02_cube). Cube also new to pyDAEDALUS.
+  total nt:    6050
+  scaffold:    3303 nt 1 closed loop ✓ (v1 splicer)
+  hemi R=20:   4494 nt
+  cube upper:  1556 nt (from 2232 full cube)
+  bbox:        42.1 cubed nm; fits in M13 ✓
+Render: figures/chimera_cube_dome_2026-05-12.png. Library: 43 variants.
+
 ## NEW chimera_octa_dome — first OCTAHEDRON dome (2026-05-12)
 
 First chimera using octahedron (PLY 03_octahedron) — never run through
