@@ -24,6 +24,33 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R15_cube_v4 -- AFK4-T2 done (R=15 breakthrough does NOT generalize)
+
+R=15 hemi + cube + v4 splicer. Tests if R15 breakthrough (4.94 nm)
+generalizes from octa to cube as the upper poly cap.
+
+ANSWER: NO. chimera_R15_cube_v4 max bond = 14.17 nm -- 2.9x worse.
+
+Stats:
+  total nt:    3560 (FITS M13)
+  strands:     48
+  scaffold:    1483 nt 1 closed loop ✓ (v4 pair-aware)
+  bbox:        25.6 x 25.6 x 20.6 nm  (TINY, same as R15+octa)
+  max bond:    14.17 nm  (56 anomalous > 1 nm)
+  median bond: 0.392 nm
+
+Reason (lesson #73): pyDAEDALUS upper-half-slice fragment lengths:
+  octa upper: [132, 132, 132, 132]  -- 4 EQUAL fragments
+  cube upper: [265,  89,  89,  89]  -- 1 LONG + 3 short, ASYMMETRIC
+
+The long 265-nt arc forces the splicer to bridge a long distance.
+Octa's symmetric quartering wraps the equator cleanly. Implication:
+when picking a poly cap for a small hemi, prefer high-symmetry
+shapes that z-cut into equal arcs (octa, tetra) over shapes that
+z-cut asymmetrically (cube, prism).
+
+Render: figures/chimera_R15_cube_v4_2026-05-12.png. Library: 52 variants.
+
 ## AFK4 PLAN T1-T8 (2026-05-12 04:00) — R-sweep continuation + sequencing
 
 8-task chain:
