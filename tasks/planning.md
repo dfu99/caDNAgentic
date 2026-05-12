@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## NEW chimera_R25_octa_v4 — first R=25 + polyhedral + v4 combo (2026-05-12)
+
+Three never-paired choices in one variant:
+  - hemi R=25  (largest curved cap; previously only with J34/icosa domes)
+  - octahedron (smallest poly dome; previously only on R=20 hemi)
+  - v4 splicer (pair-aware; never run on octa with non-default R)
+
+Stats:
+  total nt:  7752 (DOES NOT fit M13, fits M13+p8064)
+  strands:   110
+  scaffold:  3450 nt 1 closed loop ✓
+  bbox:      42.6 x 42.6 x 28.4 nm (octa cap shorter than J34 cap)
+  max bond:  11.14 nm (52 anomalous bonds > 1 nm)
+  median bond: 0.399 nm (canonical 0.4 nm) ✓ — only splice region stretched
+
+Comparison: v4_octa (R=20+octa+v4) had max 6.95 nm — so increasing
+hemi R from 20 to 25 increases max bond from 6.95 → 11.14 nm. Larger
+hemi → larger equator circumference → splicer stitches across a
+flatter sweep, so pair-aware shortest-distance matching has more
+spread. Suggests v4 wins are dome-size-coupled.
+
+Render: figures/chimera_R25_octa_v4_2026-05-12.png. Library: 46 variants.
+
 ## AFK PLAN T1-T8 (2026-05-12 01:32) — chimera library expansion + sequence
 
 8-task chain queued for unattended work:
