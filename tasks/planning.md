@@ -24,6 +24,33 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R15_dodeca_v4 -- AFK4-T3 done (fragment-uniformity rules)
+
+R=15 hemi (2436 nt, smallest) + dodeca upper (2790 nt, dome bigger
+than hemi!) + v4 splicer.
+
+Stats:
+  total nt:    5226 (FITS M13 ✓)
+  strands:     66
+  scaffold:    1523 nt 1 closed loop ✓
+  bbox:        38.0 x 40.4 x 30.7 nm (dodeca dwarfs hemi)
+  max bond:    16.79 nm  (126 anomalous > 1 nm)
+  median:      0.379 nm
+
+R=15 + poly + v4 RANKING (fragment-uniformity table):
+
+  octa:    4.94 nm  fragments [132,132,132,132]   ← 4 EQUAL ✓
+  cube:   14.17 nm  fragments [265,89,89,89]      ← 1 long + 3 short
+  dodeca: 16.79 nm  fragments [305,305,305,135,135,135] ← bimodal pairs
+
+REFINED lesson #74: even PAIR-symmetric fragments fail when their
+lengths are bimodal. Pick poly cap by FRAGMENT-LENGTH-UNIFORMITY,
+not just symmetry. Octa is the only Platonic+v4 choice that
+produces all-equal arcs at the equator. Tetra likely also wins
+(3 equal arcs).
+
+Render: figures/chimera_R15_dodeca_v4_2026-05-12.png. Library: 53 variants.
+
 ## NEW chimera_R15_cube_v4 -- AFK4-T2 done (R=15 breakthrough does NOT generalize)
 
 R=15 hemi + cube + v4 splicer. Tests if R15 breakthrough (4.94 nm)
