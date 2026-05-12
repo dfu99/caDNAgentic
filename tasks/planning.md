@@ -1,5 +1,16 @@
 # Planning -- caDNAgentic
 
+## chimera_v4_tetra — PI direction "tetra first" (2026-05-12, commit c6df577)
+
+Per Slack PI: built v4 pair-aware splice on tetrahedron.
+  total 4971 nt, scaffold 2324 nt single closed loop ✓
+  0 ssDNA orphans (cleanest result yet)
+  3 perfectly symmetric fragments (3 × 77 nt — tetra 4-fold symmetry)
+Phase 1 contact-ID gave 0 contacts (tetra base too small for hemi rim).
+Suggests next: (a) tighten v4 translation so cap base sits at rim
+contact-distance, OR (b) per-face decomposition heuristic that exploits
+pyDAEDALUS routing symmetry. Library: 33 variants.
+
 ## NEW top-heavy 3-tier chimera (2026-05-11, commit ff898b8)
 
 Substitute icosahedron (5580 nt) for tetrahedron (1116 nt) as the cap on
