@@ -36,6 +36,32 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_octa_octa_octa_v11 -- homo-octa 3-element tower (2026-05-12)
+
+3-element pure-octa multi-cap (octa base + 2 octa caps via V11).
+
+Stats:
+  total nt:    5520 (FITS M13)
+  strands:     49
+  scaffold:    3168 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 72.0 nm  (72 nm tall)
+  max bond:    5.15 nm  (238 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+KEY FINDING: max bond IDENTICAL to base chimera_octa_octa (5.15 nm).
+Confirms multi-cap "worst-splice propagates" rule for homo-octa case.
+
+Multi-cap leader board (M13-fitting clean towers, 4-6 nm regime):
+  chimera_tetra_octa            2760 nt, 40 nm, 4.94 nm
+  chimera_tetra_octa_octa_v11   4404 nt, 63 nm, 4.94 nm
+  chimera_octa_octa_octa_v11    5520 nt, 72 nm, 5.15 nm  ← NEW
+  chimera_tetra_octa_octa_octa_v11 6048 nt, 86 nm, 4.94 nm (M13-MAX)
+
+The 5.15 nm variant is slightly worse than the 4.94 nm variants, but
+still very clean (< 6 nm). Demonstrates that ANY pure-poly base can
+seed a multi-cap tower, with the base's splice quality propagating
+unchanged.
+
 ## AFK17-T4 done: WC sequencing on chimera_tetra_octa_octa_v11 (2026-05-12)
 
 THIRD fully-sequenced chimera in the library (after chimera_v6_R22_K1
