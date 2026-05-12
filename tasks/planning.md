@@ -36,6 +36,31 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK17-T4 done: WC sequencing on chimera_tetra_octa_octa_v11 (2026-05-12)
+
+THIRD fully-sequenced chimera in the library (after chimera_v6_R22_K1
+and chimera_tetra_octa). FIRST multi-cap chimera fully sequenced.
+
+Pipeline (assign_m13 + assign_staples):
+  scaffold:        2640 nt walked around closed loop
+  M13 assignment:  A:634 T:854 G:595 C:557 (45% AT-rich)
+  staple sequences: 1764 nt total
+  WC pairing:      1687/1764 = 95.6%  ✓ ABOVE 95% target
+  unpaired:        77 (likely at splice region)
+  pair distance:   min=0.345, median=0.920, max=1.116 nm
+
+Outputs (committed):
+  iterations/chimera_tetra_octa_octa_v11/chimera_M13.top      (scaffold)
+  iterations/chimera_tetra_octa_octa_v11/chimera_full_seq.top (full ATGC)
+
+Now have 3 fully-sequenced chimeras across topology classes:
+  chimera_v6_R22_K1                   (R22+J34, V6 K-glue)  ~9382 nt
+  chimera_tetra_octa                  (pure-poly 1-cap)      2760 nt
+  chimera_tetra_octa_octa_v11         (pure-poly 2-cap)      4404 nt ← NEW
+
+The multi-cap variant is the LEADER pure-poly multi-cap (63 nm tall,
+max bond 4.94 nm, fits M13). Ready for oxDNA simulation.
+
 ## NEW chimera_octa_tetra_octa_v11 -- AFK17-T3 sandwich topology (2026-05-12)
 
 3-element mixed-shape sandwich. Octa base + tetra middle + octa upper.
