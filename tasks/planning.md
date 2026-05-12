@@ -36,6 +36,30 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_octa_tetra_octa_v11 -- AFK17-T3 sandwich topology (2026-05-12)
+
+3-element mixed-shape sandwich. Octa base + tetra middle + octa upper.
+
+Stats:
+  total nt:    4353 (FITS M13)
+  strands:     46
+  scaffold:    2189 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 58.3 nm  (58 nm tall)
+  max bond:    11.35 nm  (186 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+KEY FINDING: max bond IDENTICAL to base chimera_octa_tetra (11.35 nm).
+Adding second octa cap on top preserves but doesn't worsen the splice
+quality of the underlying chimera.
+
+So multi-cap ALWAYS preserves the worst single splice. The base
+mismatch (octa_tetra: 4-fold + 3-frag, lesson #80) propagates through
+all subsequent stages but doesn't compound.
+
+Confirms multi-cap rule: max bond bounded by worst single splice in
+the chain. To get clean multi-caps, ensure EVERY base-upper splice in
+the chain is clean (start with chimera_tetra_octa for max bond 4.94).
+
 ## NEW chimera_tetra_5xocta_v11 -- AFK17-T2 133 nm CLEAN TOWER (2026-05-12)
 
 5-cap pure-poly multi-cap via V11. Tetra base + 5 octa caps.
