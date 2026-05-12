@@ -36,6 +36,44 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_cube_tetra -- lesson #85 (NON-MONOTONIC mismatch curve!) (2026-05-12)
+
+13th pure-poly. Cube (4-fold, 8 verts) + tetra (3-frag) via V7 with
+override. Fills slack=5 datapoint in mismatch curve.
+
+Stats:
+  total nt:    2709 (FITS M13)
+  strands:     30
+  scaffold:    1133 nt 1 closed loop ✓ (V7 picked v4)
+  bbox:        21.5 x 21.5 x 31.2 nm
+  max bond:    12.62 nm  (116 anomalous > 1 nm)  ← PEAK PENALTY
+  median bond: 0.364 nm
+
+REVEALS NON-MONOTONIC mismatch curve:
+
+  base      slack   max bond
+  tetra      1     5.10  ← FOLD-MATCHED (best, regime A)
+  octa       3    11.35
+  cube       5    12.62  ← NEW (peak penalty, regime B)
+  icosa      9    11.14
+  dodeca    17     7.71  ← high-slack also good (regime C)
+
+LESSON #85: Refines #82+#83. Mismatch curve has 3 regimes:
+  A: slack=1 (matched) -- best, 1:1 mapping
+  B: slack 3-9 -- WORST, too many candidates to find clean mapping,
+     not enough to find canonical-distance landings
+  C: slack >= 17 -- recovers, so many candidates always find good ones
+
+Hypothesis: dodeca's pentagonal faces span ~72° each, allowing 3
+tetra fragments to land within ONE pentagonal arc (no face-boundary
+crossings). Icosa/cube smaller faces force fragments to cross
+boundaries.
+
+Implication: pick base in regime A (matched) or C (>= 17 vert slack).
+Avoid middle-slack regime B.
+
+Render: figures/chimera_cube_tetra_2026-05-12.png. Library: 68 variants.
+
 ## Splicer V7 prototype: vertex-aware base ranking (2026-05-12)
 
 Built experiments/chimera_v0/splice_chimera_v7_vertex.py: extends V6
