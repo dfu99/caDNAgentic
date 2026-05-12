@@ -36,6 +36,47 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK16 PLAN T1-T8 (2026-05-12 10:30) — pure-poly scaling + M13-MAX tower
+
+8-task chain:
+  T1: NEW chimera_tetra_octa_octa_octa_v11 (3-cap pure-poly M13-MAX) DONE
+  T2: NEW chimera_tetra_octa_octa_octa_octa_v11 (4-cap pure-poly)
+  T3: WC sequencing on chimera_tetra_octa_octa_v11
+  T4: NEW chimera_tetra_octa_tetra_v11 (mixed shape)
+  T5: Refresh manifest at 86+ variants
+  T6: Updated multi-cap synthesis with 3-cap, 4-cap data
+  T7: V11 architecture diagram
+  T8: AFK_COMPLETE marker
+
+## NEW chimera_tetra_octa_octa_octa_v11 -- AFK16-T1 BREAKTHROUGH (2026-05-12)
+
+3-cap pure-poly multi-cap (tetra base + 3 octa caps) via V11.
+M13-MAX TOWER demonstration.
+
+Stats:
+  total nt:    6048 (FITS M13 with 1201 nt to spare!)
+  strands:     47
+  scaffold:    3696 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 86.5 nm  ← 86 nm TALL tower in M13!
+  max bond:    4.94 nm  (260 anomalous > 1 nm)  ← STILL TIES LEADER
+  median bond: 0.364 nm
+
+NOW FOUR variants TIED at 4.94 nm max bond:
+  chimera_R15:                          4.77 nm (no-splice baseline)
+  chimera_R15_octa_v4:                  4.94 nm (BREAKTHROUGH hemi+poly)
+  chimera_tetra_octa:                   4.94 nm (LEADER pure-poly 1-cap)
+  chimera_tetra_octa_octa_v11:          4.94 nm (pure-poly 2-cap)
+  chimera_tetra_octa_octa_octa_v11:     4.94 nm ← NEW (3-cap, 86 nm!)
+
+CONFIRMS pure-poly multi-cap PERFECT scaling:
+  1-cap:  2760 nt, 40 nm, 4.94 nm
+  2-cap:  4404 nt, 63 nm, 4.94 nm
+  3-cap:  6048 nt, 86 nm, 4.94 nm  ← NEW
+  +1644 nt + 23 nm per cap, max bond IDENTICAL across all N.
+
+This is the M13-MAX clean tower: 86 nm tall, fits M13 with 1201 nt
+to spare, library-cleanest splice quality. Ready for oxDNA simulation.
+
 ## AFK15-T4 done: Multi-cap synthesis figure (lessons #95-#97, 2026-05-12)
 
 Built render_multicap_synthesis.py: 4-panel synthesis of multi-cap

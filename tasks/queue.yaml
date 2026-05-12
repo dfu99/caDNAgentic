@@ -2255,29 +2255,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 15:17
   source: afk
   started: 2026-05-12 05:14
+  completed: 2026-05-12 05:16
+  commits: 1
+  notes: "AFK15 plan added (T1-T8) + T1 done: chimera_R20_4xocta_v11 (96 nm tower)\n\
+    \nAFK15 PLAN T1-T8:\n  T1 NEW chimera_R20_4xocta_v11 (5-element)             \
+    \ DONE\n  T2 NEW chimera_tetra_octa_octa_v11 (pure-poly multi-cap)\n  T3 NEW chimera_R20_octa_tetra_v11\
+    \ (mixed-shape)\n  T4 Multi-cap height vs N synthesis figure\n  T5 Refresh manifest\
+    \ at 84+ variants\n  T6 WC sequencing on chimera_R15_octa_v4 BREAKTHROUGH\n  T7\
+    \ Splicer iteration history figure\n  T8 AFK_COMPLETE\n\nT1 result: chimera_R20_4xocta_v11\
+    \ = 5-eleme"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 15:47
   source: manual
+  started: 2026-05-12 05:16
+  completed: 2026-05-12 05:17
+  commits: 29
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 15:47
   source: manual
+  started: 2026-05-12 05:17
+  completed: 2026-05-12 05:17
+  commits: 1
+  notes: "NEW chimera_tetra_octa_octa_v11 -- BREAKTHROUGH (pure-poly multi-cap)\n\n\
+    First pure-poly multi-cap (tetra base + 2 octa caps) via V11 compose.\n\nStats:\n\
+    \  total nt:    4404 (FITS M13!)\n  strands:     35\n  scaffold:    2640 nt 1\
+    \ closed loop\n  bbox:        25.2 x 25.2 x 63.1 nm (63 nm TALL tower in M13!)\n\
+    \  max bond:    4.94 nm (190 anomalous > 1 nm) -- TIES LIBRARY LEADER\n  median\
+    \ bond: 0.364 nm\n\nNOW THREE VARIANTS TIED AT 4.94 nm MAX BOND:\n  chimera_R15:\
+    \                  4.77 nm (no-splice baseline)\n"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 15:47
   source: manual
+  started: 2026-05-12 05:17
+  completed: 2026-05-12 05:19
+  commits: 2
+  notes: "AFK15-T4 done: Multi-cap synthesis figure (lessons #95-#97)\n\nSplicer iteration:\
+    \ built experiments/chimera_v0/render_multicap_synthesis.py.\n\n4-panel synthesis\
+    \ figure for multi-cap chimera findings:\n  1. Tower height vs N -- LINEAR scaling\
+    \ (+23 nm per octa cap)\n  2. Max bond vs N -- BOUNDED for both topologies\n \
+    \ 3. nt vs N -- M13 / M13+p8064 capacity boundaries\n  4. Synthesis text + production\
+    \ recommendations\n\nKEY VISUALIZATION FINDINGS:\n\nPure-poly multi-cap PRESERVES\
+    \ splice quality:\n  chimera_tet"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2287,9 +2320,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 15:47
   source: afk
+  started: 2026-05-12 05:19
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -12463,20 +12497,20 @@ queue:
   status: pending
   added: 2026-05-12 10:00
   source: afk
-- objective: 'AFK15-T2: NEW chimera_tetra_octa_octa_v11 (pure-poly multi-cap) via V11.
-    First multi-cap with no curved hemi. Tests if pure-poly composes too.'
+- objective: 'AFK15-T2: NEW chimera_tetra_octa_octa_v11 (pure-poly multi-cap) via
+    V11. First multi-cap with no curved hemi. Tests if pure-poly composes too.'
   priority: 3
   status: pending
   added: 2026-05-12 10:00
   source: afk
-- objective: 'AFK15-T3: NEW chimera_R20_octa_tetra_v11 (mixed-shape multi-cap) via V11.
-    Octa middle + tetra top. Tests if shape-mixing in multi-cap works.'
+- objective: 'AFK15-T3: NEW chimera_R20_octa_tetra_v11 (mixed-shape multi-cap) via
+    V11. Octa middle + tetra top. Tests if shape-mixing in multi-cap works.'
   priority: 3
   status: pending
   added: 2026-05-12 10:00
   source: afk
-- objective: 'AFK15-T4: Multi-cap height vs N synthesis figure. Plot tower height +
-    max bond + nt count vs N (1-cap, 2-cap, 3-cap, 4-cap, 5-cap). Single figure.'
+- objective: 'AFK15-T4: Multi-cap height vs N synthesis figure. Plot tower height
+    + max bond + nt count vs N (1-cap, 2-cap, 3-cap, 4-cap, 5-cap). Single figure.'
   priority: 3
   status: pending
   added: 2026-05-12 10:00
@@ -12492,8 +12526,8 @@ queue:
   status: pending
   added: 2026-05-12 10:00
   source: afk
-- objective: 'AFK15-T7: Splicer iteration history figure -- visualize V1 -> V11
-    progression with rule changes.'
+- objective: 'AFK15-T7: Splicer iteration history figure -- visualize V1 -> V11 progression
+    with rule changes.'
   priority: 3
   status: pending
   added: 2026-05-12 10:00
@@ -12503,4 +12537,50 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 10:00
+  source: afk
+- objective: 'AFK16-T1: NEW chimera_tetra_octa_octa_octa_v11 (3-cap pure-poly via V11).
+    Tetra base + 3 octa caps. Predict ~85 nm tall, ~6048 nt fits M13. Test if pure-poly
+    multi-cap preserves 4.94 nm at 3-cap.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T2: NEW chimera_tetra_octa_octa_octa_octa_v11 (4-cap pure-poly).
+    Tetra base + 4 octa caps. Predict ~108 nm tall, ~7692 nt close to M13 limit.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T3: WC sequencing on chimera_tetra_octa_octa_v11 (NEW pure-poly
+    multi-cap leader, 4404 nt). Make multi-cap sequenced.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T4: NEW chimera_tetra_octa_tetra_v11 (mixed-shape multi-cap).
+    Alt-shape per stage. Test if shape-mixing preserves splice quality.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T5: Refresh manifest at 86+ variants.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T6: Updated multi-cap synthesis figure with 3-cap and 4-cap data.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T7: V11 architecture diagram showing the splicer-iteration history
+    + V10 decision tree.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
+  source: afk
+- objective: 'AFK16-T8: AFK_COMPLETE marker + cumulative report.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 10:30
   source: afk
