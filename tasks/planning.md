@@ -36,6 +36,31 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_tetra_octa_tetra_v11 -- AFK16-T4 mixed-shape multi-cap (2026-05-12)
+
+First mixed-shape multi-cap. Tetra base + octa cap + tetra cap via V11.
+
+Stats:
+  total nt:    3501 (FITS M13)
+  strands:     27
+  scaffold:    2112 nt 1 closed loop ✓
+  bbox:        25.2 x 25.2 x 54.3 nm  (54 nm tall)
+  max bond:    5.67 nm  (151 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+Mixed-shape multi-cap COMPARISON:
+  chimera_tetra_octa (pure-octa upper):           4.94 nm
+  chimera_tetra_tetra (pure-tetra upper):         5.10 nm
+  chimera_tetra_octa_tetra_v11 (mixed):           5.67 nm  ← NEW
+  Mixed adds only +0.73 nm vs cleanest pure-poly.
+
+So shape-mixing in multi-cap WORKS (single closed loop, clean splices)
+with modest penalty. Opens design space for asymmetric DNA structures
+(e.g. distinct top/bottom recognition for biomolecule sandwich).
+
+V11 stage trace:
+  Stage 1: unknown(2760,23) + tetra -> v1 (1 closed loop)
+
 ## NEW chimera_tetra_4xocta_v11 -- AFK16-T2 110 nm CLEAN TOWER (2026-05-12)
 
 4-cap pure-poly via V11. Tetra base + 4 octa caps.
