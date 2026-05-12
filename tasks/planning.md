@@ -24,6 +24,37 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_tetra_octa -- LIBRARY-CLEANEST PURE-POLY (2026-05-12)
+
+5th pure-polyhedral chimera. Tetra base (1380 nt) + octa upper (1116 nt).
+Synthesizes lessons #75 + #77 + #74 perfectly.
+
+Stats:
+  total nt:    2760  -- SMALLEST CHIMERA IN LIBRARY
+  strands:     23  -- SMALLEST STRAND COUNT IN LIBRARY
+  scaffold:    1584 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        25.2 x 25.2 x 39.7 nm  (compact tower)
+  max bond:    4.94 nm  (120 anomalous > 1 nm)  ← LIBRARY-CLEANEST PURE-POLY
+  median bond: 0.364 nm
+
+UPDATED pure-poly leaderboard:
+  1. chimera_tetra_octa     4.94 nm  2760 nt  ← NEW BEST + SMALLEST
+  2. chimera_tetra_icosa    5.45 nm  5138 nt
+  2. chimera_cube_icosa     5.45 nm  6254 nt
+  4. chimera_octa_icosa     5.70 nm  6254 nt
+  5. chimera_dodeca_octa    6.05 nm  7224 nt
+  6. chimera_dodeca_dodeca  6.90 nm  9690 nt
+
+Now TIED with chimera_R15_octa_v4 (4.94 nm, 3552 nt) for ABSOLUTE
+LIBRARY MAXIMUM CLEAN. Same max bond, different topologies (one
+hemi-bearing, one pure-poly). Choice depends on aesthetic preference
+for curved hemi vs polyhedral base.
+
+Library validator updated to 55 (top-level chimera_*) + 4 z-sweep
+subdirectories = 60 total variants. 51/55 pass single-loop.
+
+Render: figures/chimera_tetra_octa_2026-05-12.png
+
 ## AFK4-T7 done: R x dome splicer-quality heatmap + lesson #77 (2026-05-12)
 
 Cross-cutting visualization of (max bond) x (hemi R in {15,18,20,22,25})
