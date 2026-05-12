@@ -24,6 +24,47 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK4 PLAN T1-T8 (2026-05-12 04:00) — R-sweep continuation + sequencing
+
+8-task chain:
+  T1: NEW chimera_R18_octa_v4 (confirm R-scaling)           DONE
+  T2: NEW chimera_R15_cube_v4 (does R15 breakthrough generalize to cube?)
+  T3: NEW chimera_R15_dodeca_v4 (R15 + larger poly survival)
+  T4: NEW chimera_cube_icosa pure-poly (4th pure-poly)
+  T5: WC-complement assignment on chimera_R15_octa_v4 (the BREAKTHROUGH)
+  T6: --z-min splicer sweep on R15+octa (parameter iteration)
+  T7: heatmap (max bond) x R x dome shape
+  T8: LIBRARY_MANIFEST + AFK_COMPLETE
+
+## NEW chimera_R18_octa_v4 -- AFK4-T1 done, R-scaling confirmed (2026-05-12)
+
+Fills the gap between R=15 and R=20 in the R+octa+v4 sweep:
+
+  R=15: 4.94 nm  (chimera_R15_octa_v4)
+  R=18: 5.37 nm  ← NEW (this variant)
+  R=20: 6.95 nm  (chimera_v4_octa)
+  R=25: 11.14 nm (chimera_R25_octa_v4)
+
+Stats:
+  total nt:  4686 (FITS M13 ✓)
+  strands:   67
+  scaffold:  1917 nt 1 closed loop ✓
+  bbox:      31.3 x 31.3 x 24.0 nm
+  max bond:  5.37 nm  (48 anomalous > 1 nm)
+  median:    0.408 nm
+
+Slope analysis reveals a regime change:
+  R=15->18: slope 0.14 nm/R  ← regime A: easy
+  R=18->20: slope 0.79 nm/R  ← regime B: harder
+  R=20->25: slope 0.84 nm/R  ← regime B continued
+
+R<=18 is the "easy" splicer regime where v4 adds essentially zero
+penalty over no-splice baseline. R>=20 enters regime B where each
++1 R adds ~0.8 nm to max bond. Suggests an inherent geometric
+threshold around the equator-circumference value at R~18-20.
+
+Render: figures/chimera_R18_octa_v4_2026-05-12.png. Library: 51 variants.
+
 ## NEW chimera_R15_octa_v4 -- AFK3-T5 done, BREAKTHROUGH (2026-05-12)
 
 Smallest hemi (R=15, 2436 nt) + smallest poly (octa, 2232 nt full ->
