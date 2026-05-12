@@ -36,6 +36,39 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_cube_octa -- 8th pure-poly, surprise finding (2026-05-12)
+
+Cube base + octa upper. Lesson #75 predicted clean splice (cube as
+base = no slicing penalty + octa as upper = 4 equal fragments).
+
+ACTUAL: max bond 6.08 nm — WORSE than chimera_cube_icosa (5.45 nm)
+and dodeca_octa (6.05 nm). Surprise!
+
+Stats:
+  total nt:    3876 (FITS M13)
+  strands:     33
+  scaffold:    2112 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        25.2 x 25.2 x 44.9 nm
+  max bond:    6.08 nm  (168 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+Bases-with-octa-upper ranking (max bond):
+  tetra:  4.94 nm  (tri faces -> clean equator)
+  octa:   5.15 nm  (tri faces -> clean equator)
+  dodeca: 6.05 nm  (pent faces)
+  cube:   6.08 nm  ← NEW (square faces -> stretching!)
+
+LESSON #78 added: base affects splice quality even WITHOUT slicing
+— through the GEOMETRY IT PRESENTS AT THE SPLICE PLANE. Cube's
+z-flipped bottom puts the splice plane near a corner of one square
+face — splice candidates land asymmetrically. Triangular faces
+(tetra, octa) and pentagonal faces (dodeca) spread candidates
+uniformly. SQUARE faces don't.
+
+Implication: prefer tetra/octa/icosa as base; avoid cube/rectangular.
+
+Render: figures/chimera_cube_octa_2026-05-12.png. Library: 63 variants.
+
 ## NEW chimera_tetra_tetra -- AFK5-T2 done, NEW SMALLEST (2026-05-12)
 
 7th pure-polyhedral. Symmetric homo-tetra: tetra base (1380 nt) +
