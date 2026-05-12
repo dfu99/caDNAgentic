@@ -36,6 +36,46 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK6 PLAN T1-T8 (2026-05-12 05:00) — refined-base + sequencing + manifest
+
+8-task chain:
+  T1: NEW chimera_icosa_octa (test #78 with triangular icosa base)  DONE
+  T2: NEW chimera_octa_tetra (test tetra UPPER)
+  T3: WC sequencing on chimera_tetra_octa (LEADER)
+  T4: Refresh PCA + bond histograms on 63 variants
+  T5: Splicer V5 prototype (autopicker)
+  T6: Update R x dome heatmap with all NEW pure-poly
+  T7: LIBRARY_MANIFEST.md table
+  T8: AFK_COMPLETE marker + summary
+
+## NEW chimera_icosa_octa -- AFK6-T1 done, lesson #78 confirmed (2026-05-12)
+
+9th pure-polyhedral. Icosa base (5580 nt, 20 triangular faces) + octa
+upper (1116 nt). Tests lesson #78 prediction: triangular face geometry
+beats square/pentagonal.
+
+Stats:
+  total nt:    7224 (FITS M13 with 25 nt to spare!)
+  strands:     67
+  scaffold:    3696 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        35.9 x 36.4 x 59.1 nm
+  max bond:    5.88 nm  (312 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+REFINED bases-with-octa-upper RANKING:
+  tetra  (1380 nt tri):  4.94 nm  ← WINNER (small + tri)
+  octa   (2232 nt tri):  5.15 nm
+  icosa  (5580 nt tri):  5.88 nm  ← NEW (tri beats square/pent)
+  dodeca (5580 nt pent): 6.05 nm
+  cube   (2232 nt sq):   6.08 nm  (smallest non-tri = WORST)
+
+CONFIRMS lesson #78: triangular face shape > non-triangular even
+at large size. Refines the rule: SMALL TRIANGULAR-FACED bases are
+optimal. Non-triangular bases (cube, dodeca) lose even when smaller
+than tri bases.
+
+Render: figures/chimera_icosa_octa_2026-05-12.png. Library: 64 variants.
+
 ## NEW chimera_cube_octa -- 8th pure-poly, surprise finding (2026-05-12)
 
 Cube base + octa upper. Lesson #75 predicted clean splice (cube as
