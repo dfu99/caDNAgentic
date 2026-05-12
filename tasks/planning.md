@@ -1,5 +1,13 @@
 # Planning -- caDNAgentic
 
+## chimera_v6_R22_K1 fully sequence-defined ✓ (2026-05-12, commit b17922e)
+
+Best v6 variant (smart-selector swap-cut 0.65 nm) now has M13 wrap +
+WC staple complements. 98.0% staples paired (4742/4841). Sequence
+output: chimera_M13.top + chimera_full_seq.top. First v6-family chimera
+ready for oxDNA relaxation (modulo glue bonds + 99 unpaired staples
+which equilibration should resolve).
+
 ## NEW chimera_tetra_icosa — pure-polyhedral chimera (no hemi)
    (2026-05-12, commit ca343fe)
 
