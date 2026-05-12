@@ -36,6 +36,29 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK18-T3 done: LIBRARY_MANIFEST refresh at 87 top-level variants
+
+Re-ran gen_library_manifest.py.
+
+Library snapshot:
+  87 top-level chimera_*/ + 4 z-sweep subdirs = 91 total variants
+  82/87 pass single-closed-loop scaffold
+  43/87 fit pure M13 (49%)
+
+Top 7 cleanest -- 7 VARIANTS TIED AT 4.94 nm:
+  1. R15                          4.77 nm  (no-splice baseline)
+  2. R15_octa_v4                  4.94 nm  (BREAKTHROUGH)
+  3. tetra_octa                   4.94 nm  (LEADER 1-cap)
+  4. tetra_4xocta_v11             4.94 nm  (110 nm tower)
+  5. tetra_5xocta_v11             4.94 nm  (133 nm tower) ← MOST RECENT
+  6. tetra_octa_octa_octa_v11     4.94 nm  (86 nm M13-MAX)
+  7. tetra_octa_octa_v11          4.94 nm  (63 nm)
+
+The pure-poly multi-cap series tetra_*xocta_v11 NOW DOMINATES the
+top of the leaderboard. 6 variants in the top 7 are 4.94 nm.
+
+Output: experiments/chimera_v0/LIBRARY_MANIFEST.md (87 variants, 135 lines)
+
 ## AFK18 PLAN T1-T8 (2026-05-12 11:30) — final architecture + sequencing + report
 
 8-task chain:
