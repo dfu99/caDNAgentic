@@ -36,6 +36,26 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK15-T4 done: Multi-cap synthesis figure (lessons #95-#97, 2026-05-12)
+
+Built render_multicap_synthesis.py: 4-panel synthesis of multi-cap
+findings.
+
+Panels:
+  1. Tower height vs N -- LINEAR scaling (+23 nm per cap, hemi-bearing)
+  2. Max bond vs N -- BOUNDED (pure-poly 4.94 nm; hemi-bearing 9.29 nm)
+  3. nt vs N -- M13 / M13+p8064 capacity boundaries
+  4. Synthesis text + production recommendations
+
+KEY VISUALIZATION FINDINGS:
+  - Pure-poly 1-cap: 4.94 nm; 2-cap: 4.94 nm (identical, no degradation)
+  - Hemi-bearing 1-cap: 6.95 nm; 2/3/4-cap: 9.29 nm (single jump, then bounded)
+  - Tower height grows linearly (+23 nm per cap) for both topologies
+  - Pure-poly chimera_tetra_octa_octa_octa_v11 (3-cap, ~85 nm) would
+    fit M13
+
+Output: figures/multicap_synthesis_2026-05-12.png (Slack-ready).
+
 ## NEW chimera_tetra_octa_octa_v11 -- AFK15-T2 BREAKTHROUGH + lesson #97
 
 First pure-poly multi-cap (tetra base + 2 octa caps) via V11.
