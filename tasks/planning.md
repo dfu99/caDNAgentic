@@ -24,6 +24,30 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## Splicer iteration: full library re-validation at 49 variants (2026-05-12)
+
+Re-ran validate_all_chimeras after today's 4 NEW additions:
+  49 chimera variants total (was 45 at session start)
+  45/49 pass single-closed-loop scaffold ✓
+  4/49 fail (v5_K{2..5} intentional fragmentation, lessons #67)
+
+Additions today (NEW in 2026-05-12 session):
+  chimera_R25_octa_v4    -- biggest hemi  + octa  + v4 (max 11.14 nm)
+  chimera_R18_dodeca_v4  -- small hemi    + dodeca + v4 (max 16.26 nm)
+  chimera_R22_cube_v4    -- medium hemi   + cube  + v4 (max 17.27 nm)
+  chimera_dodeca_dodeca  -- pure-poly homo-symmetric  (max  6.90 nm)
+
+Library leaderboards:
+  smallest:    chimera_R15_tetra              3177 nt
+  largest:     chimera_3tier_J34_icosa_cap   13506 nt
+  tallest:     chimera_dodeca_dodeca           83 nm in z
+  cleanest:    chimera_tetra_icosa            5.45 nm max bond
+  M13-fitting: 33/49 fit pure M13 (≤ 7249 nt)
+
+Render: figures/new_variants_today_2026-05-12.png (4-variant 3D + bond
+histograms side-by-side), figures/chimera_validation_2026-05-12.png
+(refreshed library validation summary).
+
 ## NEW chimera_dodeca_dodeca -- AFK3-T2 done (2026-05-12)
 
 3rd pure-polyhedral chimera, FIRST symmetric homo-polyhedral
