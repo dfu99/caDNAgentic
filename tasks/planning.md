@@ -36,6 +36,43 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK8 PLAN T1-T8 (2026-05-12 06:00) — synthesis + manifest
+
+8-task chain:
+  T1: NEW chimera_dodeca_cube (test regime C with 4-frag upper)  DONE
+  T2: NEW chimera_octa_dodeca (low-slack-mismatch test)
+  T3: Cumulative session-summary figure (lessons #71-#85)
+  T4: LIBRARY_MANIFEST.md table (FINALLY)
+  T5: Refresh PCA + bond histograms on 68 variants
+  T6: WC sequencing on chimera_tetra_octa (LEADER)
+  T7: NEW chimera_dodeca_octa_v4 (v4 on big-base+small-upper)
+  T8: AFK_COMPLETE marker + cumulative report
+
+## NEW chimera_dodeca_cube -- AFK8-T1 done, lesson #86 (regime C fragment-dep)
+
+14th pure-poly. Dodeca 5-fold base + cube 4-frag upper. Per #85,
+slack=16 should be regime C (recovery). Predicted ~7 nm.
+
+Stats:
+  total nt:    6704 (FITS M13)
+  strands:     66
+  scaffold:    2905 nt 1 closed loop ✓ (V7 picked v4)
+  bbox:        40.0 x 40.4 x 52.4 nm
+  max bond:    15.30 nm  (290 anomalous > 1 nm)  ← REGIME C FAILED
+  median bond: 0.364 nm
+
+LESSON #85 PARTIAL FAILURE for cube upper:
+  dodeca + tetra(3-frag) slack=17:  7.71 nm  ✓ regime C
+  dodeca + cube (4-frag) slack=16: 15.30 nm  ✗ NEW (failure)
+
+LESSON #86 added: regime C is FRAGMENT-COUNT-DEPENDENT. Works when
+upper-fragments fit within ONE base face. Pentagon (5 vert) supports
+3 fragments comfortably. 4 fragments must cross face boundaries.
+Refined condition: regime C works when upper-fragments <= base-face-
+vertex-count (subject to angular-extent spacing constraints).
+
+Render: figures/chimera_dodeca_cube_2026-05-12.png. Library: 69 variants.
+
 ## NEW chimera_cube_tetra -- lesson #85 (NON-MONOTONIC mismatch curve!) (2026-05-12)
 
 13th pure-poly. Cube (4-fold, 8 verts) + tetra (3-frag) via V7 with

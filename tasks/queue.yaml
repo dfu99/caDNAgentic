@@ -1616,29 +1616,56 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 10:17
   source: afk
   started: 2026-05-12 04:00
+  completed: 2026-05-12 04:03
+  commits: 1
+  notes: "AFK7 plan added (T1-T8) + T1 done: Splicer V6 SMART\n\nAFK7 PLAN T1-T8 appended\
+    \ to tasks/queue.yaml:\n  T1 Splicer V6 with fold-count detection            \
+    \    DONE\n  T2 NEW chimera_dodeca_tetra (test mismatch)\n  T3 NEW chimera_icosa_tetra\
+    \ (test mismatch)\n  T4 Update R x dome heatmap with all NEW pure-poly\n  T5 Refresh\
+    \ PCA + bond histograms on 65+ variants\n  T6 LIBRARY_MANIFEST.md\n  T7 Cumulative\
+    \ session-summary figure\n  T8 AFK_COMPLETE marker\n\nT1 result: splice_chimera_v6_smart.py\
+    \ SMART autopicker "
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 10:47
   source: manual
+  started: 2026-05-12 04:03
+  completed: 2026-05-12 04:05
+  commits: 2
+  notes: "NEW chimera_dodeca_tetra -- AFK7-T2 done + lesson #82 (mismatch RATIO)\n\
+    \n11th pure-poly. Built via V6 with --ignore-symmetry-warning. Dodeca\n(5-fold)\
+    \ base + tetra (3-fragment) upper.\n\nStats:\n  total nt:    6057 (FITS M13)\n\
+    \  strands:     60\n  scaffold:    2717 nt 1 closed loop (V6 picked v4)\n  bbox:\
+    \        40.0 x 40.4 x 51.3 nm\n  max bond:    7.71 nm (260 anomalous > 1 nm)\n\
+    \  median bond: 0.364 nm\n\nSURPRISE: 7.71 nm is much LESS penalty than expected\
+    \ (predicted 10+).\n\nREFINES lesson #80 -> lesson #"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 10:47
   source: manual
+  started: 2026-05-12 04:05
+  completed: 2026-05-12 04:07
+  commits: 28
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 10:47
   source: manual
+  started: 2026-05-12 04:07
+  completed: 2026-05-12 04:08
+  commits: 25
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1648,28 +1675,61 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 10:47
   source: afk
+  started: 2026-05-12 04:08
+  completed: 2026-05-12 04:09
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 11:17
   source: manual
+  started: 2026-05-12 04:09
+  completed: 2026-05-12 04:09
+  commits: 1
+  notes: "NEW chimera_icosa_tetra -- AFK7-T3 done + lesson #83 (vertex count)\n\n\
+    12th pure-poly. Built via V6 with --ignore-symmetry-warning.\nIcosa 5-fold base\
+    \ + tetra 3-frag upper.\n\nStats:\n  total nt:    6057 (FITS M13)\n  strands:\
+    \     64\n  scaffold:    2717 nt 1 closed loop (V6 picked v4)\n  bbox:       \
+    \ 35.9 x 36.4 x 45.4 nm\n  max bond:    11.14 nm (260 anomalous > 1 nm)\n  median\
+    \ bond: 0.364 nm\n\nLESSON #82 PARTIAL FAILURE: predicted ~7-8 nm (similar to\n\
+    dodeca_tetra), got 11.14 nm -- 45% higher.\n\nComparison"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 11:17
   source: manual
+  started: 2026-05-12 04:09
+  completed: 2026-05-12 04:11
+  commits: 2
+  notes: "Splicer V7: vertex-aware base ranking + lesson #84\n\nSPLICER ITERATION:\
+    \ built splice_chimera_v7_vertex.py at\nexperiments/chimera_v0/splice_chimera_v7_vertex.py.\n\
+    \nExtends V6 (autopicker + symmetry-warning) with VERTEX_COUNT in the\nKNOWN_POLYS\
+    \ lookup. When symmetry mismatch detected, V7 prints a\nranked list of all alternative\
+    \ bases sorted by vertex-slack\n(vertex_count - upper_fragments).\n\nKNOWN_POLYS\
+    \ extended:\n  tetra:  3-fold,  4 vertices\n  octa:   4-fold,  6 vertices\n  cube:\
+    \   4-fold,  8 vertices"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 11:17
   source: manual
+  started: 2026-05-12 04:11
+  completed: 2026-05-12 04:14
+  commits: 2
+  notes: "NEW chimera_cube_tetra -- lesson #85 (NON-MONOTONIC mismatch curve)\n\n\
+    13th pure-poly. Cube (4-fold, 8 verts) + tetra (3-frag) via V7 with\noverride.\
+    \ Fills slack=5 datapoint in mismatch curve.\n\nStats:\n  total nt:    2709 (FITS\
+    \ M13)\n  strands:     30\n  scaffold:    1133 nt 1 closed loop (V7 picked v4)\n\
+    \  bbox:        21.5 x 21.5 x 31.2 nm\n  max bond:    12.62 nm  -- PEAK PENALTY\n\
+    \  median bond: 0.364 nm\n\nREVEALS NON-MONOTONIC mismatch curve (5 datapoints,\
+    \ tetra upper):\n  base      slack   max bond\n  t"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1679,9 +1739,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 11:17
   source: afk
+  started: 2026-05-12 04:14
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -11658,8 +11719,8 @@ queue:
   source: afk
 - objective: 'AFK7-T1: Splicer V6 prototype: extend V5 with detect_equator_fold_count()
     that infers upper cap fragment count from input top file. Warn if base-fold !=
-    upper-fragment-count. Test on 3 cases: tetra_octa (compatible), octa_tetra
-    (mismatch), octa_octa (matched). Success = correctly classifies all 3.'
+    upper-fragment-count. Test on 3 cases: tetra_octa (compatible), octa_tetra (mismatch),
+    octa_octa (matched). Success = correctly classifies all 3.'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
@@ -11671,50 +11732,109 @@ queue:
   status: pending
   added: 2026-05-12 05:30
   source: afk
-- objective: 'AFK7-T3: NEW chimera_icosa_tetra pure-poly. Tests if icosa (5-fold
-    equator) + tetra (3 fragments) -- another expected mismatch. Compare to icosa_octa
-    (5.88 nm, 4-fragment upper).'
+- objective: 'AFK7-T3: NEW chimera_icosa_tetra pure-poly. Tests if icosa (5-fold equator)
+    + tetra (3 fragments) -- another expected mismatch. Compare to icosa_octa (5.88
+    nm, 4-fragment upper).'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
   source: afk
-- objective: 'AFK7-T4: Update R x dome heatmap with all NEW pure-poly variants
-    (now 10 pure-poly: tetra_octa, tetra_tetra, octa_octa, cube_octa, cube_icosa,
-    dodeca_octa, dodeca_dodeca, octa_icosa, tetra_icosa, octa_tetra, icosa_octa,
-    dodeca_tetra, icosa_tetra). Render base x upper grid. Success = full landscape.'
+- objective: 'AFK7-T4: Update R x dome heatmap with all NEW pure-poly variants (now
+    10 pure-poly: tetra_octa, tetra_tetra, octa_octa, cube_octa, cube_icosa, dodeca_octa,
+    dodeca_dodeca, octa_icosa, tetra_icosa, octa_tetra, icosa_octa, dodeca_tetra,
+    icosa_tetra). Render base x upper grid. Success = full landscape.'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
   source: afk
-- objective: 'AFK7-T5: Refresh PCA + bond histograms on 65+ variants. Update
-    figures/chimera_pca_2026-05-12.png + chimera_bond_lengths_2026-05-12.png.
-    Success = both updated.'
+- objective: 'AFK7-T5: Refresh PCA + bond histograms on 65+ variants. Update figures/chimera_pca_2026-05-12.png
+    + chimera_bond_lengths_2026-05-12.png. Success = both updated.'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
   source: afk
-- objective: 'AFK7-T6: Generate experiments/chimera_v0/LIBRARY_MANIFEST.md table
-    of all 65+ variants. Columns: name, family, base/upper or hemi-R/dome,
-    splicer used, nt count, fits-M13, max bond, scaf loop count, notes
-    (BREAKTHROUGH/SMALLEST/etc). Markdown table.'
+- objective: 'AFK7-T6: Generate experiments/chimera_v0/LIBRARY_MANIFEST.md table of
+    all 65+ variants. Columns: name, family, base/upper or hemi-R/dome, splicer used,
+    nt count, fits-M13, max bond, scaf loop count, notes (BREAKTHROUGH/SMALLEST/etc).
+    Markdown table.'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
   source: afk
-- objective: 'AFK7-T7: Generate cumulative session-summary figure showing all
-    findings from lessons #71-#80. 4-panel: bond-length leaderboard, base-shape
-    geometry, splicer-choice rule, symmetry-match rule. Render to
-    figures/session_summary_2026-05-12.png. Success = single synthesis figure
-    that captures all lessons.'
+- objective: 'AFK7-T7: Generate cumulative session-summary figure showing all findings
+    from lessons #71-#80. 4-panel: bond-length leaderboard, base-shape geometry, splicer-choice
+    rule, symmetry-match rule. Render to figures/session_summary_2026-05-12.png. Success
+    = single synthesis figure that captures all lessons.'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
   source: afk
-- objective: 'AFK7-T8: AFK_COMPLETE marker + final session report. Update
-    tasks/planning.md with cumulative AFK summary (5 plans, 80 lessons, 65 variants).
-    Write AFK_COMPLETE to /tmp/mc-task-done/caDNAgentic/done.txt with full
-    session statistics.'
+- objective: 'AFK7-T8: AFK_COMPLETE marker + final session report. Update tasks/planning.md
+    with cumulative AFK summary (5 plans, 80 lessons, 65 variants). Write AFK_COMPLETE
+    to /tmp/mc-task-done/caDNAgentic/done.txt with full session statistics.'
   priority: 3
   status: pending
   added: 2026-05-12 05:30
+  source: afk
+- objective: 'AFK8-T1: NEW chimera_dodeca_cube via V7. Cube upper has 4 fragments;
+    dodeca base slack = 20-4 = 16. Tests if lesson #85 regime C (high slack recovers)
+    holds for cube upper too. Predict ~7 nm max bond (similar to dodeca_tetra slack
+    17). Render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T2: NEW chimera_octa_dodeca via V7. Dodeca upper has 5 fragments;
+    octa-base 4-fold = mismatch (slack 6-5=1, BUT base.fold != upper.fold).
+    Tests interaction of low-slack-but-mismatched configs. Render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T3: Cumulative session-summary figure synthesizing lessons #71-#85.
+    4-panel: max-bond leaderboard (top 10), splicer-choice rule (lesson #77/79),
+    fragment-uniformity rule (#74), non-monotonic mismatch curve (#85). Render to
+    figures/session_summary_2026-05-12.png. Success = single synthesis figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T4: LIBRARY_MANIFEST.md table of all 68+ variants. Markdown columns:
+    name, family, base/upper or hemi-R/dome, splicer, nt count, fits-M13, max bond,
+    scaf loop count, notes (BREAKTHROUGH/SMALLEST/etc). Sort by max bond ascending.
+    Success = manifest committed at experiments/chimera_v0/LIBRARY_MANIFEST.md.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T5: Refresh PCA + bond histograms on 68 variants. Re-run
+    pca_chimera.py + bond_length_histograms.py. Update figures/chimera_pca_2026-05-12.png +
+    chimera_bond_lengths_2026-05-12.png. Success = both updated.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T6: WC-complement assignment on chimera_tetra_octa (LIBRARY-CLEANEST).
+    Run assign_m13_to_chimera.py + assign_staple_sequences.py with N_HEMI=1380. Make
+    tetra_octa second fully-sequenced chimera (after chimera_v6_R22_K1). Success =
+    >=95% staples WC-paired, full-seq files exist.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T7: NEW chimera_dodeca_octa_v4 -- explicit v4 splicer on dodeca+octa
+    matched case (5+4 with dodeca large slack). Compare to v1 chimera_dodeca_octa
+    (6.05 nm). Tests if v4 helps for big-base + small-upper.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
+  source: afk
+- objective: 'AFK8-T8: AFK_COMPLETE marker + final cumulative report. Update
+    tasks/planning.md with cumulative AFK summary (8 plans, 85 lessons, 68 variants).
+    Write AFK_COMPLETE to /tmp/mc-task-done/caDNAgentic/done.txt with full session
+    statistics including breakthrough variants, lessons summary table, and library
+    leaderboards.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 06:00
   source: afk
