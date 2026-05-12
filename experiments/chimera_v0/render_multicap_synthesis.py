@@ -28,10 +28,10 @@ def main():
     hemi_max_bond = [6.95, 9.29, 9.29, 9.29]
 
     # Pure-poly multi-cap (tetra base + N octa caps)
-    poly_caps = [1, 2]
-    poly_nt = [2760, 4404]
-    poly_height = [40, 63]  # tetra_octa: 40 nm tall, tetra_octa_octa: 63 nm
-    poly_max_bond = [4.94, 4.94]
+    poly_caps = [1, 2, 3, 4]
+    poly_nt = [2760, 4404, 6048, 7692]
+    poly_height = [40, 63, 86, 110]  # +23 nm per cap
+    poly_max_bond = [4.94, 4.94, 4.94, 4.94]
 
     # Panel 1: Tower height vs N
     ax1 = fig.add_subplot(2, 2, 1)
@@ -49,7 +49,7 @@ def main():
                   fontsize=12, fontweight="bold")
     ax1.grid(alpha=0.3); ax1.legend(fontsize=10)
     ax1.set_xticks([1, 2, 3, 4])
-    ax1.set_ylim(0, 110)
+    ax1.set_ylim(0, 120)
 
     # Panel 2: Max bond vs N
     ax2 = fig.add_subplot(2, 2, 2)
@@ -91,6 +91,7 @@ def main():
                   fontsize=12, fontweight="bold")
     ax3.grid(alpha=0.3); ax3.legend(fontsize=9)
     ax3.set_xticks([1, 2, 3, 4])
+    ax3.axhline(8064, color="purple", linestyle=":", alpha=0.5, label="p8064 alone (8064)")
     ax3.set_ylim(0, 17000)
 
     # Panel 4: Synthesis text
@@ -105,23 +106,27 @@ def main():
         "2. HEIGHT SCALES LINEARLY (lesson #95-96):\n"
         "   Each octa cap adds exactly +23 nm height\n"
         "   and +1644 nt to the chimera.\n\n"
-        "3. PURE-POLY PRESERVES MAX BOND (lesson #97):\n"
-        "   chimera_tetra_octa:           4.94 nm (1-cap)\n"
-        "   chimera_tetra_octa_octa_v11:  4.94 nm (2-cap)\n"
-        "   IDENTICAL splice quality at N=1 and N=2.\n\n"
+        "3. PURE-POLY PRESERVES MAX BOND ACROSS ALL N (lesson #97):\n"
+        "   chimera_tetra_octa (1-cap):              4.94 nm\n"
+        "   chimera_tetra_octa_octa_v11 (2-cap):     4.94 nm\n"
+        "   chimera_tetra_octa_octa_octa_v11 (3-cap): 4.94 nm\n"
+        "   chimera_tetra_4xocta_v11 (4-cap):        4.94 nm\n"
+        "   IDENTICAL splice quality at all N=1..4.\n\n"
         "4. HEMI-BEARING JUMPS THEN STABILIZES:\n"
-        "   chimera_v4_octa:                6.95 nm (1-cap)\n"
-        "   chimera_R20_octa_octa_multi:    9.29 nm (2-cap)\n"
-        "   chimera_R20_3xocta_multi:       9.29 nm (3-cap)\n"
-        "   chimera_R20_4xocta_v11:         9.29 nm (4-cap)\n"
-        "   Single jump from 6.95 -> 9.29 at N=2,\n"
-        "   then bounded stable.\n\n"
-        "PRODUCTION RECOMMENDATION:\n"
-        "   For tallest M13-fitting chimera:\n"
+        "   chimera_v4_octa (1-cap):                  6.95 nm\n"
+        "   chimera_R20_octa_octa_multi (2-cap):      9.29 nm\n"
+        "   chimera_R20_3xocta_multi (3-cap):         9.29 nm\n"
+        "   chimera_R20_4xocta_v11 (4-cap):           9.29 nm\n"
+        "   Single jump 6.95 -> 9.29 at N=2, then stable.\n\n"
+        "PRODUCTION RECOMMENDATIONS:\n"
+        "   M13 limit (7249):\n"
         "     chimera_tetra_octa_octa_octa_v11 (3-cap)\n"
-        "     ~85 nm tall, ~6048 nt, fits M13 ✓\n"
-        "   For tallest p8064 chimera:\n"
-        "     ~6 octa caps, ~140 nm tall."
+        "     86 nm tall, 6048 nt -- M13-MAX clean tower\n"
+        "   p8064 limit (8064):\n"
+        "     chimera_tetra_4xocta_v11 (4-cap)\n"
+        "     110 nm tall, 7692 nt -- 110 nm clean tower\n"
+        "   M13+p8064 limit (15313):\n"
+        "     up to ~7-8 octa caps, ~180-200 nm tall"
     )
     ax4.text(0.0, 0.95, text, fontsize=10, family="monospace", va="top",
              bbox=dict(boxstyle="round", fc="lightyellow", alpha=0.9))
