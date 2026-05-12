@@ -36,6 +36,36 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_icosa_tetra -- AFK7-T3 done, lesson #83 (vertex count)
+
+12th pure-poly. Built via V6 with --ignore-symmetry-warning. Icosa
+5-fold base + tetra 3-frag upper.
+
+Stats:
+  total nt:    6057 (FITS M13)
+  strands:     64
+  scaffold:    2717 nt 1 closed loop ✓ (V6 picked v4)
+  bbox:        35.9 x 36.4 x 45.4 nm
+  max bond:    11.14 nm  (260 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+PARTIAL FAILURE OF #82: predicted ~7-8 nm (similar to dodeca_tetra),
+got 11.14 nm. So lesson #82 (mismatch RATIO) is wrong: NOT all 5+3
+mismatches are equal.
+
+Comparison of 5+3 mismatches:
+  dodeca(5-fold, 20 vert) + tetra(3): 7.71 nm  ← gentler
+  icosa (5-fold, 12 vert) + tetra(3): 11.14 nm ← NEW (harsher)
+
+REFINED RULE (lesson #83): mismatch penalty depends on BASE VERTEX
+COUNT, not just fold count. Dodeca (20 vert) gives splicer 17
+vertices to skip and pick best 3 for 3 tetra fragments. Icosa
+(12 vert) only allows 9 skips → smaller candidate set → longer
+bridges. Implication: when mismatched, prefer DODECA over ICOSA
+as base.
+
+Render: figures/chimera_icosa_tetra_2026-05-12.png. Library: 67 variants.
+
 ## Splicer iteration: full library re-validation at 62 variants (2026-05-12)
 
 Re-ran validate_all_chimeras + bond_length_histograms after recent
