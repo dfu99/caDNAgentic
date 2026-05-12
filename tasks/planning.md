@@ -36,6 +36,38 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK14-T4 done: Splicer V11 compose -- auto-chain multi-cap (lesson #96)
+
+Built experiments/chimera_v0/splice_chimera_v11_compose.py: auto-chains
+multiple splice operations for arbitrary N-cap multi-cap chimeras.
+
+Algorithm:
+  1. Take initial base (--base-top + --base-conf-or-oxdna)
+  2. For each upper #i (--upper-top + --upper-conf-or-oxdna):
+     - Pick splicer per V10 rule
+     - Splice upper onto current base
+     - Verify single closed scaffold loop (lesson #95 requirement)
+     - Becomes base for next iteration
+  3. Final output copied from stage_N/ to <out-dir>/chimera.{top,conf,oxdna}
+
+Test: built chimera_R20_3xocta_v11 = R20+octa+octa+octa (4-element).
+  V11 output:           8898 nt, 103 strands, scaf 4491 nt, max bond 9.29 nm
+  Manual (3xocta_multi): 8898 nt, 103 strands, scaf 4491 nt, max bond 9.29 nm
+  IDENTICAL OUTPUT — V11 reproduces manual chained-splice perfectly.
+
+Stage progression:
+  Stage 1: HEMI R20 + octa -> v4 (V10 picks correctly, 1 closed loop)
+  Stage 2: unknown(5610,79) + octa -> v1 (V10 conservative fallback)
+  Stage 3: unknown(7254,91) + octa -> v1
+
+V11 handles unknown intermediate signatures (chimera outputs aren't in
+KNOWN_HEMIS or KNOWN_POLYS) by falling through to V10's conservative-v1
+default. Multi-cap chimera with single-loop scaffold is preserved at
+each stage.
+
+LESSON #96 added: V11 = production compose interface for arbitrary
+N-cap towers.
+
 ## AFK14 PLAN T1-T8 (2026-05-12 09:30) — multi-cap exploration + V11
 
 8-task chain:
