@@ -36,6 +36,40 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R20_icosa_v4 -- AFK12-T2 done, V10 fully confirmed (2026-05-12)
+
+R=20 hemi base + icosa upper, EXPLICIT v4 splicer.
+
+Stats:
+  total nt:    7284 (does NOT fit M13)
+  strands:     101
+  scaffold:    2716 nt 1 closed loop ✓ (forced v4)
+  bbox:        35.5 x 35.0 x 32.1 nm
+  max bond:    24.11 nm  (135 anomalous > 1 nm)  ← NEW LIBRARY WORST
+  median bond: 0.395 nm
+
+V10 CONFIRMED for HEMI+icosa:
+  v1 (chimera_icosa):          11.68 nm  ← winner
+  v4 (chimera_R20_icosa_v4):  24.11 nm  ← NEW (loses by 12.4 nm)
+
+Reason icosa upper fails: pyDAEDALUS produces fragments
+[469, 254, 254, 254, 39, 10, 10, 10, 10, 10] -- 10 fragments,
+extremely asymmetric. v4 keeps every base pair then cuts at
+z>=0, producing many tiny fragments that can't be cleanly
+stitched into hemi.
+
+COMPLETE HEMI+upper × {v1, v4} grid (V10 confirmed for all 6):
+  HEMI+octa:    v1 12.84  vs v4  6.95  (v4 wins)  ← only octa
+  HEMI+J34:     v1  7.67  vs v4 34.34  (v1 wins)
+  HEMI+cube:    v1  8.39  vs v4 17.27  (v1 wins, R22)
+  HEMI+dodeca:  v1  9.40  vs v4 16.76  (v1 wins)
+  HEMI+icosa:   v1 11.68  vs v4 24.11  (v1 wins)  ← NEW
+  HEMI+tetra:   v1  7.70  vs v4 18.77  (v1 wins)
+
+ONLY HEMI+OCTA benefits from v4. V10 rule fully confirmed.
+
+Render: figures/chimera_R20_icosa_v4_2026-05-12.png. Library: 77 variants.
+
 ## AFK12 PLAN T1-T8 (2026-05-12 08:00) — V10 + final consolidation
 
 8-task chain:
