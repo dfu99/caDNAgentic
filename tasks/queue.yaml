@@ -1305,29 +1305,50 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 07:47
   source: afk
   started: 2026-05-12 03:21
+  completed: 2026-05-12 03:24
+  commits: 35
+  notes: Recovered completion from AFK COMPLETE commit after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:17
   source: manual
+  started: 2026-05-12 03:24
+  completed: 2026-05-12 03:25
+  commits: 35
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:17
   source: manual
+  started: 2026-05-12 03:25
+  completed: 2026-05-12 03:26
+  commits: 26
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:17
   source: manual
+  started: 2026-05-12 03:26
+  completed: 2026-05-12 03:26
+  commits: 1
+  notes: "NEW chimera_R15_cube_v4 -- AFK4-T2: R=15 breakthrough does NOT generalize\n\
+    \nR=15 hemi + cube + v4 splicer. Tests if R15 breakthrough (4.94 nm\nfor chimera_R15_octa_v4)\
+    \ generalizes from octa to cube.\n\nANSWER: NO. max bond = 14.17 nm -- 2.9x worse.\n\
+    \nStats:\n  total nt:    3560 (FITS M13)\n  strands:     48\n  scaffold:    1483\
+    \ nt 1 closed loop  (v4 pair-aware)\n  bbox:        25.6 x 25.6 x 20.6 nm  (same\
+    \ TINY footprint as R15+octa)\n  max bond:    14.17 nm  (56 anomalous > 1 nm)\n\
+    \  median:      0.392 nm\n\n"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1337,28 +1358,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:17
   source: afk
+  started: 2026-05-12 03:27
+  completed: 2026-05-12 03:29
+  commits: 1
+  notes: "NEW chimera_R15_dodeca_v4 -- AFK4-T3 done (fragment-uniformity rules)\n\n\
+    R=15 hemi + dodeca upper (dome bigger than hemi!) + v4 splicer.\n\nStats:\n  total\
+    \ nt:    5226 (FITS M13)\n  strands:     66\n  scaffold:    1523 nt 1 closed loop\
+    \ (v4 pair-aware)\n  bbox:        38.0 x 40.4 x 30.7 nm (dodeca dwarfs hemi)\n\
+    \  max bond:    16.79 nm  (126 anomalous > 1 nm)\n  median:      0.379 nm\n\n\
+    R=15 + poly + v4 RANKING (fragment-uniformity drives splicer quality):\n\n  octa:\
+    \    4.94 nm  fragments [132,132,132,132]   <-"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:47
   source: manual
+  started: 2026-05-12 03:29
+  completed: 2026-05-12 03:31
+  commits: 1
+  notes: "NEW chimera_cube_icosa -- AFK4-T4 done, TIED LIBRARY-CLEANEST\n\n4th pure-polyhedral\
+    \ chimera. Cube as BASE (z-flipped) + icosa\nupper-half via v1 splicer.\n\nKEY\
+    \ RESULT: max bond 5.45 nm -- TIED with chimera_tetra_icosa for\nLIBRARY-CLEANEST!\n\
+    \nStats:\n  total nt:    6254 (FITS M13)\n  strands:     46\n  scaffold:    3696\
+    \ nt 1 closed loop (v1 splicer)\n  bbox:        34.4 x 33.8 x 55.8 nm\n  max bond:\
+    \    5.45 nm  (266 anomalous)\n  median bond: 0.364 nm\n\nPure-polyhedral leaderboard\
+    \ UPDATED:\n  1. chimera_tetr"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:47
   source: manual
+  started: 2026-05-12 03:31
+  completed: 2026-05-12 03:33
+  commits: 58
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:47
   source: manual
+  started: 2026-05-12 03:33
+  completed: 2026-05-12 03:34
+  commits: 1
+  notes: "AFK4-T6 done: z-min splicer sweep + lesson #76 (robust tolerance)\n\nSPLICER-PARAMETER\
+    \ ITERATION on chimera_R15_octa_v4 (BREAKTHROUGH).\nRe-ran v4 splicer with --z-min\
+    \ in {-2.0, -1.0, 0.0, 1.0, 2.0}.\n\nResults table:\n  z-min=-2.0:  max 11.50\
+    \ nm  3924 nt  (kept too much octa)\n  z-min=-1.0:  max  4.94 nm  3554 nt  (in\
+    \ window)\n  z-min= 0.0:  max  4.94 nm  3552 nt  (BASELINE)\n  z-min= 1.0:  max\
+    \  4.94 nm  3550 nt  (in window)\n  z-min= 2.0:  max 14.30 nm  3180 nt  (kept\
+    \ too little octa)\n\nKEY FINDING: z-mi"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1368,28 +1423,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 08:47
   source: afk
+  started: 2026-05-12 03:34
+  completed: 2026-05-12 03:36
+  commits: 1
+  notes: "NEW chimera_dodeca_octa -- pure-poly with octa as UPPER (LARGEST in M13)\n\
+    \nTests lesson #75 directly: LARGEST poly base (dodeca, 5580 nt) +\nSMALLEST poly\
+    \ upper (octa, 1116 nt).\n\nLARGEST single-M13 chimera in the library:\n  total\
+    \ nt:    7224  (FITS M13 7249 with only 25 nt to spare!)\n  strands:     63\n\
+    \  scaffold:    3696 nt 1 closed loop  (v1 splicer)\n  bbox:        40.0 x 40.4\
+    \ x 65.0 nm\n  max bond:    6.05 nm  (312 anomalous > 1 nm)\n  median bond: 0.364\
+    \ nm\n\nCONFIRMS LESSON #75: octa upper produce"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 09:17
   source: manual
+  started: 2026-05-12 03:36
+  completed: 2026-05-12 03:39
+  commits: 56
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 09:17
   source: manual
+  started: 2026-05-12 03:39
+  completed: 2026-05-12 03:39
+  commits: 1
+  notes: "AFK4-T7 done: R x dome splicer-quality heatmap + lesson #77\n\nCross-cutting\
+    \ heatmap synthesizing splicer-quality landscape\nacross (R, dome, splicer) parameter\
+    \ space.\n\n3-panel figure (figures/R_x_dome_heatmap_2026-05-12.png):\n  Panel\
+    \ 1: v1 splicer grid (max bond)\n  Panel 2: v4 splicer grid (max bond)\n  Panel\
+    \ 3: v4 - v1 difference (blue=v4 better, red=v1 better)\n\nKEY SYNTHESIS FINDING\
+    \ (lesson #77 added):\nv4 splicer is NOT universally better than v1. It wins ONLY\
+    \ for octa\nupper. It LOSES BADLY for J"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 09:17
   source: manual
+  started: 2026-05-12 03:39
+  completed: 2026-05-12 03:42
+  commits: 2
+  notes: "NEW chimera_tetra_octa -- LIBRARY-CLEANEST PURE-POLY + smallest ever\n\n\
+    5th pure-polyhedral chimera. Tetra base (1380 nt) + octa upper (1116 nt).\nSynthesizes\
+    \ lessons #75 + #77 + #74 perfectly.\n\nStats:\n  total nt:    2760  -- SMALLEST\
+    \ CHIMERA IN LIBRARY\n  strands:     23   -- SMALLEST STRAND COUNT IN LIBRARY\n\
+    \  scaffold:    1584 nt 1 closed loop (v1 splicer)\n  bbox:        25.2 x 25.2\
+    \ x 39.7 nm (compact tower)\n  max bond:    4.94 nm  (120 anomalous > 1 nm) --\
+    \ LIBRARY-CLEANEST PURE-POLY\n  median bond"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -1399,9 +1488,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 09:17
   source: afk
+  started: 2026-05-12 03:42
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -11310,9 +11400,9 @@ queue:
   status: pending
   added: 2026-05-12 04:00
   source: afk
-- objective: 'AFK4-T2: Build NEW chimera_R15_cube_v4 -- test if R=15 breakthrough (max
-    bond ~5 nm) generalizes from octa to cube. R=15 hemi + cube + v4 splicer. Render
-    to figures/chimera_R15_cube_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+- objective: 'AFK4-T2: Build NEW chimera_R15_cube_v4 -- test if R=15 breakthrough
+    (max bond ~5 nm) generalizes from octa to cube. R=15 hemi + cube + v4 splicer.
+    Render to figures/chimera_R15_cube_v4_2026-05-12.png. Success = chimera.{top,conf,oxdna}
     exist, 1 closed scaffold loop, render committed.'
   priority: 3
   status: pending
@@ -11335,10 +11425,10 @@ queue:
   added: 2026-05-12 04:00
   source: afk
 - objective: 'AFK4-T5: WC-complement assignment on chimera_R15_octa_v4 -- run assign_m13_to_chimera.py
-    + assign_staple_sequences.py with CHIM_DIR=iterations/chimera_R15_octa_v4 and N_HEMI=2436.
-    Sequence the BREAKTHROUGH variant (cleanest hemi-bearing). Render base composition.
-    Success = >=95% staples WC-paired, chimera_M13.top + chimera_full_seq.top exist,
-    commit + push.'
+    + assign_staple_sequences.py with CHIM_DIR=iterations/chimera_R15_octa_v4 and
+    N_HEMI=2436. Sequence the BREAKTHROUGH variant (cleanest hemi-bearing). Render
+    base composition. Success = >=95% staples WC-paired, chimera_M13.top + chimera_full_seq.top
+    exist, commit + push.'
   priority: 3
   status: pending
   added: 2026-05-12 04:00
@@ -11366,4 +11456,73 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 04:00
+  source: afk
+- objective: 'AFK5-T1: Build NEW chimera_octa_octa pure-polyhedral (homo-octa, symmetric).
+    Tests if symmetric octa+octa beats tetra+octa (currently 4.94 nm). DAEDALUS octa
+    base + DAEDALUS octa upper. Render to figures/chimera_octa_octa_2026-05-12.png.
+    Success = chimera.{top,conf,oxdna} exist, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T2: Build NEW chimera_tetra_tetra pure-polyhedral (homo-tetra,
+    symmetric, smallest possible). Both halves tetrahedron via DAEDALUS. Render to
+    figures/chimera_tetra_tetra_2026-05-12.png. Success = chimera.{top,conf,oxdna}
+    exist, render committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T3: WC-complement assignment on chimera_tetra_octa (LIBRARY-CLEANEST).
+    Run assign_m13_to_chimera.py + assign_staple_sequences.py with N_HEMI=1380.
+    Render base composition + pair distance to figures/chimera_tetra_octa_full_seq_2026-05-12.png.
+    Success = >=95% staples WC-paired, chimera_M13.top + chimera_full_seq.top exist.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T4: WC-complement assignment on chimera_R15_octa_v4 (BREAKTHROUGH).
+    Run assign_m13_to_chimera.py + assign_staple_sequences.py with N_HEMI=2436.
+    Make R15_octa_v4 the second fully-sequenced variant. Render to
+    figures/chimera_R15_octa_v4_full_seq_2026-05-12.png. Success = >=95% staples
+    WC-paired, chimera_M13.top + chimera_full_seq.top exist.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T5: Splicer V5 prototype: autopicker that selects v1 vs v4 based
+    on upper-cap loop count (per lesson #77). Implement detect_upper_cap_loops()
+    function that counts internal loops in upper cap, picks v4 if loops < threshold,
+    v1 otherwise. Test on 3 variants of varying upper-cap complexity. Success =
+    splice_chimera_v5_auto.py exists, picks correct splicer for >=2 of 3 tests.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T6: Refresh PCA + bond histograms on 60 variants. Re-run
+    pca_chimera.py + bond_length_histograms.py to capture all NEW additions
+    (tetra_octa, dodeca_octa, cube_icosa, dodeca_dodeca, R15_octa_v4, R18_octa_v4,
+    R22_cube_v4, R25_octa_v4, R15_cube_v4, R15_dodeca_v4, R18_dodeca_v4).
+    Success = csv + png updated, commit + push.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T7: NEW chimera_R15_octa_v1 -- verify lesson #77 (v4 wins for octa)
+    by trying v1 splicer on the BREAKTHROUGH combo. If v1 gives ~10 nm (predicted from
+    v1@R20+octa = 12.84 nm), confirms v4 is the right choice for octa upper. Render
+    to figures/chimera_R15_octa_v1_2026-05-12.png. Success = chimera built, max bond
+    compared to v4 = 4.94 nm.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
+  source: afk
+- objective: 'AFK5-T8: LIBRARY_MANIFEST.md + AFK_COMPLETE. Generate experiments/chimera_v0/LIBRARY_MANIFEST.md
+    table with all 60+ variants: name, hemi-R/dome/splicer, nt count, fits-M13,
+    max bond, scaf loop count, family. Update tasks/planning.md with AFK5 plan summary.
+    Write AFK_COMPLETE to /tmp/mc-task-done/caDNAgentic/done.txt. Success = manifest
+    committed, planning updated, AFK_COMPLETE marker.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 04:30
   source: afk

@@ -24,6 +24,42 @@
   T7: splicer accountability table (apply lesson #71 across library)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK5 PLAN T1-T8 (2026-05-12 04:30) — homo-poly + sequencing + manifest
+
+8-task chain:
+  T1: NEW chimera_octa_octa pure-poly (homo-octa)         DONE
+  T2: NEW chimera_tetra_tetra pure-poly (homo-tetra)
+  T3: WC sequencing on chimera_tetra_octa (LEADER)
+  T4: WC sequencing on chimera_R15_octa_v4 (BREAKTHROUGH)
+  T5: Splicer V5 prototype (autopicker v1 vs v4)
+  T6: Refresh PCA + bond histograms on 60 variants
+  T7: NEW chimera_R15_octa_v1 (verify lesson #77)
+  T8: LIBRARY_MANIFEST + AFK_COMPLETE
+
+## NEW chimera_octa_octa -- AFK5-T1 done, 6th pure-poly (2026-05-12)
+
+Symmetric homo-octa: octa base (2232 nt) + octa upper (1116 nt).
+
+Stats:
+  total nt:    3876 (FITS M13)
+  strands:     37
+  scaffold:    2112 nt 1 closed loop ✓ (v1 splicer)
+  bbox:        25.2 x 25.2 x 48.6 nm  (TALL stacked tower)
+  max bond:    5.15 nm  (168 anomalous > 1 nm)  ← 2nd-cleanest pure-poly
+  median bond: 0.364 nm
+
+Octa-upper trend across bases (smaller base = cleaner splice):
+  tetra_octa:  4.94 nm  (1380 nt base)
+  octa_octa:   5.15 nm  (2232 nt base)  ← NEW
+  dodeca_octa: 6.05 nm  (5580 nt base)
+
+Reinforces lesson #75: octa upper is universally clean across all
+bases; smaller bases produce marginally better splices because
+there's less z-flipped structure to bridge across at the splice
+plane.
+
+Render: figures/chimera_octa_octa_2026-05-12.png. Library: 61 variants.
+
 ## NEW chimera_tetra_octa -- LIBRARY-CLEANEST PURE-POLY (2026-05-12)
 
 5th pure-polyhedral chimera. Tetra base (1380 nt) + octa upper (1116 nt).
