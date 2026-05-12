@@ -1,5 +1,14 @@
 # Planning -- caDNAgentic
 
+## NEW chimera_tetra_icosa — pure-polyhedral chimera (no hemi)
+   (2026-05-12, commit ca343fe)
+
+First chimera in the library WITHOUT a curved-surface hemisphere.
+DAEDALUS+DAEDALUS composition: tetra (1116 nt) + icosa-upper (4022 nt).
+5138 nt, scaffold 3168 nt single closed loop. Demonstrates splicer is
+shape-agnostic — fuses any two closed-scaffold polyhedra. Library: 34
+verifier-pass variants.
+
 ## chimera_v4_tetra — PI direction "tetra first" (2026-05-12, commit c6df577)
 
 Per Slack PI: built v4 pair-aware splice on tetrahedron.
