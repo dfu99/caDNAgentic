@@ -1,5 +1,25 @@
 # Planning -- caDNAgentic
 
+## NEW chimera_octa_dome — first OCTAHEDRON dome (2026-05-12)
+
+First chimera using octahedron (PLY 03_octahedron) — never run through
+pyDAEDALUS before this, so even the upstream octa.{cndo,oxdna,top} are
+new. Different dome shape (8 faces, 12 edges, sharp 4-fold square-pyramid
+upper-half) vs prior J34/icosa/tetra.
+
+  total nt:    6138
+  scaffold:    3303 nt 1 closed loop ✓ (v1 splicer)
+  hemi R=20:   4494 nt
+  octa upper:  1644 nt (from 2232 full octahedron)
+  bbox:        45.2 cubed nm
+  fits in M13 (7249) ✓
+
+Also built chimera_v4_octa via the v4 pair-aware splicer (5610 nt, 4
+fragment scaffold) — needs glue step to single-loop; saved for follow-up.
+
+Render: figures/chimera_octa_dome_2026-05-12.png. Library: 41+1 = 42
+chimera variants. Upstream pyDAEDALUS output: pydaedalus_octahedron/.
+
 ## Splicer/oxdna validation pass — 40 chimera variants tabulated (2026-05-12)
 
 Per autochain "iterate on equator splicer" directive: chimera.oxdna already
