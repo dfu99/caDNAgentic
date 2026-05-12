@@ -36,6 +36,31 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## Splicer V7 prototype: vertex-aware base ranking (2026-05-12)
+
+Built experiments/chimera_v0/splice_chimera_v7_vertex.py: extends V6
+(autopicker + symmetry-warning) with VERTEX_COUNT in KNOWN_POLYS.
+
+When symmetry mismatch detected, V7 prints alternative-base ranking
+sorted by vertex-slack (vertex_count - upper_fragments).
+
+Test on octa+tetra mismatch (4+3):
+  V7 recommends:
+    dodeca   verts=20  slack=17  ← best alternative
+    icosa    verts=12  slack=9
+    cube     verts=8   slack=5
+    octa     verts=6   slack=3   ← current (suboptimal)
+    tetra    verts=4   slack=1   (FOLD-MATCHED, recommended)
+
+Implication: V7 lets users see splice-quality estimate BEFORE
+committing to a build. The "FOLD-MATCHED" annotation prefers exact
+fold matches over high slack — since matched configs eliminate
+mismatch entirely.
+
+Lesson #84 added.
+
+Usage: same as V6, replace v6_smart with v7_vertex.
+
 ## NEW chimera_icosa_tetra -- AFK7-T3 done, lesson #83 (vertex count)
 
 12th pure-poly. Built via V6 with --ignore-symmetry-warning. Icosa
