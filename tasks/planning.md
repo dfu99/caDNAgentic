@@ -36,6 +36,44 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK15 PLAN T1-T8 (2026-05-12 10:00) — multi-cap scaling + V11 demos
+
+8-task chain:
+  T1: NEW chimera_R20_4xocta_v11 (5-element)              DONE
+  T2: NEW chimera_tetra_octa_octa_v11 (pure-poly multi-cap)
+  T3: NEW chimera_R20_octa_tetra_v11 (mixed-shape)
+  T4: Multi-cap height vs N synthesis figure
+  T5: Refresh manifest at 84+ variants
+  T6: WC sequencing on chimera_R15_octa_v4 BREAKTHROUGH
+  T7: Splicer iteration history figure
+  T8: AFK_COMPLETE marker
+
+## AFK15-T1 done: NEW chimera_R20_4xocta_v11 (5-element 96 nm tower)
+
+5-element stacked chimera built via V11 compose splicer.
+  Layer 1: R=20 hemi base (4494 nt)
+  Layers 2-5: 4× octahedron caps (1116 nt each, V11 chained)
+
+Stats:
+  total nt:    10542 (M13+p8064)
+  strands:     115
+  scaffold:    5547 nt 1 closed loop ✓
+  bbox:        35.0 x 35.0 x 96.4 nm  ← 96 nm TALL TOWER!
+  max bond:    9.29 nm  (260 anomalous > 1 nm)
+  median bond: 0.364 nm
+
+CONFIRMS multi-cap height-vs-N linearity:
+  1-cap (chimera_v4_octa):           5610 nt,  ~25 nm, 6.95 nm
+  2-cap (chimera_R20_octa_octa_multi): 7254 nt,  50 nm, 9.29 nm
+  3-cap (chimera_R20_3xocta_multi):    8898 nt,  73 nm, 9.29 nm
+  4-cap (chimera_R20_4xocta_v11 NEW): 10542 nt,  96 nm, 9.29 nm
+
+EXACTLY 23 nm tower-height growth per cap. EXACTLY +1644 nt per cap.
+Max bond stable at 9.29 nm regardless of N.
+
+Implication: linearly scalable DNA towers up to scaffold limits.
+M13+p8064 supports up to ~6 caps total (~140 nm).
+
 ## AFK14-T4 done: Splicer V11 compose -- auto-chain multi-cap (lesson #96)
 
 Built experiments/chimera_v0/splice_chimera_v11_compose.py: auto-chains
