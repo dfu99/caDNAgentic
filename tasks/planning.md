@@ -36,6 +36,41 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK12 PLAN T1-T8 (2026-05-12 08:00) — V10 + final consolidation
+
+8-task chain:
+  T1: Splicer V10 -- HEMI+OCTA-only v4                  DONE
+  T2: NEW chimera_R20_icosa_v4 (last HEMI+upper test)
+  T3: WC sequencing on chimera_tetra_octa
+  T4: Update LIBRARY_MANIFEST.md to 76 variants
+  T5: Final cumulative session-summary v3 figure
+  T6: Slack-ready PI report
+  T7: Re-validate full library (76 variants)
+  T8: AFK_COMPLETE marker
+
+## AFK12-T1 done: Splicer V10 (HEMI+OCTA-only v4) + lesson #94
+
+Built experiments/chimera_v0/splice_chimera_v10.py: most conservative
+evidence-based splicer-choice rule.
+
+V10 final rule:
+  HEMI base + octa upper       -> v4 (only proven case)
+  HEMI base + ANY OTHER upper  -> v1
+  POLY base + ANY upper        -> v1
+
+Drops V9's HEMI+tetra->v4 clause based on evidence:
+  chimera_v4_tetra (R20+tetra v4): 18.77 nm
+  chimera_tetra (R20+tetra v1):     7.70 nm
+v1 wins by 11 nm even for HEMI+tetra.
+
+Test: 6/6 correct on:
+  HEMI+octa -> v4
+  HEMI+tetra/J34/dodeca -> v1
+  POLY+octa/dodeca -> v1
+
+LESSON #94 added: V10 = production splicer with evidence-based rule.
+v4 only used when we have proof it wins.
+
 ## NEW chimera_R20_dodeca_v4 -- AFK11-T3 done, V9 confirmed for HEMI+dodeca
 
 R=20 hemi base + dodeca upper, EXPLICIT v4 splicer (forced to test V9).
