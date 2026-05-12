@@ -36,6 +36,38 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## NEW chimera_R22_octa_v4 -- R+octa+v4 sweep COMPLETE (2026-05-12)
+
+R=22 hemi + octa + v4. Fills R-sweep gap between R20 (6.95 nm) and
+R25 (11.14 nm).
+
+Stats:
+  total nt:    6240 (FITS M13)
+  strands:     90
+  scaffold:    2694 nt 1 closed loop ✓ (v4)
+  bbox:        36.9 x 36.9 x 26.2 nm
+  max bond:    8.31 nm  (50 anomalous > 1 nm)
+  median bond: 0.419 nm
+
+R + octa + v4 COMPLETE sweep (5 datapoints):
+  R=15:  4.94 nm
+  R=18:  5.37 nm
+  R=20:  6.95 nm
+  R=22:  8.31 nm  ← NEW
+  R=25: 11.14 nm
+
+Slope analysis:
+  R=15->18: 0.14 nm/R  (regime A: easy)
+  R=18->20: 0.79 nm/R  (regime B onset)
+  R=20->22: 0.68 nm/R  (regime B)
+  R=22->25: 0.94 nm/R  (regime B continues)
+
+Confirms lesson #72 regime change at R~18-20. R<=18 averages 0.14
+nm/R; R>=20 averages 0.80 nm/R — 5.7x slope increase across the
+boundary.
+
+Render: figures/chimera_R22_octa_v4_2026-05-12.png. Library: 78 variants.
+
 ## AFK12-T4+T7 done: validator + manifest refresh at 73 variants (2026-05-12)
 
 Re-ran validate_all_chimeras + gen_library_manifest after AFK12 NEW
