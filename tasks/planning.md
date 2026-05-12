@@ -3,14 +3,41 @@
 ## AFK2 PLAN T1-T8 (2026-05-12 03:00) — bond/PCA/sequence/NEW-variants/manifest
 
 8-task chain:
-  T1: refresh bond_length_histograms.py across 46 variants  ← in progress (DONE this turn)
-  T2: refresh pca_chimera.py across 46 variants
+  T1: refresh bond_length_histograms.py across 46 variants  DONE
+  T2: refresh pca_chimera.py across 46 variants            DONE
   T3: WC-complement assignment on chimera_octa_dome
   T4: NEW chimera_R18_dodeca_v4 (med-hemi + dodeca + v4)
   T5: NEW chimera_R22_cube_v4 (mid-hemi + cube + v4)
   T6: NEW chimera_dodeca_dodeca pure-polyhedral
   T7: heatmap (max bond) x (hemi R) x (dome shape)
   T8: LIBRARY_MANIFEST.md + AFK_COMPLETE marker
+
+## AFK2-T2 done: PCA refresh -- 46 variants (2026-05-12)
+
+Refreshed pca_chimera.py to auto-scan iterations/. Per-family scatter
+in PC1xPC2 space + 3-panel summary (PC1/2/3 spans, flatness, circularity).
+
+Most-FLAT (lowest PC3/PC1, most 2D):
+  chimera_3tier_J34_icosa_cap    0.502  (74.6 nm tall stacked tower)
+  chimera_3tier_icosa            0.530  (67.0 nm tall)
+  chimera_octa_icosa             0.578  (59.5 nm tall, pure-poly)
+
+Most-SPHERICAL (highest PC3/PC1, most 3D):
+  chimera_v2_R22                 1.080  (PC3 > PC1, isotropic ball)
+  chimera_v2_R15                 1.050
+  chimera_v2_R18                 1.005
+
+Most-ELONGATED (highest PC1/PC2 ratio):
+  chimera_3tier_J34_icosa_cap    1.92
+  chimera_3tier_icosa            1.91
+  chimera_octa_icosa             1.74
+
+Note: v4/v5/v6 R20+J34 family all share identical PC stats
+(38.2 / 38.3 / 34.5 nm) because the splice variants reroute strands
+on the same point cloud geometry. PCA does NOT distinguish them --
+only bond-length distribution does (T1 finding).
+
+Outputs: figures/chimera_pca_2026-05-12.png + figures/chimera_pca.csv
 
 ## AFK2-T1 done: bond_length_histograms refresh (2026-05-12)
 
