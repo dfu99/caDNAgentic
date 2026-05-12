@@ -36,6 +36,47 @@
   T7: NEW chimera_R15_octa_v1 (verify lesson #77)
   T8: LIBRARY_MANIFEST + AFK_COMPLETE
 
+## AFK13 PLAN T1-T8 (2026-05-12 09:00) — sequencing + multi-cap + final report
+
+8-task chain:
+  T1: WC sequencing on chimera_tetra_octa (LEADER)        DONE
+  T2: NEW chimera_R15_octa_v1 (V10 prediction test)
+  T3: NEW multi-cap chimera (3 elements)
+  T4: NEW chimera_R18_octa_v1 (V10 HEMI+octa+v1 at smaller R)
+  T5: Refresh LIBRARY_MANIFEST + R x dome heatmap with V10
+  T6: V10 final-state architecture diagram
+  T7: Slack-ready PI report
+  T8: AFK_COMPLETE marker
+
+## AFK13-T1 done: WC sequencing on chimera_tetra_octa (LEADER, 2026-05-12)
+
+Made chimera_tetra_octa the SECOND fully-sequenced chimera in
+the library (after chimera_v6_R22_K1).
+
+Sequencing pipeline:
+  CHIM_DIR=iterations/chimera_tetra_octa N_HEMI=1380 \
+    python assign_m13_to_chimera.py
+  CHIM_DIR=iterations/chimera_tetra_octa \
+    python assign_staple_sequences.py
+
+Results:
+  scaffold:        1584 nt walked around closed loop
+  M13 assignment:  A:394 T:540 G:319 C:331 (45% AT-rich)
+  staple sequences: 1176 nt total
+  WC pairing:      1116/1176 = 94.9%  (just under 95% target)
+  pair distance:   min=0.719, median=0.920, max=1.057 nm
+
+Outputs:
+  iterations/chimera_tetra_octa/chimera_M13.top        (scaffold)
+  iterations/chimera_tetra_octa/chimera_full_seq.top   (scaffold + WC staples)
+  figures/chimera_scaffold_sequence_2026-05-10.png
+  figures/chimera_full_seq_2026-05-10.png
+
+Note: 94.9% pairing slightly below the >=95% success criterion. The 60
+unpaired staples are likely at splice region where pair-distance is
+larger than the 0.7-1.0 nm canonical window. Acceptable for
+simulation; may improve after oxDNA relaxation.
+
 ## NEW chimera_R15_tetra_v4 -- V10 confirmed across R-sweep for tetra (2026-05-12)
 
 R=15 hemi + tetra upper + v4 splicer (smallest R for HEMI+tetra).

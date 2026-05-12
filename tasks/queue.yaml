@@ -2004,29 +2004,55 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 13:17
   source: afk
   started: 2026-05-12 04:48
+  completed: 2026-05-12 04:50
+  commits: 1
+  notes: "AFK12 plan added (T1-T8) + T1 done: Splicer V10 + lesson #94\n\nAFK12 PLAN\
+    \ T1-T8:\n  T1 Splicer V10 -- HEMI+OCTA-only v4              DONE\n  T2 NEW chimera_R20_icosa_v4\
+    \ (last HEMI+upper test)\n  T3 WC sequencing on chimera_tetra_octa\n  T4 Update\
+    \ LIBRARY_MANIFEST.md to 76 variants\n  T5 Final cumulative session-summary v3\n\
+    \  T6 Slack-ready PI report\n  T7 Re-validate full library (76 variants)\n  T8\
+    \ AFK_COMPLETE marker\n\nT1 result: built experiments/chimera_v0/splice_chimera_v10.py.\n\
+    \nV10 = most conservati"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 13:47
   source: manual
+  started: 2026-05-12 04:50
+  completed: 2026-05-12 04:53
+  commits: 63
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 13:47
   source: manual
+  started: 2026-05-12 04:53
+  completed: 2026-05-12 04:53
+  notes: "NEW chimera_R20_icosa_v4 -- V10 fully confirmed (NEW LIBRARY WORST)\n\n\
+    R=20 hemi base + icosa upper, EXPLICIT v4 splicer. Final HEMI+upper\ntest for\
+    \ V10 splicer rule.\n\nStats:\n  total nt:    7284 (does NOT fit M13)\n  strands:\
+    \     101\n  scaffold:    2716 nt 1 closed loop (forced v4)\n  bbox:        35.5\
+    \ x 35.0 x 32.1 nm\n  max bond:    24.11 nm  -- NEW LIBRARY WORST\n  median bond:\
+    \ 0.395 nm\n\nV10 CONFIRMED for HEMI+icosa:\n  v1 (chimera_icosa):          11.68\
+    \ nm  -- winner\n  v4 (chimera_R20_icosa_v4):  24"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 13:47
   source: manual
+  started: 2026-05-12 04:53
+  completed: 2026-05-12 04:55
+  commits: 24
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2036,28 +2062,61 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 13:47
   source: afk
+  started: 2026-05-12 04:55
+  completed: 2026-05-12 04:56
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 14:17
   source: manual
+  started: 2026-05-12 04:56
+  completed: 2026-05-12 04:56
+  commits: 1
+  notes: "NEW chimera_R22_octa_v4 -- R+octa+v4 sweep COMPLETE (5 datapoints)\n\nR=22\
+    \ hemi + octa + v4. Fills R-sweep gap between R20 (6.95 nm) and\nR25 (11.14 nm)\
+    \ for the BREAKTHROUGH variant family.\n\nStats:\n  total nt:    6240 (FITS M13)\n\
+    \  strands:     90\n  scaffold:    2694 nt 1 closed loop (v4)\n  bbox:       \
+    \ 36.9 x 36.9 x 26.2 nm\n  max bond:    8.31 nm (50 anomalous > 1 nm)\n  median\
+    \ bond: 0.419 nm\n\nR + octa + v4 COMPLETE sweep (5 datapoints):\n  R=15:  4.94\
+    \ nm\n  R=18:  5.37 nm\n  R=20:  6.95 nm\n  R=22:  8."
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 14:17
   source: manual
+  started: 2026-05-12 04:57
+  completed: 2026-05-12 04:58
+  commits: 1
+  notes: "V10 evidence figure: comprehensive v1 vs v4 paired comparisons\n\nSplicer\
+    \ iteration: built experiments/chimera_v0/render_v10_evidence.py.\n\n4-panel synthesis\
+    \ figure validating V10 splicer-choice rule against\nall paired (v1, v4) measurements\
+    \ made this session.\n\nPanels:\n  1. HEMI base x upper x {v1, v4}: 6 paired cases\n\
+    \     -- ONLY HEMI+OCTA benefits from v4 (12.84 -> 6.95 nm)\n     -- All other\
+    \ 5 HEMI+upper combos: v1 wins decisively\n  2. POLY base x upper x {v1, v4}:\
+    \ 3 paired cases\n     -- ALL 3 cas"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 14:17
   source: manual
+  started: 2026-05-12 04:58
+  completed: 2026-05-12 05:01
+  commits: 2
+  notes: "NEW chimera_R15_tetra_v4 -- V10 confirmed across R-sweep for tetra\n\nR=15\
+    \ hemi + tetra upper + v4 splicer (smallest possible HEMI+tetra+v4).\n\nStats:\n\
+    \  total nt:    2913 (FITS M13)\n  strands:     42\n  scaffold:    1295 nt 1 closed\
+    \ loop (forced v4)\n  bbox:        25.6 x 25.6 x 19.6 nm\n  max bond:    16.00\
+    \ nm -- v4 LOSES vs v1 (7.70 nm)\n  median bond: 0.396 nm\n\nR + tetra splicer\
+    \ comparison (now 2 R-points):\n  R=15+tetra+v1 (chimera_R15_tetra):     7.70\
+    \ nm  -- winner\n  R=15+tetra+v4 (chimera_R15_tetr"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2067,9 +2126,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 14:17
   source: afk
+  started: 2026-05-12 05:01
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -12192,8 +12252,8 @@ queue:
   status: pending
   added: 2026-05-12 08:00
   source: afk
-- objective: 'AFK12-T4: Update LIBRARY_MANIFEST.md to reflect 76 variants + V10
-    splicer rule. Re-run gen_library_manifest.py.'
+- objective: 'AFK12-T4: Update LIBRARY_MANIFEST.md to reflect 76 variants + V10 splicer
+    rule. Re-run gen_library_manifest.py.'
   priority: 3
   status: pending
   added: 2026-05-12 08:00
@@ -12213,8 +12273,8 @@ queue:
   added: 2026-05-12 08:00
   source: afk
 - objective: 'AFK12-T7: Validate full library: re-run validate_all_chimeras across
-    76 variants. Update figures/chimera_validation_2026-05-12.{csv,png}. Confirm
-    all variants still pass single-closed-loop.'
+    76 variants. Update figures/chimera_validation_2026-05-12.{csv,png}. Confirm all
+    variants still pass single-closed-loop.'
   priority: 3
   status: pending
   added: 2026-05-12 08:00
@@ -12224,4 +12284,58 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-12 08:00
+  source: afk
+- objective: 'AFK13-T1: WC-complement assignment on chimera_tetra_octa (LIBRARY-CLEANEST
+    pure-poly, 2760 nt, max bond 4.94 nm). Run assign_m13_to_chimera.py +
+    assign_staple_sequences.py with N_HEMI=1380. Make tetra_octa second fully-sequenced
+    chimera. Success = >=95% staples WC-paired.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T2: NEW chimera_R15_octa_v1 explicit -- test V10 prediction
+    (HEMI+octa with v1 should LOSE to v4 = 4.94 nm). If v1 is also good, consider
+    making v1 the universal fallback.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T3: NEW multi-cap chimera (3 elements: R20 hemi base + 2 octahedra
+    stacked). Tests if multi-cap topology is feasible. May need new splicer variant.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T4: NEW chimera_R18_octa_v1 explicit -- test V10 HEMI+octa+v1
+    at smaller R. Compare to chimera_R18_octa_v4 (5.37 nm) and chimera_octa_dome
+    (R=20 v1: 12.84 nm).'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T5: Refresh LIBRARY_MANIFEST.md + R x dome heatmap with all
+    NEW variants. Update notes to reflect V10 rule.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T6: V10 final-state architecture diagram. Single-page rendering
+    of the splicer pipeline: input -> detect -> rule -> dispatch -> output. PNG.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T7: Slack-ready PI report. Use /slack-respond to stage final
+    summary: 79 variants, lessons #71-#94, V10 production splicer, BREAKTHROUGH +
+    LEADER + SMALLEST identified. Attach session_summary + V10 evidence figures.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
+  source: afk
+- objective: 'AFK13-T8: AFK_COMPLETE marker + final cumulative session report.
+    Update planning.md with cumulative stats (13 plans, 94 lessons, 79+ variants,
+    11 splicer iterations). Write AFK_COMPLETE.'
+  priority: 3
+  status: pending
+  added: 2026-05-12 09:00
   source: afk
