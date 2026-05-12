@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## Splicer/oxdna validation pass — 40 chimera variants tabulated (2026-05-12)
+
+Per autochain "iterate on equator splicer" directive: chimera.oxdna already
+exists for all 40 chimera_*/ variants — ran validate_all_chimeras.py to
+sanity-check nt counts, scaffold topology, bbox.
+
+Results: **36/40 pass** single-closed-scaffold (1 component, circular).
+The 4 failures are the v5_K{2,3,4,5} family (south-pole bug, lessons #67 —
+already-known, kept in tree as negative controls).
+
+Headline variant chimera_v6_R22_K1: 9382 nt, scaffold 4541 nt (1 closed
+loop ✓), bbox 39×39×34 nm. Focused 3D render with full validation
+annotation: figures/chimera_v6_R22_K1_validated_2026-05-12.png. Full
+40-variant table+plot: figures/chimera_validation_2026-05-12.{csv,png}.
+
+No new builds needed — splice_candidates.txt has been fully consumed by
+the existing R-sweep × splicer-family matrix.
+
 ## chimera_v6_R22_K1 fully sequence-defined ✓ (2026-05-12, commit b17922e)
 
 Best v6 variant (smart-selector swap-cut 0.65 nm) now has M13 wrap +

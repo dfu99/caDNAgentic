@@ -10,7 +10,6 @@ Outputs:
 """
 
 import csv
-import os
 from collections import Counter
 from pathlib import Path
 
@@ -111,7 +110,7 @@ def main():
 
     # CSV
     FIG_DIR.mkdir(exist_ok=True)
-    csv_path = FIG_DIR / "chimera_validation_2026-05-10.csv"
+    csv_path = FIG_DIR / "chimera_validation_2026-05-12.csv"
     with open(csv_path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows_out[0].keys()))
         w.writeheader()
@@ -120,7 +119,7 @@ def main():
     print(f"\nWrote {csv_path}")
 
     # Render summary bar charts
-    fig, axes = plt.subplots(3, 1, figsize=(15, 10), sharex=True)
+    _, axes = plt.subplots(3, 1, figsize=(15, 10), sharex=True)
     names = [r["name"] for r in rows_out]
     x = np.arange(len(rows_out))
     cols = []
@@ -168,10 +167,10 @@ def main():
     ax.legend(fontsize=9)
     ax.grid(axis="y", alpha=0.3)
 
-    plt.suptitle("Chimera variant validation — 14 verifier-pass structures",
+    plt.suptitle(f"Chimera variant validation — {len(rows_out)} structures",
                  fontsize=14, fontweight="bold")
     plt.tight_layout()
-    out = FIG_DIR / "chimera_validation_2026-05-10.png"
+    out = FIG_DIR / "chimera_validation_2026-05-12.png"
     plt.savefig(out, dpi=130, bbox_inches="tight")
     print(f"Wrote {out}")
 
