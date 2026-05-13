@@ -52,6 +52,28 @@ Library leaderboard now:
 First time 3 variants are below 3 nm max bond. Splicer V10 + matched-R
 chimeras = clean splices reproducible across polyhedra.
 
+## AFK PLAN T1-T8 (2026-05-13 01:00) — inscribed-polygon prediction validation
+
+8 tasks, 3 NEW alignment-driven variants:
+  T1: dnaxis_hemi_R8 (HUNG -- too few rings; abandoned for R9)         SKIP
+  T1b: dnaxis_hemi_R9 + chimera_R9_tetra_v12 (1.75 scaf bond, smallest) DONE
+  T2: chimera_R12_tetra_v12 (V12 retest)                                DONE
+  T3: chimera_R10_cube_v12 (NEW combo)                                  DONE
+  T4: render_inscribed_polygon_prediction.py (6-panel)                  DONE
+  T5: V12 pair distance sweep figure (deferred -- T4 covers)            DEFERRED
+  T6: WC sequencing on R10+tetra (deferred -- future AFK)               DEFERRED
+  T7: LIBRARY_MANIFEST refresh at 102                                   DONE
+  T8: AFK_COMPLETE marker + planning                                    DONE
+
+KEY RESULTS:
+  - chimera_R9_tetra_v12 is NEW LIBRARY LEADER for scaffold-splice bond
+    (1.75 nm, down from R10's 1.999 nm). Smallest chimera at 1623 nt.
+  - Top 8 variants all under 3 nm max bond for FIRST TIME.
+  - Library at 102 variants.
+  - Lesson #103 (inscribed-polygon) confirmed for octa, cube; sharp for icosa;
+    partial for dodeca; tetra prediction itself (3.86) doesn't fit but
+    R9 (8.07) gives clean splice anyway — refinement needed.
+
 ## V12 splicer (2026-05-13): equator splicer iteration + R-sweep + inscribed-polygon prediction
 
 splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
