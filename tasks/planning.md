@@ -118,6 +118,29 @@ Library now 112 variants. Lesson #105 added: for ANY upper-cap polyhedron,
 try smallest hemi first regardless of |dR|. Output figure:
 figures/v12b_R_sweep_icosa_dodeca_2026-05-13.png
 
+## Autochain 6/10 (2026-05-13): Extended R-sweep DOWN to R9 for 5-fold polys
+
+Extrapolated lesson #105 to extreme |dR|. 6 NEW variants:
+  chimera_R9_dodeca_v12b   max bond 2.79 nm  NEW LIBRARY DODECA LEADER
+  chimera_R10_dodeca_v12b  max bond 2.79 nm  (tied)
+  chimera_R12_dodeca_v12b  max bond 2.79 nm  (tied)
+  chimera_R9_icosa_v12b    pair 1.81 nm, max 5.45 nm (icosa floor)
+  chimera_R10_icosa_v12b   pair 2.32 nm, max 5.45 nm
+  chimera_R12_icosa_v12b   pair 2.83 nm, max 5.45 nm
+
+dodeca: R9 (|dR|=11.57) wins despite extreme mismatch -- 2.79 nm matches
+the dodeca's pre-existing staple-side bond floor. Smaller hemi keeps
+working all the way down.
+
+icosa: pair distance monotonically drops to 1.81 nm at R9 but max bond
+SATURATES at 5.45 nm = icosa's pre-existing pyDAEDALUS staple anomaly
+(not splicer-attributable). Splicer is doing its job — the floor is
+upstream in pyDAEDALUS.
+
+Library now 118 variants. R9_dodeca_v12b joins the sub-3-nm club.
+
+Output: figures/5fold_extreme_R_sweep_2026-05-13.png
+
 ## V12 splicer (2026-05-13): equator splicer iteration + R-sweep + inscribed-polygon prediction
 
 splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
