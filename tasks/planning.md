@@ -6,7 +6,8 @@
   T1: Diagnose R15+R15 2.06 nm anomaly (emitter or splicer?)              DONE
   T2: V13 splicer with top-K NN search                                    DONE this turn
   T3: Run V13 on R15+R15 and R9_dodeca cases                              DONE this turn (lesson #112)
-  T4: chimera_R9_R20_teardrop_v12b + |dR| sweep                          DONE this turn (lesson #113)
+  T4: chimera_R9_R20_teardrop_v12b + |dR| sweep                          DONE (lesson #113)
+  T4b: chimera_R12_R9_domecap_v12b (NEW NOVEL — inverted asymmetry)       DONE this turn (lesson #114)
   T5: chimera_R9_R9R9_sphereCap_v12b (sphere as base)                     queued
   T6: WC sequencing on chimera_R12_R12_sphere_v12b (LEADER)               queued
   T7: LIBRARY_MANIFEST.md refresh with dnaxis-only-era section            queued
