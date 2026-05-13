@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## AFK13-T5 (2026-05-13 12:30) — pure-poly V12b matrix (15 unique pairs)
+
+Completed the full 5x5 pure-poly V12b matrix with 4 NEW variants:
+  tetra+cube       1.87 nm CLEAN (NEW)
+  tetra+dodeca     2.68 marginal (NEW)
+  tetra+icosa      1.87 CLEAN (NEW)
+  cube+icosa       3.14 marginal (NEW)
+
+5/15 scaffold-clean unordered pairs (tetra+tetra, dodeca+dodeca,
+icosa+icosa, tetra+cube, tetra+icosa). Plus dodeca+tetra (1.85) wins
+over tetra+dodeca (2.68) — V12b is ORDER-DEPENDENT for pure-poly
+(lesson #117), correcting lesson #114 which claimed order-symmetry.
+Lesson #114 applies only to hemi+hemi.
+
+Tetra is a HUB: nearly every tetra-containing combo is clean.
+
+Figure: figures/pure_poly_v12b_matrix_2026-05-13.png
+
 ## AFK13 PLAN + T1-T3 (2026-05-13 04:45) — V12b retracts lessons #88, #89
 
 8-task plan added. T1-T3 done this turn (9 NEW pure-poly V12b variants):
