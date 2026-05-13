@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## AFK12 PLAN (2026-05-13 04:20) — minimal-dR family + V13 polish + WC sequence
+
+8-task plan added to queue.yaml:
+  T1: Minimal-|dR| asymmetric family build                                DONE this turn
+  T2: V13 polish on R10_dodeca_v12b                                       queued
+  T3: Shape-category catalog                                              queued
+  T4: WC sequencing on R12_R12_sphere                                     queued
+  T5: Leader progression arc figure                                       queued
+  T6: LIBRARY_MANIFEST refresh                                            queued
+  T7: R9+R10+R12 multi-step stack OR document missing intermediates       queued
+  T8: AFK12 summary + AFK_COMPLETE                                        queued
+
+T1 RESULT — 4 NEW variants:
+  R9+R10  asym  dR=0.95  scaffold max 1.75 nm  CLEAN  (smallest 1845 nt)
+  R15+R16 asym  dR=0.94  2.10 nm  (R>=15 emitter-limited)
+  R18+R20 asym  dR=1.89  2.07 nm  (R>=15 emitter-limited)
+  R22+R25 asym  dR=2.84  2.38 nm  (dR>1.5 limit + emitter)
+
+V11 compose multi-step inflation is BLOCKED — V12b output has closed
+sphere apex, no equator to splice onto. T7 will document this finding.
+
+Figure: figures/minimal_dR_family_2026-05-13.png (16 variants total)
+
 ## AFK11 PLAN (2026-05-13 03:55) — diagnose anomaly + V13 + asymmetric + WC sequence
 
 8-task plan (added to queue.yaml):
