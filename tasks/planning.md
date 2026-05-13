@@ -52,6 +52,22 @@ Library leaderboard now:
 First time 3 variants are below 3 nm max bond. Splicer V10 + matched-R
 chimeras = clean splices reproducible across polyhedra.
 
+## V12 splicer (2026-05-13): equator splicer iteration
+
+splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
+upper-base scaffold nt pair and splices there. No --splice-x / --splice-y.
+
+Pair distance results:
+  R12+cube V12      0.46 nm  ->  max bond 2.89 nm (clean)
+  R10+tetra V12     1.06 nm  ->  max bond 2.92 nm (clean)
+  R18+icosa V12     8.11 nm  ->  max bond 8.18 nm WARN (misaligned)
+
+Pair distance is the predictive metric — better than |ΔR| alone because
+it accounts for both R-match AND scaffold-nt-distribution-match. Lesson #102.
+
+Next direction: V12 + alignment-aware hemi-builder. Given an upper polyhedron,
+compute target hemi R to minimize NN pair distance.
+
 ## AFK2 PLAN T1-T8 (2026-05-12 03:00) — bond/PCA/sequence/NEW-variants/manifest
 
 8-task chain:
