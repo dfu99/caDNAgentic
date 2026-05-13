@@ -152,8 +152,9 @@ def main():
     ap.add_argument("--upper-oxdna", required=True, help="upper-cap .oxdna (or .conf)")
     ap.add_argument("--upper-top",   required=True)
     ap.add_argument("--out-dir",     required=True)
-    ap.add_argument("--z-window", type=float, default=2.0,
-                    help="search z-band around splice plane (nm). Default 2.0.")
+    ap.add_argument("--z-window", type=float, default=6.0,
+                    help="search z-band around splice plane (nm). Default 6.0 (saturates "
+                         "for icosa/dodeca; original 2.0 was too narrow per 2026-05-13 lesson #104).")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
