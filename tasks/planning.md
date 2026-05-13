@@ -1,5 +1,27 @@
 # Planning -- caDNAgentic
 
+## AUTOCHAIN 1/10 NEW (2026-05-13 03:50) — dual-hemi sphere family complete (lesson #110)
+
+7 NEW sphere variants this turn (R10, R15, R16, R18, R20, R22, R25 = R+R):
+  R10 1971 nt   1.72 nm scaffold / 0.46 nm staple / 21.6 nm bbox
+  R15 4707 nt   2.06 / 0.42 / 30.7
+  R16 5784 nt   2.10 / 0.45 / 33.0
+  R18 6948 nt   2.06 / 0.45 / 37.5  (M13-fittable, biggest sub-M13 sphere)
+  R20 8808 nt   2.07 / 0.43 / 42.1  (needs p8064)
+  R22 10097 nt  2.11 / 0.45 / 44.3  (needs p8634)
+  R25 13062 nt  2.09 / 0.43 / 51.1  (custom scaffold)
+
+Two regimes:
+  R<=12: SCAFFOLD-CLEAN (1.69-1.75 nm)
+  R>=15: marginal saturation at 2.06-2.11 nm (likely per-hemi anomaly)
+
+ALL staple-clean (< 0.5 nm). Even worst dual-hemi (R22 at 2.11) BEATS
+every hemi+poly variant in the library.
+
+Lesson #110 codifies the scaling. Library now ~131 variants.
+
+Figure: figures/dual_hemi_sphere_sweep_2026-05-13.png
+
 ## NEXT PRIORITY (2026-05-13 03:35) — AFK10-T3: R7 micro-hemi + sphere
 
 T2 just completed (asymmetric R9+R12 ovoid clean splice). Lesson #109
