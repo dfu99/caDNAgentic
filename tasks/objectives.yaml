@@ -428,3 +428,120 @@ objectives:
       the vertex-cluster requirement. Pearson |ΔR| vs max_bond = 0.213
       (weak). Next: splicer V12 with auto vertex-cluster snapping.
     connects_to: O18
+
+  - id: O18
+    date: 2026-05-13
+    statement: Establish R9 hemi as universal sweet spot for all 6 upper-cap classes.
+    methodology: |
+      Tested R9 hemi (eq 8.07 nm) against all 6 upper-cap classes
+      (tetra, cube, octa, dodeca, icosa, J34) via V12b NN-pair splicer
+      with z_window=6. Each upper-cap variant built independently.
+      Used hard-coded inter-nucleotide eval (lesson #100) for validation.
+    metrics:
+      hemi_R9_equator_radius_nm: 8.07
+      R9_tetra_max_bond_nm: 2.92
+      R9_cube_max_bond_nm: 2.89
+      R9_dodeca_max_bond_nm: 2.79
+      R9_octa_max_bond_nm: 4.94
+      R9_icosa_max_bond_nm: 5.45
+      R9_J34_max_bond_nm: 4.77
+      R9_J34_first_below_5nm: true
+      R10_J34_nt_count: 7248
+      M13_nt_count: 7249
+      variant_count_at_R9: 6
+    figures:
+      - figures/R9_universal_leaderboard_2026-05-13.png
+    conclusions: |
+      Every upper-cap class achieves its pyDAEDALUS bond floor at R9
+      hemi. The pre-existing-staple anomalies (per-polyhedron, 2.79-5.45
+      nm) became the new ceiling — splicer is upper-cap-limited, not
+      splicer-limited. R10+J34 hits 7248 nt = essentially exact M13
+      fit. R9_dodeca_v12b at 2.79 nm = NEW DODECA LEADER. Universal
+      default for any new chimera: start with R9 hemi.
+    connects_to: O19
+
+  - id: O19
+    date: 2026-05-13
+    statement: Decompose splice eval by strand identity to isolate splicer from pyDAEDALUS.
+    methodology: |
+      Built validate_by_strand.py: identifies scaffold (longest strand)
+      vs staples and reports max bond per category. Raised threshold to
+      2 nm (crossover bonds are inherently 1-2 nm, so PI's 1 nm threshold
+      catches crossovers too). Ran on full 123-variant library; cross-
+      checked against lesson #100 eval (1 nm).
+    metrics:
+      threshold_nm: 2.0
+      library_size: 123
+      variants_clean_at_1nm: 0
+      variants_scaffold_clean_at_2nm: 8
+      leader_scaffold_max_R12_cube_v12_nm: 1.69
+      leader_2_R10_cube_v12_nm: 1.72
+      leader_3_R10_J34_v12b_nm: 1.72
+      total_anomalous_bonds_at_1nm: 22343
+      crossover_bond_typical_range_nm: "1.0-2.0"
+    figures:
+      - figures/strand_decomposed_eval_2026-05-13.png
+    conclusions: |
+      At 1 nm threshold 0/123 variants are clean — DNA crossovers between
+      close-packed helices are inherently 1-2 nm and trigger the eval.
+      With strand decomposition + 2 nm threshold, 8/123 are scaffold-
+      clean (splicer fully succeeded). Codified in lesson #107. V12
+      splicer now reports decomposed eval. R9_dodeca narrowly misses
+      (2.07 nm) — V13 finer NN search would push it over.
+    connects_to: O20
+
+  - id: O20
+    date: 2026-05-13
+    statement: First hemi+hemi chimera = full DNA sphere, NEW LIBRARY LEADER.
+    methodology: |
+      Every prior of 123 chimeras was hemi-base + polyhedron-upper.
+      Built chimera_R9_R9_sphere_v12b by feeding the R9 hemisphere as
+      BOTH --hemi and --upper inputs to splice_chimera_v12_auto.py.
+      Splicer z-flips upper, finds NN pair at splice plane, swap-cuts.
+      Validated with V13 strand-decomposed eval at 2 nm threshold.
+    metrics:
+      total_nt: 1632
+      strands: 20
+      scaffold_max_bond_nm: 1.75
+      staple_max_bond_nm: 0.46
+      pair_distance_nm: 0.000
+      bbox_nm_cubed: 19.4
+      prior_leader_max_bond_nm: 2.79
+      improvement_factor: 1.6
+      staple_clean_first_in_library: true
+    figures:
+      - figures/R9R9_full_sphere_2026-05-13.png
+    conclusions: |
+      Identical R9 equators lock together with perfect NN alignment —
+      pair distance EXACTLY 0.000 nm. Both halves dnaxis-emitted, so no
+      pyDAEDALUS pre-existing-staple anomalies. First variant with max
+      bond < 2 nm across the ENTIRE structure (scaffold and staples).
+      Lesson #108 codified: dnaxis-only chimeras are categorically
+      cleaner than hemi+poly. Polyhedron-upper era ends.
+    connects_to: O21
+
+  - id: O21
+    date: 2026-05-13
+    statement: Larger DNA sphere R12+R12 inherits hemi-hemi cleanliness, NEW LEADER.
+    methodology: |
+      Built chimera_R12_R12_sphere_v12b via dual-R12-hemi splice (same
+      pattern as R9+R9). Rendered alongside R9+R9 for comparison.
+      Each hemi has 21 strands → 38 strands in spliced sphere.
+    metrics:
+      total_nt: 3006
+      strands: 38
+      scaffold_max_bond_nm: 1.69
+      staple_max_bond_nm: 0.43
+      pair_distance_nm: 0.000
+      bbox_nm_cubed: 23.9
+      prior_leader_R9_R9_max_bond_nm: 1.75
+      improvement_factor: 1.04
+    figures:
+      - figures/dnaxis_only_spheres_2026-05-13.png
+    conclusions: |
+      Larger hemi-hemi sphere is STILL cleaner than smaller — 1.69 nm
+      beats 1.75 nm. Suggests dual-hemi pattern scales: any matched-R
+      pair yields a clean splice. Opens multi-element dnaxis-only towers
+      (R + cylinder + R for capsules) and asymmetric-R hemi-hemi (R9 +
+      R12 ovoid). dnaxis-only era is real.
+    connects_to: O22

@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## NEXT PRIORITY (2026-05-13 03:30) — AFK10-T2: asymmetric R9+R12 ovoid
+
+Per AFK10 queue, T2 = chimera_R9_R12_ovoid_v12b (asymmetric R hemi-hemi).
+Tests whether NN-pair search handles different-R equators. If R9 hemi-eq
+(8.07 nm) vs R12 hemi-eq (9.96 nm) yields a clean splice, opens the
+asymmetric-hemi family (ovoids, eggs, drops).
+
+Then T3 onwards through T8 of AFK10 plan.
+
+## Recently Completed (last 10)
+
+  CHK-2026-05-13: CHECKPOINT — objectives O18-O21 appended, planning updated
+  AFK10-T1   chimera_R12_R12_sphere_v12b NEW LEADER 1.69 nm                 DONE
+  AC9/10     chimera_R9_R9_sphere_v12b NEW LEADER 1.75 nm (lesson #108)     DONE
+  AC8/10     V13 strand-decomposed eval (lesson #107) — 8/123 scaffold-clean DONE
+  AC7/10     R9 universal sweet spot — first J34 < 5 nm                     DONE
+  AC6/10     R-sweep down to R9 (dodeca leader 2.79 nm)                     DONE
+  AC5/10     V12b z_window=6 fix (lesson #104)                              DONE
+  AC4/10     inscribed-polygon prediction validation (lesson #103)          DONE
+  AC3/10     V12 NN-pair splicer (lesson #102)                              DONE
+  AC2/10     PI alignment insight → R10+tetra (lesson #98)                  DONE
+  AC1/10     equator splicer iteration + library sweep                      DONE
+
 ## AFK-PI PLAN T1-T8 (2026-05-13 00:30) — PI alignment insight → R10+tetra breakthrough
 
 PI Slack 2026-05-13: "The tetrahedron base is not aligned with the hemisphere radius."
