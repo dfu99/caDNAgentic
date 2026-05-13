@@ -348,6 +348,33 @@ def main():
     scaf_count = sum(1 for r in new_rows if r[0] == h_scaf_sid)
     print(f"  scaffold length: {scaf_count} nt (target: single continuous loop)")
 
+    # PI 2026-05-13 (lesson #100): hard-coded inter-nucleotide distance eval.
+    # Axial rise = 3.4 Å/bp; any prev/next bond > 10 Å means geometric failure.
+    print("\n=== inter-nucleotide distance check (PI eval, lesson #100) ===")
+    THRESHOLD_NM = 1.0
+    max_d = 0.0
+    anomalies = 0
+    worst_bond = None
+    nt_pos = [np.array([p[0], p[1], p[2]]) * OXDNA_NM for p, _ in new_conf]
+    for i, r in enumerate(new_rows):
+        nxt = r[3]
+        if nxt == -1 or nxt >= len(nt_pos):
+            continue
+        d = float(np.linalg.norm(nt_pos[i] - nt_pos[nxt]))
+        if d > max_d:
+            max_d = d
+            worst_bond = (i, nxt, r[0])
+        if d > THRESHOLD_NM:
+            anomalies += 1
+    flag = "OK" if anomalies == 0 else "WARN"
+    print(f"  [{flag}] max bond = {max_d:.2f} nm  (threshold {THRESHOLD_NM:.1f} nm)")
+    print(f"  anomalous bonds (>1 nm): {anomalies}")
+    if worst_bond:
+        print(f"  worst: nt {worst_bond[0]} -> {worst_bond[1]} (strand {worst_bond[2]}): {max_d:.2f} nm")
+    if max_d > 5.0:
+        print(f"  *** WARNING: max bond {max_d:.2f} nm exceeds v1-splicer 5 nm floor.")
+        print(f"  *** Likely cause: hemi/poly base radius mismatch. Run analyze_tetra_hemi_alignment.py.")
+
 
 if __name__ == "__main__":
     main()
