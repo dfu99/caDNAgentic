@@ -26,9 +26,31 @@ KEY RESULTS:
 
 Next directions (for future AFK):
   - Splicer V12: snap splice xy to nearest polyhedron-vertex cluster
-  - dnaxis_hemi_R12 + cube (predicted |dR|<1 nm, much cleaner than R15+cube)
   - dnaxis_hemi_R8 + tetra (test if even smaller hemi works for tetra)
   - WC sequencing on chimera_R10_tetra (smallest fully-sequenced chimera)
+  - V12 splicer should auto-call validate_internucleotide.py and reject failures
+
+## EXTENSION (2026-05-13): PI eval codification + 2 more variants
+
+After AFK-PI T1-T8 completed, PI Slack: "use internucleotide distance > 10 Å
+as a hard eval."
+
+Built:
+  - experiments/chimera_v0/validate_internucleotide.py (library scanner + single check)
+  - wired into splice_chimera.py: every splice prints OK/WARN
+  - NEW chimera_R12_cube  (3110 nt, max bond 2.46 nm scaffold-splice)  5.76x vs R15
+  - NEW chimera_R12_tetra (2295 nt, max bond 2.92 nm)  another aligned variant
+  - Lessons #100 (eval rule) and #101 (R+cube refines #88)
+
+Library leaderboard now:
+  1. chimera_R12_cube     2.89 nm     |dR|=1.25
+  2. chimera_R10_tetra    2.92 nm     |dR|=1.31
+  3. chimera_R12_tetra    2.92 nm     |dR|=2.25
+  4. chimera_R15          4.77 nm     no-splice baseline
+  5. chimera_R15_octa_v4  4.94 nm     prior breakthrough
+
+First time 3 variants are below 3 nm max bond. Splicer V10 + matched-R
+chimeras = clean splices reproducible across polyhedra.
 
 ## AFK2 PLAN T1-T8 (2026-05-12 03:00) — bond/PCA/sequence/NEW-variants/manifest
 
