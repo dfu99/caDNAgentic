@@ -2835,21 +2835,45 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 20:17
   source: manual
+  started: 2026-05-13 10:02
+  completed: 2026-05-13 11:17
+  commits: 2
+  notes: Recovered stale in_progress item via 2 commit(s).
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 20:17
   source: manual
+  started: 2026-05-13 11:17
+  completed: 2026-05-13 11:20
+  commits: 2
+  notes: "CHECKPOINT DONE + AFK10-T2 DONE\n\nCHECKPOINT (housekeeping):\n  - Objectives\
+    \ O18-O21 appended to tasks/objectives.yaml\n  - planning.md gains Recently Completed\
+    \ section\n  - Slack staged at /tmp/mc-slack-out/caDNAgentic/ (3 figures)\n  -\
+    \ Commits: feb14f6 (checkpoint), 7ad80e8 (queue/policy)\n\nAFK10-T2: chimera_R9_R12_ovoid_v12b\
+    \ (asymmetric hemi-hemi)\n  pair distance:  1.165 nm\n  scaffold max:   1.75 nm\
+    \  (matches R9+R9 — clean despite asymmetric equators)\n  staple max:     0.46\
+    \ nm\n  total nt:       233"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 20:17
   source: manual
+  started: 2026-05-13 11:20
+  completed: 2026-05-13 11:22
+  commits: 2
+  notes: "Autochain 1/10 DONE: NEW dual-hemi DNA sphere family R9-R25\n\n7 NEW sphere\
+    \ variants this turn — R10, R15, R16, R18, R20, R22, R25.\nCombined with prior\
+    \ R9 and R12 = complete 9-sphere family.\n\nLEADERBOARD (scaffold max, all pair\
+    \ distance 0.000 nm, all staple < 0.5):\n  R12 1.69 nm   <- CURRENT LEADER\n \
+    \ R10 1.72\n  R9  1.75\n  R15 2.06\n  R18 2.06\n  R20 2.07\n  R25 2.09\n  R16\
+    \ 2.10\n  R22 2.11\n\nSIZES: 14-51 nm bbox, 1632-13062 nt. R18 is biggest sub-M13.\n\
+    \nPATTERN: Two regimes — R<=12 SPLICER-CLEAN (1.69-1."
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2859,9 +2883,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 20:17
   source: afk
+  started: 2026-05-13 11:22
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -14676,4 +14701,160 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-13 09:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 10:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:17
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:17
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:17
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:17
+  source: afk
+- objective: 'AFK11-T1: Diagnose R15+R15 sphere''s 2.06 nm scaffold bond — locate
+    the exact nucleotide pair and decide if it''s at the splice plane (splicer fixable)
+    or inherent to the dnaxis hemi emitter for R>=15 (per-hemi anomaly). Add a print
+    of worst-bond strand/coords to validate_by_strand.py. Success = answers "fixable
+    or inherent?" with concrete data.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T2: Implement V13 splicer with top-K NN search — pick best K=5
+    candidate NN pairs, simulate swap-cut for each, choose the one giving minimum
+    SECOND-worst scaffold bond. Write splice_chimera_v13_topk.py. Success = V13 builds
+    and reports its choice among 5 candidates.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T3: Run V13 on R15+R15 and dodeca cases — push scaffold below
+    2 nm where V12b stalled (R15-R25 spheres + R9_dodeca_v12b). Success = at least
+    one V13 variant strictly below corresponding V12b scaffold max.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T4: Build chimera_R9_R20_teardrop_v12b — EXTREME asymmetric (|dR_eq|
+    ~9 nm). Tests V12b''s NN-pair limit. Render 3D + bond histogram. Success = either
+    clean splice documented OR clear failure mode with measured pair distance.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T5: Build chimera_R9_R9R9_sphereCap_v12b — use the existing R9_R9_sphere
+    as base + ANOTHER R9 hemi on top (3-element dnaxis tower). Novel multi-element
+    dnaxis-only design. Success = built and validated, or document why the sphere-as-base
+    pattern doesn''t splice cleanly.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T6: WC sequencing on chimera_R12_R12_sphere_v12b — current LEADER,
+    3006 nt fits M13 with margin. Assign M13 scaffold + WC-complement staples. Save
+    iterations/chimera_R12_R12_sphere_v12b/scaffold_seq.fasta + staple_seqs.csv.
+    Success = sequences emitted and verified.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T7: Refresh LIBRARY_MANIFEST.md with dnaxis-only-era section.
+    Promote dual-hemi spheres + ovoid to top of leaderboard. Document the 2 regimes
+    (R<=12 vs R>=15) and the 1.69 nm leader. Success = manifest reflects all 131+
+    variants with new categorical hierarchy.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
+  source: afk
+- objective: 'AFK11-T8: Render the autochain 1-2 arc summary figure — show leader
+    progression chimera_spliced 7.67 -> R10_tetra 2.00 -> R9_R9_sphere 1.75 -> R12_R12_sphere
+    1.69, with dnaxis-only era starred. Save figures/dnaxis_era_progression_2026-05-13.png.
+    Update planning. Mark AFK_COMPLETE if all T1-T7 done.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 03:55
   source: afk

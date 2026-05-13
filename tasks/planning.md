@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## AFK11 PLAN (2026-05-13 03:55) — diagnose anomaly + V13 + asymmetric + WC sequence
+
+8-task plan (added to queue.yaml):
+  T1: Diagnose R15+R15 2.06 nm anomaly (emitter or splicer?)              DONE this turn
+  T2: V13 splicer with top-K NN search                                    queued
+  T3: Run V13 on R15+R15 and R9_dodeca cases                              queued
+  T4: chimera_R9_R20_teardrop_v12b (extreme asymmetric)                   queued
+  T5: chimera_R9_R9R9_sphereCap_v12b (sphere as base)                     queued
+  T6: WC sequencing on chimera_R12_R12_sphere_v12b (LEADER)               queued
+  T7: LIBRARY_MANIFEST.md refresh with dnaxis-only-era section            queued
+  T8: Autochain 1-2 arc summary figure + AFK_COMPLETE                     queued
+
+T1 RESULT: R15+R15's 2.06 nm scaffold bond is EMITTER-INHERENT, not
+splicer-caused. The same bond exists in the unspliced R15 hemi alone
+(nt 1596→1595 at z=+7.73 nm). Splicer-attributable component: 0.00 nm.
+
+Lesson #111 codifies. Implication: V13 (T2-T3) cannot help R≥15 spheres;
+fix is upstream in dnaxis. R≤12 spheres remain the cleanest achievable.
+
+Figure: figures/R15_anomaly_diagnosis_2026-05-13.png
+
 ## AUTOCHAIN 1/10 NEW (2026-05-13 03:50) — dual-hemi sphere family complete (lesson #110)
 
 7 NEW sphere variants this turn (R10, R15, R16, R18, R20, R22, R25 = R+R):
