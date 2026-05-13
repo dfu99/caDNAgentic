@@ -3,9 +3,9 @@
 ## AFK11 PLAN (2026-05-13 03:55) — diagnose anomaly + V13 + asymmetric + WC sequence
 
 8-task plan (added to queue.yaml):
-  T1: Diagnose R15+R15 2.06 nm anomaly (emitter or splicer?)              DONE this turn
-  T2: V13 splicer with top-K NN search                                    queued
-  T3: Run V13 on R15+R15 and R9_dodeca cases                              queued
+  T1: Diagnose R15+R15 2.06 nm anomaly (emitter or splicer?)              DONE
+  T2: V13 splicer with top-K NN search                                    DONE this turn
+  T3: Run V13 on R15+R15 and R9_dodeca cases                              DONE this turn (lesson #112)
   T4: chimera_R9_R20_teardrop_v12b (extreme asymmetric)                   queued
   T5: chimera_R9_R9R9_sphereCap_v12b (sphere as base)                     queued
   T6: WC sequencing on chimera_R12_R12_sphere_v12b (LEADER)               queued
