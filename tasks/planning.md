@@ -3,8 +3,8 @@
 ## AFK12 PLAN (2026-05-13 04:20) — minimal-dR family + V13 polish + WC sequence
 
 8-task plan added to queue.yaml:
-  T1: Minimal-|dR| asymmetric family build                                DONE this turn
-  T2: V13 polish on R10_dodeca_v12b                                       queued
+  T1: Minimal-|dR| asymmetric family build                                DONE
+  T2: V13 polish on R10_dodeca_v12b (2.43 -> 2.31 nm)                     DONE this turn
   T3: Shape-category catalog                                              queued
   T4: WC sequencing on R12_R12_sphere                                     queued
   T5: Leader progression arc figure                                       queued
