@@ -141,6 +141,29 @@ Library now 118 variants. R9_dodeca_v12b joins the sub-3-nm club.
 
 Output: figures/5fold_extreme_R_sweep_2026-05-13.png
 
+## Autochain 10/10 + AFK10 PLAN (2026-05-13 03:00): dnaxis-only era
+
+Triggered by lesson #108 (hemi+hemi cleaner than hemi+poly). 8-task plan:
+  T1: chimera_R12_R12_sphere_v12b (larger sphere)                           IN PROGRESS / DONE
+  T2: chimera_R9_R12_ovoid_v12b (asymmetric R hemi-hemi)                     PENDING
+  T3: R7 or R6 smallest possible hemi + sphere                                PENDING
+  T4: V13 splicer with top-K NN search for dodeca                            PENDING
+  T5: dnaxis-only-era leaderboard figure                                     PENDING
+  T6: WC sequencing on chimera_R9_R9_sphere_v12b                              PENDING
+  T7: LIBRARY_MANIFEST refresh with dnaxis-only section                       PENDING
+  T8: AFK10 summary figure + planning + AFK_COMPLETE marker                   PENDING
+
+T1 RESULT (just done):
+  chimera_R12_R12_sphere_v12b @ 1.69 nm scaffold max — NEW ABSOLUTE LIBRARY LEADER
+  pair distance:  0.000 nm
+  scaffold max:   1.69 nm (beats R9_R9 at 1.75 nm)
+  staple max:     0.43 nm
+  total nt:       3006
+  bbox:           23.9 nm cubed (larger sphere)
+  Figure: figures/dnaxis_only_spheres_2026-05-13.png
+
+The dnaxis-only era is real: both spheres are scaffold-clean AND staple-clean.
+
 ## Autochain 9/10 (2026-05-13): NEW LIBRARY LEADER — hemi+hemi full sphere
 
 Every prior chimera was hemi-base + polyhedron-upper. Tried the NEW variant:
