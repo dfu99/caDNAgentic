@@ -1,5 +1,35 @@
 # Planning -- caDNAgentic
 
+## AFK-PI PLAN T1-T8 (2026-05-13 00:30) — PI alignment insight → R10+tetra breakthrough
+
+PI Slack 2026-05-13: "The tetrahedron base is not aligned with the hemisphere radius."
+
+8-task chain (all DONE):
+  T1: Quantify hemi/poly radius alignment + Slack response                DONE
+  T2: Build dnaxis_hemi_R10 (matches tetra base footprint 7.71 nm)         DONE
+  T3: NEW chimera_R10_tetra (LIBRARY-CLEANEST at 2.00 nm max bond!)        DONE
+  T4: NEW chimera_R18_icosa_v1 (untried best-aligned icosa)                DONE
+  T5: NEW chimera_R22_dodeca_v1 (untried aligned dodeca)                   DONE
+  T6: render_alignment_vs_bond.py scatter (n=19 variants)                  DONE
+  T7: LIBRARY_MANIFEST refresh (now 90 variants, R10_tetra at #1)          DONE
+  T8: Update planning + lessons + AFK_COMPLETE marker                      DONE
+
+KEY RESULTS:
+  - chimera_R10_tetra: 1749 nt, 1 closed loop, MAX BOND 2.00 nm
+  - 3.85x improvement over chimera_R15_tetra (7.70 nm)
+  - 2.4x improvement over prior leader chimera_R15_octa_v4 (4.94 nm)
+  - First chimera variant below the v1 "5 nm floor" (lesson #66)
+  - PI's alignment intuition CONFIRMED and now codified (lesson #98)
+  - Built dnaxis_hemi_R10 (3 rings, 504 bp scaffold, eq radius 9.02 nm)
+  - Alignment hypothesis: |dR| < 2 nm necessary BUT vertex-cluster
+    coincidence also matters (icosa/dodeca splice nt 9-15 nm off-target)
+
+Next directions (for future AFK):
+  - Splicer V12: snap splice xy to nearest polyhedron-vertex cluster
+  - dnaxis_hemi_R12 + cube (predicted |dR|<1 nm, much cleaner than R15+cube)
+  - dnaxis_hemi_R8 + tetra (test if even smaller hemi works for tetra)
+  - WC sequencing on chimera_R10_tetra (smallest fully-sequenced chimera)
+
 ## AFK2 PLAN T1-T8 (2026-05-12 03:00) — bond/PCA/sequence/NEW-variants/manifest
 
 8-task chain:

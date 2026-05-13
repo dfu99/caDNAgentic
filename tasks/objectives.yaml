@@ -384,3 +384,47 @@ objectives:
       panel revealing the plateau is real, not a metric artifact. Next
       step: shift from geometric scoring to scaffold-routing implementation.
     connects_to: O3
+
+  - id: O17
+    date: 2026-05-13
+    statement: Quantify hemi/poly base radius alignment and prove R10+tetra is LIBRARY-CLEANEST.
+    methodology: |
+      Built analyze_tetra_hemi_alignment.py to measure equator/base radii
+      across 5 hemi sizes (R15/18/20/22/25) and 5 polyhedra (tetra/octa/
+      cube/icosa/dodeca). Computed ΔR matrix. PI flagged tetra/hemi
+      misalignment via Slack. Discovered tetra base radius (7.71 nm) is
+      smaller than smallest hemi (R15 equator 12.80 nm) by 5+ nm — every
+      existing hemi+tetra splice was sub-optimal. Built dnaxis_hemi_R10
+      (3 rings, scaffold 504 bp, equator radius 9.02 nm, ΔR vs tetra =
+      +1.31 nm) via emit_hemisphere_dnaxis.py --radius 10 --min-r 7.
+      Renamed prova.* → hemisphere.* and spliced with pyDAEDALUS tetra
+      via splice_chimera.py (v1) at xy=(8.0, 0.0).
+    metrics:
+      hemi_R10_n_nt: 1008
+      hemi_R10_equator_radius_nm: 9.02
+      delta_R_R10_tetra_nm: 1.31
+      chimera_R10_tetra_total_nt: 1749
+      chimera_R10_tetra_scaffold_nt: 1032
+      chimera_R10_tetra_scaffold_components: 1
+      chimera_R10_tetra_max_bond_nm: 1.999
+      chimera_R10_tetra_median_bond_nm: 0.378
+      chimera_R10_tetra_anomalous_bonds_count: 23
+      chimera_R10_tetra_bbox_nm: "18 x 18 x 20"
+      improvement_over_R15_tetra_factor: 3.85
+      pearson_abs_dR_vs_max_bond: 0.213
+    figures:
+      - figures/hemi_dome_alignment_2026-05-13.png
+      - figures/alignment_vs_bond_2026-05-13.png
+    conclusions: |
+      PI's intuition was correct: tetra base IS misaligned with all
+      existing hemi radii. Building a sized-to-match hemi (R10) produced
+      chimera_R10_tetra at MAX BOND 2.00 nm — the cleanest hemi+dome
+      chimera ever built, 3.85x better than the prior R15+tetra and 2.4x
+      better than the prior leader R15_octa_v4 (4.94 nm). First chimera
+      below the v1 "5 nm floor." Alignment hypothesis confirmed but is
+      necessary-not-sufficient: splice xy must also coincide with a
+      polyhedron-vertex cluster. chimera_R18_icosa_v1 (|ΔR|=0.58 but
+      splice nt 9.21 nm off-target) gave 9.4 nm max bond, demonstrating
+      the vertex-cluster requirement. Pearson |ΔR| vs max_bond = 0.213
+      (weak). Next: splicer V12 with auto vertex-cluster snapping.
+    connects_to: O18
