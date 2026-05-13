@@ -52,21 +52,30 @@ Library leaderboard now:
 First time 3 variants are below 3 nm max bond. Splicer V10 + matched-R
 chimeras = clean splices reproducible across polyhedra.
 
-## V12 splicer (2026-05-13): equator splicer iteration
+## V12 splicer (2026-05-13): equator splicer iteration + R-sweep + inscribed-polygon prediction
 
 splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
 upper-base scaffold nt pair and splices there. No --splice-x / --splice-y.
 
-Pair distance results:
-  R12+cube V12      0.46 nm  ->  max bond 2.89 nm (clean)
-  R10+tetra V12     1.06 nm  ->  max bond 2.92 nm (clean)
-  R18+icosa V12     8.11 nm  ->  max bond 8.18 nm WARN (misaligned)
+Pair distance + max bond results (sorted by max bond):
+  R12+cube V12      0.46 / 2.89 nm (clean, NEW)
+  R10+tetra V12     1.06 / 2.92 nm (clean, NEW)
+  R10+octa V12      3.90 / 4.94 nm (TIES library record, NEW)
+  R16+icosa V12     6.31 / 6.47 nm (NEW best icosa)
+  R18+dodeca V12    8.14 / 8.22 nm (NEW, ~2x better than v1)
+  R18+icosa V12     8.11 / 8.18 nm (NEW)
+  R20+icosa V12     9.93 / 10.04 nm (NEW)
 
-Pair distance is the predictive metric — better than |ΔR| alone because
-it accounts for both R-match AND scaffold-nt-distribution-match. Lesson #102.
+Lesson #103 inscribed-polygon prediction:
+  optimal hemi-eq R ~ R_polybase * cos(pi/N_vertex_clusters)
+  Validates SHARPLY for octa (R10 case) and icosa (R16 case).
+  Validates PARTIALLY for dodeca (R18 case ~2x improvement, not full).
 
-Next direction: V12 + alignment-aware hemi-builder. Given an upper polyhedron,
-compute target hemi R to minimize NN pair distance.
+Next directions:
+  - Test prediction on tetra (N=3) -- optimal hemi-eq R = 7.71/2 = 3.86 nm,
+    need a R~5 hemi (very small, may not be feasible)
+  - V13 splicer: emit_hemisphere automatically given target inscribed polygon
+  - Render full polyhedron-R lookup table for design
 
 ## AFK2 PLAN T1-T8 (2026-05-12 03:00) — bond/PCA/sequence/NEW-variants/manifest
 
