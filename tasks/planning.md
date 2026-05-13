@@ -1,5 +1,21 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-13 04:35) — pure-poly V12b breakthrough (lesson #115)
+
+V12b on PURE pyDAEDALUS polyhedron pairs (no hemi): dramatic improvement
+over legacy v1. tetra+tetra @ 1.85 nm = FIRST scaffold-clean pure-poly.
+
+  tetra+tetra     1.85 nm CLEAN  vs 5.10 v1   (2.7x)
+  cube+cube       2.01 marginal  vs 12.15     (6.0x)
+  tetra+octa      2.12 marginal  vs 4.94       (2.3x)
+  octa+octa       2.80           vs 5.15       (1.8x)
+
+Lessons #88-#89 (avoid cube as upper) were artifacts of v1's centroid
+heuristic — V12b's NN-pair search resolves them.
+
+Figure: figures/pure_poly_v12b_breakthrough_2026-05-13.png
+4 NEW variants. Library ~140 variants total.
+
 ## AFK12 PLAN (2026-05-13 04:20) — minimal-dR family + V13 polish + WC sequence
 
 8-task plan added to queue.yaml:
