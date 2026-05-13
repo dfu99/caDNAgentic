@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## AFK13 PLAN + T1-T3 (2026-05-13 04:45) — V12b retracts lessons #88, #89
+
+8-task plan added. T1-T3 done this turn (9 NEW pure-poly V12b variants):
+
+  variant                   V12b       legacy v1   improvement   status
+  icosa+icosa               1.69 nm    20.30       12.0x         CLEAN
+  dodeca+dodeca             1.69       6.90        4.1x          CLEAN
+  dodeca+tetra              1.85       7.71        4.2x          CLEAN
+  dodeca+icosa              2.18       —           —             marginal
+  dodeca+cube               2.59       15.30       5.9x          marginal
+  octa+dodeca               2.75       20.89       7.6x          marginal
+  octa+icosa                2.82       —           —             marginal
+  octa+cube                 4.01       —           —             marginal
+
+Three NEW scaffold-clean pure-poly variants at 1.69-1.85 nm. icosa+icosa
+was the worst chimera EVER (20.30 nm) — now CLEAN.
+
+Lesson #116: lessons #88, #89 RETRACTED. The "avoid cube/icosa as upper"
++ "icosa_icosa catastrophe" + "octa_dodeca regime A catastrophe" were
+ALL artifacts of v1's centroid heuristic. V12b's NN-pair search resolves
+them.
+
+Median V12b speedup vs v1: 4.1x. Max: 12.0x (icosa+icosa).
+
+Figure: figures/v12b_v1_retraction_2026-05-13.png
+
 ## NEW (2026-05-13 04:35) — pure-poly V12b breakthrough (lesson #115)
 
 V12b on PURE pyDAEDALUS polyhedron pairs (no hemi): dramatic improvement

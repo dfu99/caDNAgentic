@@ -2954,29 +2954,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 20:47
   source: afk
   started: 2026-05-13 11:31
+  completed: 2026-05-13 11:33
+  commits: 37
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 21:17
   source: manual
+  started: 2026-05-13 11:33
+  completed: 2026-05-13 11:34
+  commits: 1
+  notes: "Autochain 6/10 DONE: AFK12 plan + T1 (minimal-|dR| asymmetric family)\n\n\
+    PLAN written: 8 AFK12 tasks (T1 minimal-dR done, T2-T8 queued).\n\nT1 — 4 NEW\
+    \ asymmetric variants:\n  R9+R10  dR=0.95  1.75 nm CLEAN (smallest sub-M13 asym\
+    \ 1845 nt)\n  R15+R16 dR=0.94  2.10 nm  (R≥15 emitter-limited)\n  R18+R20 dR=1.89\
+    \  2.07 nm  (R≥15 emitter-limited)\n  R22+R25 dR=2.84  2.38 nm  (dR>1.5 + emitter)\n\
+    \nKEY FINDING: R≥15 emitter-inherent floor (lesson #111) limits even\nsmall-dR\
+    \ asymmetric variants — confirms saturation"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 21:17
   source: manual
+  started: 2026-05-13 11:34
+  completed: 2026-05-13 11:36
+  commits: 1
+  notes: "AFK12-T2 DONE: V13 polish on chimera_R10_dodeca — 2.43 -> 2.31 nm\n\nV13\
+    \ with --top-k 12 explored 12 candidate NN pairs:\n  V12 (K0): pair 2.25 nm ->\
+    \ scaffold max 2.43 nm\n  V13 (K2): pair 2.30 nm -> scaffold max 2.31 nm\n  IMPROVEMENT:\
+    \ 0.12 nm (5%)\n\nK2 has LARGER pair distance but smaller final scaffold bond.\
+    \ Pattern\nmatches R9_dodeca from autochain 3/10 — V13 picks the candidate that\n\
+    minimizes the WORST BOND, not the closest NN pair.\n\nWhy R10_dodeca won't go\
+    \ below 2 nm: pair distance FLOOR is 2.25 "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 21:17
   source: manual
+  started: 2026-05-13 11:36
+  completed: 2026-05-13 11:38
+  commits: 2
+  notes: "Autochain 8/10 DONE: NEW pure-poly V12b family — 4 new variants\n\nNOVELTY:\
+    \ Every prior V12b run used at least one dnaxis hemi. This is\nthe FIRST application\
+    \ of V12b to pure pyDAEDALUS polyhedron pairs.\n\nNEW VARIANTS (V12b scaffold\
+    \ max | legacy v1 | improvement):\n  tetra+tetra   1.85 nm CLEAN     5.10  2.7x\
+    \  <-- FIRST CLEAN PURE-POLY\n  cube+cube     2.01 marginal    12.15  6.0x  <--\
+    \ biggest leap\n  tetra+octa    2.12 marginal     4.94  2.3x\n  octa+octa    \
+    \ 2.80              5.15  1.8x\n\nROOT CAUSE o"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -2986,9 +3019,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 21:17
   source: afk
+  started: 2026-05-13 11:38
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -14898,69 +14932,162 @@ queue:
   status: pending
   added: 2026-05-13 03:55
   source: afk
-- objective: 'AFK12-T1: Multi-step inflation stack R9->R10->R12 via V11 compose
-    with dnaxis-only inputs. Tests lesson #113''s prediction that large-dR designs
-    can be built as a stack with each step <= 1.5 nm dR. Success = scaffold-clean
-    multi-element dnaxis-only chimera with bbox confirming inflation profile.'
+- objective: 'AFK12-T1: Multi-step inflation stack R9->R10->R12 via V11 compose with
+    dnaxis-only inputs. Tests lesson #113''s prediction that large-dR designs can
+    be built as a stack with each step <= 1.5 nm dR. Success = scaffold-clean multi-element
+    dnaxis-only chimera with bbox confirming inflation profile.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
 - objective: 'AFK12-T2: V13 polish on chimera_R10_dodeca_v12b — the OTHER marginal
-    V12b variant (scaffold max 2.43 nm). Run with --top-k 10. Success = either
-    scaffold below 2 nm OR documented that R10_dodeca also has emitter-inherent
-    anomaly that V13 can''t fix.'
+    V12b variant (scaffold max 2.43 nm). Run with --top-k 10. Success = either scaffold
+    below 2 nm OR documented that R10_dodeca also has emitter-inherent anomaly that
+    V13 can''t fix.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
-- objective: 'AFK12-T3: Build full shape-category catalog — enumerate (R_lower,
-    R_upper) hemi pairs with |dR_eq| <= 1.5 nm. For each, label shape (sphere /
-    ovoid / dome-cap / pear). Write experiments/chimera_v0/shape_catalog.py to
-    emit + a table. Success = catalog with 10+ entries, render as a grid figure.'
+- objective: 'AFK12-T3: Build full shape-category catalog — enumerate (R_lower, R_upper)
+    hemi pairs with |dR_eq| <= 1.5 nm. For each, label shape (sphere / ovoid / dome-cap
+    / pear). Write experiments/chimera_v0/shape_catalog.py to emit + a table. Success
+    = catalog with 10+ entries, render as a grid figure.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
-- objective: 'AFK12-T4: WC sequencing pipeline on chimera_R12_R12_sphere_v12b
-    (NEW LEADER, 3006 nt, sub-M13). Use a simple position-based scaffold-sequence
-    assigner (M13mp18 sequence) and compute WC-complement staples from chimera.top
-    pairings. Write seq.fasta + staples.csv. Success = sequence files validated.'
+- objective: 'AFK12-T4: WC sequencing pipeline on chimera_R12_R12_sphere_v12b (NEW
+    LEADER, 3006 nt, sub-M13). Use a simple position-based scaffold-sequence assigner
+    (M13mp18 sequence) and compute WC-complement staples from chimera.top pairings.
+    Write seq.fasta + staples.csv. Success = sequence files validated.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
-- objective: 'AFK12-T5: Render comprehensive leader progression figure — from
-    chimera_spliced (7.67 nm baseline May 5) through every autochain leader
-    (R10_tetra 2.00, R9_dodeca 2.79, R9_R9_sphere 1.75, R12_R12_sphere 1.69).
-    Annotate with autochain number + lesson. Save figures/leader_progression_arc_2026-05-13.png.'
+- objective: 'AFK12-T5: Render comprehensive leader progression figure — from chimera_spliced
+    (7.67 nm baseline May 5) through every autochain leader (R10_tetra 2.00, R9_dodeca
+    2.79, R9_R9_sphere 1.75, R12_R12_sphere 1.69). Annotate with autochain number
+    + lesson. Save figures/leader_progression_arc_2026-05-13.png.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
 - objective: 'AFK12-T6: Refresh LIBRARY_MANIFEST.md with full categorical hierarchy:
-    (1) dnaxis-only spheres (R9-R25, 9 entries), (2) asymmetric ovoids (R9+R12,
-    R10+R12, R12+R9 domecap), (3) hemi+poly classic (60+ entries). Promote R12+R12
-    to top. Success = manifest reflects ~135 variants with clean hierarchy.'
+    (1) dnaxis-only spheres (R9-R25, 9 entries), (2) asymmetric ovoids (R9+R12, R10+R12,
+    R12+R9 domecap), (3) hemi+poly classic (60+ entries). Promote R12+R12 to top.
+    Success = manifest reflects ~135 variants with clean hierarchy.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
 - objective: 'AFK12-T7: Build chimera_R9_R10_R12_inflation_v13 — finest multi-step
-    inflation testing lesson #113''s upper bound. R9 (eq 8.07) -> R10 (9.02) ->
-    R12 (9.96) -> R15 (12.80, dR=2.84 too large for single step). The R12 -> R15
-    leg fails dR<1.5, so this proves the stacking method needs intermediate hemis
-    (R13, R14) that don''t exist. Success = either build R9+R10+R12 (skip R15)
-    OR document the missing-hemi gap.'
+    inflation testing lesson #113''s upper bound. R9 (eq 8.07) -> R10 (9.02) -> R12
+    (9.96) -> R15 (12.80, dR=2.84 too large for single step). The R12 -> R15 leg fails
+    dR<1.5, so this proves the stacking method needs intermediate hemis (R13, R14)
+    that don''t exist. Success = either build R9+R10+R12 (skip R15) OR document the
+    missing-hemi gap.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
   source: afk
-- objective: 'AFK12-T8: Autochain 1-6 arc summary + AFK_COMPLETE. Render figure
-    showing total variants added (8 new spheres, 6 asymmetric, dome-cap, V13 tools)
-    + lessons codified (#107-#114). Update planning.md with AFK12 complete section.
-    Write AFK_COMPLETE marker if all T1-T7 done. Success = arc figure + marker.'
+- objective: 'AFK12-T8: Autochain 1-6 arc summary + AFK_COMPLETE. Render figure showing
+    total variants added (8 new spheres, 6 asymmetric, dome-cap, V13 tools) + lessons
+    codified (#107-#114). Update planning.md with AFK12 complete section. Write AFK_COMPLETE
+    marker if all T1-T7 done. Success = arc figure + marker.'
   priority: 3
   status: pending
   added: 2026-05-13 04:20
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 11:47
+  source: afk
+- objective: 'AFK13-T1: Re-test cube as UPPER cap with V12b. Build chimera_dodeca_cube_v12b
+    and chimera_octa_cube_v12b. Legacy v1: dodeca_cube=15.30, cube_dome=15.6 nm.
+    Lesson #115 predicts V12b should dramatically improve. Success = at least one
+    cube-as-upper variant under 3 nm scaffold (vs legacy 12-15).'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T2: Re-test icosa as UPPER cap with V12b. Build chimera_dodeca_icosa_v12b
+    and chimera_octa_icosa_v12b. Legacy v1: icosa_icosa=20.30 nm (worst). V12b
+    NN-pair should find better splice. Success = at least one icosa-as-upper variant
+    under 5 nm vs legacy 10-20.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T3: V12b on dodeca+dodeca (legacy 6.90) and icosa+icosa (legacy
+    20.30). Tests if lessons #88-#89 catastrophes are v1 artifacts. Success = both
+    under 3 nm scaffold OR document why icosa_icosa specifically is structurally
+    intractable.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T4: V12b on dodeca+tetra (legacy chimera_dodeca_tetra 7.71 nm,
+    lesson #83 "regime C" example). Tests cross-fold mismatch under V12b. Success
+    = scaffold under 3 nm OR documented why fold-mismatch still costs under V12b.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T5: Build the FULL pure-poly V12b matrix — all 5 polys (tetra,
+    cube, octa, dodeca, icosa) x 5 = 25 combos (homo + hetero, V12b is order-symmetric
+    per lesson #114). Save matrix CSV + heatmap figure. Success = matrix populated
+    with scaffold max bond and staple max for each combo.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T6: Render comprehensive V12b-vs-v1 comparison figure across
+    ALL legacy v1 hemi+poly + poly+poly variants. Show speedup factor histogram +
+    the cases where V12b beats v1 by >3x. Save figures/v12b_vs_v1_speedup_2026-05-13.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T7: Refresh LIBRARY_MANIFEST.md with three-tier hierarchy: (1)
+    dnaxis-only (spheres + asymmetric ovoids), (2) hemi+poly V12b era, (3) pure-poly
+    V12b era (new). Promote chimera_tetra_tetra_v12b (1.85, first clean pure-poly)
+    + chimera_R12_R12_sphere_v12b (1.69, absolute leader) to top.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
+  source: afk
+- objective: 'AFK13-T8: AFK13 summary + retire stale lessons. Update lessons #88,
+    #89 with "**RETRACTED under V12b**" notes per lesson #115. Final autochain arc
+    figure. Mark AFK_COMPLETE if all T1-T7 done. Success = lessons annotated +
+    arc figure rendered.'
+  priority: 3
+  status: pending
+  added: 2026-05-13 04:45
   source: afk
