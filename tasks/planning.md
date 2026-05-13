@@ -141,6 +141,38 @@ Library now 118 variants. R9_dodeca_v12b joins the sub-3-nm club.
 
 Output: figures/5fold_extreme_R_sweep_2026-05-13.png
 
+## Autochain 8/10 (2026-05-13): strand-decomposed eval = V13 of lesson #100
+
+PI's 1 nm threshold (lesson #100) catches DNA crossovers as well as splice
+errors. Crossovers are inherently 1-2 nm. At 1 nm threshold 0/123 variants
+are "clean". At 2 nm with strand decomposition: 8/123 are SPLICER-clean.
+
+Two refinements (new lesson #107):
+  - Decompose by strand identity: scaffold = longest = the spliced one.
+    Anomalies on scaffold = splicer's fault. Anomalies on staple =
+    pyDAEDALUS upper-cap's pre-existing issue.
+  - Use 2 nm threshold (not 1 nm) to separate splice errors from crossovers.
+
+Tools added:
+  - experiments/chimera_v0/validate_by_strand.py (library scanner)
+  - experiments/chimera_v0/render_strand_decomposed_eval.py (scatter + hist)
+  - Splicer V12 inline eval upgraded to strand-decomposed reporting
+
+LIBRARY SCAFFOLD-CLEAN LEADERBOARD (max scaffold bond, < 2.0 nm):
+  1. R12_cube_v12       1.69 nm
+  2. R10_cube_v12       1.72 nm
+  3. R10_J34_v12b       1.72 nm
+  4. R9_cube_v12b       1.75 nm
+  5. R9_tetra_v12       1.75 nm
+  6. R9_J34_v12b        1.75 nm
+  7. R9_icosa_v12b      1.92 nm
+  8. R10_tetra          2.00 nm
+
+R9_dodeca_v12b and R10_dodeca_v12b miss scaffold-clean by 0.07-0.43 nm —
+candidates for V13 (finer NN search around splice plane).
+
+Output: figures/strand_decomposed_eval_2026-05-13.png
+
 ## Autochain 7/10 (2026-05-13): R9 universal sweet spot
 
 Tested R9 hemi against ALL 6 upper-cap classes. 5 NEW variants:

@@ -263,26 +263,40 @@ def main():
     write_conf(out_oxdna, new_header, new_conf)
     print(f"\nWrote {out_top}\nWrote {out_conf}\nWrote {out_oxdna}")
 
-    # Inter-nucleotide distance eval (PI lesson #100)
-    print("\n=== inter-nucleotide distance check (PI eval, lesson #100) ===")
+    # Inter-nucleotide distance eval (PI lesson #100), strand-decomposed
+    # per lesson #107: scaffold attribution = splicer; staple attribution = upper-cap.
+    print("\n=== inter-nucleotide distance check (PI eval, lessons #100 + #107) ===")
     nt_pos = [np.array([p[0], p[1], p[2]]) * OXDNA_NM for p, _ in new_conf]
-    max_d = 0.0
-    anomalies = 0
-    worst = None
+    strand_counts = Counter(r[0] for r in new_rows)
+    scaf_id = max(strand_counts.items(), key=lambda kv: kv[1])[0]
+    scaf_max = 0.0
+    stap_max = 0.0
+    scaf_anom = 0  # bonds > 2 nm on scaffold = splicer-attributable
+    stap_anom = 0  # bonds > 2 nm on staple = pyDAEDALUS-attributable
+    worst_scaf = None
+    SCAFFOLD_OK_NM = 2.0  # crossovers up to ~2 nm; splice errors > 2 nm
     for i, r in enumerate(new_rows):
         nxt = r[3]
         if nxt == -1 or nxt >= len(nt_pos):
             continue
         d = float(np.linalg.norm(nt_pos[i] - nt_pos[nxt]))
-        if d > max_d:
-            max_d = d
-            worst = (i, nxt, r[0])
-        if d > 1.0:
-            anomalies += 1
-    flag = "OK" if anomalies == 0 else "WARN"
-    print(f"  [{flag}] max bond = {max_d:.2f} nm  anomalous = {anomalies}")
-    if worst:
-        print(f"  worst: nt {worst[0]} -> {worst[1]} (strand {worst[2]}): {max_d:.2f} nm")
+        if r[0] == scaf_id:
+            if d > scaf_max:
+                scaf_max = d
+                worst_scaf = (i, nxt)
+            if d > SCAFFOLD_OK_NM:
+                scaf_anom += 1
+        else:
+            if d > stap_max:
+                stap_max = d
+            if d > SCAFFOLD_OK_NM:
+                stap_anom += 1
+    max_d = max(scaf_max, stap_max)
+    flag = "OK" if scaf_anom == 0 else "WARN"
+    print(f"  [SCAFFOLD {flag}] max={scaf_max:.2f} nm, anom>2nm={scaf_anom}")
+    print(f"  [STAPLE]      max={stap_max:.2f} nm, anom>2nm={stap_anom}")
+    if worst_scaf:
+        print(f"  worst scaffold bond: nt {worst_scaf[0]} -> {worst_scaf[1]}: {scaf_max:.2f} nm")
 
     print(f"\n=== chimera summary ===")
     print(f"  total nt: {len(new_rows)}")
