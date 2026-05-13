@@ -95,6 +95,29 @@ Visualization: figures/R18_icosa_splice_geometry_2026-05-13.png
 Lesson #104 added: V12 z-window must span the full polyhedron-upper-half
 height, not just the splice plane.
 
+## Autochain 5/10 (2026-05-13): 7 NEW v12b variants, lesson #105
+
+Re-ran all untested icosa/dodeca combos with new V12b default. Discovered
+SMALLER HEMI IS BETTER for 5-fold polyhedra (icosa, dodeca):
+
+Dodeca R-sweep (V12b):
+  R15  3.85 nm  NEW LIBRARY DODECA LEADER
+  R18  4.97 nm
+  R20  6.15 nm
+  R22  6.68 nm
+  R25  8.71 nm
+
+Icosa R-sweep (V12b):
+  R15  5.45 nm  (ties R16)
+  R16  5.45 nm
+  R18  5.85 nm
+  R20  6.88 nm
+  R22  7.49 nm
+
+Library now 112 variants. Lesson #105 added: for ANY upper-cap polyhedron,
+try smallest hemi first regardless of |dR|. Output figure:
+figures/v12b_R_sweep_icosa_dodeca_2026-05-13.png
+
 ## V12 splicer (2026-05-13): equator splicer iteration + R-sweep + inscribed-polygon prediction
 
 splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
