@@ -141,6 +141,34 @@ Library now 118 variants. R9_dodeca_v12b joins the sub-3-nm club.
 
 Output: figures/5fold_extreme_R_sweep_2026-05-13.png
 
+## Autochain 9/10 (2026-05-13): NEW LIBRARY LEADER — hemi+hemi full sphere
+
+Every prior chimera was hemi-base + polyhedron-upper. Tried the NEW variant:
+hemi+hemi (R9 + R9 z-flipped) = full DNA sphere via dual-hemi splice.
+
+chimera_R9_R9_sphere_v12b:
+  pair distance 0.000 nm (identical R9 equators lock together perfectly)
+  scaffold max  1.75 nm  (clean splice, below 2.0 nm threshold)
+  staple max    0.46 nm  (CLEANEST staples in library — no pyDAEDALUS contamination)
+  total nt      1632
+  strands       20
+  bbox          19.4 nm (full sphere)
+
+NEW ABSOLUTE LIBRARY LEADER:
+  prior: R9_dodeca_v12b at 2.79 nm total max bond
+  now:   R9_R9_sphere_v12b at 1.75 nm — 1.6x cleaner
+
+Lesson #108: dnaxis-only chimeras are categorically cleaner than any
+pyDAEDALUS-upper variant. The polyhedron-upper era ends here.
+
+Future directions:
+  - Asymmetric-R hemi-hemi (R9 + R12) for non-spherical curved shapes
+  - dnaxis cylinder mid-sections for capsule-shaped designs
+  - R7 + R7 (smaller sphere) if dnaxis emitter converges
+  - R12 + R12 (larger sphere, ~24 nm dia)
+
+Output: figures/R9R9_full_sphere_2026-05-13.png
+
 ## Autochain 8/10 (2026-05-13): strand-decomposed eval = V13 of lesson #100
 
 PI's 1 nm threshold (lesson #100) catches DNA crossovers as well as splice
