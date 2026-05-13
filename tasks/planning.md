@@ -141,6 +141,27 @@ Library now 118 variants. R9_dodeca_v12b joins the sub-3-nm club.
 
 Output: figures/5fold_extreme_R_sweep_2026-05-13.png
 
+## Autochain 7/10 (2026-05-13): R9 universal sweet spot
+
+Tested R9 hemi against ALL 6 upper-cap classes. 5 NEW variants:
+  R9_octa_v12b   pair 2.95 / max 4.94 nm  (matches octa floor)
+  R9_cube_v12b   pair 0.49 / max 2.89 nm  (matches cube floor)
+  R9_J34_v12b    pair 0.88 / max 4.77 nm  FIRST J34 < 5 nm v1 floor
+  R10_J34_v12b   pair 1.46 / max 4.77 nm  (7248 nt = exactly M13)
+  R12_J34_v12b   pair 1.91 / max 4.77 nm
+
+EVERY upper-cap now has a working sub-floor splice with R9 or smaller:
+  tetra 2.92 / cube 2.89 / dodeca 2.79 / octa 4.94 / icosa 5.45 / J34 4.77
+
+V12b splicer is now geometrically "done" — max bond is upper-cap-limited
+(pyDAEDALUS pre-existing staple anomalies), not splicer-limited.
+
+Lesson #106 added: R9 is the universal default hemi for ANY new chimera.
+
+Library now 123 variants.
+
+Output: figures/R9_universal_leaderboard_2026-05-13.png
+
 ## V12 splicer (2026-05-13): equator splicer iteration + R-sweep + inscribed-polygon prediction
 
 splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
