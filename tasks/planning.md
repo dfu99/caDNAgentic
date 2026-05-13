@@ -74,6 +74,27 @@ KEY RESULTS:
     partial for dodeca; tetra prediction itself (3.86) doesn't fit but
     R9 (8.07) gives clean splice anyway — refinement needed.
 
+## DEFAULT FIX (2026-05-13, autochain 4/10): V12 z-window 2.0 -> 6.0
+
+V12 NN-pair search default --z-window was too narrow. Polyhedron upper-half
+scaffold spans z=0 to its full height (icosa: 0-16 nm). z_window=2 captured
+only 10% of candidates. z_window=6 captures 10x more and finds true NN pair.
+
+Impact (R18+icosa as example):
+  z_window=2: pair 8.11 nm  max bond 8.18 nm
+  z_window=4: pair 6.05 nm  max bond 6.08 nm
+  z_window=6: pair 5.77 nm  max bond 5.85 nm  (saturated)
+  z_window=8+: same as 6 (no further improvement)
+
+NEW variants below 5 nm v1-splicer floor:
+  chimera_R16_icosa_v12b   5.45 nm
+  chimera_R18_dodeca_v12b  4.97 nm  <- FIRST dodeca chimera under 5 nm
+
+Visualization: figures/R18_icosa_splice_geometry_2026-05-13.png
+
+Lesson #104 added: V12 z-window must span the full polyhedron-upper-half
+height, not just the splice plane.
+
 ## V12 splicer (2026-05-13): equator splicer iteration + R-sweep + inscribed-polygon prediction
 
 splice_chimera_v12_auto.py: auto NN-pair finds the closest hemi-eq vs
