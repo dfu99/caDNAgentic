@@ -21,6 +21,24 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK15-T4 (2026-05-15) — effective_radius predictor r=0.93 (lesson #128)
+
+Built `experiments/chimera_v0/effective_radius.py`. Identifies the inner
+scaffold ring radius for any structure (polyhedron or hemi). Measured all
+15 available structures.
+
+PREDICTOR validation: pair_empirical ≈ 0.40·|R_eff_a - R_eff_b| + 0.43.
+Pearson r = 0.935 across 32 known V12b builds.
+
+INNER-RING RADII:
+  Polys:  dodeca 2.75, octa 3.22, icosa 4.19, J34 4.76, tetra 4.76, cube 7.14
+  Hemis:  R9 7.21, R10 8.15, R12 9.10, R15 11.92, R18 14.78, R20 16.65, R25 20.43
+
+Implication: pre-build splice-quality predictor avoids doomed builds.
+Rule: predicted_pair < 1.5 nm → likely scaffold-clean.
+
+Figure: figures/effective_radius_predictor_2026-05-15.png
+
 ## WC sequencing extended to 8 variants (2026-05-15, lesson #127)
 
 J34+J34 barrel WC-sequenced (7920 nt, 180 staples, 97% paired, needs p8064).
