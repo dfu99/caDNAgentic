@@ -21,6 +21,20 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## WC sequencing extended to 8 variants (2026-05-15, lesson #127)
+
+J34+J34 barrel WC-sequenced (7920 nt, 180 staples, 97% paired, needs p8064).
+tetra+J34 WC-sequenced (4488 nt, 70 staples, 97%, M13-fittable).
+
+Library now has 8 WC-sequenced wet-lab-ready chimeras spanning the full
+size range (882 to 7920 scaffold nt). Pure-dnaxis = 100% paired; pure-poly
+hybrids = 97-99% paired (pyDAEDALUS edge ssDNA loops).
+
+All M13-fittable except J34+J34 barrel. Median staple length 36-54 nt.
+Library is production-ready across full size spectrum.
+
+Figure: figures/wc_sequence_summary_2026-05-15.png (now 8 variants)
+
 ## NEW J34+J34 BARREL = LIBRARY SCAFFOLD RECORD (2026-05-15, lesson #126)
 
 5 NEW pure-poly+J34 variants:

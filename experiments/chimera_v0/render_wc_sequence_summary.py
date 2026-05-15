@@ -22,6 +22,8 @@ VARIANTS = [
     ("chimera_R9_tetra_v12",        "tab:red"),
     ("chimera_dodeca_dodeca_v12b",  "tab:green"),
     ("chimera_icosa_tetra_v12b",    "tab:brown"),
+    ("chimera_J34_J34_barrel_v12b", "darkred"),
+    ("chimera_tetra_J34_v12b",      "olive"),
 ]
 
 
