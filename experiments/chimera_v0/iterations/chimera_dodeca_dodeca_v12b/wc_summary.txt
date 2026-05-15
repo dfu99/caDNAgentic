@@ -1,0 +1,11 @@
+chimera_dodeca_dodeca_v12b WC sequencing summary (AFK14-T1)
+==================================================
+Scaffold: strand sid=1, 5280 nt (M13mp18 first 5280 nt)
+Staples: 75
+  total bp: 4410
+  min length: 44 nt
+  max length: 81 nt
+  median length: 44 nt
+  mean length: 58.8 nt
+WC pairings: 4320 paired, 90 unpaired
+Pair threshold: 1.5 nm

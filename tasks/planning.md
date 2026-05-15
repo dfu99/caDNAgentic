@@ -21,6 +21,29 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK15-T3 (2026-05-15) — WC sequencing 4 more leaders (lesson #124)
+
+Applied wc_sequence_chimera.py to 4 additional leaders. Library now has
+6 WC-sequenced wet-lab-ready variants:
+
+  variant                       scaffold  staples  unpaired  paired%
+  R9_R9_sphere_v12b                882      19      0        100%
+  R10_R10_sphere_v12b             1008      25      0        100%
+  R12_R12_sphere_v12b             1554      37      0        100%
+  R9_tetra_v12                     969      15      6         99%
+  dodeca_dodeca_v12b              5280      75     90         98%
+  icosa_tetra_v12b                3168      58     62         98%
+
+KEY OBSERVATION: dnaxis-only chimeras (R+R spheres) are 100% WC-paired;
+pure-poly variants have 2-3% UNPAIRED — pyDAEDALUS-design's intentional
+ssDNA inter-edge loops (vertex hinges). The MVP assigns 'N' to unpaired
+positions; for wet-lab, replace with poly-T per lab convention.
+
+Lesson #124 codifies. R12+R12 sphere is the singular best wet-lab
+candidate (100% paired + full structure clean at 1.69 nm).
+
+Figure: figures/wc_sequence_summary_2026-05-15.png (now 6 variants)
+
 ## AFK15-T2 (2026-05-15) — order-asymmetry matrix systematic (lesson #123)
 
 6 NEW reversed-direction pure-poly V12b variants. Tested 7 hetero pairs

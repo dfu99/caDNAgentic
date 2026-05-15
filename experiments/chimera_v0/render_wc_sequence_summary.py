@@ -18,6 +18,10 @@ ITERS = Path(__file__).parent / "iterations"
 VARIANTS = [
     ("chimera_R12_R12_sphere_v12b", "tab:blue"),
     ("chimera_R9_R9_sphere_v12b",   "tab:orange"),
+    ("chimera_R10_R10_sphere_v12b", "tab:purple"),
+    ("chimera_R9_tetra_v12",        "tab:red"),
+    ("chimera_dodeca_dodeca_v12b",  "tab:green"),
+    ("chimera_icosa_tetra_v12b",    "tab:brown"),
 ]
 
 
