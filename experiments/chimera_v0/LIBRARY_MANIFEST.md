@@ -1,9 +1,76 @@
 # CADNAgentic Chimera Library Manifest
 
-Generated 2026-05-12. All variants live under `experiments/chimera_v0/iterations/`.
-Total: 123 variants. Sorted by max backbone bond ascending (lower = cleaner routing).
+Last refreshed: 2026-05-15. All variants under `experiments/chimera_v0/iterations/`.
+Total: ~155 variants spanning 5 eras. Sorted by SCAFFOLD max bond (splicer
+attribution per lesson #107, decomposed eval). Lower = cleaner splice.
 
-## Library Statistics
+## Five Era Hierarchy
+
+1. **Dnaxis-only era** (NEW, lessons #108-#114): hemi+hemi spheres & ovoids.
+   First scaffold-AND-staple-clean variants. Absolute leader R12+R12 sphere
+   at 1.69 nm scaffold + 0.43 staple = 1.69 nm total max bond.
+2. **Pure-poly V12b era** (NEW, lessons #115-#117): V12b auto-NN on
+   pyDAEDALUS polyhedron pairs. Retracts lessons #88-#89. icosa+icosa
+   goes from 20.30 → 1.69 nm (12x). 6 scaffold-clean pure-poly combos.
+3. **Hemi+poly V12b era** (lessons #102-#106): V12b auto-NN with hemi
+   base + polyhedron upper. R9 universal sweet spot. ~30 variants.
+4. **Hemi+poly legacy v1/v4 era** (lessons #66-#101): centroid-distance
+   splicer. ~60 variants. Mostly retracted/improved by V12b retests.
+5. **Multi-cap V11 compose era** (lesson #96): multi-element pure-poly
+   towers. ~10 variants. NOT yet ported to V12b.
+
+## Era 1: Dnaxis-only Family (LEADERS)
+
+| # | Variant | nt | Scaffold max | Staple max | Bbox | Notes |
+|---|---------|----|--------------|------------|------|-------|
+| 1 | `R12_R12_sphere_v12b` | 3006 | **1.69** | 0.43 | 23.9 | ABSOLUTE LEADER |
+| 2 | `R10_R10_sphere_v12b` | 1971 | 1.72 | 0.46 | 21.6 | |
+| 3 | `R9_R9_sphere_v12b` | 1632 | 1.75 | 0.46 | 19.4 | smallest sphere |
+| 4 | `R9_R10_asym_v12b` | 1845 | 1.75 | 0.46 | — | smallest asymmetric |
+| 5 | `R9_R12_ovoid_v12b` | 2334 | 1.75 | 0.46 | 23.9 | pear shape |
+| 6 | `R10_R12_asym_v12b` | 2460 | 1.72 | 0.46 | — | clean asymmetric |
+| 7 | `R12_R9_domecap_v12b` | 2304 | 1.75 | 0.46 | 23.9 | architectural dome-cap |
+| 8 | `R15_R15_sphere_v12b` | 4707 | 2.06 | 0.42 | 30.7 | R≥15 emitter-limited |
+| 9 | `R18_R18_sphere_v12b` | 6948 | 2.06 | 0.45 | 37.5 | biggest sub-M13 sphere |
+
+## Era 2: Pure-poly V12b (NEW scaffold-clean)
+
+| # | Variant | nt | Scaffold max | Legacy v1 | Speedup |
+|---|---------|----|--------------|-----------|---------|
+| 1 | `dodeca_dodeca_v12b` | 9690 | **1.69** | 6.90 | 4.1x |
+| 2 | `icosa_icosa_v12b` | 9602 | **1.69** | 20.30 | **12.0x** |
+| 3 | `tetra_tetra_v12b` | 1857 | 1.85 | 5.10 | 2.7x |
+| 4 | `dodeca_tetra_v12b` | 6321 | 1.85 | 7.71 | 4.2x |
+| 5 | `tetra_cube_v12b` | 2672 | 1.87 | — | — |
+| 6 | `tetra_icosa_v12b` | 5138 | 1.87 | — | — |
+| 7 | `cube_cube_v12b` | 3788 | 2.01 | 12.15 | 6.0x |
+| 8 | `tetra_octa_v12b` | 2760 | 2.12 | 4.94 | 2.3x |
+| 9 | `dodeca_icosa_v12b` | 9602 | 2.18 | — | — |
+| 10 | `dodeca_cube_v12b` | 7136 | 2.59 | 15.30 | 5.9x |
+| 11 | `tetra_dodeca_v12b` | 5226 | 2.68 | — | — |
+| 12 | `octa_dodeca_v12b` | 6342 | 2.75 | 20.89 | 7.6x |
+| 13 | `octa_octa_v12b` | 3876 | 2.80 | 5.15 | 1.8x |
+| 14 | `octa_icosa_v12b` | 6254 | 2.82 | — | — |
+| 15 | `cube_icosa_v12b` | 6254 | 3.14 | — | — |
+| 16 | `octa_cube_v12b` | 3788 | 4.01 | — | — |
+
+## Legacy table (eras 3-5) — sorted by max bond
+Below: legacy variants ordered by max bond. Multiple variants retracted
+(see lessons #116-#117).
+
+## Library Statistics (refreshed 2026-05-15)
+
+- **Total variants**: ~155 (123 prior + 32 new since 2026-05-13)
+- **NEW scaffold-clean leaders**: R12+R12 sphere (1.69, full structure clean)
+- **Era distribution**: dnaxis-only 19, pure-poly V12b 16, hemi+poly V12b ~30,
+  legacy ~60, multi-cap V11 ~10, misc ~20
+- **Smallest**: `chimera_R9_R9_sphere_v12b` (1632 nt = M13/4.4)
+- **Largest**: `chimera_R25_R25_sphere_v12b` (13062 nt, custom scaffold)
+- **Cleanest scaffold**: R12+R12 sphere & dodeca+dodeca & icosa+icosa (all 1.69 nm)
+- **Cleanest total (scaffold+staple)**: R12+R12 sphere (1.69 nm full max)
+- **Lessons retracted**: #87, #88, #89 (lesson #116)
+
+## Library Statistics (legacy, pre-2026-05-13)
 
 - **Total variants**: 123
 - **Pass single-closed-loop scaffold**: 118/123

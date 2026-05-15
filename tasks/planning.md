@@ -21,14 +21,13 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
-## NEXT PRIORITY (2026-05-15) — AFK13-T7: LIBRARY_MANIFEST refresh
+## NEXT PRIORITY (2026-05-15) — AFK13-T8: AFK13 summary + AFK_COMPLETE
 
-T6 DONE this turn: V12b vs v1 full speedup figure across 14 retested
-pairs. Median 3.79x, mean 4.44x, max 12.01x (icosa+icosa). 8/14 > 3x.
-Figure: figures/v12b_vs_v1_full_speedup_2026-05-13.png
+T6 DONE: V12b vs v1 full speedup figure (median 3.79x across 14 pairs).
+T7 DONE this turn: LIBRARY_MANIFEST refreshed with 5-era hierarchy +
+top-20 leaderboard figure (figures/library_leaderboard_5era_2026-05-15.png).
 
-T7 = LIBRARY_MANIFEST refresh with categorical hierarchy.
-T8 = AFK13 summary + AFK_COMPLETE marker.
+T8 remaining = AFK13 summary figure + AFK_COMPLETE marker.
 
 ## Recently Completed (last 10)
 
