@@ -21,6 +21,26 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## NEW J34+J34 BARREL = LIBRARY SCAFFOLD RECORD (2026-05-15, lesson #126)
+
+5 NEW pure-poly+J34 variants:
+  J34+J34 barrel   pair 1.45  scaffold 1.65  14760 nt  ★ RECORD
+  tetra+J34        pair 1.87  scaffold 1.92   7356 nt  CLEAN
+  octa+J34         pair 1.87  scaffold 2.68   8472 nt  marginal
+  icosa+J34        pair 1.58  scaffold 2.70  11820 nt  marginal
+  cube+J34         pair 2.73  scaffold 2.77   8472 nt  marginal
+
+J34+J34 BARREL = NEW LIBRARY SCAFFOLD RECORD at 1.65 nm. Beats prior
+1.69 (R12+R12 sphere / dodeca+dodeca / icosa+icosa) by 0.04 nm.
+
+NEW SHAPE: barrel = stacked rotundas, geometrically distinct from
+existing categories.
+
+Caveat: 14760 nt needs custom scaffold (>2x M13). Tetra+J34 at 7356 nt
+is just over M13 (7249), could trim with the inner-ring nucleotides.
+
+Lesson #126. Figure: figures/J34_barrel_record_2026-05-15.png
+
 ## NEW saucer topology (2026-05-15) — autochain 10/10 (lesson #125)
 
 Inverted canonical hemi+poly: use V12b with --hemi-* as POLY and
