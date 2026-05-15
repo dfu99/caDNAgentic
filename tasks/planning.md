@@ -21,13 +21,37 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
-## NEXT PRIORITY (2026-05-15) — AFK13-T8: AFK13 summary + AFK_COMPLETE
+## AFK13 COMPLETE (2026-05-15) — full splicer iteration arc summary
 
 T6 DONE: V12b vs v1 full speedup figure (median 3.79x across 14 pairs).
-T7 DONE this turn: LIBRARY_MANIFEST refreshed with 5-era hierarchy +
-top-20 leaderboard figure (figures/library_leaderboard_5era_2026-05-15.png).
+T7 DONE: LIBRARY_MANIFEST refreshed with 5-era hierarchy.
+T8 DONE this turn: autochain arc summary figure.
 
-T8 remaining = AFK13 summary figure + AFK_COMPLETE marker.
+LEADER PROGRESSION (2026-05-05 to 2026-05-13):
+  chimera_spliced            7.67 nm  baseline (v1)
+  R15_octa_v4                4.94      hemi+octa v4 breakthrough
+  R10_tetra                  2.00      PI alignment insight (#98)
+  R12_cube                   2.46      R+cube refines #88 (#101)
+  R9_dodeca_v12b             2.79      R9 universal (#106)
+  R9_R9_sphere_v12b          1.75      dnaxis-only era (#108)
+  R12_R12_sphere_v12b        1.69      dual-hemi sphere family (#110)
+  tetra_tetra_v12b           1.85      pure-poly V12b (#115)
+  dodeca_dodeca_v12b         1.69      lesson #88 retracted (#116)
+  icosa_icosa_v12b           1.69      lesson #89 retracted (#116, 12x)
+
+TOTAL IMPROVEMENT: 7.67 → 1.69 nm = 4.5x splice cleanliness.
+
+Figure: figures/autochain_arc_summary_2026-05-15.png
+
+AFK13 PLAN now fully complete (T1-T8). Library ~155 variants stable.
+
+## NEXT PRIORITY (next autochain) — wait for new AFK plan or PI direction
+
+Open future directions (queued or implied):
+- WC sequencing on R12_R12_sphere for wet-lab synthesis
+- oxDNA relaxation on R≥15 spheres (test if emitter anomaly relaxes out)
+- Upstream dnaxis fix for R≥15 helix transitions
+- Multi-cap dnaxis-only towers (R + ring + R "capsules")
 
 ## Recently Completed (last 10)
 
