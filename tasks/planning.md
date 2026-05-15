@@ -21,6 +21,22 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK14-T2 (2026-05-15) — library Pareto front (lesson #120)
+
+166 variants scanned. Pareto-optimal: 3 (only!)
+  1623 nt | scaffold 1.75 nm | chimera_R9_tetra_v12 (smallest)
+  1971 nt | scaffold 1.72 nm | chimera_R10_R10_sphere_v12b
+  3006 nt | scaffold 1.69 nm | chimera_R12_R12_sphere_v12b (LEADER)
+
+For ALL sizes > 3006 nt, no variant beats 1.69 nm scaffold — emitter
+floor caps cleanliness at 2.06 nm (lesson #111).
+
+Implication: library is production-ready. R9_tetra, R10+R10, R12+R12
+are the deployment candidates for wet-lab synthesis. R12+R12 is the
+only one with BOTH scaffold AND staple < 0.5 nm — full structure clean.
+
+Figure: figures/library_pareto_2026-05-15.png
+
 ## AFK14 PLAN + T1+T5+T7 (2026-05-15) — WC-complement staple sequencer
 
 8-task plan added to queue.yaml.
