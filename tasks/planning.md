@@ -21,6 +21,30 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK15-T2 (2026-05-15) — order-asymmetry matrix systematic (lesson #123)
+
+6 NEW reversed-direction pure-poly V12b variants. Tested 7 hetero pairs
+in BOTH directions. Asymmetry table:
+
+  dodeca↔octa:  1.87 vs 2.75  Δ=0.88  dodeca-base wins
+  dodeca↔tetra: 1.85 vs 2.68  Δ=0.83  dodeca-base wins
+  cube↔icosa:   3.14 vs 2.67  Δ=0.47  icosa-base wins
+  icosa↔octa:   2.48 vs 2.82  Δ=0.34  icosa-base wins
+  icosa↔tetra:  1.69 vs 1.87  Δ=0.18  icosa-base wins  (NEW CLEAN)
+  cube↔tetra:   2.05 vs 1.87  Δ=0.18
+  cube↔octa:    4.07 vs 4.01  Δ=0.06  ~symmetric
+
+Pattern: LARGER-BASE poly wins (6/7). Lesson #123 codifies.
+
+2 NEW SCAFFOLD-CLEAN PURE-POLY VARIANTS:
+  chimera_icosa_tetra_v12b 1.69 nm  6321 nt  M13-fittable
+  chimera_dodeca_octa_v12b 1.87 nm  7224 nt  sub-p8064
+
+Library now has 8 scaffold-clean pure-poly variants. Design rule:
+pick LARGER poly as base + SMALLER as upper.
+
+Figure: figures/order_asymmetry_matrix_2026-05-15.png
+
 ## AFK15 PLAN + T1 (2026-05-15) — lesson #121 generalizes (lesson #122)
 
 AFK15 plan added to queue.yaml (T1-T8).
