@@ -21,6 +21,26 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## NEW saucer topology (2026-05-15) — autochain 10/10 (lesson #125)
+
+Inverted canonical hemi+poly: use V12b with --hemi-* as POLY and
+--upper-* as HEMI. Creates a "flying saucer / jellyfish" topology.
+
+4 NEW variants, all M13-fittable:
+  dodeca+R9 saucer  pair 2.53  scaffold 2.60  6330 nt  (cleanest)
+  dodeca+R10 saucer pair 2.89  scaffold 3.05  6543 nt
+  dodeca+R12 saucer pair 3.23  scaffold 3.31  7032 nt
+  icosa+R9 saucer   pair 2.99  scaffold 3.04  6330 nt
+
+Smaller hemi cap = cleaner (lesson #122/#123 generalizes). dodeca+R9
+saucer (2.60) slightly BEATS R9+dodeca forward (2.79). For icosa, forward
+is better.
+
+Opens new shape category (nanopore-like: poly base with central feature
++ hemi cap as lid). Lesson #125.
+
+Figure: figures/saucer_family_2026-05-15.png
+
 ## AFK15-T3 (2026-05-15) — WC sequencing 4 more leaders (lesson #124)
 
 Applied wc_sequence_chimera.py to 4 additional leaders. Library now has
