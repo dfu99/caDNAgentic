@@ -21,6 +21,32 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK14 PLAN + T1+T5+T7 (2026-05-15) — WC-complement staple sequencer
+
+8-task plan added to queue.yaml.
+
+T1+T5 DONE this turn: WC sequencing pipeline (wc_sequence_chimera.py)
+applied to 2 leaders:
+
+  chimera_R12_R12_sphere_v12b (LEADER)
+    3006 nt total, 1554 scaffold, 37 staples 26-60 nt (median 36)
+    100% staple WC pairing at 1.5 nm threshold
+    Files: seq.fasta, staples.csv, wc_summary.txt
+
+  chimera_R9_R9_sphere_v12b (smallest)
+    1632 nt total, 882 scaffold, 19 staples 32-60 nt (median 36)
+    100% paired. Smallest sub-M13 wet-lab-ready chimera.
+
+T7 DONE this turn: comparison figure rendered.
+
+Both fit M13 (7249 nt) with significant margin. CAVEAT: pipeline uses
+pseudo-M13 sequence — replace with real M13mp18 from BioPython before
+ordering oligos. Lesson #119 codifies.
+
+Figure: figures/wc_sequence_summary_2026-05-15.png
+
+T2-T4, T6, T8 still queued.
+
 ## NEW (2026-05-15) — wide-base hemi+tetra failure curve (lesson #118)
 
 3 NEW negative-result variants validate lesson #113's |dR| limit

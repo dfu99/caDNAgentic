@@ -3077,29 +3077,56 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 21:47
   source: afk
   started: 2026-05-15 11:18
+  completed: 2026-05-15 11:22
+  commits: 3
+  notes: Auto-completed via 3 commit(s).
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 22:17
   source: manual
+  started: 2026-05-15 11:22
+  completed: 2026-05-15 12:12
+  commits: 2
+  notes: Auto-completed via 2 commit(s).
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 22:17
   source: manual
+  started: 2026-05-15 12:12
+  completed: 2026-05-15 12:14
+  commits: 2
+  notes: "Autochain 2/10 DONE: AFK13-T8 final summary — AFK13 plan COMPLETE\n\nLEADER\
+    \ PROGRESSION (chimera_spliced baseline through current leaders):\n  chimera_spliced\
+    \            7.67 nm  May 5 baseline (v1)\n  R15_octa_v4                4.94 \
+    \    hemi+octa v4 breakthrough\n  R10_tetra                  2.00     PI alignment\
+    \ (#98)\n  R12_cube                   2.46     R+cube refines #88 (#101)\n  R9_dodeca_v12b\
+    \             2.79     R9 universal (#106)\n  R9_R9_sphere_v12b          1.75\
+    \     dnaxis-only era (#108)\n"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 22:17
   source: manual
+  started: 2026-05-15 12:14
+  completed: 2026-05-15 12:16
+  commits: 1
+  notes: "Autochain 3/10 DONE: NEW wide-base hemi+tetra failure curve (lesson #118)\n\
+    \n3 NEW negative-result variants nobody had explored:\n  R20+tetra V12b: pair\
+    \ 8.76 nm  scaffold max  9.53 nm\n  R22+tetra V12b: pair 9.66 nm  scaffold max\
+    \ 10.39 nm\n  R25+tetra V12b: pair 12.39 nm scaffold max 13.05 nm\n\nWHY THEY\
+    \ FAIL: tetra base radius 7.71 nm vs R20-R25 hemi equators\n17.5-21.3 nm = |dR|\
+    \ 9.8-13.6 nm — far beyond the 1.5 nm clean cutoff.\n\nLINEAR FIT (all 7 R-tetra\
+    \ variants R9 to R25):\n  scaffold_max_nm ≈ 0.95·|"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3109,9 +3136,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 22:17
   source: afk
+  started: 2026-05-15 12:16
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -17681,4 +17709,102 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-15 11:17
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 11:47
+  source: manual
+- objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
+    it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 11:47
+  source: manual
+- objective: Try a NEW chimera variant nobody has explored yet (different dome, different
+    hemisphere R, different splice strategy). Document, render, commit.
+  priority: 3
+  status: pending
+  added: 2026-05-15 11:47
+  source: manual
+- objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
+    DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
+    tokens, generate visualizations for every step, commit + push frequently.. Read
+    CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
+    current project state. Then break this goal into 8 concrete tasks and add each
+    to your queue using this exact format in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 11:47
+  source: afk
+- objective: 'AFK14-T1: Implement WC-complement staple sequencing pipeline. Take
+    chimera_R12_R12_sphere_v12b (LEADER, 3006 nt, sub-M13). Assign M13mp18 scaffold
+    sequence by nucleotide index. For each staple strand, compute the WC complement
+    of the scaffold-paired regions from chimera.top base-pair info. Write seq.fasta
+    + staples.csv to iterations/chimera_R12_R12_sphere_v12b/. Success = sequences
+    emitted, each staple 32-150 nt, total bp count matches scaffold length.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T2: Render comprehensive size-vs-cleanliness Pareto front for
+    the entire library. X-axis = total nt (size), Y-axis = scaffold max bond
+    (cleanliness). Highlight Pareto-optimal variants. Color by era. Save
+    figures/library_pareto_2026-05-15.png. Success = 50+ variants plotted with
+    clear Pareto front line.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T3: V12b on R+J34 cross-era extension — test R15, R18, R22, R25
+    hemis with J34 upper (only R9-R12 done so far). Wide-base + J34 (16.21 nm base
+    radius) should produce a NEW class of large pearled chimeras. Success = at least
+    one new R+J34 V12b variant under 3 nm scaffold max OR document the dR limit
+    cleanly (lesson #118 prediction: R20+J34 dR ~1.3 = clean, R25+J34 dR ~5.1 = fail).'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T4: Cross-poly V12b matrix — test the ORDER-DEPENDENCE prediction
+    of lesson #117 across all hetero pairs. For each (a, b) pair tested in only one
+    direction so far, build the reversed (b, a). Success = expanded matrix with both
+    directions, asymmetry quantified.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T5: Build chimera_R9_R9_sphere_v12b WC-sequenced as the SMALLEST
+    sub-M13 wet-lab-ready variant. Apply T1''s sequencing pipeline. 1632 nt, 19.4 nm
+    bbox — fits M13/4.4. Success = seq.fasta + staples.csv emitted, staples cataloged
+    with IDT-ready oligo names.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T6: Refresh LIBRARY_MANIFEST with WC-sequence-ready flag. Tag
+    each variant that has seq.fasta available. Success = manifest tags 2+ variants
+    as "ready-for-wet-lab".'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T7: Render WC-sequenced variant comparison — show how scaffold
+    sequence assignment affects staple count and length distribution. Save
+    figures/wc_sequence_summary_2026-05-15.png. Success = histogram of staple
+    lengths + total bp accounting.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
+  source: afk
+- objective: 'AFK14-T8: AFK14 summary + AFK_COMPLETE. Render arc figure showing
+    AFK10-AFK14 progression (4.5x cleanliness improvement + 32 new variants + 12
+    new lessons + WC sequence pipeline). Save figures/afk10-14_arc_2026-05-15.png.
+    Mark AFK_COMPLETE.'
+  priority: 3
+  status: pending
+  added: 2026-05-15 13:00
   source: afk
