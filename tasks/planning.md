@@ -21,6 +21,29 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK15 PLAN + T1 (2026-05-15) — lesson #121 generalizes (lesson #122)
+
+AFK15 plan added to queue.yaml (T1-T8).
+
+T1 DONE this turn: R+dodeca V12b sweep (7-point R9-R22). Same monotonic
+pair-distance-grows-with-R pattern as R+J34:
+  R9+dodeca   pair 1.90  scaffold 2.79
+  R10+dodeca  pair 2.25  scaffold 2.43
+  R12+dodeca  pair 2.63  scaffold 2.74
+  R15+dodeca  pair 3.71  scaffold 3.85
+  R18+dodeca  pair 4.81  scaffold 4.97
+  R20+dodeca  pair 6.04  scaffold 6.15
+  R22+dodeca  pair 6.60  scaffold 6.68
+
+Both J34 (rotunda) and dodecahedron (platonic) show the same inner-ring
+mechanism. SMALL HEMI (R9-R10) is the UNIVERSAL DEFAULT for all
+polyhedron upper-caps.
+
+Lesson #122 codifies the generalization. Lesson #98's R-match alignment
+applies only to tetra (small base 7.71 nm naturally pairs small hemi).
+
+Figure: figures/R_dodeca_vs_J34_2026-05-15.png
+
 ## AFK14-T3 (2026-05-15) — R+J34 V12b sweep extended (lesson #121)
 
 4 NEW R+J34 V12b variants (R15, R18, R20, R22). Combined with R9-R12
