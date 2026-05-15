@@ -545,3 +545,222 @@ objectives:
       (R + cylinder + R for capsules) and asymmetric-R hemi-hemi (R9 +
       R12 ovoid). dnaxis-only era is real.
     connects_to: O22
+
+  - id: O22
+    date: 2026-05-13
+    statement: Diagnose R15+R15 scaffold anomaly as dnaxis-emitter-inherent.
+    methodology: |
+      Built diagnose_R15_sphere_anomaly.py + render. Compared scaffold
+      bonds in chimera_R15_R15_sphere_v12b vs unspliced dnaxis_hemi_R15.
+      Located worst-bond positions and proximity to splice plane z=0.
+    metrics:
+      sphere_scaffold_max_nm: 2.06
+      hemi_alone_scaffold_max_nm: 2.06
+      splicer_attributable_nm: 0.00
+      anomalies_at_splice_plane: 0
+      anomalies_mid_hemi_zone: 14
+    figures:
+      - figures/R15_anomaly_diagnosis_2026-05-13.png
+    conclusions: |
+      The 2.06 nm bond exists IDENTICALLY in single R15 hemi (nt 1596→1595
+      at z=+7.73 nm). Splicer-attributable component: 0.00 nm. R≥15
+      saturation is per-hemi emitter-inherent (lesson #111). V13 cannot
+      help; fix is upstream in dnaxis.
+    connects_to: O23
+
+  - id: O23
+    date: 2026-05-13
+    statement: V13 top-K NN splicer iterates on the splicer; modest polish for marginal cases.
+    methodology: |
+      Built splice_chimera_v13_topk.py that simulates the swap-cut for
+      top-K candidate NN pairs and picks the one minimizing scaffold max
+      bond. Tested on R9+dodeca (marginal V12b at 2.07 nm) and R15+R15
+      sphere (lesson #111 prediction).
+    metrics:
+      R9_dodeca_v12_scaffold_nm: 2.07
+      R9_dodeca_v13_scaffold_nm: 2.04
+      improvement_R9_dodeca: 0.03
+      R15_R15_v13_candidates_K: 8
+      R15_R15_all_candidates_yield_same_nm: 2.06
+    figures:
+      - figures/V13_topk_results_2026-05-13.png
+    conclusions: |
+      R9+dodeca: V13 K1 (pair 1.93) beat V12 K0 (pair 1.90). Slightly
+      larger pair but smaller final bond — proves pair distance != final
+      bond. R15+R15: top-8 candidates all yield identical 2.06 nm,
+      empirically confirming lesson #111. V13 is "polish", not
+      transformative. Codified as lesson #112.
+    connects_to: O24
+
+  - id: O24
+    date: 2026-05-13
+    statement: Asymmetric hemi+hemi |dR_eq| sweep maps splicer's geometric limit.
+    methodology: |
+      Built 6 NEW asymmetric variants spanning dR_eq 0.95-9.45 nm:
+      R10+R12, R9+R12 (existing), R12+R15, R9+R15, R12+R18, R12+R20,
+      R9+R20. Measured pair distance and scaffold max for each.
+    metrics:
+      cleanest_R10_R12_scaffold_nm: 1.72
+      R12_R15_scaffold_nm: 2.17
+      R9_R15_scaffold_nm: 3.91
+      R12_R20_scaffold_nm: 6.43
+      R9_R20_scaffold_nm: 8.22
+      linear_fit_slope: 0.95
+      linear_fit_intercept_nm: 0.40
+    figures:
+      - figures/asymmetric_dR_sweep_2026-05-13.png
+    conclusions: |
+      Pair distance closely tracks |dR_eq| — splicer cannot beat the
+      geometric equator mismatch. Linear fit scaffold_max ≈ 0.95·|dR| +
+      0.4 nm above dR=1.5. Refined lesson #109's bound: clean cutoff is
+      at dR_eq ≈ 1.5 nm, not 2 nm. For large-dR teardrops, use multi-step
+      inflation. NEW R10+R12 = third clean asymmetric variant. Lesson #113.
+    connects_to: O25
+
+  - id: O25
+    date: 2026-05-13
+    statement: Inverted-asymmetric dome-cap topology — R12 base + R9 cap, NEW SHAPE.
+    methodology: |
+      Built chimera_R12_R9_domecap_v12b. All prior asymmetric variants
+      used smaller hemi as base (small bottom + large top = ovoid/pear).
+      This swaps order: large hemi base + small cap = architectural dome.
+    metrics:
+      pair_distance_nm: 1.165
+      scaffold_max_nm: 1.75
+      staple_max_nm: 0.46
+      total_nt: 2304
+      strands: 29
+      bbox_nm: 23.9
+    figures:
+      - figures/domecap_vs_ovoid_2026-05-13.png
+    conclusions: |
+      Same splice quality as R9+R12 (1.75 nm), proving V12b's NN-pair
+      search is order-symmetric for HEMI+HEMI. But topological SHAPE
+      differs — pointed-down pear vs architectural dome-cap. Adds a
+      NEW shape category. Lesson #114.
+    connects_to: O26
+
+  - id: O26
+    date: 2026-05-13
+    statement: Minimal-|dR| asymmetric chimera family — 4 NEW variants R9+R10 cleanest.
+    methodology: |
+      Built 4 NEW asymmetric chimeras at |dR| 0.94-2.84 nm:
+      R9+R10, R15+R16, R18+R20, R22+R25. Each tests if small-dR
+      asymmetric splices reach scaffold-clean given the R≥15 emitter
+      floor from lesson #111.
+    metrics:
+      R9_R10_scaffold_nm: 1.75
+      R9_R10_nt: 1845
+      R15_R16_scaffold_nm: 2.10
+      R18_R20_scaffold_nm: 2.07
+      R22_R25_scaffold_nm: 2.38
+    figures:
+      - figures/minimal_dR_family_2026-05-13.png
+    conclusions: |
+      R9+R10 (1.75 nm CLEAN) is the smallest sub-M13 asymmetric chimera
+      (1845 nt). R≥15 cases all hit the emitter floor regardless of dR —
+      confirms saturation is per-hemi, not splicer. Family map now 16
+      variants spanning 14-50 nm bbox.
+    connects_to: O27
+
+  - id: O27
+    date: 2026-05-13
+    statement: V13 polish on R10+dodeca — pair-distance != final-bond confirmed.
+    methodology: |
+      Ran V13 top-K with K=12 on R10+dodeca (V12b was 2.43 nm). V13 chose
+      K2 (pair 2.30 nm) over V12's K0 (pair 2.25 nm) because resulting
+      scaffold bond was smaller despite larger pair.
+    metrics:
+      V12_K0_pair_nm: 2.25
+      V12_K0_scaffold_nm: 2.43
+      V13_K2_pair_nm: 2.30
+      V13_K2_scaffold_nm: 2.31
+      improvement_nm: 0.12
+    figures:
+      - figures/V13_R10_dodeca_polish_2026-05-13.png
+    conclusions: |
+      0.12 nm (5%) improvement. Pattern matches R9+dodeca: V13 picks
+      LARGER pair distance for smaller final bond, confirming swap-cut
+      topology matters. Pair-distance floor 2.25 nm because R10 hemi-eq
+      sits outside dodeca inscribed-polygon radius. V13 stays a polish.
+    connects_to: O28
+
+  - id: O28
+    date: 2026-05-13
+    statement: Pure-poly V12b breakthrough — tetra+tetra @ 1.85 nm first scaffold-clean.
+    methodology: |
+      Applied V12b auto-NN-pair to PURE pyDAEDALUS polyhedron pairs
+      (no hemi). Built 4 matched-fold-homo variants: tetra+tetra,
+      cube+cube, octa+octa, tetra+octa. Compared to legacy v1 results.
+    metrics:
+      tetra_tetra_v12b_scaffold_nm: 1.85
+      tetra_tetra_v1_legacy_nm: 5.10
+      tetra_tetra_speedup: 2.7
+      cube_cube_v12b_nm: 2.01
+      cube_cube_v1_nm: 12.15
+      cube_cube_speedup: 6.0
+      tetra_octa_v12b_nm: 2.12
+    figures:
+      - figures/pure_poly_v12b_breakthrough_2026-05-13.png
+    conclusions: |
+      V12b is NOT hemi-specific — works for any pair of structures with
+      scaffold-equator nucleotides. Legacy v1 centroid heuristic was
+      particularly bad for cube (6.0x improvement). tetra+tetra = first
+      scaffold-clean pure-poly. Lesson #115 codifies. Lessons #88-#89
+      should be revisited.
+    connects_to: O29
+
+  - id: O29
+    date: 2026-05-13
+    statement: Lessons #88, #89 RETRACTED — V12b makes icosa+icosa clean.
+    methodology: |
+      Direct test of lesson #115's prediction. Ran V12b on cube-as-upper
+      (dodeca+cube, octa+cube), icosa-as-upper (dodeca+icosa, octa+icosa),
+      and homo-poly catastrophes (icosa+icosa, dodeca+dodeca). Total
+      9 new pure-poly V12b variants.
+    metrics:
+      icosa_icosa_v12b_scaffold_nm: 1.69
+      icosa_icosa_v1_legacy_nm: 20.30
+      icosa_icosa_speedup: 12.0
+      dodeca_dodeca_v12b_nm: 1.69
+      dodeca_dodeca_speedup: 4.1
+      dodeca_tetra_v12b_nm: 1.85
+      octa_dodeca_v12b_nm: 2.75
+      octa_dodeca_v1_legacy_nm: 20.89
+      octa_dodeca_speedup: 7.6
+      median_v12b_vs_v1_speedup: 4.1
+      max_speedup: 12.0
+    figures:
+      - figures/v12b_v1_retraction_2026-05-13.png
+    conclusions: |
+      icosa+icosa was the WORST chimera in the library (20.30 nm) — with
+      V12b: 1.69 nm CLEAN. 12.0x improvement. The "avoid cube/icosa as
+      upper" rules (#88, #89) and "octa_dodeca catastrophe" (#87) were
+      ENTIRELY artifacts of v1's centroid-distance heuristic. Median
+      speedup 4.1x across 9 pairs. Lesson #116 marks retractions.
+    connects_to: O30
+
+  - id: O30
+    date: 2026-05-13
+    statement: Pure-poly V12b 5x5 matrix complete; V12b is order-DEPENDENT for poly+poly.
+    methodology: |
+      Completed the 5x5 unordered pure-poly V12b matrix with 4 final
+      variants (tetra+cube, tetra+dodeca, tetra+icosa, cube+icosa).
+      Also discovered that chimera_dodeca_tetra (1.85 nm) outperforms
+      chimera_tetra_dodeca (2.68 nm) by 1.5x — same components reversed.
+    metrics:
+      total_unique_pairs_built: 15
+      scaffold_clean_pairs: 5
+      dodeca_tetra_nm: 1.85
+      tetra_dodeca_nm: 2.68
+      order_asymmetry_factor: 1.45
+      tetra_hub_avg_scaffold_nm: 2.08
+    figures:
+      - figures/pure_poly_v12b_matrix_2026-05-13.png
+    conclusions: |
+      5/15 unordered pairs scaffold-clean: dodeca+dodeca, icosa+icosa,
+      tetra+tetra, tetra+cube, tetra+icosa. Plus dodeca+tetra (1.85)
+      adds a 6th via reversed ordering. V12b order-dependent for
+      poly+poly (lesson #117 corrects #114). Tetra is a HUB — every
+      tetra-involving pair is clean or near-clean.
+    connects_to: O31

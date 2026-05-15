@@ -1,5 +1,46 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-05-15 — pure-poly V12b era + lessons #88-#89 RETRACTED
+
+Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
+(O22-O30). Highlights:
+
+- **icosa+icosa goes from 20.30 nm → 1.69 nm CLEAN** with V12b (12x).
+  Lesson #89 RETRACTED via lesson #116.
+- 3 new scaffold-clean pure-poly chimeras: tetra+tetra, dodeca+dodeca,
+  icosa+icosa (all ~1.69-1.85 nm).
+- V13 top-K NN splicer built; modest polish (0.03-0.12 nm) on marginal
+  V12b cases. Confirmed lesson #111's emitter-inherent R≥15 saturation.
+- Asymmetric hemi+hemi |dR_eq| sweep: linear law scaffold ≈ 0.95·|dR|+0.4
+  above dR=1.5. Clean cutoff at dR ≈ 1.5 nm (lesson #113).
+- NEW shape categories: pear (R9+R12), dome-cap (R12+R9), tetra-hub
+  polyhedron combos (tetra+cube, tetra+icosa).
+- V12b is HEMI-HEMI-symmetric (lesson #114) but POLY+POLY-ORDER-DEPENDENT
+  (lesson #117, 1.5x quality diff for swapped order).
+
+Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
+hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
+
+## NEXT PRIORITY (2026-05-15) — AFK13-T6: V12b-vs-v1 speedup figure
+
+Per AFK13 queue, T6 = comprehensive V12b-vs-v1 speedup figure across
+all legacy variants. Most pieces exist in v12b_v1_retraction figure;
+T6 extends with the full hemi+poly + pure-poly speedup histogram.
+Then T7: LIBRARY_MANIFEST refresh, T8: AFK13 summary + AFK_COMPLETE.
+
+## Recently Completed (last 10)
+
+  CHK-2026-05-15: CHECKPOINT — O22-O30 appended, planning updated
+  AFK13-T5     pure-poly V12b 5x5 matrix (lesson #117)                          DONE
+  AFK13-T1-T3  lessons #88-#89 RETRACTED, 3 NEW clean pure-poly (lesson #116)   DONE
+  Pure-poly V12b breakthrough — tetra+tetra @ 1.85 nm (lesson #115)             DONE
+  AFK12-T2     V13 polish on R10_dodeca 2.43 -> 2.31 nm                         DONE
+  AFK12-T1     minimal-|dR| asymmetric family (R9+R10 1.75 nm CLEAN)            DONE
+  Dome-cap     chimera_R12_R9 inverted-asymmetric topology (lesson #114)        DONE
+  AFK11-T4     asymmetric |dR| sweep (lesson #113)                              DONE
+  AFK11-T2+T3  V13 top-K splicer (lesson #112)                                  DONE
+  AFK11-T1     R15+ saturation EMITTER-INHERENT (lesson #111)                   DONE
+
 ## AFK13-T5 (2026-05-13 12:30) — pure-poly V12b matrix (15 unique pairs)
 
 Completed the full 5x5 pure-poly V12b matrix with 4 NEW variants:
