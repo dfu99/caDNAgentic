@@ -21,6 +21,26 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## AFK14-T3 (2026-05-15) — R+J34 V12b sweep extended (lesson #121)
+
+4 NEW R+J34 V12b variants (R15, R18, R20, R22). Combined with R9-R12
+existing: 7-point sweep.
+
+  R9+J34   pair 0.88  scaffold 1.75  CLEAN
+  R10+J34  pair 1.46  scaffold 1.75  CLEAN
+  R12+J34  pair 1.91  scaffold 2.04  marginal
+  R15+J34  pair 3.04  scaffold 3.20  (NEW)
+  R18+J34  pair 4.75  scaffold 4.87  (NEW)
+  R20+J34  pair 6.01  scaffold 6.14  (NEW; beats legacy 7.67 1.25x)
+  R22+J34  pair 6.63  scaffold 6.80  (NEW)
+
+Pair distance grows MONOTONICALLY with R — contradicts R-match intuition.
+J34 has an INNER scaffold ring at r ~6 nm; small hemis snap into it.
+Lesson #121: use small hemi (R9-R10) for J34 upper-caps; the relevant
+J34 radius is the inner ring, NOT the 16.21 nm "base radius."
+
+Figure: figures/R_J34_sweep_2026-05-15.png
+
 ## AFK14-T2 (2026-05-15) — library Pareto front (lesson #120)
 
 166 variants scanned. Pareto-optimal: 3 (only!)
