@@ -21,6 +21,23 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## NEW (2026-05-15) — wide-base hemi+tetra failure curve (lesson #118)
+
+3 NEW negative-result variants validate lesson #113's |dR| limit
+generalizing to hemi+poly:
+  R20+tetra V12b: pair 8.76, scaffold max 9.53 nm
+  R22+tetra V12b: pair 9.66, scaffold max 10.39 nm
+  R25+tetra V12b: pair 12.39, scaffold max 13.05 nm
+
+Linear fit (all 7 R-tetra V12b variants R9-R25):
+  scaffold_max ≈ 0.95·|dR| + 0.62 nm — same coefficient as hemi+hemi.
+
+Confirms geometric-mismatch law applies cross-era. Wide-base architectural
+domes need a CAP whose base radius matches the hemi equator — for R20-R25,
+that's dodeca (base 19.64) or icosa (16.21), not tetra (7.71).
+
+Figure: figures/wide_base_failure_2026-05-15.png
+
 ## AFK13 COMPLETE (2026-05-15) — full splicer iteration arc summary
 
 T6 DONE: V12b vs v1 full speedup figure (median 3.79x across 14 pairs).
