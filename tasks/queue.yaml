@@ -3200,29 +3200,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-05 22:47
   source: afk
   started: 2026-05-15 12:24
+  completed: 2026-05-15 12:26
+  commits: 1
+  notes: "Autochain 7/10 DONE: AFK15 plan + T1 (lesson #121 generalizes, lesson #122)\n\
+    \nPLAN: 8 AFK15 tasks queued (T1 done; T2-T8 queued).\n\nT1 RESULT: R+dodeca V12b\
+    \ 7-point sweep R9-R22\n\n  R9+dodeca   pair 1.90  scaffold 2.79\n  R10+dodeca\
+    \  pair 2.25  scaffold 2.43\n  R12+dodeca  pair 2.63  scaffold 2.74\n  R15+dodeca\
+    \  pair 3.71  scaffold 3.85\n  R18+dodeca  pair 4.81  scaffold 4.97\n  R20+dodeca\
+    \  pair 6.04  scaffold 6.15 (NEW)\n  R22+dodeca  pair 6.60  scaffold 6.68 (NEW)\n\
+    \nSame MONOTONIC pair-distance-grows-wi"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:17
   source: manual
+  started: 2026-05-15 12:26
+  completed: 2026-05-15 12:29
+  commits: 40
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:17
   source: manual
+  started: 2026-05-15 12:29
+  completed: 2026-05-15 12:31
+  commits: 1
+  notes: "AFK15-T3 DONE: WC sequencing 4 more leaders (lesson #124)\n\nLibrary now\
+    \ has 6 WC-sequenced wet-lab-ready variants:\n\n  variant                    \
+    \  scaffold  staples  unpaired  paired%\n  R9_R9_sphere_v12b               882\
+    \      19      0        100%\n  R10_R10_sphere_v12b            1008      25  \
+    \    0        100%\n  R12_R12_sphere_v12b            1554      37      0     \
+    \   100%\n  R9_tetra_v12                    969      15      6         99%\n \
+    \ dodeca_dodeca_v12b             5280      75     90     "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:17
   source: manual
+  started: 2026-05-15 12:31
+  completed: 2026-05-15 12:33
+  commits: 1
+  notes: "Autochain 10/10 DONE: NEW saucer chimera topology (lesson #125)\n\nNOVELTY:\
+    \ Inverted canonical hemi+poly. V12b with poly as base + hemi\nas cap. Creates\
+    \ \"flying saucer / jellyfish\" topology — never built.\n\n4 NEW VARIANTS (all\
+    \ M13-fittable):\n  dodeca+R9 saucer   pair 2.53  scaffold 2.60  6330 nt   CLEANEST\n\
+    \  dodeca+R10 saucer  pair 2.89  scaffold 3.05  6543 nt\n  dodeca+R12 saucer \
+    \ pair 3.23  scaffold 3.31  7032 nt\n  icosa+R9 saucer    pair 2.99  scaffold\
+    \ 3.04  6330 nt\n\nPATTERN: smaller hemi cap = cl"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3232,16 +3265,30 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:17
   source: afk
+  started: 2026-05-15 12:34
+  completed: 2026-05-15 12:36
+  commits: 1
+  notes: "NEW J34+J34 BARREL — LIBRARY SCAFFOLD RECORD at 1.65 nm (lesson #126)\n\n\
+    5 NEW pure-poly+J34 variants this turn:\n\n  J34+J34 barrel  pair 1.45  scaffold\
+    \ 1.65  14760 nt  RECORD\n  tetra+J34       pair 1.87  scaffold 1.92   7356 nt\
+    \  CLEAN\n  octa+J34        pair 1.87  scaffold 2.68   8472 nt  marginal\n  icosa+J34\
+    \       pair 1.58  scaffold 2.70  11820 nt  marginal\n  cube+J34        pair 2.73\
+    \  scaffold 2.77   8472 nt  marginal\n\nJ34+J34 BARREL = NEW LIBRARY SCAFFOLD\
+    \ RECORD at 1.65 nm. Beats prior\n1.69 nm "
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:47
   source: manual
+  started: 2026-05-15 12:36
+  completed: 2026-05-15 12:37
+  commits: 11
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -11479,6 +11526,17 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
+  status: penformat in tasks/queue.yaml: each task should be
+    15-60 minutes of work, have clear success criteria, and be suitable for unattended
+    chaining. After writing the plan, start working on the first task immediately.'
+  priority: 3
+  status: pending
+  added: 2026-05-11 17:47
+  source: afk
+- objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
+    and tasks/lessons.md, then make tangible progress on the next priority. Commit
+    + push + render a visualization.'
+  priority: 3
   status: pending
   added: 2026-05-11 18:17
   source: manual
@@ -17847,33 +17905,31 @@ queue:
   added: 2026-05-15 13:30
   source: afk
 - objective: 'AFK15-T2: Cross-poly V12b matrix BOTH directions — test order-dependence
-    (lesson #117) systematically. For 6 hetero pairs only tested one direction
-    (icosa+tetra, octa+tetra, cube+tetra, dodeca+cube, octa+icosa, cube+dodeca),
-    build the reversed direction. Success = order-asymmetry table populated, max
-    asymmetry quantified.'
+    (lesson #117) systematically. For 6 hetero pairs only tested one direction (icosa+tetra,
+    octa+tetra, cube+tetra, dodeca+cube, octa+icosa, cube+dodeca), build the reversed
+    direction. Success = order-asymmetry table populated, max asymmetry quantified.'
   priority: 3
   status: pending
   added: 2026-05-15 13:30
   source: afk
-- objective: 'AFK15-T3: WC sequencing on Pareto front + pure-poly LEADER. Apply
-    wc_sequence_chimera.py to chimera_R9_tetra_v12 (Pareto #1) and chimera_dodeca_dodeca_v12b
-    (pure-poly champion 1.69 nm). Success = both have seq.fasta + staples.csv +
-    100% WC pairing.'
+- objective: 'AFK15-T3: WC sequencing on Pareto front + pure-poly LEADER. Apply wc_sequence_chimera.py
+    to chimera_R9_tetra_v12 (Pareto #1) and chimera_dodeca_dodeca_v12b (pure-poly
+    champion 1.69 nm). Success = both have seq.fasta + staples.csv + 100% WC pairing.'
   priority: 3
   status: pending
   added: 2026-05-15 13:30
   source: afk
 - objective: 'AFK15-T4: Auto-detect effective radius of polyhedra — scan scaffold-nt
     distance-from-z-axis distribution at z near base, identify rings. Generalizes
-    lesson #121 (J34 inner-ring at ~6 nm). Write effective_radius.py + figure.
-    Success = inner-ring radius computed for all 5 polyhedra + J34 + Johnson rotunda.'
+    lesson #121 (J34 inner-ring at ~6 nm). Write effective_radius.py + figure. Success
+    = inner-ring radius computed for all 5 polyhedra + J34 + Johnson rotunda.'
   priority: 3
   status: pending
   added: 2026-05-15 13:30
   source: afk
 - objective: 'AFK15-T5: V12b on octahedron+J34 (octa base + J34 upper) cross-class.
-    Never built. Test V12b on asymmetric poly+rotunda. Success = chimera built +
-    validated; document if poly+rotunda follows lesson #121 inner-ring mechanism.'
+    Never built. Test V12b on asymmetric poly+rotunda. Success = chimera built + validated;
+    document if poly+rotunda follows lesson #121 inner-ring mechanism.'
   priority: 3
   status: pending
   added: 2026-05-15 13:30
@@ -17895,8 +17951,8 @@ queue:
   source: afk
 - objective: 'AFK15-T8: AFK15 summary + AFK_COMPLETE marker. Document the production-
     ready state of the library: 3 Pareto variants + WC-sequenced LEADER + 12 codified
-    lessons (#107-#121). Success = AFK_COMPLETE marker written; cron-prompt.md
-    updated for next-tick PI-direction request.'
+    lessons (#107-#121). Success = AFK_COMPLETE marker written; cron-prompt.md updated
+    for next-tick PI-direction request.'
   priority: 3
   status: pending
   added: 2026-05-15 13:30
