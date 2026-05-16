@@ -1,8 +1,56 @@
 # CADNAgentic Chimera Library Manifest
 
-Last refreshed: 2026-05-15. All variants under `experiments/chimera_v0/iterations/`.
-Total: ~155 variants spanning 5 eras. Sorted by SCAFFOLD max bond (splicer
+Last refreshed: 2026-05-15 (cron-tick — added J34+J34 barrel, saucers, +R+J34 extension).
+All variants under `experiments/chimera_v0/iterations/`.
+Total: ~170 variants spanning 6 eras. Sorted by SCAFFOLD max bond (splicer
 attribution per lesson #107, decomposed eval). Lower = cleaner splice.
+
+## ABSOLUTE LEADERBOARD (scaffold max, May 15)
+
+| # | Variant | Scaffold | Staple | nt | WC-ready | Notes |
+|---|---------|----------|--------|----|----------|-------|
+| 1 | **J34+J34 barrel v12b** | **1.65** | 4.77 | 14760 | ✓ 97% | NEW RECORD; needs p8064 |
+| 2 | R12+R12 sphere v12b | 1.69 | **0.43** | 3006 | ✓ 100% | full structure clean |
+| 3 | dodeca+dodeca v12b | 1.69 | 2.79 | 9690 | ✓ 98% | |
+| 4 | icosa+icosa v12b | 1.69 | 5.45 | 9602 | ✓ — | lesson #89 retracted |
+| 5 | icosa+tetra v12b | 1.69 | 5.45 | 6321 | ✓ 98% | NEW (lesson #123) |
+| 6 | R10+R10 sphere v12b | 1.72 | 0.46 | 1971 | ✓ 100% | |
+| 7 | R10+R12 asym v12b | 1.72 | 0.46 | 2460 | — | |
+| 8 | R9+R9 sphere v12b | 1.75 | 0.46 | 1632 | ✓ 100% | smallest sub-M13 |
+| 9 | R9+R10 asym v12b | 1.75 | 0.46 | 1845 | — | |
+| 10 | R12+R9 dome-cap v12b | 1.75 | 0.46 | 2304 | — | dome topology |
+| 11 | tetra+tetra v12b | 1.85 | 2.92 | 1857 | — | first scaffold-clean pure-poly |
+| 12 | dodeca+tetra v12b | 1.85 | 2.92 | 6321 | — | |
+| 13 | dodeca+octa v12b | 1.87 | 4.94 | 7224 | — | NEW (lesson #123) |
+| 14 | tetra+cube v12b | 1.87 | 2.92 | 2672 | — | |
+| 15 | tetra+icosa v12b | 1.87 | 5.45 | 5138 | — | |
+| 16 | tetra+J34 v12b | 1.92 | 4.77 | 7356 | ✓ 97% | NEW (lesson #126) |
+
+Total scaffold-clean variants (<2 nm): 16. Tetra-hub combos dominate.
+
+## NEW Saucer Family (poly base + hemi cap, lesson #125)
+
+| Variant | Scaffold | nt | bbox |
+|---------|----------|----|----|
+| dodeca+R9 saucer | 2.60 | 6330 | 57 |
+| dodeca+R10 saucer | 3.05 | 6543 | 57 |
+| icosa+R9 saucer | 3.04 | 6330 | 55 |
+| dodeca+R12 saucer | 3.31 | 7032 | 59 |
+
+## NEW R+J34 Extension (large-hemi rotunda)
+
+| Variant | Pair | Scaffold | nt |
+|---------|------|----------|----|
+| R15+J34 v12b | 3.04 | 3.20 | 8676 |
+| R18+J34 v12b | 4.75 | 4.87 | 9810 |
+| R20+J34 v12b | 6.01 | 6.14 | 10923 |
+| R22+J34 v12b | 6.63 | 6.80 | 11486 |
+
+## Predictor (lesson #128)
+
+For any pair, `expected_pair_nm ≈ 0.40·|R_eff_a − R_eff_b| + 0.43`.
+Use `effective_radius.py` to compute R_eff for any structure.
+Threshold: `predicted_pair < 1.5 nm` → likely scaffold-clean.
 
 ## Five Era Hierarchy
 

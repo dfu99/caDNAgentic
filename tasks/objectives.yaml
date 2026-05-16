@@ -764,3 +764,154 @@ objectives:
       poly+poly (lesson #117 corrects #114). Tetra is a HUB — every
       tetra-involving pair is clean or near-clean.
     connects_to: O31
+
+  - id: O31
+    date: 2026-05-15
+    statement: V12b vs v1 full speedup figure — 14 retested pairs, median 3.79x.
+    methodology: |
+      Aggregated all V12b retests vs legacy v1 measurements: pure-poly
+      homo (5), pure-poly hetero (4), hemi+poly (5). Plotted speedup
+      distribution + horizontal bar with v1→v12b values.
+    metrics:
+      n_retested: 14
+      median_speedup: 3.79
+      mean_speedup: 4.44
+      max_speedup: 12.01
+      variants_above_3x: 8
+      variants_above_5x: 4
+    figures:
+      - figures/v12b_vs_v1_full_speedup_2026-05-13.png
+    conclusions: |
+      8/14 variants > 3x faster with V12b. Median 3.79x; max 12.01x
+      (icosa+icosa). Confirms V12b's NN-pair search beats v1's centroid
+      heuristic uniformly across pure-poly + hemi+poly.
+    connects_to: O32
+
+  - id: O32
+    date: 2026-05-15
+    statement: LIBRARY_MANIFEST refreshed with 5-era hierarchy + top leaderboard.
+    methodology: |
+      Restructured LIBRARY_MANIFEST.md into 5 eras (dnaxis-only, pure-poly
+      V12b, hemi+poly V12b, hemi+poly legacy, multi-cap V11). Listed top 9
+      per era. Rendered 5-era leaderboard figure of top 20.
+    metrics:
+      total_variants: 155
+      eras: 5
+      pareto_optimal: 3
+      top_5_scaffold_max_nm: [1.69, 1.69, 1.69, 1.72, 1.72]
+    figures:
+      - figures/library_leaderboard_5era_2026-05-15.png
+    conclusions: |
+      Top 5 by scaffold max all 1.69-1.72 nm. R12+R12 sphere only
+      variant with both scaffold AND staple < 0.5 nm. Library organized
+      by era for clarity.
+    connects_to: O33
+
+  - id: O33
+    date: 2026-05-15
+    statement: Autochain 1-9 arc summary figure (chimera_spliced → 1.69 leaders).
+    methodology: |
+      Plotted 10 leader variants across the splicer iteration arc.
+      Color by era, red leader-progression line, lesson tags.
+    metrics:
+      total_progression_steps: 10
+      baseline_nm: 7.67
+      current_best_nm: 1.69
+      total_improvement_factor: 4.5
+    figures:
+      - figures/autochain_arc_summary_2026-05-15.png
+    conclusions: |
+      4.5x splice cleanliness improvement May 5 → May 13. AFK13 plan
+      fully complete (T1-T8). Library ~155 variants stable.
+    connects_to: O34
+
+  - id: O34
+    date: 2026-05-15
+    statement: NEW wide-base hemi+tetra failure boundary — 3 negative-result variants.
+    methodology: |
+      Built R20+tetra, R22+tetra, R25+tetra V12b. Tetra base radius
+      (7.71 nm) vs wide hemi equators (17.5-21.3 nm) gives |dR| 9.8-13.6
+      nm — far above 1.5 nm clean cutoff (lesson #113).
+    metrics:
+      R20_tetra_scaffold_nm: 9.53
+      R22_tetra_scaffold_nm: 10.39
+      R25_tetra_scaffold_nm: 13.05
+      linear_fit_slope: 0.95
+      linear_fit_intercept: 0.62
+    figures:
+      - figures/wide_base_failure_2026-05-15.png
+    conclusions: |
+      Linear fit across 7 R-tetra variants (R9-R25): scaffold_max ≈
+      0.95·|dR| + 0.62. Same coefficient as hemi+hemi (lesson #113) —
+      confirms geometric-mismatch law generalizes to hemi+poly. Lesson
+      #118 codifies.
+    connects_to: O35
+
+  - id: O35
+    date: 2026-05-15
+    statement: NEW saucer topology — poly base + hemi cap (4 variants).
+    methodology: |
+      Inverted canonical hemi+poly convention. V12b with poly as
+      --hemi-* and hemi as --upper-*. Creates "flying saucer / jellyfish"
+      shape. Built 4 variants: dodeca+R9, dodeca+R10, dodeca+R12,
+      icosa+R9 saucers.
+    metrics:
+      dodeca_R9_saucer_nm: 2.60
+      dodeca_R10_saucer_nm: 3.05
+      dodeca_R12_saucer_nm: 3.31
+      icosa_R9_saucer_nm: 3.04
+      dodeca_R9_vs_forward_diff: 0.19
+    figures:
+      - figures/saucer_family_2026-05-15.png
+    conclusions: |
+      Smaller hemi cap = cleaner (#122/#123 generalizes). dodeca+R9
+      saucer BEATS R9+dodeca forward by 0.19 nm. NEW shape category.
+      Opens nanopore-like architectures. Lesson #125.
+    connects_to: O36
+
+  - id: O36
+    date: 2026-05-15
+    statement: J34+J34 BARREL = NEW LIBRARY SCAFFOLD RECORD at 1.65 nm.
+    methodology: |
+      Spliced two pentagonal orthobirotundas equator-to-equator via V12b.
+      Identical-half splice gives best NN-pair match. Also built 4 more
+      pure-poly+J34 variants (tetra+J34, octa+J34, cube+J34, icosa+J34).
+    metrics:
+      J34_J34_barrel_pair_nm: 1.45
+      J34_J34_barrel_scaffold_nm: 1.65
+      J34_J34_barrel_n_nt: 14760
+      prior_leader_nm: 1.69
+      tetra_J34_scaffold_nm: 1.92
+    figures:
+      - figures/J34_barrel_record_2026-05-15.png
+    conclusions: |
+      NEW absolute scaffold leader. Beats prior 1.69 by 0.04 nm.
+      Identical-half splices universally cleanest. tetra+J34 also clean
+      at 1.92. NEW shape category (barrel). Needs p8064 (>M13). Lesson #126.
+    connects_to: O37
+
+  - id: O37
+    date: 2026-05-15
+    statement: effective_radius.py predicts V12b pair distance with r=0.93.
+    methodology: |
+      Built effective_radius.py: identifies scaffold inner-ring radius
+      for any structure via 25%-percentile of radial distance near base.
+      Measured all 15 polys+hemis. Validated against 32 known V12b builds.
+    metrics:
+      n_structures_measured: 15
+      n_builds_validated: 32
+      pearson_r: 0.935
+      fit_slope: 0.40
+      fit_intercept_nm: 0.43
+      dodeca_inner_nm: 2.75
+      octa_inner_nm: 3.22
+      icosa_inner_nm: 4.19
+      J34_inner_nm: 4.76
+      cube_inner_nm: 7.14
+    figures:
+      - figures/effective_radius_predictor_2026-05-15.png
+    conclusions: |
+      Strong predictive correlation (r=0.93). Empirical pair ≈ 0.40·|dR_eff|
+      + 0.43. Pre-build splice-quality estimator. Avoids doomed wide-base
+      builds. Quantifies lessons #122-#125. Lesson #128.
+    connects_to: O38
