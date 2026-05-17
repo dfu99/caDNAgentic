@@ -21,6 +21,26 @@ Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed
 Total library now ~150+ chimera variants across 5 eras (legacy v1/v4,
 hemi+poly V12b, dual-hemi spheres, asymmetric, pure-poly V12b).
 
+## V14 SPLICER (2026-05-15 cron-tick) — predictor-integrated (lesson #129)
+
+Built `splice_chimera_v14_predict.py`: V12b + pre-flight effective_radius
+call + predicted vs actual comparison.
+
+DECISION RULES:
+  predicted < 2.0 nm  → GO (likely scaffold-clean)
+  2.0 ≤ predicted < 5.0 → WARN (marginal)
+  predicted ≥ 5.0      → REJECT (abort unless --force)
+
+VALIDATED on 2 test cases:
+  R12+R12: pre-flight predicts 0.43 nm → GO → V12b yields actual 0.00 nm
+  R20+tetra: pre-flight predicts 5.19 nm → REJECT (empirical would be 9.53)
+
+V14 prevents doomed builds. Architectural shift: V12b was a builder;
+V14 is a builder+predictor. Lesson #129 codifies.
+
+Next: V15 could auto-suggest BEST partner for a given lower input
+(search effective-radius DB for matches with |dR| < 1 nm).
+
 ## AFK15-T4 (2026-05-15) — effective_radius predictor r=0.93 (lesson #128)
 
 Built `experiments/chimera_v0/effective_radius.py`. Identifies the inner

@@ -7,11 +7,11 @@ edit it to steer what the next tick (~6h later) will ask you to do.
 
 ## Current focus (edit me each turn)
 
-**Next concrete step (May 15 cron-tick):** Continue AFK15 polish — T7
-AFK10-15 progression figure, T8 AFK_COMPLETE marker. Then pivot to V14
-splicer concepts: (a) auto-call effective_radius.py to PREDICT splice
-quality before running V12b; (b) handle ssDNA loops (the 2-3% unpaired
-in pure-poly variants need explicit poly-T spacers for wet-lab oligos).
+**Next concrete step (May 15 cron-tick 2):** V14 splicer built & validated
+(`splice_chimera_v14_predict.py`, lesson #129). Next: V15 = best-partner
+suggester (given a structure, scan all 14 others and rank by predicted
+clean splice). Also still queued: ssDNA-loop annotator (replace 'N' with
+poly-T in pure-poly staple sequences for wet-lab readiness).
 
 **Recent state (2026-05-15 cron-tick):**
 - Library ~170 variants across 6 eras
