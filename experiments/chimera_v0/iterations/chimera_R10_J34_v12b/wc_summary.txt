@@ -1,0 +1,11 @@
+chimera_R10_J34_v12b WC sequencing summary (AFK14-T1)
+==================================================
+Scaffold: strand sid=14, 4464 nt (M13mp18 first 4464 nt)
+Staples: 73
+  total bp: 2784
+  min length: 22 nt
+  max length: 59 nt
+  median length: 36 nt
+  mean length: 38.1 nt
+WC pairings: 2722 paired, 62 unpaired
+Pair threshold: 1.5 nm

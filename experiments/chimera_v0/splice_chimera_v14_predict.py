@@ -57,7 +57,22 @@ def main():
     ap.add_argument("--z-window", type=float, default=6.0)
     ap.add_argument("--force", action="store_true",
                     help="Run V12b even if predicted pair >= 5 nm")
+    ap.add_argument("--require-chimera", action="store_true",
+                    help="Reject if inputs are NOT a true chimera (must have "
+                         "both DNAxiS hemi AND pyDAEDALUS poly). Codifies lesson #130.")
     args = ap.parse_args()
+
+    # Pre-flight TRUE-CHIMERA check (lesson #130)
+    if args.require_chimera:
+        from is_true_chimera import detect_class_from_top
+        cls_lower = detect_class_from_top(Path(args.hemi_top))
+        cls_upper = detect_class_from_top(Path(args.upper_top))
+        print(f"[V14 chimera-check] lower={cls_lower}, upper={cls_upper}")
+        if cls_lower == cls_upper and cls_lower != "unknown":
+            print(f"[V14 chimera-check] REJECTED: homo-pair ({cls_lower}+{cls_upper}). "
+                  f"Per lesson #130, true chimera requires hemi + poly. "
+                  f"Drop --require-chimera to override.")
+            return 3
 
     # Pre-flight prediction
     pred = predict_pair(args.hemi_top, args.hemi_conf,
