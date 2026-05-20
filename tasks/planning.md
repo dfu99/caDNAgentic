@@ -1,5 +1,29 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R14+snub_cube V19 — FIRST CHIRAL-POLY CHIMERA
+
+Built chimera_R14_snub_cube_v19 — the first chimera in the project library
+using a chiral poly (snub cube, point group O, 38 faces). Validates lesson
+#160 chirality penalty.
+
+Metrics:
+  total nt:    10429
+  strands:     84
+  splice:      2.55 nm pair distance (highest tolerated)
+  bbox relax:  ~50 nm cubed
+  E_pot/nt:    -1.162 STABLE
+
+Model 4 prediction:
+  chiral (sym=0):  -1.136/nt  err 0.026/nt (2.2%)  ← CORRECT
+  achiral (sym=1): -1.218/nt  err 0.056/nt (4.8%)
+  → chirality_bonus=0 fits actual better → lesson #160 validated.
+
+DESIGN INSIGHT: Chiral polys cost ~80 mU/nt stability vs symmetric peers.
+Best stability/nt always favors achiral high-face polys (I_h, O_h, T_d).
+But chirality offers NOVEL handedness-marked AFM signatures.
+
+Figure: figures/R14_snub_cube_v19_NEW_2026-05-21.png
+
 ## AFK28-T2 (2026-05-21) — NEW R11+cube V19 — SMALLEST PRACTICAL SUB-M13 CHIMERA
 
 Built chimera_R11_cube_v19 via V19 pipeline (V14 GO, V16 13 iters → all
