@@ -1,5 +1,33 @@
 # Planning -- caDNAgentic
 
+## AFK33-T3 (2026-05-21) — R14+pkdodeca V19 -1.258/nt — 9-pt curve, piecewise
+
+Built chimera_R14_pkdodeca_v19. Fills R-trajectory at R=14. Pkdodeca
+curve is now 9 points — most extensively mapped in project.
+
+PKDODECA 9-POINT R-CURVE:
+  R= 9  -1.313  floor
+  R=10  -1.310  slope  3
+  R=11  -1.308  slope  2
+  R=12  -1.287  slope 21  ← step off plateau
+  R=14  -1.258  slope 14.6  ← NEW (transition)
+  R=16  -1.224  slope 16.9
+  R=20  -1.179  slope 11.3
+  R=22  -1.165  slope  7
+  R=25  -1.125  slope 13.3  ← up-turn
+
+PIECEWISE STRUCTURE (confirmed):
+  Region 1: R∈[9,11]  floor (slope < 5 mU/nm)
+  Region 2: R∈[12,20] linear transition (slope ~14 mU/nm)
+  Region 3: R∈[20,22] pseudo-asymptote (slope ~7 mU/nm)
+  Region 4: R∈[22,25] up-turn (slope ~13 mU/nm)
+
+Model 8 proposal: piecewise floor + linear + up-turn (no single elementary
+function captures all 4 regions).
+
+15546 nt, 122 strands.
+Figure: figures/R14_pkdodeca_v19_AFK33T3_2026-05-21.png
+
 ## AFK33-T1 (2026-05-21) — R9+tetra V19 -1.023/nt — ULTIMATE SMALLEST CHIMERA
 
 Built chimera_R9_tetra_v19. Total nt = **1623** (22.4% of M13mp18, 16
