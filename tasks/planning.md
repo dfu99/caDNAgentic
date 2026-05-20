@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## AFK34 (2026-05-21) — Plan written; T1 R20+icosa confirmed -0.990/nt
+
+AFK34 plan (8 tasks): R20+icosa/truncicosa/cuboct, R16+truncicosa/disdyakis,
+wet-lab v2 R9+octa, library manifest v8, AFK34 arc figure.
+
+T1 verified R20+icosa V19 STABLE -0.990/nt (R20 default hemi). Icosa
+R-curve now 4 points (R=9, 12, 18, 20).
+
+ICOSA R-CURVE:
+  R= 9  -1.226   floor approached
+  R=12  -1.166   slope 20 mU/nm
+  R=18  -1.019   slope 24.5 mU/nm
+  R=20  -0.990   slope 14.5 mU/nm  ← decelerating
+
+Icosa approaches asymptote around R=20-22 (~-1.0/nt). VS pkdodeca at R=20
+(-1.179), 3× face count gives 190 mU/nt advantage. Face-count effect
+persists strongly at large R.
+
+8516 nt, 85 strands.
+Figure: figures/R20_icosa_v19_AFK23T2_2026-05-21.png
+
 ## NEW (2026-05-21) — R9+cuboctahedron V19 -1.181/nt — R=9 grid to 6 polys + 7th sub-M13
 
 Built chimera_R9_cuboct_v19. First R9+cuboct in library. STABLE at

@@ -4679,29 +4679,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 09:47
   source: afk
   started: 2026-05-20 16:51
+  completed: 2026-05-20 16:54
+  commits: 1
+  notes: "NEW VARIANT + AFK33 PLAN DONE.\n\nR12+tetra V19 STABLE -0.954/nt. First\
+    \ TRUE-chimera tetrahedron upper.\nEXTREME RECORD: 2295 nt — NEW ABSOLUTE SMALLEST\
+    \ CHIMERA (beats R9+octa).\n\nR=12 GRID (7 polys, most complete at any R):\n \
+    \ tetra (4)         -0.954  ← THIS\n  octa (8)          -1.051\n  icosa (20) \
+    \       -1.166\n  trunc_cuboct (26)  -1.230\n  truncicosa (32)    -1.230\n  disdyakis\
+    \ (48)     -1.297\n  pkdodeca (60)      -1.287\n\nlog-f fit at R=12 = -300 mU/dec\
+    \ (matches Model 4 face term).\n\nFACE-COUNT THRE"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 10:17
   source: manual
+  started: 2026-05-20 16:54
+  completed: 2026-05-20 16:56
+  commits: 1
+  notes: "AFK33-T1 DONE: R9+tetra V19 STABLE -1.023/nt — ULTIMATE SMALLEST CHIMERA.\n\
+    \n1623 nt = 22.4% of M13mp18. 16 strands. NEW ABSOLUTE SMALLEST in library.\n\
+    More stable than R12+tetra by 69 mU/nt — R=9 optimal for tetra.\n\nSUB-M13 LEADERBOARD\
+    \ (6 candidates):\n  R9+tetra        1623 nt  -1.023  ← ULTIMATE SMALLEST\n  R12+tetra\
+    \       2295 nt  -0.954\n  R9+octa         2526 nt  -1.133  best stability of\
+    \ tiny group\n  R11+cube        2648 nt  -1.089\n  R9+icosa        4904 nt  -1.226\n\
+    \  R10+trunc_octa  5940 nt  -1"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 10:17
   source: manual
+  started: 2026-05-20 16:56
+  completed: 2026-05-20 17:00
+  commits: 1
+  notes: "AFK33-T3 DONE: R14+pkdodeca V19 STABLE -1.258/nt.\n\nPkdodeca trajectory\
+    \ now 9 R points — MOST EXTENSIVE R-CURVE in project.\n\nPKDODECA R-CURVE (slopes\
+    \ mU/nm):\n  R= 9  -1.313  floor\n  R=10  -1.310  (3)\n  R=11  -1.308  (2)\n \
+    \ R=12  -1.287  (21) ← step\n  R=14  -1.258  (14.6) ← NEW\n  R=16  -1.224  (16.9)\n\
+    \  R=20  -1.179  (11.3)\n  R=22  -1.165  (7)\n  R=25  -1.125  (13.3) ← up-turn\n\
+    \nPIECEWISE STRUCTURE:\n  Region 1 R∈[9,11]: floor\n  Region 2 R∈[12,20]: linear\
+    \ (~14 mU/nm)\n  Region 3 R∈[20,22]: pseudo-asympt"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 10:17
   source: manual
+  started: 2026-05-20 17:00
+  completed: 2026-05-20 17:02
+  commits: 1
+  notes: "NEW VARIANT DONE: R9+cuboct V19 STABLE -1.181/nt.\n\nFirst R9+cuboctahedron\
+    \ chimera (14 faces, Archimedean O_h).\n4082 nt — 7th sub-M13 candidate.\n\nR=9\
+    \ CROSS-POLY GRID (6 polys, smooth floor-approach):\n  octa (8)         -1.133\
+    \  (180 mU above floor)\n  cuboct (14)      -1.181  (NEW, 132 mU above)\n  icosa\
+    \ (20)       -1.226   (87 mU above)\n  trunc_icosa (32) -1.312    (1 mU above\
+    \ = SATURATED)\n  disdyakis (48)   -1.291\n  pkdodeca (60)    -1.313    RECORD\n\
+    \nf=32 is the saturation knee. Sub-floor log-f sl"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4711,9 +4750,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 10:17
   source: afk
+  started: 2026-05-20 17:02
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19703,4 +19743,56 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK34-T1: NEW R20+icosa chimera. Tests low-face R-sensitivity at large
+    R. Predicted weakest icosa chimera (Model 6: ~-0.9). Success = STABLE + extends
+    icosa R-trajectory to 4 pts.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T2: NEW R20+truncicosa chimera. Extends truncicosa R-trajectory
+    to large R (currently only R=9/11/12). Success = STABLE + slope from R=12 captured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T3: NEW R16+truncicosa chimera. Fills truncicosa trajectory at
+    R=16 (mid). Success = STABLE + truncicosa 4-pt curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T4: NEW R16+disdyakis chimera. Fills disdyakis trajectory at R=16.
+    Currently only R=9/10/12 done. Success = STABLE + extends disdyakis curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T5: Wet-lab handoff v2 for R9+octa (smallest stable, ~$25 IDT).
+    Bundle V18 outputs + sequences + IDT staples + README. Success = wetlab_handoff/v2_R9_octa/
+    complete bundle.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T6: Library manifest v8 markdown — comprehensive table of all
+    ~50 chimeras with R, faces, total nt, E_pot/nt, sym class, status. Success = manifests/v8_comprehensive.md.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T7: NEW R20+cuboct chimera. Tests cuboct at large R (currently
+    only R=12). Validates 1/sqrt(f) at f=14 across R range. Success = STABLE + slope
+    R=12→20 captured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK34-T8: AFK34 arc figure — saturation curves for 4 polys (pkdodeca,
+    icosa, octa, tetra) overlaid + R=9 cross-poly grid. Comprehensive arc. Success
+    = figures/AFK34_arc.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
   source: afk
