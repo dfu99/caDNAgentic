@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## AFK28-T2 (2026-05-21) — NEW R11+cube V19 — SMALLEST PRACTICAL SUB-M13 CHIMERA
+
+Built chimera_R11_cube_v19 via V19 pipeline (V14 GO, V16 13 iters → all
+bonds ≤ 1.5 nm, V17 renumber, oxDNA min @ 277K).
+
+Metrics:
+  total nt:    2648 (36.5% of M13mp18 — TINY)
+  strands:     22
+  splice:      0.503 nm pair distance (V12b NN-pair)
+  bbox relax:  ~30 nm cubed
+  E_pot/nt:    -1.089 STABLE
+  Model 4 pred -1.059, actual -1.089, error 2.7%
+
+Beats R12+cube_v12 (the AFK21 wet-lab handoff) on EVERY axis:
+  R12+cube_v12   3110 nt   -0.65/nt   38 nm   (PRIOR HANDOFF)
+  R11+cube_v19   2648 nt   -1.09/nt   30 nm   ← STRONG candidate for handoff v2
+
+Figure: figures/R11_cube_v19_AFK28T2_2026-05-21.png
+
+## AFK28-T1 (2026-05-21) — R11+truncicosa V19 — small-R saturation
+
+Built chimera_R11_truncicosa_v19. Result -1.304/nt STABLE. Model 4 pred
+-1.280, error 1.9%. Top-3 project chimeras now: R10+pkdodeca (-1.310),
+R11+pkdodeca (-1.308), R11+truncicosa (-1.304) — all within 6 mU/nt.
+At small R (≤11) with high face count, top polys converge.
+
 ## CHECKPOINT 2026-05-19 — TRUE-CHIMERA constraint codified (PI correction)
 
 **Critical PI correction**: lesson #100/#128 eval framework was driving
