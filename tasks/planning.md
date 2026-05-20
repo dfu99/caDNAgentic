@@ -1,5 +1,32 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R18+icosa V19 -1.019/nt — icosa 2× more R-sensitive than pkdodeca
+
+Built chimera_R18_icosa_v19. STABLE -1.019/nt. Icosa R-trajectory now
+3 points (R=9, 12, 18).
+
+ICOSA R-TRAJECTORY (3 pts):
+  R= 9  -1.226   floor approached
+  R=12  -1.166   +20 mU/nm
+  R=18  -1.019   +25 mU/nm (ACCELERATING!)
+Total R=9→18 drop: 207 mU/nt over 9 nm (23 mU/nm average).
+
+VS PKDODECA: pkdodeca R=9→22 = 148 mU over 13 nm (11 mU/nm).
+→ ICOSA IS 2× MORE R-SENSITIVE than pkdodeca!
+
+Physical: with only 20 faces, each face must approximate more curvature.
+R-mismatch translates directly to face strain. Magnified by low face count.
+
+Model 6 candidate: R-sensitivity ∝ 1/sqrt(face_count). Predicts icosa
+~1.73× sensitivity vs pkdodeca (60/20 ratio) — matches observed ~2×.
+
+DESIGN GUIDE:
+  • Low-face polys (icosa, octa, cube): R near floor (R=9-11) preferred
+  • High-face polys (pkdodeca, truncicosa): R flexible in [9, 22]
+
+Metrics: 7592 nt, 73 strands. Model 4 err 58 mU/nt.
+Figure: figures/R18_icosa_v19_NEW_2026-05-21.png
+
 ## AFK31-T3 (2026-05-21) — R16+pkdodeca V19 -1.224/nt — 8-pt curve
 
 Built chimera_R16_pkdodeca_v19. Fills R-trajectory gap.
