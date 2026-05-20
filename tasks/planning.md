@@ -40,6 +40,22 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## NEW pipeline-validated chimera (2026-05-20) — R9_tetra_v12 also stable (lesson #140)
+
+Applied V16+V17+oxDNA min pipeline to chimera_R9_tetra_v12 (smallest TRUE,
+1623 nt):
+  V16: 18 stretched bonds → 0 in 14 iters
+  V17: 16 non-consecutive IDs → 1..16 sequential
+  oxDNA min: energy 1.2e12 → -1.02/nt (canonical dsDNA)
+
+SAME final energy as R12_cube_v12 (lesson #139). Pipeline generalizes
+across size (1623 nt smallest, 3110 nt leader).
+
+Lesson #140: every wet-lab-handoff must pass V16+V17+oxDNA validation.
+Future: validate all 8 WC-sequenced chimeras.
+
+Figure: figures/oxdna_two_variants_2026-05-20.png
+
 ## V17 + oxDNA SUCCESS (2026-05-20) — chimera_R12_cube_v12 RELAXES STABLY (lesson #139)
 
 Diagnosed 2nd oxDNA crash cause: V12b leaves NON-CONSECUTIVE strand IDs
