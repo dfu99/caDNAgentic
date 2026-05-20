@@ -40,6 +40,22 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK19-T3 (2026-05-20) — V18 canonical pipeline splicer (lesson #146)
+
+Built `splice_chimera_v18.py` — single command chains V14 → V12b →
+V16 → V17 → oxDNA min @ 277K. Replaces manual chaining.
+
+Test build: chimera_R12_octa_v18 (R12 hemi + octahedron, NEW combo):
+  V14 pre-flight + V12b splice
+  V16 bond shrink: 0 stretched bonds (max 1.50 nm)
+  V17 strand renumber: 33 IDs → 1..33
+  oxDNA min: final energy -1.051/nt = STABLE PHYSICAL dsDNA
+
+V18 is now the project-standard splicer. Every future TRUE chimera
+should be built through it.
+
+Lesson #146. Figure: figures/v18_pipeline_2026-05-20.png
+
 ## AFK19-T2 (2026-05-20) — PCA shape evolution under relaxation (lesson #145)
 
 Tracked chimera_R12_cube_v12 PCA across 3 states:
