@@ -40,6 +40,30 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## CRITICAL VALIDATION (2026-05-20) — homo-dnaxis "fakes" FAIL oxDNA (lesson #141)
+
+Systematic V16+V17+oxDNA min validation on 9 variants:
+
+  STABLE (energy -0.90 to -1.16/nt = physical dsDNA):
+    chimera_R12_cube_v12      hemi+poly TRUE  -1.02
+    chimera_R9_tetra_v12      hemi+poly TRUE  -1.02
+    chimera_R10_cube_v12      hemi+poly TRUE  -1.08
+    chimera_R9_cube_v12b      hemi+poly TRUE  -1.09
+    chimera_R10_J34_v12b      hemi+poly TRUE  -1.16
+    chimera_dodeca_dodeca     poly+poly       -0.90
+
+  FAIL (segfault / energy diverges to infinity):
+    chimera_R9_R9_sphere      hemi+hemi homo  SEGFAULT
+    chimera_R10_R10_sphere    hemi+hemi homo  +inf
+    chimera_R12_R12_sphere    hemi+hemi homo  +inf
+
+DEEPEST PI VALIDATION: pure-dnaxis "library leaders" that scored 1.69 nm
+on scaffold-cleanness CANNOT survive physical oxDNA relaxation. The
+pyDAEDALUS rigidity in TRUE chimeras (hemi+poly) provides the structural
+anchor needed for thermodynamic stability.
+
+Lesson #141 codifies. Figure: figures/oxdna_validation_matrix_2026-05-20.png
+
 ## NEW pipeline-validated chimera (2026-05-20) — R9_tetra_v12 also stable (lesson #140)
 
 Applied V16+V17+oxDNA min pipeline to chimera_R9_tetra_v12 (smallest TRUE,
