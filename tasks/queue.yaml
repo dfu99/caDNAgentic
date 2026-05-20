@@ -11526,9 +11526,13 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: penformat in tasks/queue.yaml: each task should be
-    15-60 minutes of work, have clear success criteria, and be suitable for unattended
-    chaining. After writing the plan, start working on the first task immediately.'
+  status: pending
+  added: 2026-05-11 17:47
+  source: afk
+- objective: 'Plan and break down the next AFK milestone. Write tasks to standard
+    format in tasks/queue.yaml: each task should be 15-60 minutes of work, have clear
+    success criteria, and be suitable for unattended chaining. After writing the plan,
+    start working on the first task immediately.'
   priority: 3
   status: pending
   added: 2026-05-11 17:47
