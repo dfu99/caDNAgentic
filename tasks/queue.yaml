@@ -4615,29 +4615,61 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 09:17
   source: afk
   started: 2026-05-20 16:43
+  completed: 2026-05-20 16:46
+  commits: 2
+  notes: "AFK32 PLAN written (8 tasks) + AFK32-T1 DONE.\n\nT1: R9+octahedron V19 STABLE\
+    \ -1.133/nt — NEW SUB-M13 CHAMPION.\n  2526 nt — SMALLEST chimera in library (beats\
+    \ R11+cube 2648 nt)\n  AND more stable (-1.133 vs -1.089). 24 strands ~$25 IDT.\n\
+    \nR=9 CROSS-POLY GRID (5 polys, span 8-60 faces):\n  octa (8 △)         -1.133\
+    \  ← THIS (low extreme)\n  icosa (20 △)       -1.226\n  trunc_icosa (32)    -1.312\
+    \  at floor\n  disdyakis (48)      -1.291\n  pkdodeca (60 △)    -1.313  record\n\
+    \nEven at R=9 (floor R), 8-face octa"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 09:47
   source: manual
+  started: 2026-05-20 16:46
+  completed: 2026-05-20 16:49
+  commits: 2
+  notes: "AFK32-T2 + T3 DONE: octa R-trajectory complete; MODEL 6 1/sqrt(f) VALIDATED.\n\
+    \nT2 R12+octa V19 STABLE -1.051/nt\nT3 R18+octa V19 STABLE -0.894/nt\nOcta avg\
+    \ slope 26.5 mU/nm.\n\nMODEL 6 HYPOTHESIS VALIDATED (R-sensitivity ∝ 1/sqrt(f)):\n\
+    \  Predicted vs observed ratios (vs pkdodeca baseline):\n    octa  pred 2.74x,\
+    \ obs 2.33x  (15% err)\n    icosa pred 1.73x, obs 2.02x  (17% err)\n  → captures\
+    \ scaling within 20% over 7.5x face count range.\n\nPhysically motivated: each\
+    \ face spans ~R/sqrt(f), so curvature\nmisma"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 09:47
   source: manual
+  started: 2026-05-20 16:49
+  completed: 2026-05-20 16:50
+  commits: 14
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 09:47
   source: manual
+  started: 2026-05-20 16:51
+  completed: 2026-05-20 16:51
+  notes: "AFK32-T5 DONE: R10+rhomcuboct V19 STABLE -1.260/nt.\n\nNEW: first rhombicuboctahedron\
+    \ chimera in library (26 mixed faces, O_h).\n\nR=10 CROSS-POLY GRID (4 polys,\
+    \ strictly monotonic):\n  trunc_octa (14)   -1.236\n  rhomcuboct (26)   -1.260\
+    \  ← THIS\n  disdyakis (48)    -1.287\n  pkdodeca (60)     -1.310\n\nLinear log-f\
+    \ slope -111 mU/dec — shallower than Model 4's -292.\nFace-count effect saturates\
+    \ faster than log(f) for f>14 at R=10.\n\nModel 4 err 16 mU/nt (1.3%) — clean\
+    \ fit.\n7584 nt, 62 strands.\nFigure: figu"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4647,9 +4679,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 09:47
   source: afk
+  started: 2026-05-20 16:51
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19618,4 +19651,56 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK33-T1: NEW R9+tetrahedron chimera. Smallest poly + smallest hemi
+    = ultimate minimal chimera. Tests floor stability for 4-face poly. Success = STABLE
+    + nt < 2000 (sub-M13 record contender).'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T2: NEW R12+cuboctahedron chimera. 14-face Archimedean — fills
+    R=12 grid between octa (8) and icosa (20). Success = STABLE + on R=12 log-f trend.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T3: NEW R14+pkdodeca chimera. Fills R-trajectory gap between R=12
+    and R=16. Success = STABLE + slope 12→14 matches piecewise model.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T4: Implement Model 6 fit in fit_all_R_master_model.py. Term:
+    d*(R - R0)/sqrt(f). Refit on all 35+ chimeras including new octa data. Success
+    = R^2 > 0.94 and R-sensitivity captured across all face counts.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T5: Sub-M13 leaderboard markdown. Comprehensive table of all sub-M13
+    chimeras (5 now: tetra, octa, cube, icosa, trunc_octa). Compare nt vs stability
+    vs strand count. Success = markdown table in manifests/sub_m13_v1.md.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T6: Wet-lab handoff v2 — bundle R9+octa (smallest+stable). Full
+    V18 outputs + IDT staples + README. Success = wetlab_handoff/v2_R9_octa/ ready.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T7: NEW R14+truncicosa chimera. Mid-range hemi + soccer ball.
+    Fills truncicosa R-trajectory (currently only R=11, R=12 done). Success = STABLE
+    + slope 11→14 captured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
+  source: afk
+- objective: 'AFK33-T8: Master cross-poly heatmap figure. R × poly grid with E_pot/nt
+    color-coded. All ~40 chimeras placed. Success = figures/AFK33_heatmap.png comprehensive.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:00
   source: afk

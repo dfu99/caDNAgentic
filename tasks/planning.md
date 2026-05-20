@@ -1,5 +1,35 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R12+tetrahedron V19 -0.954/nt — extreme low-face limit
+
+Built chimera_R12_tetra_v19. First TRUE-chimera tetrahedron upper. 
+WEAKEST chimera in library (-0.954/nt) BUT SMALLEST (2295 nt — beats
+R9+octa 2526 nt).
+
+R=12 CROSS-POLY GRID (7 polys, most complete at any R):
+  tetra (4 △ T_d)            -0.954  ← THIS (extreme low)
+  octa (8 △ O_h)             -1.051
+  icosa (20 △ I_h)           -1.166
+  trunc_cuboct (26 mix)       -1.230
+  truncicosa (32)             -1.230
+  disdyakis (48 mixed)        -1.297
+  pkdodeca (60 △)            -1.287
+
+log-f fit slope at R=12: -300 mU/dec (matches Model 4 face term!).
+
+PROJECT FACE-COUNT FLOOR FOR STABILITY:
+  f ≥ 32   → saturation floor (-1.31)
+  f = 8-20 → off floor (-1.05 to -1.23)
+  f = 4    → marginal (-0.95) — boundary of design space
+
+Wet-lab: tetra at R=12 NOT recommended (marginal folding likely).
+
+AFK33 plan written (8 tasks): R9+tetra (ultimate minimal), R12+cuboct,
+R14+pkdodeca/truncicosa, Model 6 fit, sub-M13 leaderboard, R9+octa
+wet-lab bundle, master heatmap.
+
+Figure: figures/R12_tetra_v19_NEW_2026-05-21.png
+
 ## AFK32-T5 (2026-05-21) — R10+rhomcuboct V19 -1.260/nt — R=10 grid 4 polys
 
 Built chimera_R10_rhomcuboct_v19. STABLE -1.260/nt with 7584 nt, 62 strands.
