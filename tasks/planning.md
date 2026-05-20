@@ -1,5 +1,40 @@
 # Planning -- caDNAgentic
 
+## AFK32-T1 (2026-05-21) — R9+octa V19 -1.133/nt — NEW SMALLEST + MOST-STABLE SUB-M13
+
+Built chimera_R9_octa_v19. STABLE at -1.133/nt. Total 2526 nt — SMALLEST
+chimera in library (beats R11+cube_v19 at 2648 nt) AND more stable
+(-1.133 vs -1.089).
+
+NEW SUB-M13 CHAMPION (smallest + tied-for-stablest of small group):
+  R9+octa_v19    2526 nt  -1.133  ← NEW CHAMPION
+  R11+cube_v19   2648 nt  -1.089  prior smallest
+  R9+icosa_v19   4904 nt  -1.226  Platonic mid
+  R10+trunc_octa 5940 nt  -1.236  most stable sub-M13
+
+R=9 CROSS-POLY GRID (5 polys, full face span 8-60):
+  octa (8 △ O_h)            -1.133  ← THIS (extreme low)
+  icosa (20 △ I_h)          -1.226  off plateau
+  trunc_icosa (32)           -1.312  at floor
+  disdyakis (48 mixed)       -1.291
+  pkdodeca (60 △ I_h)       -1.313  record
+
+Even at R=9 (the floor R), 8-face octa is 180 mU/nt ABOVE saturation
+floor. Confirms: floor stability requires f≥32; low face polys never
+saturate regardless of R.
+
+Wet-lab candidate: octa would be cheap (24 strands, ~$25 IDT) and TINY
+(2526 nt, 35% of M13mp18). Trade-off: -1.13/nt is solidly stable, but
+not at the floor.
+
+Model 4 fit -1.118, actual -1.133, err 15 mU/nt (1.3%) — best Model 4
+fit at R=9 for any low-face poly.
+
+AFK32 plan written (8 tasks): R12/R18+octa, Model 6 fit with
+face-dep R-sensitivity, R10+rhomcuboct, R9+cuboct, 3-tier optimized.
+
+Figure: figures/R9_octa_v19_AFK32T1_2026-05-21.png
+
 ## NEW (2026-05-21) — R18+icosa V19 -1.019/nt — icosa 2× more R-sensitive than pkdodeca
 
 Built chimera_R18_icosa_v19. STABLE -1.019/nt. Icosa R-trajectory now

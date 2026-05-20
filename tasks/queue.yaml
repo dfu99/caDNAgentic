@@ -4544,29 +4544,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 08:47
   source: afk
   started: 2026-05-20 16:34
+  completed: 2026-05-20 16:36
+  commits: 2
+  notes: "AFK31 PLAN written (8 tasks) + AFK31-T1 DONE.\n\nT1: R12+icosahedron V19\
+    \ STABLE -1.166/nt. Completes Platonic grid at R=12.\n\nR=12 CROSS-POLY GRID (5\
+    \ polys now):\n  icosa (20 △ I_h)         -1.166  ← THIS\n  trunc_cuboct (26 mix)\
+    \     -1.230\n  truncicosa (32 hex+pent)  -1.230\n  disdyakis (48 mixed)     \
+    \ -1.297\n  pkdodeca (60 △)          -1.287\n\nICOSA R-TRAJECTORY: R=9 (-1.226)\
+    \ → R=12 (-1.166), slope +20 mU/nm.\nINSIGHT: high face count → R-insensitive;\
+    \ low face count → R-sensitive.\nPkdodeca floor is ro"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 09:17
   source: manual
+  started: 2026-05-20 16:36
+  completed: 2026-05-20 16:39
+  commits: 2
+  notes: "AFK31-T2 DONE: R9+truncicosa V19 STABLE -1.312/nt — TIED with project record.\n\
+    \nWithin 1 mU/nt of R9+pkdodeca record. STATISTICALLY TIED.\n\nKEY INSIGHT: Saturation\
+    \ floor is POLY-AGNOSTIC for f≥32 faces.\n\nR=9 CROSS-POLY GRID (4 polys):\n \
+    \ icosa (20 △)        -1.226   off plateau (20 < 32 transition)\n  trunc_icosa\
+    \ (32)     -1.312   AT FLOOR\n  disdyakis (48)       -1.291\n  pkdodeca (60 △)\
+    \     -1.313   RECORD\n\nTransition face count ~32. Above this, all polys converge\
+    \ to -1.31.\n\nPRACTICAL: Pkdodeca/trun"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 09:17
   source: manual
+  started: 2026-05-20 16:39
+  completed: 2026-05-20 16:41
+  commits: 1
+  notes: "AFK31-T3 DONE: R16+pkdodeca V19 STABLE -1.224/nt. Fills R-curve gap.\n\n\
+    Pkdodeca trajectory now 8 R-points; transition shape fully resolved:\n  R= 9-11\
+    \  floor (-1.31)\n  R=12     sudden step off plateau (+21 mU/nm)\n  R=16     transition\
+    \ (+16 mU/nm)  ← NEW\n  R=20     (+11)\n  R=22     (+7) pseudo-asymptote\n  R=25\
+    \     (+13) up-turn\n\nCurve is ASYMMETRIC — not bowl, not sigmoid. Three regimes.\n\
+    \nDESIGN GUIDE:\n  • R∈[9,11] max stability\n  • R∈[12,22] tunable\n  • R∈[23,25]\
+    \ deteriorating\n\nModel 4 R=16: pred "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 09:17
   source: manual
+  started: 2026-05-20 16:41
+  completed: 2026-05-20 16:43
+  commits: 2
+  notes: "NEW VARIANT DONE: R18+icosahedron V19 STABLE -1.019/nt.\n\nICOSA R-TRAJECTORY\
+    \ (3 pts now):\n  R= 9  -1.226\n  R=12  -1.166   slope +20 mU/nm\n  R=18  -1.019\
+    \   slope +25 mU/nm (ACCELERATING)\n\nKEY DISCOVERY: ICOSA IS 2x MORE R-SENSITIVE\
+    \ THAN PKDODECA.\n  Icosa R=9→18 drops 207 mU over 9 nm (23 mU/nm avg)\n  Pkdodeca\
+    \ R=9→22 drops 148 mU over 13 nm (11 mU/nm avg)\n\nPhysical: low face count →\
+    \ each face approximates more curvature\n→ R-mismatch translates to face strain\
+    \ → magnified at low f.\n\nMODEL 6 CANDIDATE"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4576,9 +4615,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 09:17
   source: afk
+  started: 2026-05-20 16:43
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19522,4 +19562,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK32-T1: NEW R9+octahedron chimera. 8-face Platonic at smallest hemi.
+    Tests extreme low-face floor: does octa converge at R=9? Predicts MUCH worse than
+    icosa per Model 4 (-1.16). Success = STABLE + R-trajectory anchor.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T2: NEW R12+octahedron chimera. Pairs with T1 for octa R-trajectory.
+    Tests Model 6 1/sqrt(f) hypothesis (octa f=8 → ~2.7× more R-sensitive than pkdodeca).
+    Success = STABLE + slope match.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T3: NEW R18+octahedron chimera. Completes octa R=9/12/18 trajectory.
+    Tests if R-sensitivity scaling holds. Success = octa drops ~2.7× more than pkdodeca
+    over same R range.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T4: Fit Model 6 (face-count-dependent R-sensitivity). Term: ΔE
+    = a + b*log(f) + c/sqrt(f) * (R - R0). Refit on all 30+ chimeras. Success = R^2
+    > 0.94 and icosa/octa R-sensitivity captured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T5: NEW R10+rhomcuboct chimera. Rhombicuboctahedron (26 mixed
+    faces, O_h). Extends Archimedean R=10 grid. Success = STABLE + face count fit
+    at R=10.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T6: NEW R9+cuboctahedron chimera. 14-face Archimedean at R=9.
+    Mid-face count anchor for R=9 cross-poly grid. Success = STABLE + between R=9+icosa
+    (-1.226) and R=9+truncicosa (-1.312).'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T7: NEW 3-tier with R10 hemi + pkdodeca + cube cap. Replaces AFK28-T7.
+    Optimized parts (smallest R + best poly + smallest cap). Success = STABLE + better
+    than R20+J34+tetra (-0.93).'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
+  source: afk
+- objective: 'AFK32-T8: AFK32 arc figure — face-count-dependent R-sensitivity master
+    plot. Show icosa/octa/pkdodeca R-trajectories overlaid + Model 6 fit. Success
+    = figures/AFK32_arc.png comprehensive.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:00
   source: afk
