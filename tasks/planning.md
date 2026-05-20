@@ -1,5 +1,33 @@
 # Planning -- caDNAgentic
 
+## AFK37-T7 (2026-05-21) — Pareto frontier figure — 8 chimeras define design space
+
+Generated comprehensive Pareto frontier figure (figures/AFK37_pareto.png)
+mapping all ~45 chimeras by total nt vs E_pot/nt, color-coded by R,
+marker by symmetry class. Identifies 8 chimeras on the optimal
+stability/size trade-off curve:
+
+PARETO-OPTIMAL CHIMERAS:
+  rank   chimera          nt      E_pot/nt   M13%
+  1      R9+tetra         1623    -1.023      22.4
+  2      R9+octa          2526    -1.133      34.8  ← WET-LAB CHAMPION
+  3      R9+cuboct        4082    -1.181      56.3
+  4      R9+icosa         4904    -1.226      67.7
+  5      R10+trunc_octa   5940    -1.236      82.0  ← best sub-M13 stability
+  6      R10+rhomcuboct   7584    -1.260     104.6  (just over M13)
+  7      R9+truncicosa   13256    -1.312     182.9
+  8      R9+pkdodeca     14202    -1.313     195.9  ← PROJECT RECORD
+
+KEY OBSERVATIONS:
+  • All Pareto-optimal chimeras use R∈{9, 10}. Higher R never reaches
+    the frontier (low-face polys at R≥12 lose stability without
+    proportional size reduction).
+  • Floor stability (-1.313) requires f≥32 + R=9.
+  • Best size-conscious chimera: R9+octa (-1.133, 2526 nt).
+  • R10+rhomcuboct (-1.260, 7584 nt) is borderline sub-M13 alternative.
+
+Figure: figures/AFK37_pareto.png
+
 ## AFK37-T3 (2026-05-21) — R18+pkdodeca V19 -1.207/nt — 10-pt curve (most extensive)
 
 Built R18+pkdodeca. STABLE -1.207/nt. Pkdodeca trajectory now 10 R-pts —
