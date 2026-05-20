@@ -3719,3 +3719,22 @@ R14 + pyDAEDALUS octahedron via V19 V18-direct.
 
 R+octa V19 family complete: R9/R10/R12/R14/R15/R18/R20.
 Figure: figures/R14_octa_v19_NEW_2026-05-20.png
+
+## AFK22-T3 (2026-05-20) — NEW R14+tetra V19 chimera STABLE; R14 quad-completes
+
+R14 + pyDAEDALUS tetrahedron via V19 V18-direct.
+  nt:           2967  (smallest R14 chimera)
+  strands:      34
+  bbox relax:   25.0 x 24.7 x 28.0 nm
+  E_pot/nt:     -0.893  STABLE (highest E in R14 family)
+
+R14 V19 trifecta+1 COMPLETE this AFK22:
+  R14+J34   -1.083  largest, most stable
+  R14+octa  -0.979
+  R14+cube  -0.949
+  R14+tetra -0.893  smallest, least stable
+
+Trend: larger poly = more negative (better) energy. Tetra is smallest
+upper poly (741 nt scaffold) → highest E.
+
+Figure: figures/R14_tetra_v19_NEW_2026-05-20.png
