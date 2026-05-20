@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## AFK37-T1 (2026-05-21) — R14+disdyakis V19 -1.230/nt — 6-pt curve; linear recovery
+
+Built R14+disdyakis. STABLE -1.230/nt. Disdyakis R-curve now 6 points.
+
+DISDYAKIS R-CURVE (6 pts):
+  R= 9  -1.291
+  R=10  -1.287   slope 4
+  R=12  -1.297   slope -5   DIP
+  R=14  -1.230   slope 33.7 ← NEW (linear recovery)
+  R=16  -1.197   slope 16.3
+  R=20  -1.146   slope 12.75
+
+POST-DIP CONTRAST WITH TRUNCICOSA:
+                   R=12→14         R=14→16
+  truncicosa:      -9.5 (recover)  +17.5  → local min at R=14
+  disdyakis:       +34 (decay)     +16.3  → linear after dip
+
+Truncicosa = hex buckling creates stable equilibrium at R=14 (local min).
+Disdyakis = scalene tris decay linearly after R=12 dip (no buckle pattern).
+
+PROJECT R-CURVE COVERAGE:
+  pkdodeca   9 pts
+  icosa      6 pts
+  truncicosa 6 pts
+  disdyakis  6 pts
+  cuboct     5 pts
+  octa       3 pts
+  tetra      2 pts
+  snub_cube  2 pts (chiral)
+
+AFK37 plan written: R10+octa, R18+pkdodeca, wet-lab handoff v2 ACTUAL
+creation, library manifest v8, lessons.md updates, Pareto frontier,
+all-curves arc figure.
+
+15291 nt, 137 strands.
+Figure: figures/R14_disdyakis_v19_AFK37T1_2026-05-21.png
+
 ## AFK36-T6 (2026-05-21) — R20+disdyakis V19 -1.146/nt — R=20 grid to 6 polys
 
 Built R20+disdyakis. STABLE -1.146/nt. Disdyakis R-curve now 5 pts.

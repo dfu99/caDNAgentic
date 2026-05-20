@@ -4886,29 +4886,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 11:17
   source: afk
   started: 2026-05-20 17:20
+  completed: 2026-05-20 17:22
+  commits: 2
+  notes: "AFK36 PLAN (8 tasks) + AFK36-T1 DONE.\n\nT1: R14+cuboct V19 STABLE -1.052/nt.\n\
+    \nCUBOCT R-CURVE NOW 4 POINTS — REVISES \"LINEAR\" CLAIM:\n  R= 9  -1.181\n  R=12\
+    \  -1.117   slope 21.3 mU/nm\n  R=14  -1.052   slope 32.4 mU/nm  ← NEW steep middle\n\
+    \  R=20  -0.940   slope 18.7 mU/nm  decelerating\n\nCuboct is SIGMOIDAL not linear.\
+    \ Earlier 3-pt fit missed the R=14 inflection.\n\nCOMMON INFLECTION near R=12-14\
+    \ across 5 high-face polys:\n  pkdodeca/icosa/cuboct: smooth sigmoid\n  truncicosa:\
+    \ step+plateau\n  disdyakis: di"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 11:47
   source: manual
+  started: 2026-05-20 17:22
+  completed: 2026-05-20 17:25
+  commits: 2
+  notes: "AFK36-T2 DONE: R16+cuboct V19 STABLE -0.990/nt.\n\nCuboct R-curve now 5\
+    \ points — sigmoid fully resolved:\n  R= 9  -1.181\n  R=12  -1.117  slope 21.3\
+    \ mU/nm\n  R=14  -1.052  slope 32.5 mU/nm  steep\n  R=16  -0.990  slope 30.9 mU/nm\
+    \  ← NEW (still steep)\n  R=20  -0.940  slope 12.5 mU/nm  asymptote\n\nCuboct\
+    \ sigmoid: floor -1.18, asymptote -0.94, mid R~14, k≈1.5 nm.\n\nREVISED CHIMERA\
+    \ CURVE TAXONOMY (3 classes):\n  Class A — Smooth sigmoid (cuboct, icosa, pkdodeca\
+    \ core)\n  Class B — Step + plateau (truncicosa he"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 11:47
   source: manual
+  started: 2026-05-20 17:25
+  completed: 2026-05-20 17:27
+  commits: 2
+  notes: "AFK36-T5 DONE: R14+truncicosa V19 STABLE -1.249/nt.\n\nTruncicosa R-curve\
+    \ now 6 points — R=14 is a LOCAL MINIMUM:\n  R= 9  -1.312   floor\n  R=11  -1.304\
+    \   floor (slope 4)\n  R=12  -1.230   CLIFF (slope 74)\n  R=14  -1.249   ← NEW:\
+    \ RECOVERY (slope -9.5, NEGATIVE!)\n  R=16  -1.214   (slope 17.5)\n  R=20  -1.162\
+    \   (slope 13)\n\nREVISED: The earlier \"plateau R=12-16\" is actually a RECOVERY\
+    \ VALLEY\nwith local minimum at R=14. Hex buckling at R=12 introduces strain;\n\
+    at R=14 buckled pattern stabilizes; beyond R="
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 11:47
   source: manual
+  started: 2026-05-20 17:27
+  completed: 2026-05-20 17:30
+  commits: 2
+  notes: "NEW VARIANT DONE: R20+disdyakis V19 STABLE -1.146/nt.\n\nDisdyakis R-curve\
+    \ now 5 points:\n  R= 9  -1.291\n  R=10  -1.287\n  R=12  -1.297  DIP\n  R=16 \
+    \ -1.197\n  R=20  -1.146  ← NEW (asymptote approach)\n\nR=20 CROSS-POLY GRID NOW\
+    \ 6 POLYS:\n  octa (8)         -0.894\n  cuboct (14)      -0.940\n  icosa (20)\
+    \       -0.990\n  truncicosa (32)  -1.162\n  disdyakis (48)   -1.146  ← NEW\n\
+    \  pkdodeca (60)    -1.179\n\nClean face-count monotonic trend at R=20.\n\n17559\
+    \ nt, 167 strands.\nFigure: figures/R20_disdyakis_v19_AFK36T"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4918,9 +4957,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 11:47
   source: afk
+  started: 2026-05-20 17:30
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19979,4 +20019,58 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK37-T1: NEW R14+disdyakis chimera. Fills disdyakis R-curve at R=14
+    (currently 9,10,12,16,20). Tests dip-recovery shape. Success = STABLE + 6-pt disdyakis
+    curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T2: NEW R10+octa chimera. Adds octa to R=10 cross-poly grid (currently
+    5 polys, no f=8 entry). Success = STABLE + R=10 grid expanded to 6 polys.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T3: NEW R18+pkdodeca chimera. Fills pkdodeca trajectory at R=18
+    (currently has R=9,10,11,12,14,16,20,22,25). Validates piecewise structure. Success
+    = STABLE + 10-pt pkdodeca curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T4: Wet-lab handoff v2 R9+octa bundle (ACTUAL CREATION). Build
+    wetlab_handoff/v2_R9_octa/ with all V18 outputs + WC-substituted seq.fasta + IDT
+    staples.csv + README.md. Success = bundle complete.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T5: Library manifest v8 markdown. Comprehensive table all ~60
+    chimeras: R, faces, sym, nt, E_pot/nt, M13 fraction, status. Success = manifests/v8_full.md
+    complete.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T6: Update lessons.md with session findings #170-175: Model 6
+    1/sqrt(f) validated, 4 distinct curve shapes (smooth sigmoid + step + dip), R=14
+    truncicosa local minimum, chirality R-invariance. Success = lessons appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T7: Pareto frontier figure — E_pot/nt vs total nt for all ~60
+    chimeras. Color-coded by R, marker-shape by poly class. Identifies wet-lab optimal
+    region. Success = figures/AFK37_pareto.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK37-T8: AFK37 arc figure — all 6 R-curves overlaid (pkdodeca/truncicosa/disdyakis/icosa/octa/cuboct)
+    + Model 6 fits. Success = figures/AFK37_R_curves.png comprehensive.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 21:00
   source: afk
