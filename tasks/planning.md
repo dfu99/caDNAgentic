@@ -1,5 +1,36 @@
 # Planning -- caDNAgentic
 
+## AFK34-T4 (2026-05-21) — R16+disdyakis V19 -1.197/nt — third distinct curve shape
+
+Built R16+disdyakis. STABLE -1.197/nt. Disdyakis curve now 4 points.
+
+THIRD distinct high-face poly R-curve shape documented:
+  pkdodeca:   smooth sigmoid + up-turn at R≥22
+  truncicosa: step + plateau (R=12-16) + linear
+  disdyakis:  DIP at R=12 + steep above
+
+DISDYAKIS R-CURVE:
+  R= 9  -1.291   near floor
+  R=10  -1.287   near floor (slope 4)
+  R=12  -1.297   NON-MONOTONIC DIP (slope -5)
+  R=16  -1.197   steep above (slope 25)
+
+INSIGHT: Each high-face poly's curve is governed by SPECIFIC FACE GEOMETRY
+not just face count. Disdyakis's scalene triangles have an optimal
+curvature match around R=12 (shorter edges over-bent below, longer edges
+over-stretched above).
+
+Model 8 cannot be a universal formula — needs per-poly parameters
+(edge-length spread, face-shape entropy) or class-specific regimes.
+
+WET-LAB GUIDE:
+  • Best stability R=9-11: pkdodeca (-1.313)
+  • Best stability R=12: disdyakis (-1.297)
+  • Best AFM shape: truncicosa (soccer ball)
+
+16047 nt, 146 strands.
+Figure: figures/R16_disdyakis_v19_AFK34T4_2026-05-21.png
+
 ## AFK34-T3 (2026-05-21) — R16+truncicosa V19 -1.214/nt — R=12-16 PLATEAU revealed
 
 Built R16+truncicosa. STABLE -1.214/nt. Truncicosa curve now 5 points;
