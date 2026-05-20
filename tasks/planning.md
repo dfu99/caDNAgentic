@@ -21,6 +21,25 @@ cube pyDAEDALUS poly). Primary wet-lab handoff candidate.
 Library now: 188 variants total, 68 TRUE chimeras, 12 WC-sequenced
 (5 TRUE), V14 splicer durably enforces lesson #130 at build time.
 
+## VALIDATION 2026-05-19 — TRUE-chimera leader R12_cube_v12 confirmed end-to-end
+
+PI re-delivered the TRUE-CHIMERA correction (queue.yaml parse error
+blocked original send — fixed at commit 55397f5). Constraint already
+codified (lesson #130 + is_true_chimera.py + V14 --require-chimera flag).
+
+Validated chimera_R12_cube_v12 (TRUE-chimera LEADER):
+  scaffold max:  1.69 nm   (clean)
+  staple max:    2.89 nm   (cube floor)
+  total nt:      3110
+  scaffold len:  1833 nt   (sub-M13)
+  staples:       28        (median 36 nt, commercial range)
+  bbox:          38.37 nm cubed
+  WC-sequenced:  seq.fasta + staples.csv ready
+
+V14 pipeline demoed:
+  R12+R12 (homo)  -> REJECTED (lesson #130 violation)
+  R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
+
 ## NEXT PRIORITY (2026-05-19) — handle ssDNA loops in pure-poly halves
 
 WC sequencer currently assigns 'N' to unpaired positions (2-3% of bases
