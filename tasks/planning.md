@@ -40,6 +40,20 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## NEW chimera_R16_J34_v19 (2026-05-20) — V19 universal first NEW build (lesson #153)
+
+First-ever R16+J34 chimera via V19 universal pipeline:
+  R16 hemi (eq 13.74) + J34 rotunda (R_eff 4.76), |dR|=8.98 nm
+  V14 WARN, V19 V18-path: V16 ✓ V17 ✓ oxDNA min → -1.038/nt STABLE
+  No V16b fallback needed.
+
+Library census: 27 oxDNA-validated chimeras.
+
+Full R+J34 V19 coverage: R9 -1.16, R10 -1.16, R12 -1.13, R16 -1.04 NEW,
+R20 -0.98. R+J34 family fully characterized R9-R20.
+
+Lesson #153.
+
 ## AFK21-T5 (2026-05-20) — V19 UNIVERSAL SPLICER (lesson #152)
 
 Built `splice_chimera_v19.py`. V18 + automatic V16b fallback when oxDNA

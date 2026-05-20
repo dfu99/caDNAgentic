@@ -8,13 +8,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-# All R+J34 V18-pipeline results
+# All R+J34 V18/V19-pipeline results
 RESULTS = [
-    ("R9+J34",   8.07,  -1.16, "validated via V18 init via V12b path"),
-    ("R10+J34",  9.02,  -1.16, "validated via V18 init via V12b path"),
-    ("R12+J34",  9.96,  -1.128, "V18 NEW THIS TURN"),
-    ("R18+J34",  15.63, None, "V12b only (~4.87 scaffold, not V18)"),
-    ("R20+J34",  17.52, -0.98, "V18 MAY 5 RESCUE"),
+    ("R9+J34",   8.07,  -1.16, "V19"),
+    ("R10+J34",  9.02,  -1.16, "V19"),
+    ("R12+J34",  9.96,  -1.128, "V19"),
+    ("R16+J34",  13.74, -1.038, "V19 NEW"),
+    ("R20+J34",  17.52, -0.98, "V19 MAY 5 RESCUE"),
 ]
 
 
