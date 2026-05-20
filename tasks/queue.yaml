@@ -4142,29 +4142,73 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 05:47
   source: afk
   started: 2026-05-20 14:41
+  completed: 2026-05-20 14:43
+  commits: 2
+  notes: "[2026-05-21] AFK26 plan + T1 done — UNIFIED ALL-R MODEL (lesson #165)\n\n\
+    AFK26 plan (8 tasks): T1 unified fit (DONE), T2 disdyakis dodeca,\nT3 trunc cuboctahedron,\
+    \ T4 PCA master, T5 3-tier prototype, T6 real\nM13 substitution, T7 manifest v7,\
+    \ T8 final summary.\n\nT1 RESULT — unified Model 4 over 28 chimeras (R=10 to R=20):\n\
+    \  E_pot/nt = -0.682\n             - 0.102 · log10(scaffold_nt)\n            \
+    \ - 0.082 · sym_bonus\n             - 0.191 · log10(face_count)\n            \
+    \ + 0.0184 · R\n  R² = 0.912\n\nLESSO"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 06:17
   source: manual
+  started: 2026-05-20 14:43
+  completed: 2026-05-20 14:45
+  commits: 19
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 06:17
   source: manual
+  started: 2026-05-20 14:45
+  completed: 2026-05-20 14:45
+  commits: 1
+  notes: '[2026-05-21] AFK26-T2 DONE — Disdyakis dodeca + lesson #166 (edge-uniformity)
+
+
+    chimera_R12_disdyakis_v19 STABLE @ -1.260/nt. 14619 nt, 128 strands.
+
+    Model 4 predicted -1.297 (lesson #165); actual -1.260, 3% off.
+
+
+    UNDERPERFORMS pkdodeca (60 △, -1.287) despite having "only" 48 △.
+
+    The catch: disdyakis has 3 distinct edge classes per face (high CV),
+
+    unlike pkdodeca/truncicosa which have uniform edges.
+
+
+    LESSON #166 codifies edge-uniformity as the next predictor. Model 6
+
+    candidate adds: + bonus·(1 - σ_'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 06:17
   source: manual
+  started: 2026-05-20 14:45
+  completed: 2026-05-20 14:48
+  commits: 2
+  notes: "[2026-05-21] AFK26-T3 DONE — Trunc cuboct: Model 4 best fit 0.3% error\n\
+    \nchimera_R12_trunccuboct_v19 STABLE @ -1.230/nt. 11418 nt, 81 strands.\nModel\
+    \ 4 predicted -1.234; actual -1.230. Error 0.3% — BEST FIT EVER.\n\nConfirms PLATEAU\
+    \ at ~26 faces. Two Archimedean O_h polys at 26 faces:\n  rhomcuboct (8 △ + 18\
+    \ □): -1.218\n  trunc_cuboct (3 types):   -1.230\n\nPkdodeca (60 △) still leads\
+    \ at -1.287 because BOTH high face count AND\nuniform edges.\n\nR12 library: 14\
+    \ polys validated. Model 4 production-ready wit"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4174,9 +4218,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 06:17
   source: afk
+  started: 2026-05-20 14:48
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -18984,8 +19029,6 @@ queue:
   status: pending
   added: 2026-05-21 04:00
   source: afk
-
-# AFK26 (2026-05-21 08:00) — Unified all-R model + Catalan + multi-tier
 - objective: 'AFK26-T1: All-R unified model fit. Combine R10/R12/R14/R15/R20 chimera
     data (~30 points). Add R as explicit variable. Success = unified Model 4 with
     R-dependence built in + R² > 0.85.'
@@ -18993,35 +19036,35 @@ queue:
   status: pending
   added: 2026-05-21 08:00
   source: afk
-- objective: 'AFK26-T2: NEW disdyakis dodecahedron (48 faces, Catalan) at R12.
-    Model predicts ~-1.32/nt (between truncicosa and pkdodeca). Success = emit +
-    V19 + oxDNA validation.'
+- objective: 'AFK26-T2: NEW disdyakis dodecahedron (48 faces, Catalan) at R12. Model
+    predicts ~-1.32/nt (between truncicosa and pkdodeca). Success = emit + V19 + oxDNA
+    validation.'
   priority: 3
   status: pending
   added: 2026-05-21 08:00
   source: afk
 - objective: 'AFK26-T3: NEW R12+truncated_cuboctahedron (48 hexagons + 12 squares
-    + 8 octagons = 26 faces, but largest scaffold). Tests if very-large polys
-    plateau. Success = oxDNA validated.'
+    + 8 octagons = 26 faces, but largest scaffold). Tests if very-large polys plateau.
+    Success = oxDNA validated.'
   priority: 3
   status: pending
   added: 2026-05-21 08:00
   source: afk
-- objective: 'AFK26-T4: PCA shape master across full library now 40+ chimeras.
-    Per-half flatness vs upper face count. Success = comprehensive grid figure.'
+- objective: 'AFK26-T4: PCA shape master across full library now 40+ chimeras. Per-half
+    flatness vs upper face count. Success = comprehensive grid figure.'
   priority: 3
   status: pending
   added: 2026-05-21 08:00
   source: afk
-- objective: 'AFK26-T5: 3-tier chimera prototype — R12 hemi + cube middle + R12
-    inverted hemi cap. Tests dual-splice approach. Success = V19 splice + oxDNA.'
+- objective: 'AFK26-T5: 3-tier chimera prototype — R12 hemi + cube middle + R12 inverted
+    hemi cap. Tests dual-splice approach. Success = V19 splice + oxDNA.'
   priority: 3
   status: pending
   added: 2026-05-21 08:00
   source: afk
 - objective: 'AFK26-T6: Real M13mp18 sequence substitution in R12_cube_v12 wet-lab
-    handoff. Replace pseudo-M13 first 1833 nt with real M13mp18. Update FASTA +
-    IDT CSV. Success = wet-lab-ready M13 sequence file.'
+    handoff. Replace pseudo-M13 first 1833 nt with real M13mp18. Update FASTA + IDT
+    CSV. Success = wet-lab-ready M13 sequence file.'
   priority: 3
   status: pending
   added: 2026-05-21 08:00
@@ -19038,4 +19081,57 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 08:00
+  source: afk
+
+# AFK27 (2026-05-21 10:00) — Pkdodeca cross-R + 3-tier + Model 6 edge-uniformity
+- objective: 'AFK27-T1: Test Model 4 predictions: R10+pkdodeca (predicted -1.35/nt).
+    Success = oxDNA validated + error vs Model 4 within ±0.1/nt.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T2: R20+pkdodeca V19 chimera (predicted -1.17/nt). Tests R-correction
+    at large R for the best poly. Success = oxDNA STABLE + comparison vs prediction.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T3: 3-tier chimera prototype — R12 hemi + cube middle + cap.
+    NEW SPLICE STRATEGY (dual splice). Success = working pipeline + oxDNA validation.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T4: Model 6 — refit with edge-uniformity bonus. Compute edge
+    CV per poly, add as predictor. Success = R² > Model 4 (0.912).'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T5: PCA shape master figure across all V18/V19-validated
+    chimeras (35+). Per-half flatness vs upper poly face count. Success = grid figure
+    with class-by-class interpretation.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T6: Real M13mp18 substitution in wet-lab handoff. Replace
+    pseudo-M13 in R12_cube_v12 seq.fasta with first 1833 nt of real M13. Update
+    IDT CSV. Success = wet-lab-ready file.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T7: Library manifest v7 — all AFK22-27 chimeras (~35), with
+    Model 4 predictions, errors, symmetry/class tags. Success = comprehensive table
+    with regression coefficients.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
+  source: afk
+- objective: 'AFK27-T8: AFK27 summary + project arc figure update. Show 8-week
+    journey from catastrophe to predictive theory. Success = final arc + AFK27_COMPLETE.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 10:00
   source: afk

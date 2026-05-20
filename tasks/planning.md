@@ -3964,3 +3964,24 @@ Confirms plateau at ~26 faces (rhomcuboct -1.22, trunc_cuboct -1.23).
 Pkdodeca wins because uniform edges + high face count combined.
 
 R12 library now 14 polys. Figure: figures/R12_trunccuboct_v19_AFK26T3_2026-05-21.png
+
+## AFK27-T1 (2026-05-21) — NEW PROJECT RECORD: R10+pkdodeca (-1.310/nt)
+
+AFK27 plan (8 tasks) written. T1 DONE: chimera_R10_pkdodeca_v19.
+
+  nt:           14328
+  strands:      106
+  E_pot/nt:     -1.310  ← NEW project record
+  Model 4 pred: -1.354 (3% off)
+  Δ R10 vs R12: -23 milli-units (R10 wins)
+
+LESSON #167: smaller R + best-poly = optimum chimera architecture.
+
+R-corrected leaderboard (best 5):
+  R10+pkdodeca  -1.310  ← NEW (this card)
+  R12+pkdodeca  -1.287
+  R12+truncicosa -1.279
+  R12+disdyakis -1.260
+  R12+rhombtriac -1.249
+
+Figure: figures/R10_pkdodeca_v19_NEW_RECORD_2026-05-21.png

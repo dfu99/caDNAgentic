@@ -620,3 +620,21 @@ designs. Catalan duals of truncated solids (like pkdodeca) are best
 of both worlds: high face count + uniform edges.
 
 Date: 2026-05-21.
+
+## Lesson #167 — Small R + high-face-count = optimum chimera (NEW PROJECT RECORD)
+
+R10+pkdodeca_v19 STABLE -1.310/nt. NEW PROJECT RECORD, beats prior
+R12+pkdodeca by 23 milli-units/nt.
+
+Model 4 (lesson #165) predicted -1.354/nt; actual -1.310. Error 3%.
+Directionally CORRECT (R10 < R12 as predicted by R-coefficient).
+
+This is the SECOND model-guided design success:
+  #163 R12+pkdodeca predicted top, confirmed best at R12
+  #167 R10+pkdodeca predicted better, confirmed NEW project record
+
+Practical synthesis insight: smaller hemisphere (R~10 nm equator) +
+high-face-count Catalan dual = best chimera architecture. R8 likely
+even better but DNAxiS emitter fails below R9.
+
+Date: 2026-05-21.
