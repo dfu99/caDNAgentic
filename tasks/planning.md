@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## AFK36-T2 (2026-05-21) — R16+cuboct V19 -0.990/nt — cuboct sigmoid validated 5 pts
+
+Built R16+cuboct. STABLE -0.990/nt. Cuboct 5-pt curve clearly resolves
+sigmoid:
+  R= 9  -1.181
+  R=12  -1.117   slope 21.3 mU/nm
+  R=14  -1.052   slope 32.5 mU/nm  steep
+  R=16  -0.990   slope 30.9 mU/nm  ← NEW (still steep)
+  R=20  -0.940   slope 12.5 mU/nm  asymptote
+
+Cuboct sigmoid parameters: floor -1.18, asymptote -0.94, mid R~14, k≈1.5.
+
+REVISED CURVE TAXONOMY:
+  Class A — Smooth sigmoid (cuboct, icosa, pkdodeca core)
+  Class B — Step + plateau (truncicosa hex+pent)
+  Class C — Dip + steep (disdyakis scalene)
+
+R=16 CROSS-POLY GRID (4 polys):
+  cuboct (14)    -0.990  ← THIS (new)
+  pkdodeca (60)  -1.224
+  truncicosa(32) -1.214
+  disdyakis(48)  -1.197
+
+6182 nt, 61 strands.
+Figure: figures/R16_cuboct_v19_AFK36T2_2026-05-21.png
+
 ## AFK36-T1 (2026-05-21) — R14+cuboct V19 -1.052/nt — cuboct curve reveals sigmoid
 
 Built R14+cuboct. STABLE -1.052/nt. Cuboct R-curve now 4 points;
