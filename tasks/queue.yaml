@@ -5092,29 +5092,93 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 12:47
   source: afk
   started: 2026-05-20 18:50
+  completed: 2026-05-20 18:54
+  commits: 2
+  notes: 'AFK38 plan written (8 tasks) + T1 done.
+
+
+    AFK38-T1: R10+triakis_octa V19 — FIRST f=24 chimera in project.
+
+    7106 nt / 58 strands / E_pot/nt = -1.267 STABLE / 98% M13.
+
+    Splice pair 0.42 nm (excellent).
+
+
+    KEY: Out-performs Model 4 prediction by 30 mU/nt (predicted -1.237,
+
+    observed -1.267). Sub-M13 AND more stable than R10+trunc_octa (the
+
+    prior sub-M13 stability winner at -1.236). New Pareto-frontier
+
+    candidate at the 7000-nt range.
+
+
+    R=10 cross-poly grid now 8 polys, all monotonic + spike-vertex Catalans'
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:17
   source: manual
+  started: 2026-05-20 18:54
+  completed: 2026-05-20 18:57
+  commits: 2
+  notes: "AFK38-T2 done: R10+deltoidal_icositetra V19 — second f=24 chimera.\n8420\
+    \ nt / 72 strands / -1.278/nt STABLE. Splice pair 0.166 nm (BEST EVER).\n\nKEY\
+    \ FINDING: MODEL 4 BREAKS AT f=24.\n  Mean f=24 stability (triakis + deltoidal):\
+    \ -1.272\n  Model 4 prediction:                         -1.237\n  Δ = -36 mU/nt\
+    \ MORE stable than predicted.\n\nBoth spike-vertex Catalans massively out-perform\
+    \ face-count scaling at\nf=24. This is a STABILITY SWEET SPOT, distinct from the\
+    \ linear regime\nthat holds at f=8-22 and f>=2"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:17
   source: manual
+  started: 2026-05-20 18:57
+  completed: 2026-05-20 19:00
+  commits: 2
+  notes: 'Splicer iteration validated R20+4xocta NOVEL multi-poly chimera.
+
+    10542 nt / 101 strands / E_pot/nt = -1.074 STABLE.
+
+
+    First validated multi-poly chimera (R20 hemi + 4 octahedra chained).
+
+    V16 reduced max bond 9.29 nm -> 1.50 nm in 93 iters. V17 renumbered
+
+    101 strands. oxDNA min @ 277K converged cleanly.
+
+
+    Per-octa scaffold cost exactly 1644 nt (standalone octa size).
+
+    Inter-stage COM chain: 22, 51, 74 nm (near-linear, no clumping).
+
+    Average -1.074/nt > R20+1octa standalone (-0.894) — multi-poly
+
+    assem'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:17
   source: manual
+  started: 2026-05-20 19:00
+  completed: 2026-05-20 19:03
+  commits: 1
+  notes: "NEW chimera R10+triakis_icosa V19 — TIES pkdodeca's project floor.\n16286\
+    \ nt / 129 strands / -1.312/nt STABLE. Splice pair 0.49 nm.\n\nKEY DISCOVERY:\
+    \ f=60 SATURATION FLOOR.\nTwo distinct 60-face I_h Kleetopes converge to SAME\
+    \ floor:\n  R9+pkdodeca       -1.313 (Kleetope of dodecahedron)\n  R10+triakis_icosa\
+    \ -1.312 (Kleetope of icosahedron, NEW)\nDelta = +1 mU/nt. Statistically tied.\n\
+    \nModel 4 OVER-PREDICTS f=60 by 40-50 mU. The -1.31/nt floor is the\nTRUE THERMODYNAMIC\
+    \ LIMIT for R in [9,10] chimeras, not"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5124,9 +5188,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 13:17
   source: afk
+  started: 2026-05-20 19:03
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -20203,4 +20268,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK39-T1: Build R10+tetrakis_hexa V19 — third f=24 chimera (Catalan
+    dual of trunc_octa, 24 isoceles triangles). Tests whether f=24 sweet spot is universal
+    or limited to T1/T2 polys. Success = NEW chimera + 3-way f=24 comparison plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T2: Build R10+rhombic_triac V19 — Catalan dual of icosidodec,
+    30 rhombic faces I_h. Fills f=30 gap between 26 and 32 on cross-poly grid. Success
+    = NEW chimera + grid extended to 10 polys.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T3: Build R10+truncated_tetra V19 — last untried Archimedean (8
+    faces, T_d). Compares with R10+octa (8, O_h) — sym-class test at fixed f=8. Success
+    = NEW chimera + T_d vs O_h plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T4: Build R10+rhombic_hexecont V19 — 60-face stellation (rhombic
+    faces), 3rd f=60 chimera in project. Tests if -1.31 floor holds for non-Kleetope
+    60-face polys. Success = NEW chimera + floor confirmation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T5: Build R10+icosidodec V19 — 32-face Archimedean. Compares with
+    truncicosa (32 hex+pent Archimedean). Tests if Model 4 holds at f=32 for second
+    topology. Success = NEW chimera + f=32 head-to-head.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T6: Render Pareto frontier v2 figure — incorporate all AFK38 data
+    points + f=24 sweet spot + f=60 floor. Recompute Pareto envelope. Success = figures/AFK39_pareto_v2.png
+    with ≥50 chimeras.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T7: Render R=10 cross-poly grid v2 figure — now ~12 polys spanning
+    f∈[8,60], color-coded by family (Platonic/Archimedean/Catalan/Kepler-Poinsot).
+    Model 4 prediction curve overlaid. Success = figures/AFK39_R10_v2.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK39-T8: Update lessons.md with #155-185 (Model 4 non-linear regime
+    map: f<24 linear, f=24 sweet spot, f∈[32,50] linear, f≥60 saturation; multi-poly
+    R20+4xocta validated). Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
   source: afk

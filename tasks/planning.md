@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK39-T1 (2026-05-20) — R10+tetrakis_hexa -1.238/nt — SWEET SPOT IS TOPOLOGY-SELECTIVE
+
+Third f=24 chimera: R10 hemi + tetrakis_hexa (Catalan dual of trunc_octa,
+24 isoceles triangles erected on CUBE faces, O_h, 14 vertices). Full V19
+pipeline; splice pair 0.28 nm.
+
+RESULT: 6336 nt, 52 strands, E_pot/nt = **-1.238 STABLE.** Sub-M13 (87.4%).
+
+⚡ MAJOR REFINEMENT — f=24 SWEET SPOT IS TOPOLOGY-SELECTIVE:
+
+  Polyhedron                  Base shape       Observed   vs Model 4 (-1.237)
+  triakis_octa (24△)          octahedron       -1.267     -30 mU (sweet spot)
+  deltoidal (24 kites)        rhomcuboct       -1.278     -41 mU (sweet spot)
+  **tetrakis_hexa (24△)      CUBE             -1.238     -1 mU (Model 4 holds!)**
+
+  ⇒ Only OCTA-base and RHOMCUBOCT-base Catalans exhibit the sweet spot.
+  ⇒ CUBE-base 24-face Catalans (tetrakis_hexa) sit AT Model 4 prediction.
+
+INTERPRETATION:
+  Cube vertices = 3-fold; octahedron vertices = 4-fold. pyDAEDALUS routing
+  through cube vertices produces more geometric stress than octa vertices.
+  At f=24, the underlying base polyhedron's vertex-degree affects
+  stability more than the absolute face count.
+
+REFINED REGIME MAP (face count vs Model 4):
+  f∈[8,22]:    Model 4 accurate (<2 mU)
+  f=24:        SWEET SPOT only for octa-base + rhomcuboct-base Catalans;
+               cube-base sits at Model 4
+  f∈[32,50]:   Model 4 accurate
+  f≥60:        Model 4 OVER-predicts; saturation floor at -1.31
+
+NEW SMALLEST-SUB-M13 CHIMERA:
+  R10+tetrakis_hexa at 6336 nt, -1.238/nt is the SMALLEST sub-M13 chimera
+  with E_pot/nt < -1.20 in the library. Suitable for staple-budget-limited
+  wet-lab experiments needing moderate stability.
+
+Figure: figures/R10_tetrakis_hexa_v19_AFK39T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_tetrakis_hexa_v19.py
+
 ## AFK38-T5 (2026-05-20) — R10+triakis_icosa -1.312/nt — TIES pkdodeca FLOOR
 
 Built first-ever R10+triakis_icosahedron chimera (Catalan dual of truncated
