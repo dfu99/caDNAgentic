@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## Splicer validation (2026-05-20) — R20+4xocta NOVEL multi-poly chimera STABLE
+
+Equator-splicer iteration: validated `chimera_R20_4xocta_v11` — a previously
+un-relaxed 4-stage multi-poly chimera (R20 hemi + 4 octahedra chained).
+Ran V16 (max bond 9.3 nm → 1.50 nm in 93 iters) → V17 (101 strands renumbered)
+→ oxDNA min.
+
+RESULT: 10542 nt, 101 strands, E_pot/nt = **-1.074 STABLE**.
+
+STAGE GROWTH (each adds 1 octa):
+  Stage 1 (hemi + 1 octa)   5610 nt
+  Stage 2 (+ octa 2)        7254 nt   (+1644)
+  Stage 3 (+ octa 3)        8898 nt   (+1644)
+  Stage 4 (+ octa 4)       10542 nt   (+1644)
+  Per-octa scaffold cost: exactly 1644 nt (consistent w/ standalone octa).
+
+INTER-STAGE COM DISTANCES (final):
+  hemi↔octa2 22 nm, octa2↔octa3 51 nm, octa3↔octa4 74 nm
+  — splice chain remained linear, no folding/clumping.
+
+NOVEL TOPOLOGY ROLE:
+  Only validated chimera in library with N>1 polyhedra on a single hemi.
+  Demonstrates V12b composes recursively: build hemi+octa chimera (Stage 1),
+  treat it as new "hemi", splice another octa, repeat.
+  Average -1.074/nt = MORE stable than R20+1octa standalone (-0.894).
+  Each added octa raises average stability ~75 mU/nt — multi-poly assemblies
+  amortize splice cost across more stable poly content.
+
+  Opens design space for BRANCHED/DENDRITIC chimera architectures —
+  splicer pipeline scales beyond hemi+single-poly.
+
+Figure: figures/R20_4xocta_validate_2026-05-20.png
+Render: experiments/chimera_v0/render_R20_4xocta_validate.py
+
 ## AFK38-T2 (2026-05-20) — R10+deltoidal_icositetra -1.278/nt — f=24 OUT-PERFORMS Model 4
 
 Second f=24 chimera: R10 hemi + deltoidal_icositetra (Catalan dual of
