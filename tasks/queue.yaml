@@ -3292,15 +3292,29 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:47
   source: manual
+  started: 2026-05-20 00:39
+  completed: 2026-05-20 00:41
+  commits: 2
+  notes: "Slack response staged + TRUE-chimera LEADER validated (chimera_R12_cube_v12)\n\
+    \nPI RE-DELIVERY of TRUE-CHIMERA correction acknowledged. Constraint is\ncodified\
+    \ (lesson #130 + is_true_chimera.py) and enforced end-to-end via\nV14 --require-chimera\
+    \ flag.\n\nVALIDATED chimera_R12_cube_v12 (TRUE-chimera LEADER):\n  scaffold max\
+    \ bond: 1.69 nm (clean below 2nm threshold)\n  staple max bond:   2.89 nm (cube\
+    \ floor)\n  total nt:          3110\n  scaffold strand:   1833 nt (sub-M13)\n\
+    \  staples:           28 (median 3"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-05 23:47
   source: manual
+  started: 2026-05-20 00:41
+  completed: 2026-05-20 00:43
+  commits: 2
+  notes: Auto-completed via 2 commit(s).
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3310,9 +3324,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-05 23:47
   source: afk
+  started: 2026-05-20 00:43
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -17960,4 +17975,67 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-15 13:30
+  source: afk
+- objective: What's it look like?
+  priority: 3
+  status: pending
+  added: 2026-05-20 00:41
+  source: slack
+  channel_id: C0ARPB7LP1N
+- objective: 'AFK16-T1: NEW cube-saucer TRUE-chimera family — render 3D figure of
+    cube+R{9,10,12} saucers. 3 NEW true chimeras built via V14 --require-chimera.
+    Cube as base + R hemi cap. Success = figure saved + variants documented.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T2: Fill the saucer matrix — build tetra+R9, octa+R9, J34+R9
+    saucers (small TRUE chimeras with R9 cap). Success = 3 NEW saucer variants
+    or document failure modes with effective_radius prediction.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T3: Refresh true-chimera leaderboard with cube-saucer additions.
+    Re-run is_true_chimera scan + render updated top-20 figure. Success = figure
+    saved + manifest updated.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T4: ssDNA-loop annotator — replace ''N'' positions in
+    pure-poly/hybrid staples.csv with poly-T spacers per lab convention. Detect
+    consecutive ''N'' runs and emit annotated FASTA + IDT-ready CSV. Success =
+    annotated outputs for top 5 TRUE chimeras.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T5: Render leader progression figure with TRUE-CHIMERA filter.
+    Update the May 5 → May 20 arc to show TRUE-chimera leaders only (per lesson
+    #130). Should show R10_tetra → R12_cube progression. Success = clean arc figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T6: V15 best-partner suggester — given any input polyhedron,
+    scan all available hemis via effective_radius DB + recommend top 3 partners
+    by predicted pair distance. Success = tool emits ranked recommendations.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T7: WC sequence the 3 NEW cube-saucer variants. Apply
+    wc_sequence_chimera.py to each. Success = seq.fasta + staples.csv emitted
+    + pairing % logged.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
+  source: afk
+- objective: 'AFK16-T8: AFK16 summary + AFK_COMPLETE. Update planning.md +
+    cron-prompt.md with next concrete step. Success = summary figure +
+    AFK_COMPLETE marker.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 12:00
   source: afk

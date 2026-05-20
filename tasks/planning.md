@@ -40,6 +40,27 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK16 PLAN + T1 (2026-05-20) — cube-saucer family + 8 queued tasks
+
+8-task AFK16 plan added to queue.yaml.
+
+T1 DONE this turn: 3 NEW cube-saucer TRUE-chimera variants via V14
+--require-chimera (operationalizes lesson #130):
+  cube+R9 saucer   scaffold 2.19  |dR_eff|=0.07  predicted 0.46
+  cube+R10 saucer  scaffold 2.50  |dR_eff|=1.01  predicted 0.83
+  cube+R12 saucer  scaffold 2.20  |dR_eff|=1.96  predicted 1.22
+
+NEW shape: cube (pyDAEDALUS) base + R hemi (DNAxiS) cap. All TRUE
+chimeras. Marginal (slightly above 2 nm) — predictor underestimated
+for mixed-class splices. Refinement target: per-class predictor model.
+
+Lesson #131 codifies the cube-saucer family.
+
+Figure: figures/cube_saucer_family_2026-05-20.png
+
+T2-T8 still queued (more saucers, ssDNA-loop annotator, V15 best-partner,
+WC sequence cube-saucers, summary).
+
 ## NEXT PRIORITY (2026-05-19) — handle ssDNA loops in pure-poly halves
 
 WC sequencer currently assigns 'N' to unpaired positions (2-3% of bases
