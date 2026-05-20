@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R9+cuboctahedron V19 -1.181/nt — R=9 grid to 6 polys + 7th sub-M13
+
+Built chimera_R9_cuboct_v19. First R9+cuboct in library. STABLE at
+-1.181/nt with 4082 nt (sub-M13 by 44%).
+
+R=9 CROSS-POLY GRID (6 polys, faces 8-60):
+  octa (8 O_h)              -1.133    sub-floor
+  cuboct (14 O_h)           -1.181    sub-floor (NEW)
+  icosa (20 I_h)            -1.226    sub-floor
+  trunc_icosa (32 I_h)      -1.312    AT FLOOR
+  disdyakis (48 O_h)        -1.291    near floor
+  pkdodeca (60 I_h)         -1.313    RECORD
+
+Floor-approach shape (sub-floor f<32):
+  octa (8):   180 mU above
+  cuboct (14): 132 mU above
+  icosa (20): 87 mU above
+  trunc_icosa (32): 1 mU above (saturated)
+Monotonic, smooth approach. f=32 = saturation knee.
+
+Sub-floor log-f slope: -230 mU/dec.
+
+INTRA-CLASS: at f=14, R9+cuboct (-1.181) vs R10+trunc_octa (-1.236).
+Despite same face count, geometry matters — trunc_octa mixed hex+sq
+more stable than cuboct tri+sq.
+
+SUB-M13 LEADERBOARD (7 candidates now):
+  R9+tetra        1623 nt  -1.023
+  R12+tetra       2295 nt  -0.954
+  R9+octa         2526 nt  -1.133
+  R11+cube        2648 nt  -1.089
+  R9+cuboct       4082 nt  -1.181  ← NEW
+  R9+icosa        4904 nt  -1.226
+  R10+trunc_octa  5940 nt  -1.236
+
+Figure: figures/R9_cuboct_v19_NEW_2026-05-21.png
+
 ## AFK33-T3 (2026-05-21) — R14+pkdodeca V19 -1.258/nt — 9-pt curve, piecewise
 
 Built chimera_R14_pkdodeca_v19. Fills R-trajectory at R=14. Pkdodeca
