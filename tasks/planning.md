@@ -1,5 +1,29 @@
 # Planning -- caDNAgentic
 
+## AFK28-T3 (2026-05-21) — R9+pkdodeca V19 — NEW PROJECT RECORD -1.313/nt
+
+Built chimera_R9_pkdodeca_v19. STABLE at -1.313/nt — beats prior record
+R10+pkdodeca (-1.310). Saturation floor confirmed at R≤11.
+
+Metrics:
+  total nt:    14202
+  strands:     104
+  bbox relax:  ~38 nm cubed
+  E_pot/nt:    -1.313 STABLE (NEW PROJECT RECORD)
+
+Pkdodeca R-trajectory (5 points):
+  R=9   -1.313  ← NEW RECORD
+  R=10  -1.310
+  R=11  -1.308
+  R=12  -1.287
+  R=20  -1.179
+  Plateau at R≤11 (within 5 mU/nt). Linear regime at R≥12.
+
+Model 4 OVERSHOOTS at small R — pred -1.362, actual -1.313, err 49 mU/nt.
+Needs saturating R-term (Model 6 candidate: -k/(R-R0) replacement).
+
+Figure: figures/R9_pkdodeca_v19_AFK28T3_2026-05-21.png
+
 ## NEW (2026-05-21) — R14+snub_cube V19 — FIRST CHIRAL-POLY CHIMERA
 
 Built chimera_R14_snub_cube_v19 — the first chimera in the project library
