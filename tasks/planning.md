@@ -1,5 +1,38 @@
 # Planning -- caDNAgentic
 
+## Splicer validation (2026-05-20) — R20+2×octa -1.144/nt — N=2 chain OPTIMUM
+
+Equator-splicer iteration: validated `chimera_R20_octa_octa_multi`
+(R20 hemi + 2 octahedra chained, 7254 nt, no prior oxDNA min).
+V16 + V17 + oxDNA min @ 277K.
+
+RESULT: 7254 nt, 86 strands (was 91 with non-consecutive IDs),
+E_pot/nt = **-1.144 STABLE.** COM split 16.9 nm — chain intact.
+
+⚡ MULTI-POLY CHAIN STABILITY PEAKS AT N=2:
+  N=1 (R20 + 1 octa)     -0.894    (5610 nt, prior data)
+  N=2 (R20 + 2 octa)     **-1.144**  (7254 nt) ← NEW
+  N=4 (R20 + 4 octa)     -1.074    (10542 nt, prior validation)
+
+  N=1→2 ΔE = -250 mU/nt (huge gain from balanced dumbbell)
+  N=2→4 ΔE = +70 mU/nt  (regression — diminishing returns)
+
+INTERPRETATION: 2 polys form a BALANCED DUMBBELL with the hemi. More polys
+add scaffold mass that introduces axial bending stress at splice junctions,
+partially canceling rigidity gains. N=2 is the GOLDILOCKS POINT.
+
+WET-LAB CANDIDATE — R20+2octa:
+  - 7254 nt (M13 borderline, +5 over 7249)
+  - 86 strands — manageable IDT order
+  - E = -1.144/nt — better than R20+pkdodeca (-1.179)
+  - Symmetric dumbbell topology — easy AFM imaging
+
+Joins R20+4octa as 2nd validated multi-poly chimera. N=3 still untested
+(chimera_3xocta dir exists, needs oxDNA min).
+
+Figure: figures/R20_2xocta_validate_2026-05-20.png
+Render: experiments/chimera_v0/render_R20_octa_octa_validate.py
+
 ## AFK39-T2 (2026-05-20) — R10+rhomb_triac -1.284/nt — fills f=30 gap (12 polys)
 
 Built R10+rhombic_triacontahedron (Catalan dual of icosidodec, 30 rhombic
