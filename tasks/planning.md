@@ -1,5 +1,25 @@
 # Planning -- caDNAgentic
 
+## AFK29 (2026-05-21) — Plan written + T1 done
+
+AFK29 plan: 8 tasks queued targeting cross-poly grid, Model 6 saturating-R
+fit, R22/R25 extreme tests, PCA shape master, wet-lab v2, rotated-splice.
+
+### AFK29-T1 DONE — R10+disdyakis V19 -1.287/nt
+
+Cross-poly grid (3 R points now):
+                       R=9        R=10       R=12
+  pkdodeca (60 △)     -1.313    -1.310    -1.287
+  disdyakis (48 mix)  -1.291    -1.287    -1.297
+  gap (pk - di)       -22 mU    -23 mU    +10 mU
+
+Transition zone identified at R=10-12. Pkdodeca monotonic, disdyakis has
+a MINIMUM near R=12 — non-monotonic. Design guide: pkdodeca for R<12,
+disdyakis for R~12 specifically.
+
+Metrics: 14073 nt, 121 strands.
+Figure: figures/R10_disdyakis_v19_AFK29T1_2026-05-21.png
+
 ## NEW (2026-05-21) — R9+disdyakis V19 — Cross-Catalan R-poly interaction
 
 Built chimera_R9_disdyakis_v19. STABLE at -1.291/nt. Cross-over with

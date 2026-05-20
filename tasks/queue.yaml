@@ -4314,22 +4314,39 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 07:17
   source: manual
   started: 2026-05-20 16:01
+  completed: 2026-05-20 16:04
+  commits: 1
+  notes: "[2026-05-21] AFK28 plan + T1 done — R11+truncicosa STABLE -1.304/nt\n\n\
+    AFK28 plan (8 tasks): T1 R11+truncicosa (DONE), T2 R11+cube sub-M13,\nT3 R9+pkdodeca\
+    \ smallest R, T4 PCA master, T5 wet-lab handoff v2,\nT6 manifest v7, T7 3-tier\
+    \ optimized parts, T8 final.\n\nT1 RESULT: chimera_R11_truncicosa_v19 STABLE @\
+    \ -1.304/nt.\n  nt=13466, strands=90\n  Model 4 pred: -1.280 (1.9% error)\n\n\
+    PROJECT TOP-3 (all within 6 mU/nt):\n  R10+pkdodeca    -1.310\n  R11+pkdodeca\
+    \    -1.308\n  R11+truncicosa  -1.304\n\nAt R<=11 with"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:17
   source: manual
+  started: 2026-05-20 16:04
+  completed: 2026-05-20 16:09
+  commits: 22
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:17
   source: manual
+  started: 2026-05-20 16:09
+  completed: 2026-05-20 16:10
+  commits: 13
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4339,28 +4356,51 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:17
   source: afk
+  started: 2026-05-20 16:10
+  completed: 2026-05-20 16:11
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:47
   source: manual
+  started: 2026-05-20 16:11
+  completed: 2026-05-20 16:12
+  commits: 1
+  notes: "NEW VARIANT DONE: R14+snub_cube V19 STABLE -1.162/nt.\n  FIRST chiral-poly\
+    \ chimera in project library (snub cube, 38 faces, O).\n  Splice 2.55 nm — highest\
+    \ tolerated; oxDNA min recovers stability.\n  Model 4 with chirality_bonus=0 fits\
+    \ actual within 2.2% (vs 4.8% if treated achiral).\n  Validates lesson #160 chirality\
+    \ penalty (~80 mU/nt cost vs symmetric peers).\n  10429 nt, 84 strands, ~50 nm\
+    \ bbox.\nFigure: figures/R14_snub_cube_v19_NEW_2026-05-21.png"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:47
   source: manual
+  started: 2026-05-20 16:12
+  completed: 2026-05-20 16:14
+  commits: 2
+  notes: "AFK28-T3 DONE: R9+pkdodeca V19 STABLE -1.313/nt — NEW PROJECT RECORD.\n\
+    \  Beats R10+pkdodeca (-1.310) by 3 mU/nt. Saturation plateau confirmed R≤11.\n\
+    \  Model 4 linear-R overshoots at small R (err 49 mU/nt) → Model 6 candidate.\n\
+    \  14202 nt, 104 strands, ~38 nm bbox.\nFigure: figures/R9_pkdodeca_v19_AFK28T3_2026-05-21.png"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:47
   source: manual
+  started: 2026-05-20 16:14
+  completed: 2026-05-20 16:17
+  commits: 31
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4370,16 +4410,26 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 07:47
   source: afk
+  started: 2026-05-20 16:17
+  completed: 2026-05-20 16:17
+  commits: 1
+  notes: "NEW VARIANT DONE: R9+disdyakis V19 STABLE -1.291/nt.\n  First time pairing\
+    \ R9 with disdyakis dodeca (48 faces, O_h).\n  CROSS-CATALAN R-INTERACTION:\n\
+    \    R=9:  pkdodeca (-1.313) > disdyakis (-1.291)  gap 22 mU/nt\n    R=12: disdyakis\
+    \ (-1.297) > pkdodeca (-1.287)  gap 10 mU/nt\n  Face count alone doesn't predict\
+    \ winner → edge uniformity matters (lesson #166).\n  Strengthens case for Model\
+    \ 6 (saturating R + edge-uniformity term).\nFigure: figures/R9_disdyakis_v19_NEW_2026-05-21.png"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 08:17
   source: manual
+  started: 2026-05-20 16:18
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -19191,11 +19241,9 @@ queue:
   status: pending
   added: 2026-05-21 10:00
   source: afk
-
-# AFK28 (2026-05-21 12:00) — Small-R + practical wet-lab + PCA master
 - objective: 'AFK28-T1: NEW R11+truncicosa chimera. Predicted by Model 4 ~-1.32/nt
-    (just above R10/R11 pkdodeca tied at -1.31). Tests trunc icosa at small R.
-    Success = oxDNA validated + figure.'
+    (just above R10/R11 pkdodeca tied at -1.31). Tests trunc icosa at small R. Success
+    = oxDNA validated + figure.'
   priority: 3
   status: pending
   added: 2026-05-21 12:00
@@ -19207,15 +19255,15 @@ queue:
   status: pending
   added: 2026-05-21 12:00
   source: afk
-- objective: 'AFK28-T3: NEW R9+pkdodeca chimera. Smallest hemi R with best poly.
-    Tests if R9 is the saturation floor. Success = oxDNA STABLE + tied with R10.'
+- objective: 'AFK28-T3: NEW R9+pkdodeca chimera. Smallest hemi R with best poly. Tests
+    if R9 is the saturation floor. Success = oxDNA STABLE + tied with R10.'
   priority: 3
   status: pending
   added: 2026-05-21 12:00
   source: afk
 - objective: 'AFK28-T4: PCA shape master figure across full library (35+ chimeras
-    now). Per-half flatness vs upper poly face count, color-coded by poly class.
-    Success = comprehensive grid figure.'
+    now). Per-half flatness vs upper poly face count, color-coded by poly class. Success
+    = comprehensive grid figure.'
   priority: 3
   status: pending
   added: 2026-05-21 12:00
@@ -19227,23 +19275,78 @@ queue:
   status: pending
   added: 2026-05-21 12:00
   source: afk
-- objective: 'AFK28-T6: Library manifest v7 — all AFK22-28 chimeras with class
-    tags, Model 4 predictions, errors. Success = comprehensive markdown table.'
+- objective: 'AFK28-T6: Library manifest v7 — all AFK22-28 chimeras with class tags,
+    Model 4 predictions, errors. Success = comprehensive markdown table.'
   priority: 3
   status: pending
   added: 2026-05-21 12:00
   source: afk
 - objective: 'AFK28-T7: NEW 3-tier with optimized parts. R10 hemi + pkdodeca middle
-    + cube cap. Tests if dual-splice cost can be offset by best lower parts.
-    Success = oxDNA STABLE.'
+    + cube cap. Tests if dual-splice cost can be offset by best lower parts. Success
+    = oxDNA STABLE.'
   priority: 3
   status: pending
   added: 2026-05-21 12:00
   source: afk
-- objective: 'AFK28-T8: AFK28 summary + arc figure. Show pkdodeca R-trajectory +
-    cross-poly comparison + 3-tier validation. Success = AFK28_COMPLETE marker +
-    summary figure.'
+- objective: 'AFK28-T8: AFK28 summary + arc figure. Show pkdodeca R-trajectory + cross-poly
+    comparison + 3-tier validation. Success = AFK28_COMPLETE marker + summary figure.'
   priority: 3
   status: pending
   added: 2026-05-21 12:00
+  source: afk
+- objective: 'AFK29-T1: NEW R10+disdyakis chimera. Fill cross-poly grid at R=10 between
+    existing R9 and R12 data. Tests if pkdodeca/disdyakis cross-over is sharp or gradual.
+    Success = oxDNA STABLE + figure showing 3-point cross-poly curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T2: Fit Model 6 (saturating-R + edge-uniformity) on all 30+ chimeras.
+    Replace linear +0.0184*R with -k/(R-R0) form. Add edge_uniformity feature from
+    PLY parsing. Success = R^2 > 0.93 and small-R prediction error < 30 mU/nt.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T3: NEW R22+pkdodeca chimera. Extend R-trajectory beyond R20.
+    Tests Model 4 large-R linearity. Predicted ~-1.143/nt. Success = oxDNA STABLE
+    + 6-point pkdodeca curve figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T4: NEW R25+cube chimera. Largest-R smallest-poly extreme test.
+    Tests if curvature mismatch becomes prohibitive (dR_eff > 8 nm). Success = build
+    succeeds (V14 may reject; force --force) + render result.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T5: PCA shape master figure across all chimeras (35+ now). Per-half
+    flatness ratio vs upper poly face count, color-coded by poly class + R. Success
+    = comprehensive grid figure with model overlay.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T6: Wet-lab handoff v2 — bundle R11+cube_v19 (sub-M13 record from
+    AFK28-T2). All V18 outputs + IDT staples + README. Success = wetlab_handoff/v2_R11_cube/
+    bundled.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T7: NEW rotated-splice variant. R12+cube with 30 deg azimuthal
+    rotation before splice. Tests if rotation reduces splice strain. Success = built
+    and STABLE; quantify ΔE vs unrotated baseline.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK29-T8: AFK29 summary + cross-poly grid figure. R x poly heatmap of
+    actual + Model 6 prediction error. Success = comprehensive arc figure saved to
+    figures/AFK29_arc.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:00
   source: afk
