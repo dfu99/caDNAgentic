@@ -3648,3 +3648,20 @@ PCA analysis, template extension) was migrated here.
 - **Initial migration (2026-04-04)**: Migrated 10 tools, 2 templates, 9 verified
   designs from cadnano2-agentic. Reproduction test: all 6 reproducible designs
   match stored versions byte-for-byte.
+
+## AFK21-T2 (2026-05-20) — R15+cube V18 family extension validated
+
+`chimera_R15_cube_v18` exists with full V19 pipeline output (oxdna min done).
+Validated end-to-end:
+  nt:           3992
+  strands:      41
+  bbox init:    35.5 x 35.5 x 35.5 nm  (V12b output, before oxDNA)
+  bbox relax:   25.7 x 25.7 x 29.1 nm  (after 2000-step min @ 277K)
+  E/nt:         -0.959  (canonical dsDNA = -1.0; clean stable)
+
+Adds R15 to the R+cube V18/V19 family. Energy in validated band
+(R12 leader -1.02, R10 -1.16, R15 -0.96, R18 ~-0.97). Slight bbox
+contraction during relax (cube faces sag inward by ~10 nm), splice
+junction holds.
+
+Figure: figures/R15_cube_v18_validation_2026-05-20.png
