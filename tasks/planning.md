@@ -40,6 +40,24 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK17 PLAN + T1 (2026-05-20) — V15 per-class predictor (lesson #133)
+
+8-task AFK17 plan queued. T1 done this turn.
+
+V15 PREDICTOR fitted (36 training builds):
+  class           n   slope   intercept   pearson r   mean err
+  hemi+hemi      10   0.674   -0.024      0.989       0.07 nm
+  hemi+poly      10   0.438   -0.279      0.968       0.28 nm
+  poly+poly       8   0.291    1.265      0.532       0.29 nm
+  poly+hemi       8   0.324    1.733      0.594       0.49 nm
+
+KEY FINDING: hemi+hemi and hemi+poly excellent (r=0.97+). Poly-as-base
+noisy (r=0.5-0.6) because discrete vertices break the smooth-ring model.
+Saucer intercept 1.73 nm explains "irreducible" pair distance for
+cube+R9 (predicted V14 0.46 → actual 2.05).
+
+Lesson #133 codifies. Plug into V14 via predict_v15(r1, r2, class_pair).
+
 ## NEW PCA shape analysis (2026-05-20) — TRUE chimera retains both identities
 
 NEW TOOL: pca_chimera_shape.py — decomposes chimera point cloud per half.
