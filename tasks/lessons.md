@@ -596,3 +596,27 @@ Coefficients tell the story:
 Quadratic R (Model 5) adds only +0.01 R² — linear R is sufficient.
 
 Date: 2026-05-21.
+
+## Lesson #166 — Edge-uniformity matters: disdyakis dodeca underperforms
+
+R12+disdyakis_v19 STABLE -1.260/nt. Model 4 predicted -1.297; off by
+3%. 48 △ faces but UNDERPERFORMS pkdodeca (60 △, -1.287) and
+truncicosa (32, -1.279).
+
+Disdyakis dodecahedron has 3 distinct edge lengths per face (true
+"hostess pie" Catalan), unlike pkdodeca's near-uniform edges.
+
+Refined hypothesis: edge-length uniformity matters as much as face
+count. Future Model 6 candidate:
+  E_pot ~ ... + bonus·(1 - σ_edge/μ_edge)
+where σ/μ is coefficient of variation of upper poly's edge lengths.
+
+Pkdodeca: edge CV ~ 0  (near-uniform pentagonal arrangement)
+Truncicosa: edge CV ~ 0  (single edge length)
+Disdyakis: edge CV ~ 0.3-0.4 (high variation)
+
+Practical: prefer near-isohedral polys (single edge class) for chimera
+designs. Catalan duals of truncated solids (like pkdodeca) are best
+of both worlds: high face count + uniform edges.
+
+Date: 2026-05-21.

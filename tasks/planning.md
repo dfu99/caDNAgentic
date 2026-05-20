@@ -3939,3 +3939,18 @@ symmetry small but non-zero, R penalty +0.018/nm linear.
 
 Figure: figures/all_R_master_model_2026-05-21.png
 Lesson: #165
+
+## AFK26-T2 (2026-05-21) — Disdyakis dodecahedron: saturation + edge-uniformity matters
+
+chimera_R12_disdyakis_v19: nt=14619, strands=128, E_pot=-1.260/nt STABLE.
+Model 4 predicted -1.297 (3% off). 48 △ faces underperform pkdodeca (60 △).
+
+Lesson #166: edge-length uniformity matters. Disdyakis has 3 edge
+types per face → underperforms uniform-edge polys despite higher face
+count.
+
+R12 leader still pkdodeca at -1.287. Library: 13 polys, 4 Catalans
+now tested.
+
+Figure: figures/R12_disdyakis_v19_AFK26T2_2026-05-21.png
+Lesson: #166
