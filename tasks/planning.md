@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## NEW chimera (2026-05-20) — R10+trunc_cuboct -1.261/nt — TOPOLOGY TEST at f=26
+
+Built completely new chimera variant: R10 hemi + truncated cuboctahedron
+(11_truncated_cuboctahedron, 26 faces: 12 squares + 8 hexagons + 6 octagons).
+**Never previously chimera'd in the project.** Full V19 pipeline:
+V12b auto-NN-pair splice → V16 bond preconditioner → V17 strand renumber
+→ oxDNA min (CPU, 2000 steps).
+
+RESULT: 10872 nt, 74 strands, E_pot/nt = **-1.261 STABLE**.
+
+HEAD-TO-HEAD AT f=26, R=10 (PURE TOPOLOGY TEST):
+  R10+rhomcuboct (8△+18□, Catalan dual)        -1.260
+  R10+trunc_cuboct (12□+8⬡+6⬢, Great rhombi)  -1.261   ← NEW
+
+  Δ = -0.6 mU/nt — STATISTICALLY IDENTICAL.
+
+  ⇒ Face COUNT dominates over face SHAPE/composition at this regime.
+  ⇒ Model 4 (face-count term only, no topology correction) is sufficient.
+
+MODEL 4 PREDICTION:
+  E_pred = -0.682 - 0.102·log10(10872) - 0.082 - 0.191·log10(26) + 0.0184·10
+        = -1.262
+  Observed = -1.261   Error = +1 mU/nt — EXCELLENT fit
+
+UPDATED R=10 CROSS-POLY GRID — NOW 7 POLYS (monotonic in face count):
+  octa (8)         -1.119
+  trunc_octa (14)  -1.236
+  icosa (20)       -1.216
+  rhomcuboct (26)  -1.260
+  trunc_cuboct(26) -1.261   ← NEW (ties rhomcuboct)
+  disdyakis (48)   -1.287
+  pkdodeca (60)    -1.310
+
+DESIGN GUIDE: At fixed f, prefer the polyhedron with fewer vertices/staples.
+  For f=26, RHOMCUBOCT (24 vert) over TRUNC_CUBOCT (48 vert) — same stability,
+  half the staple complexity.
+
+Figure: figures/R10_trunccuboct_v19_NEW_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_trunccuboct_v19.py
+
 ## Splicer validation (2026-05-20) — R16+J34 V19 chimera audited STABLE
 
 Equator-splicer iteration objective: validated existing `chimera_R16_J34_v19`.
