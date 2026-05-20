@@ -448,3 +448,25 @@ matches hemisphere curvature, even though same overall mass.
 To finalize in AFK24-T5: build master log-log + multivariate plot.
 
 Date: 2026-05-21.
+
+## Lesson #160 — Symmetry matters: chiral/asymmetric polys underperform
+
+R12+snub_cube V19 STABLE -1.197/nt. Snub cube has 38 faces (32 triangles
++ 6 squares) — MORE than icosa (20) and trunc_octa (14).
+
+Pure face-count predicted ~-1.30. Actual UNDERPERFORMS icosa (-1.22).
+
+The snub cube is CHIRAL (no reflection symmetry). When spliced onto a
+hemisphere with mirror symmetry, the upper poly creates rotational
+strain at the equator. Energy minimum is shallow because the chiral
+constraint frustrates the achiral hemi-poly interface.
+
+Tentative final model (refines lessons #156-159):
+  E_pot ~ -1.0 - α·log(scaffold_nt) - β·high_symmetry_bonus
+  where high_symmetry_bonus rewards: full icosahedral (I_h, T_d, O_h)
+  symmetry; chiral and elongated polys get no bonus.
+
+Practical: prefer icosa, truncicosa, J34 — all centrosymmetric — over
+snub cube, snub dodeca, twisted prisms — all chiral or low-symmetry.
+
+Date: 2026-05-21.

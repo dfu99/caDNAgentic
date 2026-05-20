@@ -3852,3 +3852,15 @@ Final unified model deferred to AFK24-T5 master plot.
 
 Figure: figures/R12_truncocta_v19_AFK24T3_2026-05-21.png
 Lesson: #159
+
+## AFK24-T4 (2026-05-21) — Snub cube outlier; symmetry matters (lesson #160)
+
+R12+snub_cube V19 STABLE -1.197/nt. 9757 nt, 75 strands.
+38 faces (32△+6□) BUT UNDERPERFORMS icosa (20 faces, -1.22).
+
+Chirality of snub cube creates rotational strain at hemi-poly splice.
+Lesson #160 codifies: prefer centrosymmetric polys (icosa, truncicosa,
+J34) over chiral (snub) for chimera designs.
+
+Figure: figures/R12_snubcube_v19_AFK24T4_2026-05-21.png
+Lesson: #160
