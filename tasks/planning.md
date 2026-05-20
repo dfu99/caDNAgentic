@@ -40,6 +40,21 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK16-T2 (2026-05-20) — saucer matrix complete (10 TRUE chimeras)
+
+3 NEW saucers built (T2):
+  tetra+R9 saucer  scaffold 2.01 nm (BORDERLINE — at threshold)
+  J34+R9 saucer    scaffold 2.35 nm (marginal)
+  octa+R9 saucer   scaffold 4.40 nm (FAILS)
+
+Combined with cube and dodeca/icosa saucers: 10 saucer-family TRUE chimeras.
+Cube base is the family's best home (R_eff 7.14 matches R9-R12 hemis at 7-9).
+
+V14 predictor under-predicts for saucers by 0.4-2.2 nm — confirms lesson
+#131 (mixed-class needs separate model).
+
+Figure: figures/saucer_matrix_2026-05-20.png
+
 ## AFK16 PLAN + T1 (2026-05-20) — cube-saucer family + 8 queued tasks
 
 8-task AFK16 plan added to queue.yaml.
