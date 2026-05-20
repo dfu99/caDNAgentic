@@ -4024,3 +4024,21 @@ Saturation below R=12. Model 4 linear-R overshoots at small R.
 
 Figure: figures/R11_pkdodeca_v19_NEW_2026-05-21.png
 Lesson: #169
+
+## AFK28 (2026-05-21) — Small-R poly convergence: R11+truncicosa STABLE
+
+AFK28 plan (8 tasks) written. T1 DONE: chimera_R11_truncicosa_v19.
+  nt:           13466
+  strands:      90
+  E_pot/nt:     -1.304  STABLE
+  Model 4 pred: -1.280 (1.9% error)
+
+Project top-3 (all within 6 mU/nt):
+  R10+pkdodeca    -1.310
+  R11+pkdodeca    -1.308
+  R11+truncicosa  -1.304  ← THIS CARD
+
+At R11, the top polys (pkdodeca, truncicosa) converge — face count
+saturates above 32 in this regime.
+
+Figure: figures/R11_truncicosa_v19_AFK28T1_2026-05-21.png
