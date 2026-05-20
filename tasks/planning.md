@@ -40,6 +40,23 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK17-T2 (2026-05-20) — PCA across top 10 TRUE chimeras (lesson #134)
+
+Extended lesson #132's PCA analysis to top 10 leaderboard variants.
+
+UNIVERSAL FINDING: all 10 variants preserve per-half shape identity.
+  Lower hemi flatness: 0.35-0.72 (hemi-like, half-sphere ref ~0.60)
+  Upper poly flatness: 0.50-0.79 (poly-like, cube ref ~0.80)
+
+R9_tetra and R10_tetra have flattest lower halves (small hemi on
+tetra = thin disc). J34-upper variants have largest extents but
+preserve sphere-like J34 shape (0.50).
+
+Even the inverted saucer (tetra_R9): lower tetra 0.636, upper R9 0.519
+— both halves keep their identity in inverted topology too.
+
+Lesson #134 codifies. Figure: figures/pca_top10_true_chimera_2026-05-20.png
+
 ## AFK17 PLAN + T1 (2026-05-20) — V15 per-class predictor (lesson #133)
 
 8-task AFK17 plan queued. T1 done this turn.
