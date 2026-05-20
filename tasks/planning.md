@@ -3880,3 +3880,14 @@ Pentakis dodecahedron (60 △, sym=1) prediction: -1.36/nt at R12
 
 Figure: figures/R12_master_model_fit_2026-05-21.png
 Lesson: #161
+
+## AFK25-T2 (2026-05-21) — R15 cross-val: model overestimates by 0.09/nt (lesson #162)
+
+R15+icosa V19: nt=6458, strands=58, E_pot=-1.095/nt STABLE.
+Model 3 predicted -1.188; actual -1.095.
+
+R-correction needed: +0.04/nm above R=12. Updated lesson #162 codifies
+the calibration.
+
+Figure: figures/R15_icosa_v19_AFK25T2_2026-05-21.png
+Lesson: #162

@@ -499,3 +499,26 @@ Pentakis dodecahedron prediction (60 △ faces, sym=1, ~9-12k nt):
 E_pred ≈ -1.36/nt → would be new project-best.
 
 Date: 2026-05-21.
+
+## Lesson #162 — Model 3 (lesson #161) is R-specific; needs δ·R correction
+
+R15+icosa V19 STABLE at -1.095/nt. Model 3 (fit on R12 data) predicted
+-1.188 — off by 0.09/nt.
+
+Δ between R12+icosa (-1.22) and R15+icosa (-1.095) = +0.125/nt over
+3 nm → slope ≈ +0.04 per nm (larger R = less stable per nt).
+
+Updated model:
+  E_pot/nt ≈ -0.541
+             - 0.036 · log10(scaffold_nt)
+             - 0.102 · sym_bonus
+             - 0.319 · log10(face_count)
+             + 0.04 · max(R - 12, 0)
+
+For R < 12 the correction sign is unclear (need R10/R8 cross-val).
+
+Practical: Model 3 is calibrated for R12 designs; apply +0.04/nm linear
+correction for R > 12. AFK25-T6 pentakis_dodeca prediction at R12
+remains valid (~-1.36/nt).
+
+Date: 2026-05-21.
