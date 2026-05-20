@@ -3708,3 +3708,14 @@ R+J34 V19 family: R9 -1.16, R10 -1.16, R12 -1.13, R14 -1.08 NEW, R16 -1.04, R20 
 Continuous monotonic decrease in stability with R.
 
 Figure: figures/R14_J34_v19_NEW_2026-05-20.png
+
+## AFK22-T2 (2026-05-20) — NEW R14+octa V19 chimera STABLE
+
+R14 + pyDAEDALUS octahedron via V19 V18-direct.
+  nt:           3870
+  strands:      42
+  bbox relax:   25.5 x 25.5 x 28.7 nm
+  E_pot/nt:     -0.979  STABLE
+
+R+octa V19 family complete: R9/R10/R12/R14/R15/R18/R20.
+Figure: figures/R14_octa_v19_NEW_2026-05-20.png
