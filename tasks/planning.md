@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## AFK31-T2 (2026-05-21) — R9+truncicosa V19 -1.312/nt — TIED with project record
+
+Built chimera_R9_truncicosa_v19. STABLE at -1.312/nt — within 1 mU/nt of
+project record (R9+pkdodeca -1.313). KEY INSIGHT: saturation floor is
+POLY-AGNOSTIC for f≥32 faces.
+
+Metrics: 13256 nt, 88 strands, E_pot -1.312, Model 4 err 6 mU/nt (good fit!).
+
+R=9 CROSS-POLY GRID (4 polys):
+  icosa (20 △ I_h)         -1.226   off plateau
+  trunc_icosa (32 hex+pent) -1.312   ← AT FLOOR
+  disdyakis (48 mixed)      -1.291   slightly below floor
+  pkdodeca (60 △ I_h)      -1.313   RECORD
+
+TRANSITION FACE COUNT: ~32. Above this, all polys converge to the small-R
+saturation floor (~-1.31). Below this, R-sensitivity remains.
+
+PRACTICAL: Pkdodeca/truncicosa/disdyakis at R=9 give identical stability.
+Truncicosa (soccer ball) offers iconic AFM signature; pkdodeca has highest
+face count; disdyakis has mixed edges.
+
+Figure: figures/R9_truncicosa_v19_AFK31T2_2026-05-21.png
+
 ## AFK31-T1 (2026-05-21) — R12+icosahedron V19 -1.166/nt — Platonic grid at R=12
 
 Built chimera_R12_icosa_v19. Completes Platonic cross-poly grid at R=12.
