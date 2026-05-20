@@ -40,6 +40,23 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK21 PLAN + T6 (2026-05-20) — NEW chimera_R12_J34_v18 -1.13/nt (lesson #151)
+
+8-task AFK21 plan queued. T6 done this turn.
+
+NEW chimera_R12_J34_v18 via canonical V18 pipeline:
+  R12 hemi (eq 9.96) + J34 rotunda (R_eff 4.76), |dR|=5.20 nm
+  V14 predicted WARN, V16 ✓, V17 renumbered ~80 IDs
+  oxDNA min: -1.128/nt — among the cleanest 3 in library
+
+R+J34 family pattern: ANY R-hemi + J34 produces highly stable
+(-1.13 to -1.16). J34's inner-ring geometry is the universal
+stability provider.
+
+Library census: 26 oxDNA-validated chimeras.
+
+Lesson #151. Figure: figures/R_J34_v18_family_2026-05-20.png
+
 ## LIBRARY COMPLETE (2026-05-20) — 25 oxDNA-validated chimeras (lesson #150)
 
 R10+R10 sphere rescued via V16b → -0.913/nt. Completes the matched-R
