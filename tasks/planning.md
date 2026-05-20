@@ -40,6 +40,37 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## FULL VALIDATION (2026-05-20) — 14 STABLE + 3 FAIL across class spectrum (lesson #142)
+
+Validated 15 chimeras through V16+V17+oxDNA pipeline. 14 stable, 3 fail.
+
+REFINEMENT of lesson #141: only MATCHED-R hemi+hemi spheres (R9+R9,
+R10+R10, R12+R12) fail. Asymmetric hemi+hemi R9+R12 ovoid PASSES at
+-1.06/nt. ALL 5 saucers (poly+hemi) pass. Domecap (R12+R9 inverted)
+passes.
+
+ENERGY HIERARCHY (best to worst, all stable):
+  R10_J34       -1.16   hemi+poly TRUE
+  tetra_J34     -1.14   poly+poly
+  R9_cube       -1.09   hemi+poly TRUE
+  R10_cube      -1.08   hemi+poly TRUE
+  R9_R12_ovoid  -1.06   hemi+hemi asym (NEW class survivor)
+  R9_tetra      -1.02   hemi+poly TRUE
+  R12_cube      -1.02   hemi+poly TRUE (LEADER)
+  R12_R9_cap    -0.96   hemi+hemi inverted
+  dodeca_dodeca -0.90   poly+poly
+  tetra_R9_sau  -0.89   poly+hemi saucer
+  cube_R9_sau   -0.84   poly+hemi saucer
+  dodeca_R12_s  -0.74   poly+hemi saucer
+  dodeca_R9_s   -0.69   poly+hemi saucer
+  icosa_R9_sau  -0.69   poly+hemi saucer
+  icosa_tetra   -0.67   poly+poly
+
+FAILED (matched-R hemi+hemi only):
+  R9+R9 / R10+R10 / R12+R12 spheres
+
+Lesson #142 codifies. Figure: figures/oxdna_validation_full_2026-05-20.png
+
 ## CRITICAL VALIDATION (2026-05-20) — homo-dnaxis "fakes" FAIL oxDNA (lesson #141)
 
 Systematic V16+V17+oxDNA min validation on 9 variants:
