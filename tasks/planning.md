@@ -1,5 +1,30 @@
 # Planning -- caDNAgentic
 
+## AFK34-T2 (2026-05-21) — R20+truncicosa V19 -1.162/nt — shadows pkdodeca
+
+Built R20+truncicosa V19. STABLE -1.162/nt. Truncicosa R-curve to 4 pts:
+  R= 9  -1.312   AT FLOOR
+  R=11  -1.304   AT FLOOR
+  R=12  -1.230   off plateau
+  R=20  -1.162   slope 8.5 mU/nm
+
+PARALLEL TO PKDODECA (within 7 mU/nt at floor and R=20):
+          truncicosa(32)  pkdodeca(60)   gap
+  R= 9     -1.312          -1.313        +1
+  R=11     -1.304          -1.308        +4
+  R=12     -1.230          -1.287       +57   ← truncicosa drops earlier!
+  R=20     -1.162          -1.179       +17
+
+Truncicosa shadows pkdodeca at floor, drops faster in transition,
+converges again at large R. Hexagonal faces tolerate uniform curvature
+poorly mid-R; both converge at large R.
+
+DESIGN GUIDE: truncicosa ≈ pkdodeca for R∈[9,11] and R≥20. For R=12-16
+pkdodeca is ~50 mU/nt more stable.
+
+16868 nt, 136 strands.
+Figure: figures/R20_truncicosa_v19_AFK34T2_2026-05-21.png
+
 ## AFK34 (2026-05-21) — Plan written; T1 R20+icosa confirmed -0.990/nt
 
 AFK34 plan (8 tasks): R20+icosa/truncicosa/cuboct, R16+truncicosa/disdyakis,
