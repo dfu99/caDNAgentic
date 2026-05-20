@@ -1,5 +1,50 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-05-19 — TRUE-CHIMERA constraint codified (PI correction)
+
+**Critical PI correction**: lesson #100/#128 eval framework was driving
+the splicer toward homo-pair "trick" solutions (R12+R12 sphere,
+dodeca+dodeca, J34+J34 barrel) that minimized NN-pair distance but
+defeated the project's hybrid-structure goal. Codified the TRUE-CHIMERA
+constraint as lesson #130.
+
+Since prior checkpoint (2026-05-15), 3 distinct objectives completed
+(O38-O40):
+- O38 V14 splicer predictor-integrated (lesson #129)
+- O39 PI TRUE-CHIMERA correction + is_true_chimera.py (lesson #130)
+- O40 WC sequence top 4 TRUE chimeras + V14 --require-chimera flag
+
+**NEW TRUE-CHIMERA LEADER**: chimera_R12_cube_v12 @ 1.69 nm scaffold +
+2.89 staple, 3110 nt. Sub-M13, genuinely chimeric (R12 dnaxis hemi +
+cube pyDAEDALUS poly). Primary wet-lab handoff candidate.
+
+Library now: 188 variants total, 68 TRUE chimeras, 12 WC-sequenced
+(5 TRUE), V14 splicer durably enforces lesson #130 at build time.
+
+## NEXT PRIORITY (2026-05-19) — handle ssDNA loops in pure-poly halves
+
+WC sequencer currently assigns 'N' to unpaired positions (2-3% of bases
+in pure-poly variants per lesson #124). For wet-lab synthesis these
+need explicit poly-T spacer assignment. Implement the ssDNA-loop
+annotator: detect unpaired regions in chimera.top, replace 'N' with
+poly-T (4-8 nt typical loop length). Then re-emit seq.fasta + staples.csv
+with annotated loops.
+
+Then: V15 splicer (auto-suggest best partner via effective_radius scan).
+
+## Recently Completed (last 10)
+
+  CHK-2026-05-19  CHECKPOINT — O38-O40 appended, planning updated
+  O40             WC-sequence top 4 TRUE chimeras + V14 --require-chimera
+  O39             PI TRUE-CHIMERA correction (lesson #130)
+  O38             V14 splicer predictor-integrated (lesson #129)
+  O37             effective_radius.py predictor r=0.93 (lesson #128)
+  O36             J34+J34 BARREL scaffold record 1.65 nm (lesson #126)
+  O35             saucer topology family (lesson #125)
+  O34             wide-base hemi+tetra failure (lesson #118)
+  O33             autochain 1-9 arc summary
+  O32             LIBRARY_MANIFEST 5-era refresh
+
 ## CHECKPOINT 2026-05-15 — pure-poly V12b era + lessons #88-#89 RETRACTED
 
 Since prior checkpoint (2026-05-13 03:30), 9 distinct objectives completed

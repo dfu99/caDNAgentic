@@ -915,3 +915,82 @@ objectives:
       + 0.43. Pre-build splice-quality estimator. Avoids doomed wide-base
       builds. Quantifies lessons #122-#125. Lesson #128.
     connects_to: O38
+
+  - id: O38
+    date: 2026-05-15
+    statement: V14 splicer — V12b plus pre-flight effective_radius predictor.
+    methodology: |
+      Built splice_chimera_v14_predict.py. Calls effective_radius on
+      both inputs before invoking V12b. Predicts pair via lesson #128's
+      linear model. Three decision rules (GO / WARN / REJECT) with
+      --force override. Post-flight compares predicted vs actual.
+    metrics:
+      decision_threshold_go_nm: 2.0
+      decision_threshold_reject_nm: 5.0
+      predictor_slope: 0.40
+      predictor_intercept_nm: 0.43
+    figures:
+      - figures/effective_radius_predictor_2026-05-15.png
+    conclusions: |
+      V14 prevents doomed builds upfront. Tested: R12+R12 GO →
+      actual scaffold 1.69; R20+tetra REJECT (predicted 5.19 nm).
+      Architectural shift from builder to builder+predictor. Lesson #129.
+    connects_to: O39
+
+  - id: O39
+    date: 2026-05-15
+    statement: PI critical correction — TRUE-CHIMERA constraint codified (lesson #130).
+    methodology: |
+      PI flagged via Slack that the lesson #100/#128 eval was driving
+      the splicer toward homo-pair "trick" solutions (R12+R12 sphere,
+      dodeca+dodeca, J34+J34 barrel) that minimize NN-pair distance but
+      defeat the project's hybrid-structure goal. Built
+      experiments/chimera_v0/is_true_chimera.py — filter requires BOTH
+      a DNAxiS hemi AND a pyDAEDALUS poly via dir-name token detection
+      + signature lookup. Re-ranked the library; the "leaders" were
+      mostly homo splices.
+    metrics:
+      library_total: 188
+      true_chimeras: 68
+      homo_or_unknown: 120
+      new_true_leader_scaffold_nm: 1.69
+      new_true_leader_staple_nm: 2.89
+      new_true_leader_nt: 3110
+      old_leader_demoted: R12_R12_sphere_v12b
+    figures:
+      - figures/true_chimera_leaderboard_2026-05-15.png
+    conclusions: |
+      NEW TRUE-CHIMERA LEADER: chimera_R12_cube_v12 (R12 dnaxis hemi +
+      cube pyDAEDALUS poly). Matches homo leaders at 1.69 nm scaffold —
+      proves cross-class splice is solvable. Lesson #130 codifies; all
+      future leaderboards filter through is_true_chimera first.
+    connects_to: O40
+
+  - id: O40
+    date: 2026-05-15
+    statement: WC-sequence top 4 TRUE chimeras + V14 --require-chimera flag.
+    methodology: |
+      Applied wc_sequence_chimera.py to the 4 highest-ranking true
+      chimeras (R12_cube_v12, R10_cube_v12, R9_cube_v12b, R10_J34_v12b).
+      Added --require-chimera flag to V14: refuses build when both
+      inputs are same class (e.g., hemi+hemi or poly+poly).
+    metrics:
+      R12_cube_scaffold_nt: 1833
+      R12_cube_staples: 28
+      R12_cube_median_staple_nt: 36
+      R10_cube_scaffold_nt: 1560
+      R10_cube_staples: 21
+      R9_cube_scaffold_nt: 1497
+      R9_cube_staples: 19
+      R10_J34_scaffold_nt: 4464
+      R10_J34_staples: 73
+      total_wc_sequenced: 12
+      true_chimeras_wc_sequenced: 5
+    figures:
+      - figures/true_chimera_leaderboard_2026-05-15.png
+    conclusions: |
+      Library now has 5 TRUE-chimera WC-sequenced variants ready for
+      wet-lab. Primary handoff candidate: chimera_R12_cube_v12 — sub-M13,
+      scaffold-clean, genuinely chimeric. V14 --require-chimera durably
+      enforces lesson #130 at build time.
+    connects_to: O41
