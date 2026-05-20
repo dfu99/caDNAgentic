@@ -665,3 +665,27 @@ on a single closed scaffold loop. V16/V17/oxDNA pipeline works on
 3-tier without modification.
 
 Date: 2026-05-21.
+
+## Lesson #169 — Small-R saturation: R10 ≈ R11 for pkdodeca chimeras
+
+R11 hemi emitted (1092 nt, 14 strands; first ever). Spliced with
+pkdodeca via V19. E_pot = -1.308/nt STABLE.
+
+R-trajectory for pkdodeca, 4 points:
+  R=10  -1.310
+  R=11  -1.308    ← THIS CARD
+  R=12  -1.287
+  R=20  -1.179
+
+R10 and R11 STATISTICALLY INDISTINGUISHABLE (Δ=2 mU/nt within
+oxDNA min noise). Saturation regime below R=12. Model 4's linear-R
+slope overshoots at small R.
+
+Practical: R10-R11 are equivalent for pkdodeca. Choose by other
+constraints (AFM resolution prefers R~12-15 for hemi-poly distinction;
+synthesis prefers R10 for smaller scaffold).
+
+DNAxiS hemisphere emitter span: R∈[9, 25] in 1 nm steps. R8 still
+fails (lesson #155 boundary confirmed).
+
+Date: 2026-05-21.

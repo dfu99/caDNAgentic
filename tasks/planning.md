@@ -4013,3 +4013,14 @@ for added tier. Use for novel topologies, not pure stability.
 
 Figure: figures/3tier_AFK27T3_2026-05-21.png
 Lesson: #168
+
+## NEW R11+pkdodeca (2026-05-21) — Small-R saturation revealed (lesson #169)
+
+chimera_R11_pkdodeca_v19: nt=14412, strands=106, E_pot=-1.308/nt STABLE.
+First ever R11 hemi (1092 nt, 14 strands).
+
+R-trajectory now 4 points: R10/R11 tied (~-1.31), R12 -1.29, R20 -1.18.
+Saturation below R=12. Model 4 linear-R overshoots at small R.
+
+Figure: figures/R11_pkdodeca_v19_NEW_2026-05-21.png
+Lesson: #169
