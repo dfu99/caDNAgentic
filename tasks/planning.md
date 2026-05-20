@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## AFK36-T5 (2026-05-21) — R14+truncicosa V19 -1.249/nt — R=14 LOCAL MINIMUM revealed
+
+Built R14+truncicosa. STABLE -1.249/nt — MORE STABLE than R=12 (-1.230).
+Truncicosa R-curve now 6 points reveals R=14 is a LOCAL MINIMUM.
+
+TRUNCICOSA R-CURVE (6 pts, slopes mU/nm):
+  R= 9  -1.312   floor
+  R=11  -1.304   floor       slope 4
+  R=12  -1.230   off plateau slope 74  CLIFF
+  R=14  -1.249   slope -9.5  ← RECOVERY (negative slope!)
+  R=16  -1.214   slope 17.5
+  R=20  -1.162   slope 13
+
+REVISED TRUNCICOSA SHAPE — VALLEY/CLIFF structure:
+  Phase 1: R=9-11   FLOOR plateau
+  Phase 2: R=11→12  CLIFF (74 mU drop in 1 nm — hex buckling)
+  Phase 3: R=12→14  RECOVERY (19 mU gain — buckling stabilizes)
+  Phase 4: R=14→16  gentle decay
+  Phase 5: R=16→20  linear decay
+
+R=14 is a LOCAL MINIMUM. The earlier "plateau R=12-16" view was an
+artifact of missing R=14 data — actually a recovery valley.
+
+PHYSICAL: At R=12 hex buckling introduces strain. At R=14 the buckled
+pattern reaches partial equilibrium. Beyond R=14 strain resumes.
+
+NOVEL DESIGN INSIGHT: R=14+truncicosa = MID-R STABILITY OPTIMUM.
+  Outperforms R=12 by 19 mU/nt, R=16 by 35 mU/nt.
+
+14600 nt, 106 strands.
+Figure: figures/R14_truncicosa_v19_AFK36T5_2026-05-21.png
+
 ## AFK36-T2 (2026-05-21) — R16+cuboct V19 -0.990/nt — cuboct sigmoid validated 5 pts
 
 Built R16+cuboct. STABLE -0.990/nt. Cuboct 5-pt curve clearly resolves
