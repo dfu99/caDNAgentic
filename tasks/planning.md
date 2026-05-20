@@ -40,6 +40,24 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## NEW PCA shape analysis (2026-05-20) — TRUE chimera retains both identities
+
+NEW TOOL: pca_chimera_shape.py — decomposes chimera point cloud per half.
+
+Applied to chimera_R12_cube_v12:
+  Lower (R12 hemi):  extents 19.9 × 19.9 × 11.3 nm, flatness 0.57 ≈ half-sphere
+  Upper (cube):      extents 21.5 × 21.5 × 15.7 nm, flatness 0.73 ≈ cube
+  Full:              extents 27.2 × 21.5 × 21.5 nm, flatness 0.79
+
+GEOMETRICALLY validates lesson #130: splice does NOT homogenize halves.
+DNAxiS hemi stays hemi-like; pyDAEDALUS cube stays cube-like. Directly
+addresses PI's concern about lesson #100 "overruling" the chimeric goal.
+
+Lesson #132 codifies. Figure: figures/pca_chimera_R12_cube_2026-05-20.png
+
+R8 emitter attempted (queued from AFK10-T3); failed (hung, killed at 120s).
+R8 is the lower bound of dnaxis emitter convergence.
+
 ## AFK16-T3 (2026-05-20) — true-chimera leaderboard refresh
 
 Re-scanned library: 74 TRUE chimeras (up from 68). Top 15 stable:
