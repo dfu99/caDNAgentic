@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## AFK35-T3 (2026-05-21) — R10+icosa V19 -1.216/nt — geometry beats face count
+
+Built/verified R10+icosa V19 STABLE -1.216/nt. Two findings:
+
+(1) R=10 cross-poly grid now 5 polys; NON-MONOTONIC:
+  trunc_octa (14, mixed O_h)  -1.236  ← MORE STABLE
+  icosa (20, uniform I_h)      -1.216  ← THIS
+  rhomcuboct (26, mixed O_h)   -1.260
+  disdyakis (48, mixed O_h)    -1.287
+  pkdodeca (60, uniform I_h)   -1.310
+At mid-face count (14-20), MIXED-FACE polys beat UNIFORM-FACE polys.
+Trunc_octa's 8 hex+6 sq adapts to local Gaussian curvature better than
+icosa's 20 uniform triangles.
+
+(2) Icosa R-curve now 6 points (R=9, 10, 12, 14, 18, 20):
+  R=9→10 slope only 10 mU/nm (gentle 'plateau' near floor)
+  R=10→12 slope 25 mU/nm — steep transition begins
+
+5030 nt, 39 strands.
+Figure: figures/R10_icosa_v19_AFK23T1_2026-05-21.png
+
 ## AFK35-T2 (2026-05-21) — R14+icosa V19 -1.106/nt — icosa curve to 5 points
 
 Built/verified R14+icosa V19 STABLE -1.106/nt. Icosa R-curve now 5 pts.
