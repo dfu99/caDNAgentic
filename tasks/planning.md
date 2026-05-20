@@ -40,6 +40,22 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## V16 preconditioner (2026-05-20) — bonds fixed, oxDNA still crashes (lesson #138)
+
+Built v16_preconditioner.py. On chimera_R12_cube_v12: 39 stretched bonds
+(worst 2.89 nm) → 0 in 13 iters (final max 1.49 nm). Generated
+chimera_R12_cube_v12_v16/.
+
+oxDNA STILL CRASHES on V16 input — bonded distance was not the only
+blocker. Suspect: axis-vector (a1, a3) inconsistency at splice nucleotides
+(V12b copies rotational frames from originals but swap-cut merges
+pointers without reconciling axes).
+
+NEXT: V17 = V16 + rotational realignment at splice nucleotides.
+Alternative: tacoxDNA route via cadnano JSON.
+
+Lesson #138 codifies. Figure: figures/v16_bonds_2026-05-20.png
+
 ## AFK18 PLAN (2026-05-20) — oxDNA install + V16 pre-conditioning needed (PI #137)
 
 PI constraint: install oxDNA + relax structures + assess stability.
