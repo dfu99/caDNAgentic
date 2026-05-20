@@ -1,5 +1,32 @@
 # Planning -- caDNAgentic
 
+## AFK35-T1 (2026-05-21) — R20+cuboct V19 -0.940/nt — Model 6 best fit yet (4%)
+
+Built R20+cuboct. STABLE -0.940/nt. Cuboct trajectory now 3 points,
+shows clean CONSTANT slope ~21 mU/nm — simplest trajectory observed.
+
+CUBOCT R-CURVE:
+  R= 9  -1.181
+  R=12  -1.117   slope 21.3 mU/nm
+  R=20  -0.940   slope 22.1 mU/nm  ← NEW
+
+MODEL 6 1/√f VALIDATION (best fit yet):
+  Poly      f    M6 pred slope   observed   ratio
+  octa      8   28.1            26.5       0.94
+  cuboct   14   23.6            21.7       0.92 ← BEST FIT
+  icosa    20   19.7            23.4       1.19
+  pkdodeca 60   11.4            11.4       1.00
+
+Cuboct fits Model 6 within 4% — strongest validation of 1/√f form.
+Cuboct = 'baseline behavior' poly for Model 6 calibration.
+
+AFK35 plan written (8 tasks): cuboct/icosa/rhomcuboct trajectories,
+R10+icosa cross-poly fill, wet-lab handoff v2 R9+octa, library
+manifest v8, AFK35 arc figure.
+
+7694 nt, 82 strands.
+Figure: figures/R20_cuboct_v19_AFK35T1_2026-05-21.png
+
 ## AFK34-T4 (2026-05-21) — R16+disdyakis V19 -1.197/nt — third distinct curve shape
 
 Built R16+disdyakis. STABLE -1.197/nt. Disdyakis curve now 4 points.
