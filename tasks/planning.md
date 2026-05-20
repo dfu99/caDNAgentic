@@ -1,5 +1,18 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R9+disdyakis V19 — Cross-Catalan R-poly interaction
+
+Built chimera_R9_disdyakis_v19. STABLE at -1.291/nt. Cross-over with
+pkdodeca observed: at R=9 pkdodeca wins (-1.313 vs -1.291), at R=12
+disdyakis wins (-1.297 vs -1.287). Face count alone insufficient.
+
+Hypothesis (lesson #166): pkdodeca's UNIFORM triangular edges relax better
+at high curvature mismatch (small R), while disdyakis's mixed edges tolerate
+moderate R better. Strengthens Model 6 case (saturating-R + edge-uniformity).
+
+Metrics: 13947 nt, 119 strands, ~38 nm bbox.
+Figure: figures/R9_disdyakis_v19_NEW_2026-05-21.png
+
 ## AFK28-T3 (2026-05-21) — R9+pkdodeca V19 — NEW PROJECT RECORD -1.313/nt
 
 Built chimera_R9_pkdodeca_v19. STABLE at -1.313/nt — beats prior record
