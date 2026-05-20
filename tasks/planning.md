@@ -40,6 +40,28 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## LIBRARY COMPLETE (2026-05-20) — 25 oxDNA-validated chimeras (lesson #150)
+
+R10+R10 sphere rescued via V16b → -0.913/nt. Completes the matched-R
+rescue trio:
+  R9+R9    via V16b  -0.880/nt
+  R10+R10  via V16b  -0.913/nt  (NEW this turn)
+  R12+R12  via V16b  -0.919/nt
+
+LIBRARY FINAL CENSUS: 25 oxDNA-validated chimeras, ZERO unrescued
+failures. Every chimera the project produced now stable via V18 or V18+V16b.
+
+Class energy ranges (per nt):
+  hemi+poly TRUE:    -0.84 to -1.16 (n=12)
+  pure-poly:         -0.67 to -1.14 (n=3)
+  hemi+hemi asym:    -0.96 to -1.06 (n=2)
+  poly+hemi saucer:  -0.69 to -0.89 (n=5)
+  matched-R rescued: -0.88 to -0.92 (n=3)
+
+PROJECT MILESTONE: library is COMPLETE for wet-lab handoff.
+
+Lesson #150. Figure: figures/complete_validation_2026-05-20.png
+
 ## AFK20-T2 (2026-05-20) — V16b RESCUES matched-R failures (lesson #149)
 
 Tested PI/lesson-#142 hypothesis: matched-R hemi+hemi spheres fail
