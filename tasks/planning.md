@@ -40,6 +40,29 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## NEW R18+icosa V14+full pipeline (2026-05-20) — lesson #143
+
+NEW chimera built + validated: chimera_R18_icosa_v14_full (7592 nt,
+p8064-fittable).
+
+V14 prediction: |dR_eff|=10.58 nm, predicted pair 4.66 nm = WARN.
+V12b actual: scaffold max ~4.87 nm (marginal).
+V16: 0 stretched bonds (max 1.50 nm).
+V17: 73 strand IDs renumbered.
+oxDNA min @ T=277K, force_far=0.01: energy → -1.019/nt (physical dsDNA).
+
+IDENTICAL final energy to R12_cube_v12 and R9_tetra_v12. The V16+V17+
+oxDNA pipeline rescues even V14-marginal builds to physical stability.
+
+Library now 15 oxDNA-validated TRUE chimeras + 3 known failures
+(matched-R hemi+hemi only).
+
+KEY INSIGHT: V14 predictor's WARN flag indicates scaffold-bond quality,
+NOT thermodynamic viability. Full pipeline is the canonical wet-lab-
+readiness check.
+
+Lesson #143. Figure: figures/R18_icosa_pipeline_2026-05-20.png
+
 ## FULL VALIDATION (2026-05-20) — 14 STABLE + 3 FAIL across class spectrum (lesson #142)
 
 Validated 15 chimeras through V16+V17+oxDNA pipeline. 14 stable, 3 fail.
