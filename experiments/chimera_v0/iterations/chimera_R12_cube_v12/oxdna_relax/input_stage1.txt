@@ -1,0 +1,45 @@
+##############################
+####  PROGRAM PARAMETERS  ####
+##############################
+backend = CPU
+seed = 42
+
+##############################
+####    SIM PARAMETERS    ####
+##############################
+sim_type = MD
+ensemble = NVT
+T = 300K
+salt_concentration = 1.0
+interaction_type = DNA2
+steps = 100000
+restart_step_counter = 1
+time_scale = linear
+refresh_vel = true
+trajectory_print_momenta = false
+print_conf_interval = 10000
+print_energy_every = 1000
+
+##############################
+####    MD PARAMETERS     ####
+##############################
+dt = 0.003
+verlet_skin = 0.5
+thermostat = john
+diff_coeff = 2.5
+newtonian_steps = 103
+
+##############################
+####  RELAX PARAMETERS    ####
+##############################
+max_backbone_force = 5.0
+max_backbone_force_far = 0.1
+
+##############################
+####    INPUT / OUTPUT    ####
+##############################
+topology = init.top
+conf_file = init.conf
+lastconf_file = stage1_last.conf
+trajectory_file = stage1_traj.dat
+energy_file = stage1_energy.dat

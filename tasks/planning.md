@@ -40,6 +40,30 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK18 PLAN (2026-05-20) — oxDNA install + V16 pre-conditioning needed (PI #137)
+
+PI constraint: install oxDNA + relax structures + assess stability.
+
+PROGRESS:
+  oxDNA built (commit 78818e7, CMake CMP0037 workaround applied)
+  Binaries: .repos/oxDNA/build/bin/{oxDNA, DNAnalysis, confGenerator}
+
+FINDING (lesson #137): all current V12b chimeras CRASH oxDNA init.
+Root cause: oxDNA hard limit on bonded distance = 2.0 oxDNA units
+(1.704 nm). Our scaffold splice bonds are 1.69-1.85 nm = 1.98-2.17
+oxDNA units — RIGHT AT or just above the limit.
+
+V12b splice is geometrically at the boundary of physical feasibility
+for dsDNA. The "scaffold-clean" threshold of 2 nm (lesson #107) was
+set just above oxDNA's bonded limit — explains the universal crash.
+
+NEXT ACTION: V16 splicer = V12b + post-splice MC pre-conditioning that
+shrinks the splice bond < 1.5 nm (safely inside oxDNA range). Until
+V16, oxDNA relaxation is blocked.
+
+AFK18 8-task plan queued (V16, multi-variant oxDNA runs, PCA pre/post,
+stability metric, summary).
+
 ## NEW R+cube matrix gaps (2026-05-20) — R18+cube + R20+cube (lesson #136)
 
 2 NEW TRUE chimeras via V14 --require-chimera, filling matrix gaps:

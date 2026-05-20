@@ -3395,29 +3395,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 00:17
   source: afk
   started: 2026-05-20 00:54
+  completed: 2026-05-20 00:56
+  commits: 1
+  notes: "Autochain 6/10 DONE: AFK17 plan + T1 (V15 per-class predictor)\n\nPLAN:\
+    \ 8 AFK17 tasks queued. T1 done.\n\nV15 PREDICTOR fitted from 36 empirical V12b\
+    \ builds:\n  class           n   slope   intercept   pearson r   mean err\n  hemi+hemi\
+    \      10   0.674   -0.024      0.989       0.07 nm\n  hemi+poly      10   0.438\
+    \   -0.279      0.968       0.28 nm\n  poly+poly       8   0.291    1.265    \
+    \  0.532       0.29 nm\n  poly+hemi       8   0.324    1.733      0.594      \
+    \ 0.49 nm\n\nKEY FINDINGS:\n  - hemi+hemi and he"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 00:47
   source: manual
+  started: 2026-05-20 00:56
+  completed: 2026-05-20 00:58
+  commits: 2
+  notes: "AFK17-T2 DONE: PCA across top 10 TRUE chimeras (lesson #134)\n\nExtended\
+    \ lesson #132 across the leaderboard. ALL 10 top variants\npreserve per-half shape\
+    \ identity.\n\n  Lower hemi flatness:  0.35-0.72  (hemi-like; ref 0.60)\n  Upper\
+    \ poly flatness:  0.50-0.79  (poly-like; cube ref 0.80)\n\nSMALLEST variants:\
+    \ R9_tetra/R10_tetra have flattest lower halves\n(0.35-0.40 = thin disc + bulky\
+    \ tetra cap).\n\nLARGEST variants: R9/R10_J34 preserve sphere-like J34 flatness\
+    \ (~0.50).\n\nINVERTED topology saucer (tetra_R9):"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 00:47
   source: manual
+  started: 2026-05-20 00:58
+  completed: 2026-05-20 01:00
+  commits: 2
+  notes: "AFK17-T3 DONE: ssDNA-loop annotator (lesson #135) — chimera_R12_cube_v12\
+    \ FULLY wet-lab ready\n\nNEW TOOL annotate_ssdna_loops.py replaces 'N' positions\
+    \ with 'T' (poly-T\nspacer per lab convention) and emits annotated_seq.fasta +\
+    \ idt_order.csv.\n\nApplied to 8 WC-sequenced variants:\n  R12+R12 sphere    \
+    \ 0/0 (pure dnaxis fully paired)\n  R12_cube_v12       12/24 (cube vertex hinges)\n\
+    \  R10_cube_v12       12/24\n  R9_cube_v12b       12/24\n  icosa_tetra       \
+    \ 37/62\n  R10_J34_v12b       43/62\n  tetra_J34_v1"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 00:47
   source: manual
+  started: 2026-05-20 01:00
+  completed: 2026-05-20 01:02
+  commits: 2
+  notes: "NEW R+cube matrix gaps (lesson #136) — autochain 9/10\n\n2 NEW TRUE chimeras\
+    \ via V14 --require-chimera:\n  R18+cube v14   |dR|=7.63  pair 4.89  scaffold\
+    \ 4.98 nm\n  R20+cube v14   |dR|=9.51  pair 6.54 nm\n\nV15 predictor under-predicts\
+    \ at large dR (3.48 actual 4.89,\n4.23 actual 6.54). R+cube linear extrap: pair\
+    \ ≈ 0.65·|dR| - 0.5,\nsteeper than the generic 0.44 hemi+poly slope.\n\nCUBE discrete\
+    \ vertices can't bridge large dR with hemi's smooth ring\n— confirms lesson #118\
+    \ (wide-base failure) generalizes fro"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3427,9 +3466,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 00:47
   source: afk
+  started: 2026-05-20 01:02
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -18085,33 +18125,32 @@ queue:
   status: pending
   added: 2026-05-20 14:00
   source: afk
-- objective: 'AFK17-T2: PCA shape analysis on top 10 true chimeras. Apply
-    pca_chimera_shape.py to each. Render comparison figure showing per-half flatness
-    + extents. Success = figure showing shape identity preservation across the
-    family.'
+- objective: 'AFK17-T2: PCA shape analysis on top 10 true chimeras. Apply pca_chimera_shape.py
+    to each. Render comparison figure showing per-half flatness + extents. Success
+    = figure showing shape identity preservation across the family.'
   priority: 3
   status: pending
   added: 2026-05-20 14:00
   source: afk
 - objective: 'AFK17-T3: ssDNA-loop annotator — replace ''N'' positions in pure-poly
     staple sequences with poly-T spacers. Detect consecutive Ns and emit annotated
-    seq.fasta + IDT-ready CSV with explicit T-loops. Success = annotated outputs
-    for the 8 currently WC-sequenced variants with poly-T spacers in unpaired regions.'
+    seq.fasta + IDT-ready CSV with explicit T-loops. Success = annotated outputs for
+    the 8 currently WC-sequenced variants with poly-T spacers in unpaired regions.'
   priority: 3
   status: pending
   added: 2026-05-20 14:00
   source: afk
 - objective: 'AFK17-T4: V15 best-partner suggester — given any input (hemi or poly),
     scan all 15 known structures via effective_radius DB + rank partners by predicted
-    pair distance. Success = tool emits ranked recommendations for tetra, cube,
-    octa, dodeca, icosa, J34, R9, R12.'
+    pair distance. Success = tool emits ranked recommendations for tetra, cube, octa,
+    dodeca, icosa, J34, R9, R12.'
   priority: 3
   status: pending
   added: 2026-05-20 14:00
   source: afk
-- objective: 'AFK17-T5: Fill the R+poly matrix gaps with V14 --require-chimera.
-    Untouched: R16+J34, R18+cube, R20+cube, R25+cube. Per lesson #128 predictor most
-    will fail. Success = 4 NEW variants built + documented (clean or failure-mapped).'
+- objective: 'AFK17-T5: Fill the R+poly matrix gaps with V14 --require-chimera. Untouched:
+    R16+J34, R18+cube, R20+cube, R25+cube. Per lesson #128 predictor most will fail.
+    Success = 4 NEW variants built + documented (clean or failure-mapped).'
   priority: 3
   status: pending
   added: 2026-05-20 14:00
@@ -18124,8 +18163,8 @@ queue:
   added: 2026-05-20 14:00
   source: afk
 - objective: 'AFK17-T7: Top-20 TRUE-chimera leaderboard refresh + LIBRARY_MANIFEST
-    update with WC-ready tags + Pareto stars. Re-rank, count, render. Success =
-    manifest reflects current state + figure shows full top-20 with WC-ready marks.'
+    update with WC-ready tags + Pareto stars. Re-rank, count, render. Success = manifest
+    reflects current state + figure shows full top-20 with WC-ready marks.'
   priority: 3
   status: pending
   added: 2026-05-20 14:00
@@ -18136,4 +18175,56 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 14:00
+  source: afk
+- objective: 'AFK18-T1: V16 splicer with post-splice MC pre-conditioning. After V12b
+    NN-pair splice, run a few hundred MC steps that gently move the splice nt-pair
+    together until bond < 1.5 nm. Success = V16 output passes oxDNA initialization.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T2: Run oxDNA relaxation on V16-output chimera_R12_cube. Stage1
+    max_backbone_force_far=0.1 for 100K steps, stage2 1.0 for 500K. Check final
+    structure: scaffold integrity, PCA shape preservation. Success = relaxed
+    trajectory + final.conf produced.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T3: PCA shape comparison pre vs post oxDNA relaxation. Report
+    whether the chimera retains its bimodal flatness or homogenizes. Success =
+    side-by-side PCA figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T4: oxDNA on R9_tetra_v12 (smallest TRUE chimera). Faster.
+    Should give baseline. Success = relaxed R9_tetra + comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T5: Pipeline figure showing V12b → V16 → oxDNA flow with
+    bond-distance histograms. Success = pipeline figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T6: oxDNA on J34+J34 barrel (14760 nt stress test). Success =
+    success or documented failure mode.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T7: Define oxDNA-stability metric. Compute bond histograms;
+    >90% at axial rise = stable. Success = metric for all relaxed variants.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK18-T8: AFK18 summary + Slack PI followup. Update planning +
+    cron-prompt. Success = stability assessment + next-step proposals.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 16:00
   source: afk
