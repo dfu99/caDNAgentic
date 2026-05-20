@@ -1,5 +1,29 @@
 # Planning -- caDNAgentic
 
+## AFK34-T3 (2026-05-21) — R16+truncicosa V19 -1.214/nt — R=12-16 PLATEAU revealed
+
+Built R16+truncicosa. STABLE -1.214/nt. Truncicosa curve now 5 points;
+reveals distinct STEP+PLATEAU shape (differs from pkdodeca's smooth curve).
+
+TRUNCICOSA R-CURVE (5 pts):
+  R= 9  -1.312   floor
+  R=11  -1.304   floor (slope 4)
+  R=12  -1.230   STEEP STEP (slope 74)
+  R=16  -1.214   PLATEAU (slope 4)  ← NEW
+  R=20  -1.162   resumed (slope 13)
+
+vs pkdodeca's smooth sigmoidal curve, truncicosa has a distinct
+STEP at R=11→12 followed by a PLATEAU R=12-16. Physical hypothesis:
+hexagonal faces buckle locally above curvature threshold, dissipating
+mid-R strain.
+
+DESIGN INSIGHT: Truncicosa at R=11 gives floor stability + iconic
+soccer-ball AFM signature. R=12-16 is the "forgiving plateau zone"
+where truncicosa is more robust than pkdodeca's sigmoid would predict.
+
+15356 nt, 115 strands.
+Figure: figures/R16_truncicosa_v19_AFK34T3_2026-05-21.png
+
 ## AFK34-T2 (2026-05-21) — R20+truncicosa V19 -1.162/nt — shadows pkdodeca
 
 Built R20+truncicosa V19. STABLE -1.162/nt. Truncicosa R-curve to 4 pts:
