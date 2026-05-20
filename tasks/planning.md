@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## AFK33-T1 (2026-05-21) — R9+tetra V19 -1.023/nt — ULTIMATE SMALLEST CHIMERA
+
+Built chimera_R9_tetra_v19. Total nt = **1623** (22.4% of M13mp18, 16
+strands). NEW ABSOLUTE SMALLEST chimera in library, AND more stable than
+R12+tetra (-1.023 vs -0.954 = 69 mU improvement).
+
+TETRA R-TRAJECTORY (2 pts):
+  R=9   -1.023   ← THIS
+  R=12  -0.954
+  slope: +23 mU/nm — confirms low-f polys are R-sensitive
+
+Per Model 6: tetra slope/pkdodeca slope = (23-8.7)/8.7 ratio... actually
+need careful comparison. Average tetra slope (R=9→12) = 23 mU/nm.
+Pkdodeca slope (R=9→12) = 8.7. Ratio = 2.6×. Model 6 prediction:
+sqrt(60/4) = 3.87×. Observed 2.6 is 67% of predicted — looser fit than
+for octa/icosa, suggesting tetra is bumping into other geometry limits.
+
+SUB-M13 LEADERBOARD (now 6 candidates):
+  R9+tetra        1623 nt  -1.023  ← ULTIMATE SMALLEST
+  R12+tetra       2295 nt  -0.954
+  R9+octa         2526 nt  -1.133  best stability of small group
+  R11+cube_v19    2648 nt  -1.089
+  R9+icosa        4904 nt  -1.226
+  R10+trunc_octa  5940 nt  -1.236  best stability
+
+Wet-lab economics: R9+tetra at ~$20 IDT — CHEAPEST. R9+octa at ~$25 is
+the best small-and-stable choice.
+
+This is the PRACTICAL FEASIBILITY BOUNDARY of the design space.
+
+Figure: figures/R9_tetra_v19_AFK33T1_2026-05-21.png
+
 ## NEW (2026-05-21) — R12+tetrahedron V19 -0.954/nt — extreme low-face limit
 
 Built chimera_R12_tetra_v19. First TRUE-chimera tetrahedron upper. 
