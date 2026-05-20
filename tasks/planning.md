@@ -1,5 +1,40 @@
 # Planning -- caDNAgentic
 
+## AFK38-T2 (2026-05-20) — R10+deltoidal_icositetra -1.278/nt — f=24 OUT-PERFORMS Model 4
+
+Second f=24 chimera: R10 hemi + deltoidal_icositetra (Catalan dual of
+rhombicuboctahedron, 24 kite faces, O_h, 26 vertices). Full V19 pipeline.
+Splice pair distance **0.166 nm** — BEST EVER recorded in the project.
+
+RESULT: 8420 nt, 72 strands, E_pot/nt = **-1.278 STABLE**.
+
+f=24 HEAD-TO-HEAD AT R=10 (PURE TOPOLOGY TEST):
+  R10+triakis_octa (24△, dual of trunc_cube)      -1.267
+  R10+deltoidal_icositetra (24 kites, dual)       -1.278   ← NEW
+
+  Δ between polys: -11 mU/nt (deltoidal slightly more stable).
+
+⚡ NEW REGIME — MODEL 4 BREAKS AT f=24:
+  Model 4 predicted        -1.237
+  Observed mean (both)     -1.272
+  Δ = -36 mU/nt MORE stable than predicted
+
+  Compare with f=26 (where Model 4 was accurate to <1 mU):
+    f=26 rhomcuboct      -1.260   (Model 4 -1.262, Δ +2 mU)
+    f=26 trunc_cuboct    -1.261   (Model 4 -1.262, Δ +1 mU)
+    f=24 mean             -1.272   (Model 4 -1.237, Δ -36 mU)
+
+  ⇒ **f=24 is a STABILITY SWEET SPOT** — spike-vertex Catalans
+    (triakis_octa, deltoidal) provide structural rigidity beyond
+    what their face count predicts.
+
+REVISED Pareto landscape:
+  R10+triakis_octa (7106 nt, -1.267) — SUB-M13 floor candidate
+  R10+deltoidal (8420 nt, -1.278) — extreme stability at small size
+
+Figure: figures/R10_deltoidal_v19_AFK38T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_deltoidal_v19.py
+
 ## AFK38-T1 (2026-05-20) — R10+triakis_octa -1.267/nt — FIRST f=24 chimera, NEW Pareto
 
 Built first-ever f=24 chimera: R10 hemi + triakis octahedron (Catalan dual
