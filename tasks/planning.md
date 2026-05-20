@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## AFK32-T5 (2026-05-21) — R10+rhomcuboct V19 -1.260/nt — R=10 grid 4 polys
+
+Built chimera_R10_rhomcuboct_v19. STABLE -1.260/nt with 7584 nt, 62 strands.
+
+R=10 CROSS-POLY GRID (4 polys, strictly monotonic):
+  trunc_octa (14 mix O_h)   -1.236
+  rhomcuboct (26 mix O_h)   -1.260  ← NEW
+  disdyakis (48 mixed O_h)  -1.287
+  pkdodeca (60 △ I_h)      -1.310
+
+Linear log-f slope -111 mU/dec — much shallower than Model 4 predicts
+(-292 mU/dec). The polys cluster more tightly than Model 4 expects at
+R=10 — face count effect saturates faster than log(f) predicts.
+
+Model 4: pred -1.244, actual -1.260, err 16 mU/nt — good fit for 26 faces.
+
+Figure: figures/R10_rhomcuboct_v19_AFK32T5_2026-05-21.png
+
 ## AFK32-T2+T3 (2026-05-21) — Octa R-trajectory complete; Model 6 1/√f VALIDATED
 
 Built chimera_R12_octa_v19 (-1.051/nt) and chimera_R18_octa_v19 (-0.894/nt).
