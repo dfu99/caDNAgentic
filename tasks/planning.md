@@ -40,6 +40,20 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK21-T5 (2026-05-20) — V19 UNIVERSAL SPLICER (lesson #152)
+
+Built `splice_chimera_v19.py`. V18 + automatic V16b fallback when oxDNA
+fails or diverges. Single command handles ALL chimera classes.
+
+Test: chimera_R10_R10 via V19 — V18 stage failed as expected, V19
+auto-fallback rescued to -0.913/nt STABLE.
+
+V19 = project's FINAL canonical splicer. Lesson #152 marks the splicer
+iteration arc COMPLETE. From May 5 v1 baseline (7.67 nm catastrophe)
+through 19 splicer iterations to V19 universal solver.
+
+Figure: figures/v19_universal_pipeline_2026-05-20.png
+
 ## AFK21 PLAN + T6 (2026-05-20) — NEW chimera_R12_J34_v18 -1.13/nt (lesson #151)
 
 8-task AFK21 plan queued. T6 done this turn.
