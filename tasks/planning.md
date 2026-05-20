@@ -3908,3 +3908,17 @@ Lesson: #163
 
 Project library now has 36+ TRUE chimeras with V19 oxDNA validation,
 covering Platonic, Archimedean, Johnson, and Catalan solid classes.
+
+## AFK25 NEW (2026-05-21) — Rhombic triacontahedron chimera (lesson #164)
+
+chimera_R12_rhombtriac_v19: 9909 nt, 75 strands, E_pot=-1.249/nt STABLE.
+Predicted -1.260, actual -1.249. Error 0.9% — best fit ever.
+
+Two consecutive model-guided designs succeeded (pkdodeca, rhombtriac).
+Model 3 production-ready.
+
+R12 library now: 12 polys tested across Platonic, Archimedean, Johnson,
+Catalan classes. Comprehensive.
+
+Figure: figures/R12_rhombtriac_v19_NEW_2026-05-21.png
+Lesson: #164

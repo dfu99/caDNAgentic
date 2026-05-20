@@ -545,3 +545,25 @@ Insights:
     constructs feasible
 
 Date: 2026-05-21.
+
+## Lesson #164 — Rhombic triacontahedron: model 3 precision <1% error
+
+R12+rhombtriac_v19 STABLE -1.249/nt. Model 3 predicted -1.260; actual
+-1.249. Error 0.011/nt = 0.9% — BEST FIT IN PROJECT HISTORY.
+
+This Catalan solid (30 golden rhombi, dual of icosidodecahedron, I_h)
+has 0% triangular faces yet achieves third-best stability. Refines
+lessons #159-160: face SHAPE matters less than expected when face
+count + symmetry are both high.
+
+R12 leaderboard (12 polys, lesson #161 model refined):
+  pkdodeca   60 △    -1.287   (best, lesson #163)
+  truncicosa 32      -1.279
+  rhombtriac 30 ◇    -1.249   (NEW, validates Catalan class)
+  icosa      20      -1.220
+  ...
+
+Two consecutive successful model-guided designs (pkdodeca, rhombtriac).
+Model 3 now production-ready as a chimera design tool.
+
+Date: 2026-05-21.
