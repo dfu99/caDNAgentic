@@ -1,5 +1,34 @@
 # Planning -- caDNAgentic
 
+## Splicer validation (2026-05-20) — R16+J34 V19 chimera audited STABLE
+
+Equator-splicer iteration objective: validated existing `chimera_R16_J34_v19`.
+
+R16+J34 V19 PIPELINE OUTPUT:
+  total nt:    9222     strands: 99
+  E_pot/nt:    -1.038   STABLE (ΔE = -0.760 from init)
+  final bbox:  39 x 38 x 50 nm
+  COM split-distance lower↔upper: 27.5 nm — splice intact
+
+VALIDATION CHECKS:
+  [✓] nt count consistent between top (9222) and conf (9222)
+  [✓] energy converged: monotonic decrease, no NaN/blow-up
+  [✓] both halves remained co-located (COM dist < hemi diameter)
+  [✓] final stable at -1.038/nt
+
+LIBRARY CONTEXT (R=16 polys, J34 = 22 faces):
+  R16+cuboct (14)      -0.990    (smaller poly, less stable)
+  R16+J34 (22)         -1.038    THIS
+  R16+truncicosa (32)  -1.214    (higher face count, more stable)
+  R16+pkdodeca (60)    -1.224    (floor)
+
+J34 at R=16 sits between cuboct and truncicosa per face-count scaling.
+V19 pipeline (V14 → V12b → V16 → V17 → oxDNA) works as expected — no
+fragmentation, no scaffold breaks.
+
+Figure: figures/R16_J34_v19_validate_2026-05-20.png
+Render: experiments/chimera_v0/render_R16_J34_v19.py
+
 ## AFK37-T7 (2026-05-21) — Pareto frontier figure — 8 chimeras define design space
 
 Generated comprehensive Pareto frontier figure (figures/AFK37_pareto.png)
