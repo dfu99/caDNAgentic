@@ -40,6 +40,21 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK16-T3 (2026-05-20) — true-chimera leaderboard refresh
+
+Re-scanned library: 74 TRUE chimeras (up from 68). Top 15 stable:
+  1. R12_cube_v12             1.69 nm (LEADER, unchanged)
+  2. R10_cube_v12             1.72
+  3. R10_J34_v12b              1.72
+  4. R9_cube_v12b              1.75
+  5. R9_tetra_v12              1.75 (smallest, 1623 nt)
+  ...
+  9. tetra_R9_saucer_v12b     2.02 NEW (rank 9)
+  13. cube_R9_saucer_v12b      2.19 NEW
+  14. cube_R12_saucer_v12b     2.20 NEW
+
+Figure: figures/true_chimera_top15_2026-05-20.png
+
 ## AFK16-T2 (2026-05-20) — saucer matrix complete (10 TRUE chimeras)
 
 3 NEW saucers built (T2):
