@@ -40,6 +40,29 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## V17 + oxDNA SUCCESS (2026-05-20) — chimera_R12_cube_v12 RELAXES STABLY (lesson #139)
+
+Diagnosed 2nd oxDNA crash cause: V12b leaves NON-CONSECUTIVE strand IDs
+(e.g., [1..21, 23, 28, 29, 33, 34, 40, 41, 42] for 29 strands). oxDNA
+crashes silently. Built v17_renumber_strands.py to rewrite as 1..N.
+
+PIPELINE: V12b → V16 (bonds <1.5 nm) → V17 (renumber) → oxDNA.
+
+Applied to chimera_R12_cube_v12. oxDNA initializes cleanly.
+
+RESULT: min mode T=277K, force_far=0.01, 2000 steps:
+  energy: 1.2e12 → -1.02 per nt (canonical physical dsDNA energy)
+  post-relax: 0 bonds > 2 nm, 60% at axial rise, scaffold loop intact
+
+ANSWER TO PI: chimera_R12_cube_v12 STAYS STABLE under oxDNA min
+relaxation. It does NOT come apart.
+
+CAVEAT: high-T MD diverges; need gentle annealing first (lesson #139
+suggests min → staged MD protocol).
+
+Lesson #139. Figures: figures/v16_bonds_2026-05-20.png,
+figures/oxdna_R12_cube_relaxation_2026-05-20.png
+
 ## V16 preconditioner (2026-05-20) — bonds fixed, oxDNA still crashes (lesson #138)
 
 Built v16_preconditioner.py. On chimera_R12_cube_v12: 39 stretched bonds
