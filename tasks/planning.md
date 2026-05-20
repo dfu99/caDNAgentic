@@ -1,5 +1,30 @@
 # Planning -- caDNAgentic
 
+## AFK29-T3 (2026-05-21) — R22+pkdodeca V19 -1.165/nt — SIGMOIDAL curve revealed
+
+Built chimera_R22_pkdodeca_v19. Extends pkdodeca R-trajectory to 6 points.
+
+R-curve (pkdodeca):
+  R=9   -1.313  ┐ small-R plateau
+  R=10  -1.310  │
+  R=11  -1.308  ┘
+  R=12  -1.287    transition
+  R=20  -1.179    linear regime
+  R=22  -1.165    asymptote approached
+
+SHAPE = SIGMOIDAL. Saturates at BOTH ends:
+  Low-R asymptote: -1.31 (R≤11)
+  High-R asymptote: ~-1.15 (approached at R=22)
+  Inflection: near R=14-15
+
+Model 4 has structural bias — overshoots small-R AND undershoots large-R
+because linear-R fits a sigmoid badly. Proposed Model 6:
+  E = E_inf + (E_floor - E_inf) * exp(-(R-R0)/tau)
+  E_floor=-1.32, E_inf=-1.15, R0=9, tau=7.5 → residuals 5-15 mU at all 6 points.
+
+Metrics: 18444 nt, 163 strands.
+Figure: figures/R22_pkdodeca_v19_AFK29T3_2026-05-21.png
+
 ## AFK29 (2026-05-21) — Plan written + T1 done
 
 AFK29 plan: 8 tasks queued targeting cross-poly grid, Model 6 saturating-R
