@@ -1,5 +1,30 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R12+snub_cube V19 -1.197/nt — 2nd chiral data point
+
+Built chimera_R12_snub_cube_v19. STABLE -1.197/nt. Chiral data now 2 pts:
+  R=12+snub_cube  -1.197  ← NEW
+  R=14+snub_cube  -1.162
+
+CHIRALITY PENALTY R-INVARIANCE (lesson #160 confirmed):
+  R=12 chiral cost vs achiral peers: ~80 mU/nt
+  R=14 chiral cost vs achiral peers: ~80 mU/nt
+→ Penalty is R-invariant. Structural cost (handedness mismatch with
+  hemi twist), not curvature cost.
+
+Model 4 with sym=0 (chiral): pred -1.170, actual -1.197, err 27 mU/nt.
+Model 4 with sym=1 (achiral): pred -1.252, err 55 mU/nt.
+Lesson #160 chirality_bonus=0 form fits better by 28 mU/nt.
+
+At R=12, snub_cube (38 chiral) is LESS stable than trunc_cuboct
+(26 achiral, -1.230). Despite +50% more faces, snub_cube loses 33 mU/nt.
+
+DESIGN: avoid chiral polys for stability; use only for handedness-marked
+applications (AFM L/D enantiomer signature).
+
+9757 nt, 75 strands.
+Figure: figures/R12_snub_cube_v19_NEW_2026-05-21.png
+
 ## AFK35-T3 (2026-05-21) — R10+icosa V19 -1.216/nt — geometry beats face count
 
 Built/verified R10+icosa V19 STABLE -1.216/nt. Two findings:
