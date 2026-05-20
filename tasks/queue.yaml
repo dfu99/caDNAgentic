@@ -4473,29 +4473,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 08:17
   source: afk
   started: 2026-05-20 16:22
+  completed: 2026-05-20 16:25
+  commits: 2
+  notes: "NEW VARIANT + AFK30 PLAN DONE.\n\nR10+trunc_octa V19 STABLE -1.236/nt.\n\
+    \  FIRST trunc_octa chimera. 5940 nt — 2ND sub-M13 in library.\n  Face-count trend\
+    \ confirmed at R=10 (3 polys map smoothly).\n  Wet-lab niche: more stable than\
+    \ R11+cube (-1.089), still sub-M13.\n\nAFK30 plan written:\n  T1 R8 verify (lesson\
+    \ #155 stress test)\n  T2 R25+pkdodeca high-R asymptote\n  T3 Model 6 saturating-R\
+    \ fit\n  T4 rotated splice strategy\n  T5 R10+rhomcuboct\n  T6 wet-lab v2 pair\
+    \ (R11+cube + R10+trunc_octa)\n  T7 library ma"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 08:47
   source: manual
+  started: 2026-05-20 16:25
+  completed: 2026-05-20 16:29
+  commits: 2
+  notes: "AFK30-T1 + T2 DONE.\n\nT1: R8 emitter VERIFIED FAILING (hangs after refit\
+    \ warnings, no .conf produced).\n  Lesson #155 confirmed; working R-range firmly\
+    \ R∈[9, 25].\n\nT2: R25+pkdodeca V19 STABLE -1.125/nt — LARGE-R UP-TURN discovered.\n\
+    \  Less stable than R22 (-1.165). Renewed ascent at R≥22 (+13 mU/nm).\n  Full\
+    \ 7-pt pkdodeca curve is SHALLOW BOWL not pure sigmoid:\n    floor R∈[9,11], ascent\
+    \ R=12-22, RENEWED ascent R=22-25.\n  Physical: large R → hemi too flat → splice\
+    \ strain returns.\n  DESIGN GUIDE: pkd"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 08:47
   source: manual
+  started: 2026-05-20 16:29
+  completed: 2026-05-20 16:32
+  commits: 1
+  notes: "AFK30-T4 DONE: rotated splice strategy — NEGATIVE result with new tool.\n\
+    \nNEW SPLICER PRE-PROCESSOR: rotate_poly_z.py rotates oxDNA structure around\n\
+    Z-axis by theta degrees. Topology preserved. Pipeline: rotate → V19.\n\n3-angle\
+    \ R11+cube test:\n  θ=  0°  E = -1.089/nt  (baseline)\n  θ= 22.5° E = -1.092/nt\
+    \  (asymmetry-breaking)\n  θ= 45°  E = -1.089/nt  (IDENTICAL — cube 4-fold equivalent)\n\
+    \nCONCLUSION: V12b auto-NN-pair selection is INVARIANT under poly symmetry.\n\
+    Rotation is not a useful design knob fo"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 08:47
   source: manual
+  started: 2026-05-20 16:32
+  completed: 2026-05-20 16:34
+  commits: 2
+  notes: "NEW VARIANT DONE: R9+icosahedron V19 STABLE -1.226/nt.\n  FIRST Platonic\
+    \ icosahedron chimera in library. 3rd sub-M13 candidate.\n  4904 nt (68% of M13),\
+    \ 37 strands.\n  Model 4 prediction -1.223, actual -1.226 — error just 3 mU/nt\
+    \ (BEST FIT yet)!\n\nR=9 CROSS-POLY TREND (3 polys mapped):\n  icosa (20 △ I_h)\
+    \     -1.226  ← THIS\n  disdyakis (48)        -1.291\n  pkdodeca (60 △ I_h)  -1.313\n\
+    ~80 mU/nt per log(faces) — clean linear trend at R=9.\n\nSUB-M13 LIBRARY now 3\
+    \ candidates:\n  R11+cube         2648 nt  -"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4505,9 +4544,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 08:47
   source: afk
+  started: 2026-05-20 16:34
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19428,4 +19468,58 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK31-T1: NEW R12+icosahedron chimera. Completes Platonic cross-poly
+    grid. R12 has many existing chimeras for benchmarking. Success = STABLE + Model
+    4 prediction comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T2: NEW R9+truncicosa chimera. 32-face soccer ball + smallest
+    hemi. Tests if high-face polys converge to project record floor at R=9. Success
+    = STABLE + within 10 mU/nt of R9+pkdodeca (-1.313).'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T3: NEW R16+pkdodeca chimera. Fills R-trajectory gap between R=12
+    (-1.287) and R=20 (-1.179). Tests transition zone steepness. Success = STABLE
+    + on monotone curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T4: NEW R18+pkdodeca chimera. More R-trajectory granularity. Pairs
+    with T3 to define transition shape. Success = STABLE + on curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T5: Model 8 fit — replace linear-R with quadratic bowl (R-R0)^2.
+    Refit on all 30+ chimeras. Test if bowl shape captures R=25 up-turn. Success =
+    R^2 > 0.93 AND R=25 prediction within 30 mU/nt.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T6: NEW R10+icosahedron chimera. Extends R=10 cross-poly grid
+    to 4 polys (trunc_octa, icosa, disdyakis, pkdodeca). Success = STABLE + face-count
+    log-trend at R=10.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T7: NEW R14+icosahedron chimera. Mid-range hemi + Platonic. Validates
+    icosa R-trajectory shape. Success = STABLE + on icosa R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
+  source: afk
+- objective: 'AFK31-T8: AFK31 summary + Platonic R-grid figure. Show icosahedron R-trajectory
+    + pkdodeca bowl + R=9 cross-poly. Success = figures/AFK31_arc.png with comprehensive
+    summary.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 15:00
   source: afk

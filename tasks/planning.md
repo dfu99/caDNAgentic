@@ -1,5 +1,34 @@
 # Planning -- caDNAgentic
 
+## AFK31-T1 (2026-05-21) — R12+icosahedron V19 -1.166/nt — Platonic grid at R=12
+
+Built chimera_R12_icosa_v19. Completes Platonic cross-poly grid at R=12.
+
+Metrics: 5576 nt, 46 strands, bbox ~37 nm, E_pot -1.166 STABLE.
+
+R=12 cross-poly grid (5 polys now):
+  icosa (20 △ I_h)         -1.166    ← THIS
+  trunc_cuboct (26 mix)     -1.230
+  truncicosa (32 hex+pent)  -1.230
+  disdyakis (48 mixed)      -1.297
+  pkdodeca (60 △)          -1.287
+
+Face count trend at R=12 not perfectly linear: icosa (20) sits ABOVE
+Model 4 trend line. Low-face polys under-bind at R=12 (geometry mismatch
+greater with fewer faces to approximate the dome curvature).
+
+ICOSA R-TRAJECTORY (2 pts now):
+  R=9   -1.226
+  R=12  -1.166   slope +20 mU/nm — MORE R-SENSITIVE than pkdodeca
+INSIGHT: high face count = R-insensitive; low face count = R-sensitive.
+
+Model 4: pred -1.174, actual -1.166, err 8 mU/nt (0.7% — good fit).
+
+AFK31 plan written (8 tasks): T2 R9+truncicosa, T3-4 R16/R18+pkdodeca,
+T5 Model 8 fit, T6-7 R10/R14+icosa, T8 summary.
+
+Figure: figures/R12_icosa_v19_AFK31T1_2026-05-21.png
+
 ## NEW (2026-05-21) — R9+icosahedron V19 -1.226/nt — 3rd SUB-M13 chimera
 
 Built chimera_R9_icosa_v19. First Platonic icosahedron chimera in the
