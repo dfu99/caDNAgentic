@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## AFK36-T1 (2026-05-21) — R14+cuboct V19 -1.052/nt — cuboct curve reveals sigmoid
+
+Built R14+cuboct. STABLE -1.052/nt. Cuboct R-curve now 4 points;
+revises earlier "constant slope" conclusion.
+
+CUBOCT R-CURVE (4 pts):
+  R= 9  -1.181   slope —
+  R=12  -1.117   slope 21.3 mU/nm
+  R=14  -1.052   slope 32.4 mU/nm  ← NEW (steep middle)
+  R=20  -0.940   slope 18.7 mU/nm (decelerating)
+
+REVISED: cuboct is SIGMOIDAL not linear. Earlier 3-pt fit (slope ~21
+constant) was an artifact of missing R=14 inflection.
+
+COMMON INFLECTION near R=12-14 across MULTIPLE high-face polys:
+  • pkdodeca: smooth sigmoid + up-turn (R≥22)
+  • icosa: smooth sigmoid + asymptote
+  • cuboct: smooth sigmoid (now confirmed)
+  • truncicosa: step+plateau (R=12-16)
+  • disdyakis: dip+steep
+
+The R~12-14 inflection is GEOMETRY: hemi becomes "too curved" for
+moderate-face polys but "too flat" for high-face. R~13 is the
+transition zone.
+
+Model 6 needs quadratic or piecewise R-term in Model 8.
+
+AFK36 plan written (8 tasks): cuboct/truncicosa/disdyakis trajectory
+extensions, wet-lab handoff v2 bundle, manifest v8, lessons #170-175,
+Pareto frontier figure.
+
+5426 nt, 52 strands.
+Figure: figures/R14_cuboct_v19_AFK36T1_2026-05-21.png
+
 ## NEW (2026-05-21) — R12+snub_cube V19 -1.197/nt — 2nd chiral data point
 
 Built chimera_R12_snub_cube_v19. STABLE -1.197/nt. Chiral data now 2 pts:

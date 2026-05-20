@@ -4821,29 +4821,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 10:47
   source: afk
   started: 2026-05-20 17:11
+  completed: 2026-05-20 17:14
+  commits: 44
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 11:17
   source: manual
+  started: 2026-05-20 17:14
+  completed: 2026-05-20 17:14
+  commits: 1
+  notes: "AFK35 PLAN written (8 tasks) + AFK35-T1 DONE.\n\nT1: R20+cuboct V19 STABLE\
+    \ -0.940/nt. Cuboct R-curve now 3 points:\n  R= 9  -1.181\n  R=12  -1.117  slope\
+    \ 21.3 mU/nm\n  R=20  -0.940  slope 22.1 mU/nm ← NEW\n\nCONSTANT slope ~21 mU/nm\
+    \ — simplest R-decay observed.\n\nMODEL 6 1/√f VALIDATION (best fit yet):\n  Poly\
+    \      f    M6 pred   observed   ratio\n  octa      8   28.1      26.5       0.94\n\
+    \  cuboct   14   23.6      21.7       0.92 ← BEST FIT (4% err)\n  icosa    20\
+    \   19.7      23.4       1.19\n  pkdodeca 60 "
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 11:17
   source: manual
+  started: 2026-05-20 17:16
+  completed: 2026-05-20 17:18
+  commits: 2
+  notes: "AFK35-T3 DONE: R10+icosa V19 STABLE -1.216/nt.\n\nTwo findings:\n\n(1) R=10\
+    \ CROSS-POLY GRID 5 POLYS — NON-MONOTONIC:\n  trunc_octa (14)   -1.236   ← MORE\
+    \ STABLE THAN ICOSA!\n  icosa (20)        -1.216\n  rhomcuboct (26)   -1.260\n\
+    \  disdyakis (48)    -1.287\n  pkdodeca (60)     -1.310\n\nAt mid-face count (14-20),\
+    \ MIXED-FACE polys beat UNIFORM-FACE polys.\nTrunc_octa's hex+sq adapts to Gaussian\
+    \ curvature better than icosa's\nuniform triangles. Geometry trumps raw face count.\n\
+    \n(2) Icosa R-curve to 6 points. R="
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 11:17
   source: manual
+  started: 2026-05-20 17:18
+  completed: 2026-05-20 17:20
+  commits: 1
+  notes: "NEW VARIANT DONE: R12+snub_cube V19 STABLE -1.197/nt.\n\nSecond chiral chimera\
+    \ in library (first was R14+snub_cube).\n\nCHIRAL DATA NOW 2 PTS:\n  R=12+snub_cube\
+    \  -1.197  ← NEW\n  R=14+snub_cube  -1.162\n\nLESSON #160 R-INVARIANCE CONFIRMED:\n\
+    \  Chirality cost vs achiral peers: ~80 mU/nt at BOTH R=12 and R=14.\n  → Penalty\
+    \ is STRUCTURAL (handedness mismatch with hemi twist),\n    not a curvature cost.\
+    \ R-invariant.\n\nMODEL 4: sym=0 (chiral) fits 28 mU/nt better than sym=1 (achiral).\n\
+    \nvs achiral peers at R=12:\n"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4853,9 +4886,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 11:17
   source: afk
+  started: 2026-05-20 17:20
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19889,4 +19923,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 19:00
+  source: afk
+- objective: 'AFK36-T1: NEW R14+cuboct chimera. Extends cuboct R-trajectory (currently
+    R=9, 12, 20). Fills gap; tests linear extrapolation. Success = STABLE + slope
+    R=12→14 matches linear trend.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T2: NEW R16+cuboct chimera. Further extends cuboct trajectory.
+    Tests if cuboct stays linear or develops shape feature. Success = STABLE + cuboct
+    4-pt curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T3: Wet-lab handoff v2 R9+octa bundle (actual creation). Build
+    wetlab_handoff/v2_R9_octa/ with chimera.top + 3 conf states + WC-substituted seq.fasta
+    + IDT staples.csv + README. Success = bundle verified.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T4: Library manifest v8 markdown. Comprehensive table all ~55
+    chimeras: R, faces, sym, total nt, E_pot/nt, M13 fraction, status. Sortable. Success
+    = manifests/v8_full.md.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T5: NEW R14+truncicosa chimera. Fills truncicosa R-curve gap (R=11,12,16,20
+    done). Tests transition shape continuity. Success = STABLE + plateau or steep
+    shape.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T6: NEW R20+disdyakis chimera. Extends disdyakis R-curve (currently
+    R=9,10,12,16). Tests if disdyakis up-turn matches pkdodeca. Success = STABLE +
+    slope captured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T7: Update lessons.md with session findings: 1/sqrt(f) Model 6
+    validation, distinct high-face curve shapes, mixed-face advantage. Success = lessons.md
+    appended with #170-175.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
+  source: afk
+- objective: 'AFK36-T8: AFK36 master figure — comprehensive Pareto frontier (E_pot/nt
+    vs total nt) with all ~55 chimeras color-coded by R, marker-shape by symmetry
+    class. Success = figures/AFK36_pareto.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 20:00
   source: afk
