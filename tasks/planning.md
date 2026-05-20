@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## AFK30-T2 (2026-05-21) — R25+pkdodeca V19 -1.125/nt — LARGE-R UP-TURN
+
+Built chimera_R25_pkdodeca_v19. Result -1.125/nt — LESS STABLE than R22
+(-1.165). New discovery: pkdodeca R-curve is NOT pure sigmoid; it's a
+shallow BOWL with renewed ascent at large R.
+
+Full pkdodeca trajectory (7 R points):
+  R=9   -1.313  ┐
+  R=10  -1.310  │ floor (plateau)
+  R=11  -1.308  ┘
+  R=12  -1.287    transition
+  R=20  -1.179    linear regime
+  R=22  -1.165    pseudo-asymptote
+  R=25  -1.125    UP-TURN! (+13 mU/nm)
+
+Physical: at very large R the hemisphere is too flat for pkdodeca's
+curvature; dR_eff mismatch returns. V16 handles bonds but not pure
+geometric strain. Confirms lesson #166 (edge uniformity matters).
+
+DESIGN GUIDE UPDATE: pkdodeca chimeras useful R∈[9, 22]. R≥23 starts
+losing stability.
+
+None of Model 4/6/7 fits R=25 cleanly. Need Model 8 with explicit
+dR_eff-mismatch term.
+
+19956 nt, 183 strands.
+Figure: figures/R25_pkdodeca_v19_AFK30T2_2026-05-21.png
+
+## AFK30-T1 (2026-05-21) — R8 emitter VERIFIED FAILING
+
+R8 hemi directory contains only log.txt — no .conf/.top. Emitter hangs
+after parameter refitting warnings; lesson #155 confirmed. R8 is below
+the working radius range (R∈[9,25]).
+
 ## AFK30 (2026-05-21) — Plan written; starts with NEW R10+trunc_octa
 
 AFK30 plan: 8 tasks queued. T1 R8 verify, T2 R25+pkdodeca high-R asymptote,
