@@ -3466,29 +3466,56 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 00:47
   source: afk
   started: 2026-05-20 01:02
+  completed: 2026-05-20 01:36
+  commits: 1
+  notes: "oxDNA INSTALLED + V16 pre-conditioning identified as blocker (lesson #137)\n\
+    \nPI Slack constraint: install oxDNA + relax structures + assess stability.\n\n\
+    PROGRESS:\n  oxDNA at commit 78818e7 BUILT with CMake CMP0037 workaround.\n  Binaries\
+    \ at .repos/oxDNA/build/bin/.\n\nCRITICAL FINDING: all V12b TRUE chimeras CRASH\
+    \ oxDNA initialization.\n\nROOT CAUSE: oxDNA hard bonded-distance limit = 2.0\
+    \ oxDNA units (1.704 nm).\nOur scaffold splice bonds are 1.69-1.85 nm = 1.98-2.17\
+    \ oxDNA units, right\nat or above the l"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:17
   source: manual
+  started: 2026-05-20 11:42
+  completed: 2026-05-20 11:47
+  commits: 1
+  notes: Auto-completed via 1 commit(s).
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:17
   source: manual
+  started: 2026-05-20 11:47
+  completed: 2026-05-20 11:52
+  commits: 39
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:17
   source: manual
+  started: 2026-05-20 11:52
+  completed: 2026-05-20 11:52
+  commits: 1
+  notes: "oxDNA VALIDATION SUCCESS: chimera_R12_cube_v12 RELAXES STABLY (lesson #139)\n\
+    \nPIPELINE established: V12b → V16 → V17 → oxDNA.\n\nV17 (v17_renumber_strands.py)\
+    \ — diagnosed second crash root cause:\nV12b leaves NON-CONSECUTIVE strand IDs.\
+    \ Rewrites .top to sequential 1..N.\n\nAPPLIED to chimera_R12_cube_v12 (V16+V17\
+    \ preconditioning, then oxDNA min):\n  energy: 1.2e12 -> -1.02 per nt (canonical\
+    \ physical dsDNA)\n  post-relax: 0 bonds > 2 nm, 60% at axial rise, scaffold intact\n\
+    \nANSWER TO PI: chimera_R12_cube_"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3498,28 +3525,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:17
   source: afk
+  started: 2026-05-20 11:52
+  completed: 2026-05-20 11:55
+  commits: 2
+  notes: "NEW chimera variant via V16+V17+oxDNA pipeline — R9_tetra_v12 validated\
+    \ (lesson #140)\n\nApplied full pipeline to smallest TRUE chimera (1623 nt):\n\
+    \  V16: 18 stretched bonds (worst 2.92 nm) -> 0 in 14 iters\n  V17: 16 non-consecutive\
+    \ strand IDs -> 1..16 sequential\n  oxDNA min @ T=277K: energy 1.2e12 -> -1.02/nt\
+    \ (canonical dsDNA)\n\nSAME final energy as R12_cube_v12 — pipeline GENERALIZES\
+    \ across size\n(1623 to 3110 nt). Two TRUE chimeras now validated.\n\nNEW CONSTRAINT\
+    \ (lesson #140): wet-lab-handoff cand"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:47
   source: manual
+  started: 2026-05-20 11:55
+  completed: 2026-05-20 11:59
+  commits: 1
+  notes: "CRITICAL oxDNA VALIDATION (lesson #141): TRUE chimeras pass, hemi-hemi \"\
+    fakes\" FAIL\n\nSystematic V16+V17+oxDNA min validation across 9 chimera variants:\n\
+    \nSTABLE (energy -0.90 to -1.16/nt = canonical physical dsDNA):\n  R12_cube_v12\
+    \      hemi+poly TRUE   -1.02\n  R9_tetra_v12      hemi+poly TRUE   -1.02\n  R10_cube_v12\
+    \      hemi+poly TRUE   -1.08\n  R9_cube_v12b      hemi+poly TRUE   -1.09\n  R10_J34_v12b\
+    \      hemi+poly TRUE   -1.16\n  dodeca_dodeca     poly+poly        -0.90\n\n\
+    FAIL:\n  R9_R9 sphere      "
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:47
   source: manual
+  started: 2026-05-20 11:59
+  completed: 2026-05-20 12:04
+  commits: 1
+  notes: "EXTENDED oxDNA validation — 14 STABLE / 3 FAIL (lesson #142)\n\nValidated\
+    \ 15 chimeras through V16+V17+oxDNA pipeline.\n\nREFINEMENT of lesson #141: only\
+    \ MATCHED-R hemi+hemi spheres FAIL.\nALL other classes (asymmetric hemi+hemi,\
+    \ saucers, pure-poly, hemi+poly)\nPASS.\n\nKEY SURVIVORS (energy per nt):\n  R10_J34\
+    \          -1.16   hemi+poly TRUE\n  R9_R12_ovoid     -1.06   hemi+hemi ASYMMETRIC\
+    \ (NEW)\n  R12_cube_v12     -1.02   LEADER\n  R12_R9_domecap   -0.96   inverted\
+    \ asymmetric\n  5 saucers        -0.67 to -0"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 01:47
   source: manual
+  started: 2026-05-20 12:04
+  completed: 2026-05-20 12:07
+  commits: 2
+  notes: "NEW chimera_R18_icosa via FULL V14+V16+V17+oxDNA pipeline (lesson #143)\n\
+    \nR+icosa matrix gap filled. V14 predicted WARN; pipeline rescued to\ncanonical\
+    \ -1.02/nt physical dsDNA energy.\n\n  V14:    |dR_eff|=10.58 nm, predicted pair\
+    \ 4.66 nm = WARN\n  V12b:   scaffold ~4.87 nm marginal\n  V16:    0 stretched\
+    \ bonds (max 1.50 nm)\n  V17:    73 strand IDs renumbered\n  oxDNA:  energy →\
+    \ -1.019/nt (IDENTICAL to LEADER R12_cube_v12)\n\n7592 nt, p8064-fittable. Library\
+    \ now 15 oxDNA-validated TRUE chimeras\nacross he"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3529,9 +3596,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 01:47
   source: afk
+  started: 2026-05-20 12:07
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -18184,28 +18252,28 @@ queue:
   added: 2026-05-20 16:00
   source: afk
 - objective: 'AFK18-T2: Run oxDNA relaxation on V16-output chimera_R12_cube. Stage1
-    max_backbone_force_far=0.1 for 100K steps, stage2 1.0 for 500K. Check final
-    structure: scaffold integrity, PCA shape preservation. Success = relaxed
-    trajectory + final.conf produced.'
+    max_backbone_force_far=0.1 for 100K steps, stage2 1.0 for 500K. Check final structure:
+    scaffold integrity, PCA shape preservation. Success = relaxed trajectory + final.conf
+    produced.'
   priority: 3
   status: pending
   added: 2026-05-20 16:00
   source: afk
 - objective: 'AFK18-T3: PCA shape comparison pre vs post oxDNA relaxation. Report
-    whether the chimera retains its bimodal flatness or homogenizes. Success =
-    side-by-side PCA figure.'
+    whether the chimera retains its bimodal flatness or homogenizes. Success = side-by-side
+    PCA figure.'
   priority: 3
   status: pending
   added: 2026-05-20 16:00
   source: afk
-- objective: 'AFK18-T4: oxDNA on R9_tetra_v12 (smallest TRUE chimera). Faster.
-    Should give baseline. Success = relaxed R9_tetra + comparison.'
+- objective: 'AFK18-T4: oxDNA on R9_tetra_v12 (smallest TRUE chimera). Faster. Should
+    give baseline. Success = relaxed R9_tetra + comparison.'
   priority: 3
   status: pending
   added: 2026-05-20 16:00
   source: afk
-- objective: 'AFK18-T5: Pipeline figure showing V12b → V16 → oxDNA flow with
-    bond-distance histograms. Success = pipeline figure.'
+- objective: 'AFK18-T5: Pipeline figure showing V12b → V16 → oxDNA flow with bond-distance
+    histograms. Success = pipeline figure.'
   priority: 3
   status: pending
   added: 2026-05-20 16:00
@@ -18216,15 +18284,74 @@ queue:
   status: pending
   added: 2026-05-20 16:00
   source: afk
-- objective: 'AFK18-T7: Define oxDNA-stability metric. Compute bond histograms;
-    >90% at axial rise = stable. Success = metric for all relaxed variants.'
+- objective: 'AFK18-T7: Define oxDNA-stability metric. Compute bond histograms; >90%
+    at axial rise = stable. Success = metric for all relaxed variants.'
   priority: 3
   status: pending
   added: 2026-05-20 16:00
   source: afk
-- objective: 'AFK18-T8: AFK18 summary + Slack PI followup. Update planning +
-    cron-prompt. Success = stability assessment + next-step proposals.'
+- objective: 'AFK18-T8: AFK18 summary + Slack PI followup. Update planning + cron-prompt.
+    Success = stability assessment + next-step proposals.'
   priority: 3
   status: pending
   added: 2026-05-20 16:00
+  source: afk
+- objective: 'AFK19-T1: Stage 2 NVT MD on relaxed R12_cube_v12 — start from min final.conf,
+    run 100K steps at T=300K with force_far=0.1. Test annealing stability. Success
+    = energy stays bounded (no divergence) + final structure resembles min output.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T2: PCA shape comparison pre vs post oxDNA relaxation for R12_cube_v12.
+    Apply pca_chimera_shape.py to init.conf and final.conf. Report whether bimodal
+    flatness (hemi+cube identity) survives. Success = side-by-side PCA + interpretation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T3: Build V18 splicer = V14 + auto-chain V16/V17/oxDNA pipeline.
+    Single command runs the whole flow from inputs to oxDNA-validated chimera with
+    energy report. Success = V18 builds chimera_R12_cube end-to-end including
+    oxDNA validation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T4: Diagnose matched-R hemi+hemi failure mechanism. Try R12+R12
+    sphere with: (a) longer V16 iters; (b) explicit MC randomization to break symmetry;
+    (c) sim_type=MC instead of min. Report which approach (if any) rescues it.
+    Success = failure mode characterized or rescue protocol found.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T5: Render comprehensive 15-variant validation matrix v2 with
+    energy hierarchy + size + class. Update LIBRARY_MANIFEST.md with oxDNA-validated
+    tags. Success = manifest + figure show full validated census.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T6: Wet-lab handoff package for chimera_R12_cube_v12. Bundle
+    seq.fasta + staples.csv + idt_order.csv + final.conf from oxDNA + 3D figure +
+    one-page summary. Stage to wetlab_handoff/. Success = complete package ready
+    to share.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T7: PCA across all 15 oxDNA-validated chimeras (extend lesson
+    #134 to relaxed states). Report whether oxDNA relaxation homogenizes the
+    bimodal hemi+poly shape. Success = comprehensive PCA figure post-relaxation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
+  source: afk
+- objective: 'AFK19-T8: AFK19 summary + cron-prompt update + planning update.
+    Document the V12b→V14→V16→V17→oxDNA canonical pipeline as the project standard.
+    Success = canonical pipeline documented + AFK19_COMPLETE marker.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 17:00
   source: afk

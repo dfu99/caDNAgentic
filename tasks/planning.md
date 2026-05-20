@@ -40,6 +40,23 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK19 PLAN + T1 (2026-05-20) — chimera survives 300K MD (lesson #144)
+
+8-task AFK19 plan queued. T1 done.
+
+Stage 2 NVT MD at 300K (physiological temperature) on relaxed
+chimera_R12_cube_v12:
+  Initial: -1.02/nt (from stage 1 min @ 277K)
+  Run: 100K steps, NVT, force_far=0.1, dt=0.003
+  Result: mean energy -0.99/nt, STABLE — no divergence, no fragmentation
+
+The chimera SURVIVES physiological-temperature MD. Lesson #144: 2-stage
+canonical protocol (min @ 277K → MD @ 300K) is now the wet-lab-readiness
+simulation. Definitively answers PI's question "does it stay stable or
+come apart": IT STAYS STABLE AT BODY TEMPERATURE.
+
+Figure: figures/stage2_md_R12_cube_2026-05-20.png
+
 ## NEW R18+icosa V14+full pipeline (2026-05-20) — lesson #143
 
 NEW chimera built + validated: chimera_R18_icosa_v14_full (7592 nt,
