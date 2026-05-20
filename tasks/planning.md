@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## AFK36-T6 (2026-05-21) — R20+disdyakis V19 -1.146/nt — R=20 grid to 6 polys
+
+Built R20+disdyakis. STABLE -1.146/nt. Disdyakis R-curve now 5 pts.
+
+DISDYAKIS R-CURVE:
+  R= 9  -1.291
+  R=10  -1.287  slope 4
+  R=12  -1.297  slope -5  DIP (more stable than R=10!)
+  R=16  -1.197  slope 25  steep
+  R=20  -1.146  slope 12.7 decelerating ← NEW
+Approaching asymptote ~-1.14 to -1.15 at R=20.
+
+R=20 CROSS-POLY GRID (6 polys, monotonic with face count):
+  octa (8)         -0.894
+  cuboct (14)      -0.940
+  icosa (20)       -0.990
+  truncicosa (32)  -1.162
+  disdyakis (48)   -1.146  ← NEW
+  pkdodeca (60)    -1.179
+
+At R=20, face count effect dominates cleanly. Truncicosa slightly beats
+disdyakis (both at saturation regime).
+
+17559 nt, 167 strands.
+Figure: figures/R20_disdyakis_v19_AFK36T6_2026-05-21.png
+
 ## AFK36-T5 (2026-05-21) — R14+truncicosa V19 -1.249/nt — R=14 LOCAL MINIMUM revealed
 
 Built R14+truncicosa. STABLE -1.249/nt — MORE STABLE than R=12 (-1.230).
