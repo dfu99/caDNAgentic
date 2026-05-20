@@ -1,5 +1,38 @@
 # Planning -- caDNAgentic
 
+## AFK37-T3 (2026-05-21) — R18+pkdodeca V19 -1.207/nt — 10-pt curve (most extensive)
+
+Built R18+pkdodeca. STABLE -1.207/nt. Pkdodeca trajectory now 10 R-pts —
+most extensively mapped chimera R-curve in project.
+
+PKDODECA 10-PT R-CURVE (slopes mU/nm):
+  R= 9  -1.313   floor
+  R=10  -1.310   slope 3
+  R=11  -1.308   slope 2
+  R=12  -1.287   slope 21   off plateau
+  R=14  -1.258   slope 14.5
+  R=16  -1.224   slope 17
+  R=18  -1.207   slope 8.3  ← NEW (gentle dip)
+  R=20  -1.179   slope 14.2
+  R=22  -1.165   slope 7    pseudo-asymptote
+  R=25  -1.125   slope 13.3 UP-TURN
+
+REFINED 5-REGION STRUCTURE:
+  Region 1 R∈[9,11]   floor
+  Region 2 R∈[12,16]  steep transition
+  Region 3 R∈[16,18]  GENTLE PHASE (NEW finding — 8.3 mU/nm)
+  Region 4 R∈[18,22]  pseudo-asymptote
+  Region 5 R∈[22,25]  up-turn
+
+The R=16-18 gentle phase wasn't visible with sparser sampling. Suggests
+pre-asymptotic plateau or slow approach to asymptote.
+
+Pkdodeca is the CANONICAL CHIMERA POLY:
+  floor -1.313, asymptote -1.15, up-turn after R=22, 5 distinct regions.
+
+16890 nt, 140 strands.
+Figure: figures/R18_pkdodeca_v19_AFK37T3_2026-05-21.png
+
 ## AFK37-T2 (2026-05-21) — R10+octa V19 -1.119/nt — R=10 grid 6 polys; 8th sub-M13
 
 Built R10+octa. STABLE -1.119/nt with 2652 nt — 8th sub-M13 candidate.
