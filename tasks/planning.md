@@ -3738,3 +3738,23 @@ Trend: larger poly = more negative (better) energy. Tetra is smallest
 upper poly (741 nt scaffold) → highest E.
 
 Figure: figures/R14_tetra_v19_NEW_2026-05-20.png
+
+## AFK22 NEW R14+icosa (2026-05-20) — R14 family PENTA-COMPLETE
+
+chimera_R14_icosa_v19 STABLE at -1.106/nt (exceeds dsDNA by 0.11).
+  nt:           6248
+  strands:      55
+  bbox relax:   25.4 x 25.4 x 28.3 nm
+  E_pot/nt:     -1.106  most stable R14 chimera
+
+R14 PENTA-COMPLETE across 5 poly types this session:
+  icosa  -1.106  ← most stable, 20 triangular faces match spherical curvature
+  J34    -1.083
+  octa   -0.979
+  cube   -0.949
+  tetra  -0.893
+
+Lesson surfaced: faceted matching matters. 20-face icosa most curvature-
+compatible with hemisphere; 4-face tetra least.
+
+Figure: figures/R14_icosa_v19_NEW_2026-05-20.png

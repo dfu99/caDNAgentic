@@ -345,3 +345,21 @@ Spliced R14 + cube via V19 (V18-direct path). E_pot = -0.949/nt, STABLE.
 Fills the R12-R15 gap in the R+cube family. NEW chimera_R14_cube_v19.
 
 Date: 2026-05-20.
+
+## Lesson #156 — Faceted matching: more faces = better R14 stability
+
+R14 hemi paired with 5 polys via V19 V18-direct, all STABLE:
+  R14+icosa  -1.106  20 triangular faces, ~spherical
+  R14+J34    -1.083  pentagonal orthobirotunda, ~spherical
+  R14+octa   -0.979   8 faces
+  R14+cube   -0.949   6 faces
+  R14+tetra  -0.893   4 faces
+
+Trend: oxDNA stability monotonically tracks face count. More faces =
+better approximation of spherical curvature = lower splice strain.
+
+Practical: for new R+poly chimeras at intermediate R (R10-R18), prefer
+icosa or J34 upper for best stability. For minimal-mass chimeras
+(e.g. spacers), tetra is fine but expect ~0.1/nt higher E.
+
+Date: 2026-05-20.
