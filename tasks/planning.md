@@ -1,5 +1,36 @@
 # Planning -- caDNAgentic
 
+## AFK37-T2 (2026-05-21) — R10+octa V19 -1.119/nt — R=10 grid 6 polys; 8th sub-M13
+
+Built R10+octa. STABLE -1.119/nt with 2652 nt — 8th sub-M13 candidate.
+
+OCTA R-CURVE (4 pts):
+  R= 9  -1.133   slope —
+  R=10  -1.119   slope 14    ← NEW (near floor)
+  R=12  -1.051   slope 34
+  R=18  -0.894   slope 26
+
+R=10 CROSS-POLY GRID NOW 6 POLYS (8 to 60 faces):
+  octa (8)         -1.119  ← NEW
+  trunc_octa (14)  -1.236
+  icosa (20)       -1.216
+  rhomcuboct (26)  -1.260
+  disdyakis (48)   -1.287
+  pkdodeca (60)    -1.310
+
+SUB-M13 LEADERBOARD (8 candidates):
+  R9+tetra        1623 nt  -1.023
+  R12+tetra       2295 nt  -0.954
+  R9+octa         2526 nt  -1.133
+  R11+cube        2648 nt  -1.089
+  R10+octa        2652 nt  -1.119  ← NEW
+  R9+cuboct       4082 nt  -1.181
+  R9+icosa        4904 nt  -1.226
+  R10+trunc_octa  5940 nt  -1.236
+
+2652 nt, 26 strands.
+Figure: figures/R10_octa_v19_AFK37T2_2026-05-21.png
+
 ## AFK37-T1 (2026-05-21) — R14+disdyakis V19 -1.230/nt — 6-pt curve; linear recovery
 
 Built R14+disdyakis. STABLE -1.230/nt. Disdyakis R-curve now 6 points.
