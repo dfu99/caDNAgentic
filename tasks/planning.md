@@ -40,6 +40,30 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK17-T3 (2026-05-20) — ssDNA-loop annotator (lesson #135)
+
+NEW TOOL: annotate_ssdna_loops.py — replaces 'N' positions with poly-T
+spacers. Closes wet-lab readiness loop for the TRUE-chimera leader.
+
+Results on 8 WC-sequenced variants:
+  R12+R12 sphere     0 loops  / 0 T bases   (pure dnaxis, fully paired)
+  R12_cube_v12       12 loops / 24          (cube edge ssDNA)
+  R10_cube_v12       12 / 24
+  R9_cube_v12b       12 / 24
+  icosa_tetra_v12b   37 / 62
+  R10_J34_v12b       43 / 62
+  tetra_J34_v12b     55 / 85
+  dodeca_dodeca_v12b 90 / 90
+
+CHIMERA_R12_CUBE_V12 IS NOW FULLY WET-LAB READY:
+  scaffold-clean splice (1.69 nm)
+  28 staples 26-81 nt
+  24 poly-T spacers in vertex hinges
+  sub-M13 (1833 nt scaffold)
+  idt_order.csv emitted, all staples have explicit nucleotides
+
+Lesson #135. Figure: figures/ssdna_annotation_2026-05-20.png
+
 ## AFK17-T2 (2026-05-20) — PCA across top 10 TRUE chimeras (lesson #134)
 
 Extended lesson #132's PCA analysis to top 10 leaderboard variants.
