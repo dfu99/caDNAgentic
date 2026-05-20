@@ -40,6 +40,26 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK21-T1 (2026-05-20) — WET-LAB HANDOFF for R12_cube_v12 (lesson #154)
+
+Bundled wetlab_handoff/R12_cube_v12/ with:
+  chimera.top, 3 .conf states (V12b init, min-relaxed, 300K-MD)
+  seq.fasta + annotated_seq.fasta (poly-T spacers)
+  staples.csv + idt_order.csv (IDT-ready)
+  R12_cube_3d.png, oxdna_validation.png
+  README.md (full design summary)
+  handoff_card.png (1-page wet-lab card)
+
+CAVEAT FOR SYNTH: replace pseudo-M13 with real M13mp18 first 1833 nt
+before submitting. Also: NUPACK/primer3 hairpin check, Tm 50-65°C
+verification, scaffold-staple homology check (<9 bp).
+
+Project transitions to NEW phase: synthesis + AFM/cryo-EM
+characterization. The caDNAgentic computational arc closes here for
+R12_cube_v12.
+
+Lesson #154. Figure: wetlab_handoff/R12_cube_v12/handoff_card.png
+
 ## NEW chimera_R16_J34_v19 (2026-05-20) — V19 universal first NEW build (lesson #153)
 
 First-ever R16+J34 chimera via V19 universal pipeline:
