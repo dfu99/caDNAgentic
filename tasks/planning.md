@@ -40,6 +40,25 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## MAY 5 BASELINE RESCUED (2026-05-20) — R20+J34 stable via V18 (lesson #147)
+
+The project's ORIGINAL chimera_spliced (R20+J34, v1 splicer, May 5)
+produced 7.67 nm scaffold max — the catastrophe that drove all 19+
+splicer-iteration AFK chains.
+
+Through V18 (V14→V12b→V16→V17→oxDNA): chimera_R20_J34_v18 →
+final energy -0.982/nt = STABLE PHYSICAL dsDNA. 10734 nt, 120 strands.
+
+PROJECT ARC COMPLETE:
+  May 5  v1:        7.67 nm catastrophe
+  May 13 V12b:      1.69 nm scaffold (R12+R12 sphere homo, oxDNA FAIL)
+  May 15 lesson #130 PI:  TRUE-CHIMERA constraint
+  May 20 V18 pipeline:  R20+J34 -0.98/nt STABLE wet-lab-ready
+
+Lesson #147 marks the closure of the splicer iteration arc.
+
+Figure: figures/R20_J34_baseline_rescue_2026-05-20.png
+
 ## AFK19-T3 (2026-05-20) — V18 canonical pipeline splicer (lesson #146)
 
 Built `splice_chimera_v18.py` — single command chains V14 → V12b →
