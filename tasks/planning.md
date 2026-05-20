@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## AFK30 (2026-05-21) — Plan written; starts with NEW R10+trunc_octa
+
+AFK30 plan: 8 tasks queued. T1 R8 verify, T2 R25+pkdodeca high-R asymptote,
+T3 Model 6 fit, T4 rotated splice strategy, T5 R10+rhomcuboct, T6 wet-lab
+v2 pair, T7 manifest v8, T8 arc figure.
+
+### NEW (2026-05-21) — R10+trunc_octa V19 -1.236/nt — 2nd SUB-M13 chimera
+
+Built chimera_R10_trunc_octa_v19. First time truncated octahedron has
+been chimerized. Sub-M13 by huge margin.
+
+Metrics: 5940 nt (82% of M13), 44 strands, bbox ~38 nm, E_pot -1.236 STABLE.
+
+R=10 cross-poly trend (3 polys now):
+  trunc_octa (14, O_h)   -1.236  ←  5940 nt
+  disdyakis (48, O_h)    -1.287  ← 14073 nt
+  pkdodeca  (60, I_h)    -1.310  ← 18060 nt
+Face count drives stability at R=10 (consistent with Model 4 face term).
+
+SUB-M13 CANDIDATES (2 now):
+  R11+cube_v19    2648 nt  -1.089  (smallest)
+  R10+trunc_octa  5940 nt  -1.236  ← NEW (more stable + still sub-M13)
+Different niche: cube=tiny/cheap, trunc_octa=stable+still small.
+
+Figure: figures/R10_trunc_octa_v19_NEW_2026-05-21.png
+
 ## AFK29-T3 (2026-05-21) — R22+pkdodeca V19 -1.165/nt — SIGMOIDAL curve revealed
 
 Built chimera_R22_pkdodeca_v19. Extends pkdodeca R-trajectory to 6 points.

@@ -4426,22 +4426,44 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 08:17
   source: manual
   started: 2026-05-20 16:18
+  completed: 2026-05-20 16:20
+  commits: 1
+  notes: "AFK29 PLAN written (8 tasks) + AFK29-T1 DONE.\n\nAFK29-T1: R10+disdyakis\
+    \ V19 STABLE -1.287/nt.\n  Cross-poly grid (3 R pts): pkdodeca monotonic, disdyakis\
+    \ has minimum near R=12.\n  Cross-over zone identified at R=10-12 (narrow transition).\n\
+    \  Design guide: pkdodeca for R<12, disdyakis at R~12, equivalent for R>15.\n\n\
+    AFK29 plan covers:\n  T2 Model 6 saturating-R fit\n  T3 R22+pkdodeca (extend trajectory)\n\
+    \  T4 R25+cube extreme curvature test\n  T5 PCA shape master figure\n  T6 Wet-lab\
+    \ handoff v2 (R11+cube_v"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 08:17
   source: manual
+  started: 2026-05-20 16:20
+  completed: 2026-05-20 16:22
+  commits: 18
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 08:17
   source: manual
+  started: 2026-05-20 16:22
+  completed: 2026-05-20 16:22
+  commits: 1
+  notes: "AFK29-T3 DONE: R22+pkdodeca V19 STABLE -1.165/nt.\n  Extends pkdodeca trajectory\
+    \ to 6 R points. Full SIGMOIDAL curve now visible.\n  Low-R floor: -1.31 (R≤11).\
+    \ High-R ceiling: ~-1.15 (R≥22). Inflection: R~14-15.\n  Model 4 has structural\
+    \ bias (over+under). Model 6 saturating-R form proposed.\n  DESIGN GUIDE: R∈[9,11]\
+    \ max stability, R≥20 diminishing returns.\n  18444 nt, 163 strands.\nFigure:\
+    \ figures/R22_pkdodeca_v19_AFK29T3_2026-05-21.png"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4451,9 +4473,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 08:17
   source: afk
+  started: 2026-05-20 16:22
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -19349,4 +19372,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 14:00
+  source: afk
+- objective: 'AFK30-T1: NEW R8+pkdodeca attempt. Lesson #155 says R8 fails — actually
+    verify with V19 force flag. If splice succeeds, NEW saturation floor. Success
+    = either build succeeds (new record candidate) or document failure mode.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T2: NEW R25+pkdodeca chimera. Largest hemi + best poly. Test Model
+    6 high-R asymptote prediction (~-1.15). Success = oxDNA STABLE + within 25 mU/nt
+    of Model 6 asymptote.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T3: Implement Model 6 (saturating-R) fit in fit_all_R_master_model.py.
+    Replace +0.0184*R with E_inf + (E_floor - E_inf)*exp(-(R-R0)/tau). Success = R^2
+    >= Model 4 + better small-R residuals.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T4: NEW rotated-splice variant. Add --rot_deg to V19 (rotate upper
+    poly N degrees around hemi axis before NN-pair). Build R12+cube with rot=30/45/60.
+    Success = at least one variant STABLE; compare to unrotated baseline.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T5: NEW R12+rhomcuboct chimera at R=10. Currently only R12 done.
+    Tests rhombicuboctahedron (26 face Archimedean) at saturation floor. Success =
+    STABLE + cross-poly Archimedean curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T6: Wet-lab handoff v2 — package R11+cube_v19 + R10+trunc_octa
+    for IDT. Both sub-M13. Bundle full V18 outputs + sequences + READMEs. Success
+    = wetlab_handoff/v2_subM13_pair/ ready.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T7: Library manifest v8 — comprehensive markdown table of 40+
+    chimeras with class, R, faces, total nt, E_pot/nt, Model 4 prediction, error.
+    Success = complete table at experiments/chimera_v0/manifests/v8.md.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK30-T8: AFK30 summary arc figure. Show pkdodeca saturation curve +
+    cross-poly grid at R=10 + sub-M13 wet-lab pair. Success = comprehensive arc figure
+    at figures/AFK30_arc.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
   source: afk
