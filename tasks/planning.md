@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## AFK31-T3 (2026-05-21) — R16+pkdodeca V19 -1.224/nt — 8-pt curve
+
+Built chimera_R16_pkdodeca_v19. Fills R-trajectory gap.
+
+Pkdodeca 8-pt R-curve with all slopes:
+  R= 9  -1.313  ┐
+  R=10  -1.310  │ floor
+  R=11  -1.308  ┘
+  R=12  -1.287   slope +21 (sudden step off plateau)
+  R=16  -1.224   slope +16 (transition)  ← NEW
+  R=20  -1.179   slope +11
+  R=22  -1.165   slope  +7
+  R=25  -1.125   slope +13 (up-turn)
+
+Curve is ASYMMETRIC — not bowl, not sigmoid. Steep initial step
+at R=11→12, gentle middle, rapid up-turn at R≥22.
+
+Model 4 R16 pred -1.239, err 15 mU/nt.
+Model 7 bowl pred -1.316, err 92 mU/nt (worse).
+
+Metrics: 16302 nt, 131 strands.
+Figure: figures/R16_pkdodeca_v19_AFK31T3_2026-05-21.png
+
 ## AFK31-T2 (2026-05-21) — R9+truncicosa V19 -1.312/nt — TIED with project record
 
 Built chimera_R9_truncicosa_v19. STABLE at -1.312/nt — within 1 mU/nt of
