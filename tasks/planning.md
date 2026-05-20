@@ -3985,3 +3985,20 @@ R-corrected leaderboard (best 5):
   R12+rhombtriac -1.249
 
 Figure: figures/R10_pkdodeca_v19_NEW_RECORD_2026-05-21.png
+
+## AFK27-T2 (2026-05-21) — R20+pkdodeca: Model 4 R-correction VALIDATED
+
+chimera_R20_pkdodeca_v19: nt=17814, strands=152, E_pot=-1.179/nt STABLE.
+Model 4 predicted -1.170; actual -1.179. Error 0.8%.
+
+PKDODECA R-TRAJECTORY (3 points):
+  R=10  -1.310  ← project record
+  R=12  -1.287
+  R=20  -1.179
+
+Actual slope: ~13 milli-units/nm decrease in stability per nm increase in R.
+Model 4 slope: +18 milli-units/nm. Direction correct; magnitude within 30%.
+
+Linear-R correction is sufficient for the [R=10, R=20] regime.
+
+Figure: figures/R20_pkdodeca_v19_AFK27T2_2026-05-21.png
