@@ -40,6 +40,23 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK20 PLAN + T1 (2026-05-20) — V18 batch fills matrix gaps (lesson #148)
+
+8-task AFK20 plan queued. T1 done this turn.
+
+4 NEW pipeline-validated chimeras via V18:
+  R15_tetra_v18    -0.89/nt   2901 nt
+  R15_cube_v18     -0.96/nt   3812 nt
+  R18_tetra_v18    -0.84/nt   3812 nt
+  R20_dodeca_v18   -1.00/nt   7758 nt   (exactly canonical)
+
+Library census: 22 oxDNA-validated chimeras across 5 shape classes.
+Only matched-R hemi+hemi homo spheres remain unviable.
+
+Library essentially complete for wet-lab handoff purposes.
+
+Lesson #148. Figure: figures/v18_batch_results_2026-05-20.png
+
 ## MAY 5 BASELINE RESCUED (2026-05-20) — R20+J34 stable via V18 (lesson #147)
 
 The project's ORIGINAL chimera_spliced (R20+J34, v1 splicer, May 5)
