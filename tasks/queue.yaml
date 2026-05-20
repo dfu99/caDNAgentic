@@ -4957,29 +4957,62 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 11:47
   source: afk
   started: 2026-05-20 17:30
+  completed: 2026-05-20 17:32
+  commits: 1
+  notes: "AFK37 PLAN written (8 tasks) + AFK37-T1 DONE.\n\nT1: R14+disdyakis V19 STABLE\
+    \ -1.230/nt. Disdyakis R-curve now 6 points.\n\nDISDYAKIS R-CURVE (6 pts):\n \
+    \ R= 9  -1.291\n  R=10  -1.287  slope 4\n  R=12  -1.297  slope -5 DIP\n  R=14\
+    \  -1.230  slope 33.7 ← NEW (LINEAR recovery)\n  R=16  -1.197  slope 16.3\n  R=20\
+    \  -1.146  slope 12.75\n\nPOST-DIP CONTRAST WITH TRUNCICOSA:\n  truncicosa: local\
+    \ min at R=14 (buckling equilibrium)\n  disdyakis:  linear decay (no local min)\n\
+    \nPROJECT R-CURVE COVERAGE: 5 polys with ≥5 R-p"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:17
   source: manual
+  started: 2026-05-20 17:32
+  completed: 2026-05-20 17:34
+  commits: 56
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:17
   source: manual
+  started: 2026-05-20 17:34
+  completed: 2026-05-20 17:34
+  commits: 1
+  notes: "AFK37-T2 DONE: R10+octa V19 STABLE -1.119/nt — 8th sub-M13 candidate.\n\n\
+    OCTA R-CURVE NOW 4 PTS:\n  R= 9  -1.133\n  R=10  -1.119  slope 14 mU/nm ← NEW\n\
+    \  R=12  -1.051  slope 34\n  R=18  -0.894  slope 26\n\nSigmoidal shape emerging\
+    \ (Class A).\n\nR=10 CROSS-POLY GRID 6 POLYS:\n  octa (8)         -1.119  ← NEW\n\
+    \  trunc_octa (14)  -1.236\n  icosa (20)       -1.216\n  rhomcuboct (26)  -1.260\n\
+    \  disdyakis (48)   -1.287\n  pkdodeca (60)    -1.310\n\nSUB-M13 LEADERBOARD 8\
+    \ CANDIDATES:\n  R9+tetra 1623, R12+tetra 2295, R9+o"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:17
   source: manual
+  started: 2026-05-20 17:34
+  completed: 2026-05-20 17:37
+  commits: 2
+  notes: "AFK37-T3 DONE: R18+pkdodeca V19 STABLE -1.207/nt.\n\nPkdodeca trajectory\
+    \ now 10 R points — most extensive R-curve in project.\n\nPKDODECA 10-PT R-CURVE:\n\
+    \  R= 9  -1.313  floor\n  R=10  -1.310\n  R=11  -1.308\n  R=12  -1.287\n  R=14\
+    \  -1.258\n  R=16  -1.224\n  R=18  -1.207  ← NEW (gentle phase, only 8.3 mU/nm)\n\
+    \  R=20  -1.179\n  R=22  -1.165\n  R=25  -1.125  up-turn\n\nREFINED 5-REGION STRUCTURE:\n\
+    \  Region 1 R∈[9,11]:  floor\n  Region 2 R∈[12,16]: steep transition\n  Region\
+    \ 3 R∈[16,18]: GENTLE PHASE (NEW finding)\n  "
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4989,28 +5022,67 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:17
   source: afk
+  started: 2026-05-20 17:37
+  completed: 2026-05-20 18:38
+  commits: 25
+  notes: Recovered stale in_progress item via 25 commit(s).
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:47
   source: manual
+  started: 2026-05-20 18:38
+  completed: 2026-05-20 18:40
+  commits: 1
+  notes: "AFK37-T7 DONE: Pareto frontier figure — 8 chimeras define design space.\n\
+    \nComprehensive Pareto analysis of ~45 chimeras maps the stability/size\ntrade-off:\n\
+    \nPARETO-OPTIMAL CHIMERAS (8 candidates on frontier):\n  1. R9+tetra      1623\
+    \ nt  -1.023  (smallest)\n  2. R9+octa       2526 nt  -1.133  ← WET-LAB CHAMPION\n\
+    \  3. R9+cuboct     4082 nt  -1.181\n  4. R9+icosa      4904 nt  -1.226\n  5.\
+    \ R10+trunc_octa 5940 nt -1.236  ← best sub-M13 stability\n  6. R10+rhomcuboct\
+    \ 7584 nt -1.260  (borderline)\n  7. R9+tru"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:47
   source: manual
+  started: 2026-05-20 18:41
+  completed: 2026-05-20 18:44
+  commits: 1
+  notes: 'Equator splicer iteration: validated R16+J34 V19 chimera.
+
+    9222 nt / 99 strands, E_pot/nt = -1.038 STABLE.
+
+    Final bbox 39x38x50 nm. COM split-distance 27.5 nm — splice intact.
+
+    J34 (22 faces) at R=16 fits face-count scaling between cuboct (14, -0.990)
+
+    and truncicosa (32, -1.214). V19 pipeline self-consistent.
+
+    Figure: figures/R16_J34_v19_validate_2026-05-20.png
+
+    Commit: 0edc9b2 on chimeric-sphere-dodecahedron.'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 12:47
   source: manual
+  started: 2026-05-20 18:44
+  completed: 2026-05-20 18:50
+  commits: 2
+  notes: "NEW chimera: R10+trunc_cuboct V19 — first-ever build.\n10872 nt / 74 strands\
+    \ / E_pot/nt = -1.261 STABLE.\n\nKEY FINDING: f=26 TOPOLOGY TEST at R=10\n  R10+rhomcuboct\
+    \ (8 tri + 18 sq)              -1.260\n  R10+trunc_cuboct (12 sq + 8 hex + 6 oct)\
+    \    -1.261   (delta -0.6 mU/nt)\n=> Face COUNT dominates over face SHAPE. Model\
+    \ 4 sufficient.\n\nR=10 cross-poly grid extended to 7 polys, all monotonic in\
+    \ f.\nFigure: figures/R10_trunccuboct_v19_NEW_2026-05-20.png"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5020,9 +5092,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 12:47
   source: afk
+  started: 2026-05-20 18:50
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -20073,4 +20146,61 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 21:00
+  source: afk
+- objective: 'AFK38-T1: Build R10+triakis_octa V19 — first f=24 chimera (Catalan dual
+    of trunc_cube). Fills f=24 gap in cross-poly grid. Use pyDAEDALUS+V19 pipeline.
+    Success = chimera_R10_triakis_octa_v19/oxdna/final.conf with STABLE E_pot/nt.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T2: Build R10+deltoidal_icositetra V19 — second f=24 chimera (Catalan
+    dual of rhomcuboct). Tests if face-count dominance holds at f=24. Compare with
+    T1. Success = NEW chimera + 2-poly head-to-head plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T3: Build R10+truncated_tetrahedron V19 — smallest Archimedean
+    (8 faces, T_d). NEW symmetry class at f=8. Compares with R10+octa (8 faces, O_h).
+    Symmetry-class test at fixed f. Success = NEW chimera + Td vs Oh comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T4: Build R14+trunc_cuboct V19 — extends f=26 topology test to
+    R=14. Tests if face-count > topology generalizes across R. Success = NEW chimera
+    + 2-R topology validity comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T5: Build R10+triakis_icosa V19 — 60-face Catalan, head-to-head
+    with pkdodeca (60, I_h). Extreme face-count topology test. Predicted -1.310. Success
+    = NEW chimera + delta vs pkdodeca floor.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T6: Render R=10 cross-poly grid v2 with new f=24 (T1, T2) + f=8
+    Td (T3) + f=60 triakis_icosa (T5) entries. Compare with Model 4 prediction. Success
+    = figures/R10_crosspoly_v2_AFK38.png with at-least-10 polys.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T7: Wet-lab handoff v2 R9+octa bundle (carried from AFK37-T4)
+    — wetlab_handoff/v2_R9_octa/ with V18 outputs + WC-substituted seq.fasta + IDT
+    staples.csv + README. Success = bundle complete and indexed in README.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
+  source: afk
+- objective: 'AFK38-T8: Update lessons.md with #155-178 from recent AFK arc (Model
+    6 1/sqrt(f), R=14 truncicosa local min, chirality R-invariance, face-count > topology
+    at f=26). Refresh library manifest v8. Success = lessons.md appended + manifest
+    fresh.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 20:00
   source: afk

@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## AFK38-T1 (2026-05-20) — R10+triakis_octa -1.267/nt — FIRST f=24 chimera, NEW Pareto
+
+Built first-ever f=24 chimera: R10 hemi + triakis octahedron (Catalan dual
+of truncated cube, 24 isoceles triangles, O_h, 14 vertices). Full V19
+pipeline: pyDAEDALUS → V12b auto-NN splice (0.42 nm, EXCELLENT) → V16
+(8 stretched → 0) → V17 → oxDNA min.
+
+RESULT: **7106 nt, 58 strands, E_pot/nt = -1.267 STABLE, 98% of M13.**
+
+PARETO-DISPLACEMENT FINDING:
+  R10+icosa            4904 nt, -1.226   (prior sub-M13 best at f=20)
+  R10+trunc_octa       5940 nt, -1.236   (prior sub-M13 stability winner)
+  R10+triakis_octa    7106 nt, -1.267   ← NEW (sub-M13, MORE STABLE)
+  R10+rhomcuboct       7584 nt, -1.260   (just over M13)
+  R10+trunc_cuboct    10872 nt, -1.261   (over M13)
+
+Triakis_octa OUT-PERFORMS its face count: Model 4 predicted -1.237, observed
+-1.267 — Δ = -30 mU/nt MORE stable. The sharp vertex spikes (3 triangles
+meeting at each octahedral vertex, raised) appear to enhance stability
+vs smooth Archimedean polys at fixed f.
+
+ADD TO PARETO FRONTIER: R10+triakis_octa likely displaces R10+rhomcuboct
+at the ~7000-nt range. Will recompute in T6.
+
+R=10 CROSS-POLY GRID NOW 8 POLYS (f=24 gap filled):
+  octa (8) -1.119, trunc_octa (14) -1.236, icosa (20) -1.216,
+  triakis_octa (24) -1.267 ← NEW, rhomcuboct (26) -1.260,
+  trunc_cuboct (26) -1.261, disdyakis (48) -1.287, pkdodeca (60) -1.310
+
+Figure: figures/R10_triakis_octa_v19_AFK38T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_triakis_octa_v19.py
+
 ## NEW chimera (2026-05-20) — R10+trunc_cuboct -1.261/nt — TOPOLOGY TEST at f=26
 
 Built completely new chimera variant: R10 hemi + truncated cuboctahedron
