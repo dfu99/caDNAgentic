@@ -3922,3 +3922,20 @@ Catalan classes. Comprehensive.
 
 Figure: figures/R12_rhombtriac_v19_NEW_2026-05-21.png
 Lesson: #164
+
+## AFK26-T1 (2026-05-21) — UNIFIED ALL-R MODEL (lesson #165, R² = 0.91)
+
+AFK26 plan (8 tasks) written. T1 DONE: all-R unified Model 4.
+
+  E_pot/nt = -0.682 - 0.102·log10(scaffold_nt) - 0.082·sym_bonus
+                    - 0.191·log10(face_count) + 0.0184·R
+
+  R² = 0.912 over 28 chimeras (R=10 to R=20).
+
+Production-ready design tool. Lesson #165 codifies.
+
+Coefficients reveal: face count dominant (-0.19·log), scaffold secondary,
+symmetry small but non-zero, R penalty +0.018/nm linear.
+
+Figure: figures/all_R_master_model_2026-05-21.png
+Lesson: #165

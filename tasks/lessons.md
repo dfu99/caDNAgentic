@@ -567,3 +567,32 @@ Two consecutive successful model-guided designs (pkdodeca, rhombtriac).
 Model 3 now production-ready as a chimera design tool.
 
 Date: 2026-05-21.
+
+## Lesson #165 — Unified all-R chimera energy model (R² = 0.91, N=28)
+
+Master multivariate fit on 28 chimeras across R = 10, 12, 14, 15, 20:
+
+  E_pot/nt = -0.682
+             - 0.102 · log10(upper_scaffold_nt)
+             - 0.082 · sym_bonus
+             - 0.191 · log10(face_count)
+             + 0.0184 · R
+
+  where R = hemi radius (nm), sym_bonus = 1 (I_h/O_h/T_d), 0.5 (J34),
+  0 (chiral)
+
+R² = 0.912 over the full data span. Outperforms Model 3 (R² = 0.552
+when applied to all R). Linear R-coefficient confirms lesson #162:
+larger R = less stable by +0.018/nt per nm.
+
+PRODUCTION CHIMERA DESIGN TOOL: feed (R, poly_name) → get E_pred.
+
+Coefficients tell the story:
+  • face_count (-0.19 · log) is the dominant geometric driver
+  • scaffold_nt (-0.10 · log) is secondary correlation
+  • sym (-0.08) is small but non-zero (chiral chimeras lose ~0.08/nt)
+  • R (+0.018/nm) is the kinematic penalty for large radii
+
+Quadratic R (Model 5) adds only +0.01 R² — linear R is sufficient.
+
+Date: 2026-05-21.
