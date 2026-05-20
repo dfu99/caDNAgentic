@@ -40,6 +40,27 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK19-T2 (2026-05-20) — PCA shape evolution under relaxation (lesson #145)
+
+Tracked chimera_R12_cube_v12 PCA across 3 states:
+
+  PRE V12b:        lower 0.57 / upper 0.73   bbox 27.2 nm
+  POST min @277K:  lower 0.51 / upper 0.70   bbox 26.9 nm (shape preserved)
+  POST MD @300K:   lower 0.77 / upper 0.57   bbox 36.0 nm (+32% expansion)
+
+Min relaxation CONSERVES shape identity (hemi+cube bimodal flatness).
+300K MD causes the structure to UNFOLD/EXPAND while staying connected.
+Energy at -0.99/nt throughout — expanded conformation is the
+thermodynamically preferred state at 300K.
+
+INTERPRETATION: the splice junction is FLEXIBLE. Halves spread apart
+while remaining covalently joined. Realistic for DNA origami joints.
+
+Implication for wet-lab AFM/cryo-EM: expect 30-40 nm structures, not
+25-30 nm. Flexibility may be a FEATURE for hinge mechanisms.
+
+Lesson #145. Figure: figures/pca_pre_post_R12_cube_2026-05-20.png
+
 ## AFK19 PLAN + T1 (2026-05-20) — chimera survives 300K MD (lesson #144)
 
 8-task AFK19 plan queued. T1 done.
