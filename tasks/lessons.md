@@ -333,3 +333,15 @@
 153. **NEW chimera_R16_J34_v19 — V19 universal pipeline first NEW build (autochain 3/10)** -- Used V19 to build first-ever R16+J34 chimera. R16 hemi (eq 13.74 nm) + J34 rotunda (R_eff 4.76), |dR|=8.98 nm. V14 predicted WARN. V19 V18-path: V16 ✓, V17 renumbered, oxDNA min → -1.038/nt STABLE. No V16b fallback needed. Library census: 27 oxDNA-validated chimeras. Confirms V19 is the universal builder: R16 is now covered for the R+J34 family. Full R+J34 V19 coverage: R9 (-1.16), R10 (-1.16), R12 (-1.13), R16 (-1.04 NEW), R20 (-0.98). The R+J34 family is now fully characterized across R9-R20.
 
 154. **Wet-lab handoff package shipped for chimera_R12_cube_v12 (AFK21-T1)** -- Bundled wetlab_handoff/R12_cube_v12/ with: chimera.top (topology), 3 .conf states (V12b init, min-relaxed, MD-relaxed @ 300K), seq.fasta + annotated_seq.fasta (poly-T spacers), staples.csv, idt_order.csv (IDT-orderable format), 3D and oxDNA-validation figures, README.md with full design summary, and 1-page handoff card. Caveat for synth: replace deterministic pseudo-M13 scaffold sequence in seq.fasta with REAL M13mp18 first 1833 nt before submitting to IDT. The MVP wc_sequence_chimera.py was for pipeline validation; production needs real M13. Also need: NUPACK/primer3 hairpin check on each staple, Tm range 50-65°C verification, scaffold-staple homology check (<9 bp). Library project transitions to a NEW phase: synthesis + AFM/cryo-EM characterization. The caDNAgentic computational arc closes here for R12_cube_v12.
+
+## Lesson #155 — DNAxiS emitter works at R=14 nm (smaller than R15)
+
+R14 hemi NEVER emitted before this session. Successfully emitted with
+`emit_hemisphere_dnaxis.py --radius 14`. Output: 2226 nt, 30 strands,
+1113 bp scaffold. R8 still fails (only logs, no hemi files). So the
+DNAxiS lower-R limit is between R8 and R14 — likely R9.
+
+Spliced R14 + cube via V19 (V18-direct path). E_pot = -0.949/nt, STABLE.
+Fills the R12-R15 gap in the R+cube family. NEW chimera_R14_cube_v19.
+
+Date: 2026-05-20.

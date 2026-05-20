@@ -3665,3 +3665,22 @@ contraction during relax (cube faces sag inward by ~10 nm), splice
 junction holds.
 
 Figure: figures/R15_cube_v18_validation_2026-05-20.png
+
+## AFK21-T3 (2026-05-20) — NEW R14+cube V19 chimera
+
+R14 hemi never emitted before. Emitted fresh via emit_hemisphere_dnaxis
+(2226 nt, 30 strands, 1113 bp scaffold). Spliced with pyDAEDALUS cube
+via V19 direct path:
+  nt:           3782
+  strands:      38
+  splice pair:  2.17 nm (V14 predicted 1.97; +0.20 error)
+  bbox init:    35.3 nm cubed
+  bbox relax:   25.6 x 25.6 x 28.8 nm
+  E_pot/nt:     -0.949 STABLE
+  no V16b fallback needed
+
+R+cube V18 family: R10/R12/R14/R15/R18/R20 all validated. Fills gap
+between R12 (leader) and R15.
+
+Figure: figures/R14_cube_v19_NEW_2026-05-20.png
+Lesson: #155 (DNAxiS lower-R limit is between R8 and R9)
