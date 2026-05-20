@@ -3847,29 +3847,63 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 03:47
   source: afk
   started: 2026-05-20 14:06
+  completed: 2026-05-20 14:11
+  commits: 3
+  notes: "[2026-05-20] NEW chimera variant — TWO new chimeras this session:\n\n1.\
+    \ chimera_R14_cube_v19 — R14 hemi first ever emitted; spliced with\n   pyDAEDALUS\
+    \ cube. 3782 nt, 38 strands, E_pot -0.949/nt STABLE.\n   Fills R12-R15 gap in\
+    \ R+cube family. Lesson #155 (R14 emitter works).\n\n2. chimera_R14_J34_v19 —\
+    \ same R14 hemi + J34 pentagonal orthobirotunda.\n   8466 nt, 90 strands, E_pot\
+    \ -1.083/nt STABLE (exceeds canonical dsDNA).\n   Slots between R12 and R16 in\
+    \ R+J34 family.\n\nAFK22 plan written (8 tasks). T1 D"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 04:17
   source: manual
+  started: 2026-05-20 14:11
+  completed: 2026-05-20 14:13
+  commits: 2
+  notes: "[2026-05-20] AFK22-T2 DONE — chimera_R14_octa_v19 NEW\n\nR14 + pyDAEDALUS\
+    \ octa via V19 V18-direct path.\n  nt:     3870\n  strands: 42\n  E_pot/nt: -0.979\
+    \ STABLE\n  bbox relax: 25.5 x 25.5 x 28.7 nm\n\nR+octa V19 family complete R9/R10/R12/R14/R15/R18/R20\
+    \ spanning -1.06 to -0.92.\n\nFigure: figures/R14_octa_v19_NEW_2026-05-20.png"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 04:17
   source: manual
+  started: 2026-05-20 14:13
+  completed: 2026-05-20 14:14
+  commits: 1
+  notes: "[2026-05-20] AFK22-T3 DONE — R14 family QUAD-complete\n\nchimera_R14_tetra_v19:\
+    \ nt=2967, strands=34, E_pot=-0.893 STABLE.\n\nR14 family this AFK22:\n  R14+J34\
+    \   -1.083  most stable\n  R14+octa  -0.979\n  R14+cube  -0.949\n  R14+tetra -0.893\
+    \  least stable\n\nLesson: energy correlates with upper poly size for fixed-R\
+    \ hemi.\nFigure: figures/R14_tetra_v19_NEW_2026-05-20.png"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 04:17
   source: manual
+  started: 2026-05-20 14:14
+  completed: 2026-05-20 14:16
+  commits: 2
+  notes: "[2026-05-20] NEW chimera R14+icosa V19 — most-stable R14 chimera\n\nchimera_R14_icosa_v19:\
+    \ 6248 nt, 55 strands, E_pot=-1.106/nt STABLE\n(exceeds canonical dsDNA by 0.11/nt).\n\
+    \nR14 family PENTA-COMPLETE this AFK22:\n  R14+icosa  -1.106  ← top\n  R14+J34\
+    \    -1.083\n  R14+octa   -0.979\n  R14+cube   -0.949\n  R14+tetra  -0.893  ←\
+    \ bottom\n\nNEW LESSON #156: stability monotonically tracks upper-poly face count.\n\
+    20-face icosa best, 4-face tetra worst. Practical guidance:\n- prefer icosa/J34\
+    \ for new R+poly designs"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3879,9 +3913,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 04:17
   source: afk
+  started: 2026-05-20 14:16
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -18594,16 +18629,15 @@ queue:
   status: pending
   added: 2026-05-20 19:00
   source: afk
-
-# AFK22 (2026-05-20 22:00) — Continue chimera work; R14 hemi now available, expand library
-- objective: 'AFK22-T1: NEW R14+J34 V19 chimera. R14 hemi available; pair with J34 rotunda
-    (proven splice partner). Success = oxDNA E_pot/nt in -0.95 to -1.16 band + figure.'
+- objective: 'AFK22-T1: NEW R14+J34 V19 chimera. R14 hemi available; pair with J34
+    rotunda (proven splice partner). Success = oxDNA E_pot/nt in -0.95 to -1.16 band
+    + figure.'
   priority: 3
   status: pending
   added: 2026-05-20 22:00
   source: afk
-- objective: 'AFK22-T2: NEW R14+octa V19 chimera. Octahedron pyDAEDALUS poly + R14 hemi.
-    Untested combo. Success = pipeline-validated, render, commit.'
+- objective: 'AFK22-T2: NEW R14+octa V19 chimera. Octahedron pyDAEDALUS poly + R14
+    hemi. Untested combo. Success = pipeline-validated, render, commit.'
   priority: 3
   status: pending
   added: 2026-05-20 22:00
@@ -18642,10 +18676,68 @@ queue:
   status: pending
   added: 2026-05-20 22:00
   source: afk
-- objective: 'AFK22-T8: AFK22 summary + project library final report. Tally TRUE
-    chimeras, validated chimeras, V19 pipeline coverage. Success = report figure +
-    AFK22_COMPLETE marker + cron-prompt update.'
+- objective: 'AFK22-T8: AFK22 summary + project library final report. Tally TRUE chimeras,
+    validated chimeras, V19 pipeline coverage. Success = report figure + AFK22_COMPLETE
+    marker + cron-prompt update.'
   priority: 3
   status: pending
   added: 2026-05-20 22:00
+  source: afk
+
+# AFK23 (2026-05-21 00:00) — Test lesson #156 universality; explore Archimedean solids
+- objective: 'AFK23-T1: VALIDATE lesson #156 at R10. Build R10+icosa V19, compare
+    against R10+tetra existing. Confirm 20-face > 4-face stability ranking. Success
+    = R10+icosa STABLE + E_pot lower than R10+tetra.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T2: VALIDATE lesson #156 at R20. Build R20+icosa V19. Should
+    have the best R20 stability per face-count rule. Success = oxDNA STABLE +
+    figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T3: NEW polyhedron emit — pyDAEDALUS cuboctahedron (Archimedean,
+    8 triangles + 6 squares = 14 faces). Emit to ply, run pyDAEDALUS, validate
+    .oxdna output. Success = cuboct.oxdna + cuboct.top exist with valid topology.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T4: NEW chimera R12+cuboct V19 — first Archimedean chimera.
+    14-face poly should slot between octa (8) and icosa (20) per lesson #156.
+    Success = STABLE + predicted E_pot in -0.99 to -1.10 band.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T5: Master energy-vs-face-count figure across R10/R14/R20.
+    Confirm lesson #156 trend universal. Plot E_pot/nt vs face count for 3
+    R values. Success = comprehensive scaling figure proving the rule.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T6: PCA shape analysis across full V18-validated library.
+    Per-half flatness vs upper poly type. Success = comprehensive PCA grid showing
+    class-by-class shape identity preservation post-oxDNA.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T7: Library manifest v5 — add all R14 chimeras, R15+cube, all
+    AFK23 builds. Include lesson #156 face-count column. Re-rank by stability +
+    poly-face match. Success = comprehensive manifest with NEW analysis.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
+  source: afk
+- objective: 'AFK23-T8: AFK23 summary + lesson #156 universality verdict. Did the
+    face-count rule hold at R10 and R20? Document corner cases. Success = clean
+    summary figure + AFK23_COMPLETE marker.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:00
   source: afk

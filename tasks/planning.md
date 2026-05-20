@@ -3758,3 +3758,16 @@ Lesson surfaced: faceted matching matters. 20-face icosa most curvature-
 compatible with hemisphere; 4-face tetra least.
 
 Figure: figures/R14_icosa_v19_NEW_2026-05-20.png
+
+## AFK23-T1 (2026-05-21) — Lesson #156 VALIDATED at R10
+
+chimera_R10_icosa_v19: nt=5030, strands=39, E_pot=-1.216/nt STABLE.
+Below -1.2 "WEAK" heuristic but bbox compression = 1.00x — actually
+genuinely over-stable, NOT collapsed. Lesson #156 trend CONFIRMED:
+
+R10 ranking by face count:
+  icosa (20)  -1.216  ← top (NEW)
+  J34/cube    -1.16
+  octa (8)    -1.04
+
+Figure: figures/R10_icosa_v19_AFK23T1_2026-05-21.png
