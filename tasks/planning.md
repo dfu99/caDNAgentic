@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-20) — R20+3×octa -0.874/nt — BIMODAL multi-poly curve
+
+NEW chimera variant: validated `chimera_R20_3xocta_v11` (R20 hemi + 3
+octahedra chained, 8898 nt, no prior oxDNA min). V16+V17+oxDNA min @ 277K.
+
+RESULT: 8898 nt, 93 strands, E_pot/nt = **-0.874 STABLE but BAD shape**.
+
+⚡ MULTI-POLY CURVE IS BIMODAL — NOT MONOTONIC:
+  N=2 (R20 + 2 octa dumbbell)        -1.144    EXCELLENT (peak)
+  N=3 (R20 + 3 octa tripod)          **-0.874**  POOR (frustrated) ← NEW
+  N=4 (R20 + 4 octa tetrahedral)     -1.074    GOOD (recovers)
+
+  N=2→3 ΔE = +270 mU/nt (HUGE penalty)
+  N=3→4 ΔE = -200 mU/nt (recovery)
+
+PHYSICAL INTERPRETATION — PACKING SYMMETRY MATTERS:
+  • N=2: Symmetric DUMBBELL (axial, minimal stress) — best
+  • N=3: Asymmetric TRIPOD (cannot pack symmetrically on hemi axis)
+         creates rotational + bending stress → FRUSTRATED geometry
+  • N=4: Possible TETRAHEDRAL packing (4 polys symmetric on axis)
+         partially recovers from N=3 frustration
+
+REFINED MULTI-POLY DESIGN RULE:
+  Best:       N=2 dumbbell (-1.144)
+  AVOID:      N=3 tripod (-0.874, WORSE than 1-poly)
+  Tolerable:  N=4 tetrahedral (-1.074)
+  Unknown:    N=5,6 (potential 5-fold/6-fold symmetric packing?)
+
+SPLICER ITERATION FINDING (lesson):
+  V12b/V19 can compose any N polys onto a hemi (lesson #169), but
+  CHIMERA-LEVEL STABILITY depends on packing symmetry, not just splice
+  cleanness. N=3 had clean splices (V16 → 0 stretched bonds) but
+  converged to high-energy due to INTRINSIC GEOMETRIC FRUSTRATION.
+
+  Clean splices ≠ optimal chimera. Need symmetric packing.
+
+Figure: figures/R20_3xocta_validate_2026-05-20.png
+Render: experiments/chimera_v0/render_R20_3xocta_validate.py
+
 ## Splicer validation (2026-05-20) — R20+2×octa -1.144/nt — N=2 chain OPTIMUM
 
 Equator-splicer iteration: validated `chimera_R20_octa_octa_multi`
