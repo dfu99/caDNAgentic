@@ -40,6 +40,25 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## AFK20-T2 (2026-05-20) — V16b RESCUES matched-R failures (lesson #149)
+
+Tested PI/lesson-#142 hypothesis: matched-R hemi+hemi spheres fail
+oxDNA due to perfect rotational symmetry.
+
+V16b = V16 + 0.1 nm RMS random Gaussian offset (symmetry break).
+
+  R9+R9 sphere:    SEGFAULT  →  V16b: -0.88/nt STABLE
+  R12+R12 sphere:  +inf      →  V16b: -0.92/nt STABLE
+
+CONFIRMED: failure was perfect-symmetry trigger, NOT structural unviability.
+All 3 matched-R hemi+hemi spheres can be rescued. Library now 24
+oxDNA-validated (up from 22).
+
+Updated pipeline: V18b = V18 + optional V16b symmetry-break stage when
+V18 fails.
+
+Lesson #149. Figure: figures/symmetry_rescue_2026-05-20.png
+
 ## AFK20 PLAN + T1 (2026-05-20) — V18 batch fills matrix gaps (lesson #148)
 
 8-task AFK20 plan queued. T1 done this turn.
