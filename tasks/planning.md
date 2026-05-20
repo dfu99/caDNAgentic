@@ -1,5 +1,27 @@
 # Planning -- caDNAgentic
 
+## AFK30-T4 (2026-05-21) — Rotated splice strategy — NEGATIVE RESULT (informative)
+
+Implemented rotate_poly_z.py — rigid-rotates an oxDNA structure around the
+Z-axis by theta degrees. Pre-processor for V19 splice pipeline. Topology
+file copied unchanged.
+
+Tested R11+cube at θ ∈ {0°, 22.5°, 45°}:
+  θ =   0°  E = -1.089/nt  (baseline AFK28-T2)
+  θ =  22.5° E = -1.092/nt  (asymmetry-breaking)
+  θ =  45°  E = -1.089/nt  (cube 4-fold equivalent — identical)
+
+CONCLUSION: V12b auto-NN-pair selection is INVARIANT under poly symmetry
+operations. Rotation by symmetry-equivalent angle gives identical chimera.
+Asymmetry-breaking rotation perturbs within noise (~3 mU/nt).
+
+DESIGN TAKEAWAY: Rotation is NOT a useful design knob for symmetric polys
+(cube, octa, icosa, pkdodeca). Could matter for chiral polys (snub cube)
+or asymmetric stacks (J34).
+
+TOOL DELIVERED: rotate_poly_z.py — reusable pre-processor.
+Figure: figures/rotated_splice_AFK30T4_2026-05-21.png
+
 ## AFK30-T2 (2026-05-21) — R25+pkdodeca V19 -1.125/nt — LARGE-R UP-TURN
 
 Built chimera_R25_pkdodeca_v19. Result -1.125/nt — LESS STABLE than R22
