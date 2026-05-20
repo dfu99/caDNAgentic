@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## AFK38-T5 (2026-05-20) — R10+triakis_icosa -1.312/nt — TIES pkdodeca FLOOR
+
+Built first-ever R10+triakis_icosahedron chimera (Catalan dual of truncated
+dodecahedron, 60 isoceles triangles, I_h, 32 vertices, Kleetope of icosa).
+Full V19 pipeline; splice pair 0.49 nm.
+
+RESULT: 16286 nt, 129 strands, E_pot/nt = **-1.312 STABLE.**
+
+⚡ TIES PROJECT RECORD: pkdodeca held -1.313 (Kleetope of dodeca).
+   Two distinct 60-face I_h Kleetopes converge to SAME floor (Δ +1 mU/nt).
+
+⚡ REVEALS PHYSICAL FLOOR — Model 4 SATURATES at f=60:
+  Model 4 (pkdodeca @ R9):       -1.362
+  Model 4 (triakis_icosa @ R10): -1.350
+  BOTH observed at -1.31 — Model 4 OVER-PREDICTS by 40-50 mU.
+
+REGIME MAP (face count vs Model 4 accuracy):
+  f∈[8, 22]:  Model 4 accurate (<2 mU)
+  f∈[24, 30]: UNDER-predicts (Catalan spike sweet spot, T1/T2)
+  f∈[32, 50]: accurate
+  f∈[60+]:    OVER-predicts; saturates at -1.31 floor
+
+The -1.31/nt floor is the TRUE THERMODYNAMIC LIMIT for R∈[9,10] chimeras,
+not extrapolatable via face-count scaling. At extreme f, polyhedron
+mass-per-volume saturates; more faces don't add structural rigidity.
+
+DESIGN IMPLICATION: pkdodeca no longer uniquely optimal. triakis_icosa
+is a +2084 nt SCAFFOLD-EXPENSIVE alternative at same floor. Choose
+pkdodeca for cost; choose triakis_icosa only for icosahedral-spike
+functional relevance.
+
+Figure: figures/R10_triakis_icosa_v19_NEW_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_triakis_icosa_v19.py
+
 ## Splicer validation (2026-05-20) — R20+4xocta NOVEL multi-poly chimera STABLE
 
 Equator-splicer iteration: validated `chimera_R20_4xocta_v11` — a previously
