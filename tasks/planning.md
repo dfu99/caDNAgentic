@@ -1,5 +1,35 @@
 # Planning -- caDNAgentic
 
+## AFK39-T2 (2026-05-20) — R10+rhomb_triac -1.284/nt — fills f=30 gap (12 polys)
+
+Built R10+rhombic_triacontahedron (Catalan dual of icosidodec, 30 rhombic
+faces, I_h, 32 vertices). Splice pair 0.21 nm. Full V19 pipeline.
+
+RESULT: 9363 nt, 68 strands, E_pot/nt = **-1.284 STABLE.**
+
+MODEL 4 PREDICTION: -1.267   Observed: -1.284   Δ = -17 mU/nt
+  Slight UNDER-prediction — transition zone between f=24 sweet spot
+  and f=32 regular regime.
+
+R-CURVE FOR RHOMB_TRIAC (2 pts):
+  R=10  -1.284  ← NEW (sub-floor regime)
+  R=12  -1.249  slope +17.4 mU/nm
+
+R=10 CROSS-POLY GRID NOW 12 ENTRIES (covers f∈[8,60]):
+  f=8   -1.119  (octa)
+  f=14  -1.236  (trunc_octa)
+  f=20  -1.216  (icosa) — slight backtrack
+  f=24  -1.267, -1.278, -1.238  (triakis_octa, deltoidal, tetrakis_hexa)
+  f=26  -1.260, -1.261  (rhomcuboct, trunc_cuboct)
+  f=30  -1.284  (rhomb_triac) ← NEW
+  f=48  -1.287  (disdyakis)
+  f=60  -1.312, -1.313  (triakis_icosa, pkdodeca)
+
+Missing: f=32 (icosidodec — T5), f=38 (snub_cube chiral, already done).
+
+Figure: figures/R10_rhombtriac_v19_AFK39T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_rhombtriac_v19.py
+
 ## AFK39-T1 (2026-05-20) — R10+tetrakis_hexa -1.238/nt — SWEET SPOT IS TOPOLOGY-SELECTIVE
 
 Third f=24 chimera: R10 hemi + tetrakis_hexa (Catalan dual of trunc_octa,
