@@ -416,3 +416,35 @@ For wet-lab: 13928 nt exceeds M13mp18 (7249 nt) — needs p8064 or
 larger scaffold. Significant practical constraint.
 
 Date: 2026-05-21.
+
+## Lesson #159 — Face COUNT alone is insufficient; face properties (size, shape) matter
+
+Two 14-face polys produce DIFFERENT chimera energies at R12:
+  cuboct (8 △ + 6 □):  4464 nt scaffold,  -1.117 E/nt
+  trunc_octa (6 □+8 ⬡): 6696 nt scaffold, -1.189 E/nt
+
+Δ = 0.072 E/nt at identical face count. Disproves pure-face-count
+hypothesis (lesson #156/#157/#158 was an approximation).
+
+Candidate refined predictor: TOTAL UPPER SCAFFOLD LENGTH (or
+equivalently, sum of edge lengths). Larger upper poly = more
+intra-poly stabilization energy = lower per-nt energy.
+
+R12 series sorted by upper scaffold length:
+  tetra      741 nt  -0.96
+  cube      ~1644    -1.02
+  octa      ~2232    -1.00
+  cuboct    4464     -1.12
+  icosa     4022     -1.22  (outlier: icosa beats cuboct despite less nt)
+  J34       6440     -1.13
+  trunc_octa 6696    -1.19
+  rhomcuboct ~5904   -1.22
+  truncicosa 16740   -1.28
+
+Two-factor model needed: (1) upper scaffold size + (2) curvature
+match. icosa wins over cuboct because all-triangle face composition
+matches hemisphere curvature, even though same overall mass.
+
+To finalize in AFK24-T5: build master log-log + multivariate plot.
+
+Date: 2026-05-21.

@@ -3837,3 +3837,18 @@ R12 series complete with 8 polys (4 → 32 faces). Linear face-count
 predictor now production-ready for new poly types.
 
 Figure: figures/R12_rhomcuboct_v19_AFK24T2_2026-05-21.png
+
+## AFK24-T3 (2026-05-21) — Refined model: face count NOT sufficient (lesson #159)
+
+R12+trunc_octa V19 STABLE -1.189/nt. Same 14 faces as cuboct but
+0.072/nt difference in E. Pure face-count rule (lesson #156-158) was
+an APPROXIMATION.
+
+Two factors emerge:
+  1. Upper scaffold length (proxy for mass)
+  2. Curvature matching (triangle-heavy faces match hemi better)
+
+Final unified model deferred to AFK24-T5 master plot.
+
+Figure: figures/R12_truncocta_v19_AFK24T3_2026-05-21.png
+Lesson: #159
