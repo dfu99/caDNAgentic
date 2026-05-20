@@ -3822,3 +3822,18 @@ scaffold for synthesis.
 
 Figure: figures/R12_truncicosa_v19_SOCCERBALL_2026-05-21.png
 Lesson: #158 (lesson #157 validated, gold standard identified)
+
+## AFK24-T2 (2026-05-21) — R12+rhombicuboct STABLE, linear fit validated
+
+chimera_R12_rhomcuboct_v19: nt=8130, strands=69, E_pot=-1.218/nt STABLE.
+
+LINEAR-FIT TEST (lesson #158):
+  Anchors: cuboct(14, -1.12) and truncicosa(32, -1.28)
+  Linear pred at 26 faces: -1.227
+  Actual: -1.218
+  Error: <1% — quantitative model holds across full range
+
+R12 series complete with 8 polys (4 → 32 faces). Linear face-count
+predictor now production-ready for new poly types.
+
+Figure: figures/R12_rhomcuboct_v19_AFK24T2_2026-05-21.png
