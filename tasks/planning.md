@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## AFK35-T2 (2026-05-21) — R14+icosa V19 -1.106/nt — icosa curve to 5 points
+
+Built/verified R14+icosa V19 STABLE -1.106/nt. Icosa R-curve now 5 pts.
+
+ICOSA R-CURVE:
+  R= 9  -1.226   floor
+  R=12  -1.166   slope 20 mU/nm
+  R=14  -1.106   slope 30 mU/nm  ← NEW (steep transition)
+  R=18  -1.019   slope 22 mU/nm
+  R=20  -0.990   slope 14 mU/nm (decelerating)
+
+Icosa is steeper than pkdodeca AND shows smoother monotonic decay (no
+plateau, no up-turn). Model 6 1/√f predicts 19.7 mU/nm avg; observed
+21.4 mU/nm — 9% over (edge-geometry effect).
+
+6248 nt, 55 strands.
+Figure: figures/R14_icosa_v19_NEW_2026-05-20.png
+
 ## AFK35-T1 (2026-05-21) — R20+cuboct V19 -0.940/nt — Model 6 best fit yet (4%)
 
 Built R20+cuboct. STABLE -0.940/nt. Cuboct trajectory now 3 points,
