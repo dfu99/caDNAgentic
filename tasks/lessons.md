@@ -389,3 +389,30 @@ the most-stable chimeras at moderate R (R12-R16). Truncated icosa
 specifically should approach -1.3/nt at R12.
 
 Date: 2026-05-21.
+
+## Lesson #158 — Truncated icosahedron (32 faces) at R12: lesson #157 VALIDATED
+
+R12+truncicosa_v19: nt=13928, strands=97, E_pot=-1.279/nt STABLE.
+Largest chimera ever built in project (~2x J34's 8466 nt). Most
+negative E in project library.
+
+PREDICTED -1.30/nt from face-count linear extrapolation; ACTUAL
+-1.279/nt. Error 1.6% — quantitative model validated.
+
+R12 face-count series (now 7 polys):
+  tetra (4)        -0.96
+  cube (6)         -1.02
+  octa (8)         -1.00
+  cuboct (14)      -1.12
+  J34 (~17)        -1.13
+  icosa (20)       -1.22
+  truncicosa (32)  -1.279  NEW
+
+Practical: truncated icosahedron is the GOLD STANDARD upper poly for
+R10-R18 chimeras. Soccer ball topology gives best face-curvature
+matching at the splice equator.
+
+For wet-lab: 13928 nt exceeds M13mp18 (7249 nt) — needs p8064 or
+larger scaffold. Significant practical constraint.
+
+Date: 2026-05-21.

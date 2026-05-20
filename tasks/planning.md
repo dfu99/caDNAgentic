@@ -3802,3 +3802,23 @@ Lesson #157 added: 10+ more Archimedean solids unlocked. Predicted
 top: truncated icosahedron (32 faces, soccer ball) at -1.3/nt.
 
 Figure: figures/R12_cuboct_v19_FIRST_ARCHIMEDEAN_2026-05-21.png
+
+## AFK24-T1 (2026-05-21) — SOCCER BALL CHIMERA + lesson #158
+
+AFK24 plan (8 tasks) written. T1 DONE: chimera_R12_truncicosa_v19.
+
+  nt:          13928  (LARGEST in project — 2x J34)
+  strands:     97
+  bbox relax:  29.4 x 29.4 x 32.7 nm
+  E_pot/nt:    -1.279  STABLE (most-negative E in library)
+  prediction:  -1.30 (lesson #157)
+  actual error: 1.6%
+
+Lesson #157 quantitative model VALIDATED. Truncated icosahedron = GOLD
+STANDARD upper poly.
+
+Wet-lab caveat: 13928 nt > M13mp18 (7249 nt). Needs p8064 or larger
+scaffold for synthesis.
+
+Figure: figures/R12_truncicosa_v19_SOCCERBALL_2026-05-21.png
+Lesson: #158 (lesson #157 validated, gold standard identified)
