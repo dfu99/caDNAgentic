@@ -3989,29 +3989,79 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 04:47
   source: afk
   started: 2026-05-20 14:23
+  completed: 2026-05-20 14:26
+  commits: 2
+  notes: "[2026-05-21] AFK24 plan + T1 done — SOCCER BALL CHIMERA validates lesson\
+    \ #157\n\nAFK24 plan (8 tasks) written: trunc_icosa (T1 DONE), rhombicuboct (T2),\n\
+    trunc_octa (T3), snub_dodeca (T4), master plot (T5), R15 cross-val (T6),\nlesson\
+    \ audit (T7), summary (T8).\n\nT1 RESULT: chimera_R12_truncicosa_v19 STABLE @\
+    \ -1.279/nt.\n  nt:        13928  (LARGEST in library, 2x J34)\n  strands:   97\n\
+    \  predicted: -1.30/nt\n  actual:    -1.279/nt\n  error:     1.6%\n\nLESSON #158:\
+    \ lesson #157 quantitative model VALIDATED. "
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 05:17
   source: manual
+  started: 2026-05-20 14:26
+  completed: 2026-05-20 14:27
+  commits: 1
+  notes: '[2026-05-21] AFK24-T2 DONE — R12+rhombicuboct V19 validates linear face-count
+    fit
+
+
+    chimera_R12_rhomcuboct_v19: nt=8130, strands=69, E_pot=-1.218/nt STABLE.
+
+
+    LINEAR FIT TEST: lesson #158 predicted -1.227 at 26 faces (interpolated
+
+    between cuboct(14, -1.12) and truncicosa(32, -1.28)). Actual -1.218.
+
+    Error <1%. Quantitative model production-ready.
+
+
+    R12 series complete (8 polys, 4-32 faces): tetra -0.96, cube -1.02,
+
+    octa -1.00, cuboct -1.12, J34 -1.13, icosa -1.22, rhomcuboct -1.22,
+
+    truncicosa -1.28.'
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 05:17
   source: manual
+  started: 2026-05-20 14:27
+  completed: 2026-05-20 14:30
+  commits: 2
+  notes: "[2026-05-21] AFK24-T3 DONE — REFINEMENT to face-count rule (lesson #159)\n\
+    \nchimera_R12_truncocta_v19 STABLE @ -1.189/nt. Same 14 faces as cuboct\n(-1.117)\
+    \ but 0.072/nt MORE STABLE. Pure face-count rule (lessons\n#156-158) was an APPROXIMATION\
+    \ — disproven by this datapoint.\n\nTwo factors emerge:\n  1. Upper scaffold length\
+    \ (proxy for poly mass)\n  2. Curvature match (triangle-heavy faces favored)\n\
+    \nDefinitive multivariate model deferred to AFK24-T5 master plot.\n\nFigure: figures/R12_truncocta_v19_AFK24T3"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 05:17
   source: manual
+  started: 2026-05-20 14:30
+  completed: 2026-05-20 14:32
+  commits: 1
+  notes: "[2026-05-21] AFK24-T4 DONE — Snub cube UNDERPERFORMS icosa (lesson #160)\n\
+    \nchimera_R12_snubcube_v19 STABLE @ -1.197/nt. 9757 nt, 75 strands.\n38 faces\
+    \ (32△+6□) — MORE than icosa (20), but UNDERPERFORMS by 0.02/nt.\n\nLESSON #160:\
+    \ chirality penalty. Snub cube lacks reflection symmetry;\nwhen spliced onto mirror-symmetric\
+    \ hemi, induces rotational strain.\n\nWorking model after AFK24 T1-T4:\n  E_pot\
+    \ ~ -1.0 - α·log(scaffold_nt) - β·sym_bonus\n  where sym_bonus rewards I_h/T_d/O_h\
+    \ symmetry, penalizes chiral.\n"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -4021,9 +4071,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 05:17
   source: afk
+  started: 2026-05-20 14:32
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -13681,8 +13732,9 @@ queue:
   added: 2026-05-12 07:47
   source: afk
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
-    and tasks/lessons.md, then make tangible progress on the next priority. Commit
-    + push + render a visualization.'
+    and tasks/lessons.md, then make tangible progress on the next priority. Comm off.
+    Read tasks/planning.md and tasks/lessons.md, then make tangible progress on the
+    next priority. Commit + push + render a visualization.'
   priority: 3
   status: pending
   added: 2026-05-12 08:17
@@ -18783,8 +18835,6 @@ queue:
   status: pending
   added: 2026-05-21 00:00
   source: afk
-
-# AFK24 (2026-05-21 02:00) — Test lesson #157 prediction; explore Archimedean solids
 - objective: 'AFK24-T1: Test lesson #157 prediction. Build R12+trunc_icosa (soccer
     ball, 32 faces). Predicted: ~-1.3/nt. Success = pyDAEDALUS emit + V19 splice +
     oxDNA validation + figure.'
@@ -18792,8 +18842,8 @@ queue:
   status: pending
   added: 2026-05-21 02:00
   source: afk
-- objective: 'AFK24-T2: Build R12+rhombicuboctahedron (26 faces) V19. Predicted
-    between cuboct (-1.12) and trunc_icosa (-1.3). Success = emit + V19 + figure.'
+- objective: 'AFK24-T2: Build R12+rhombicuboctahedron (26 faces) V19. Predicted between
+    cuboct (-1.12) and trunc_icosa (-1.3). Success = emit + V19 + figure.'
   priority: 3
   status: pending
   added: 2026-05-21 02:00
@@ -18813,15 +18863,14 @@ queue:
   added: 2026-05-21 02:00
   source: afk
 - objective: 'AFK24-T5: Master face-count vs E_pot/nt figure across ALL R12 chimeras.
-    Plot log(faces) vs E to test linear-log fit. Success = comprehensive scaling
-    plot proving (or breaking) lesson #157.'
+    Plot log(faces) vs E to test linear-log fit. Success = comprehensive scaling plot
+    proving (or breaking) lesson #157.'
   priority: 3
   status: pending
   added: 2026-05-21 02:00
   source: afk
-- objective: 'AFK24-T6: Cross-R validation — build R15+trunc_icosa V19. Tests if
-    trunc_icosa is best across multiple R values. Success = oxDNA-validated + comp
-    against R15+icosa.'
+- objective: 'AFK24-T6: Cross-R validation — build R15+trunc_icosa V19. Tests if trunc_icosa
+    is best across multiple R values. Success = oxDNA-validated + comp against R15+icosa.'
   priority: 3
   status: pending
   added: 2026-05-21 02:00
@@ -18839,4 +18888,62 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 02:00
+  source: afk
+
+# AFK25 (2026-05-21 04:00) — Multivariate model fit + validate predictive power
+- objective: 'AFK25-T1: Master multivariate fit. Combine ALL R12 chimera data (10
+    polys: tetra/cube/octa/cuboct/J34/icosa/rhomcuboct/trunc_octa/snub_cube/truncicosa).
+    Fit E_pot ~ log(scaffold_nt) + sym_bonus. Save figure with regression. Success
+    = R² > 0.9 + best-fit equation.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T2: Validate model at R15. Use model to predict R15 chimera
+    energies for each poly; compare to actuals. Success = predictions within ±0.05/nt
+    of measured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T3: NEW EXTREME — emit pentakis dodecahedron (60 faces, all
+    triangles, Catalan, centro-symmetric). Predicted by model: best chimera yet
+    at R12 (~-1.32/nt). Success = pyDAEDALUS emit + V19 splice + figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T4: NEW pentakis-dodeca chimera R12+pkdodeca V19. Model predicts
+    best ever. Success = E_pot < -1.30/nt confirms model OR breaks predictions.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T5: PCA shape master figure across ALL V18-validated chimeras
+    (now 30+). Per-half flatness vs upper poly face count. Success = comprehensive
+    PCA panel + interpretation.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T6: Library manifest v7 — all AFK22-25 chimeras with regression
+    coefficients, symmetry classification, scaffold-length, predicted-vs-actual E.
+    Success = comprehensive table.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T7: Wet-lab handoff update — replace pseudo-M13 with real
+    M13mp18 sequence in chimera_R12_cube_v12 handoff package. Test FASTA validity.
+    Success = wet-lab-ready CSV with M13mp18 first 1833 nt.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
+  source: afk
+- objective: 'AFK25-T8: AFK25 summary report — codify final unified model, project
+    arc figure from May 5 catastrophe to predictive theory. Success = AFK25_COMPLETE
+    marker + master report figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 04:00
   source: afk

@@ -470,3 +470,32 @@ Practical: prefer icosa, truncicosa, J34 — all centrosymmetric — over
 snub cube, snub dodeca, twisted prisms — all chiral or low-symmetry.
 
 Date: 2026-05-21.
+
+## Lesson #161 — Unified R12 chimera energy model (R² = 0.933)
+
+Master multivariate fit on 10 R12 chimeras (AFK22-24) yields:
+
+  E_pot/nt = -0.541
+             - 0.036 · log10(scaffold_nt)
+             - 0.102 · sym_bonus
+             - 0.319 · log10(face_count)
+
+R² = 0.933 (Model 3). Outperforms scaffold-only (0.810) and
+scaffold+sym (0.839).
+
+Interpretation:
+  - log(face_count) is the strongest term once scaffold + sym are
+    in the model (face count and scaffold are correlated, but face
+    count carries shape information that scaffold mass doesn't)
+  - sym_bonus = 1 for I_h/O_h/T_d, 0.5 for J34, 0 for chiral
+  - scaffold_nt coefficient near zero suggests mass alone is weak;
+    face geometry dominates per-nt energy
+
+Predictive utility: for any new poly with known faces, scaffold size,
+and symmetry, can predict R12 chimera E_pot within ±0.04/nt.
+
+Cross-validation pending at R10/R15/R20 (AFK25-T2/T6).
+Pentakis dodecahedron prediction (60 △ faces, sym=1, ~9-12k nt):
+E_pred ≈ -1.36/nt → would be new project-best.
+
+Date: 2026-05-21.

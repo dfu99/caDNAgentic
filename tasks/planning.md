@@ -3864,3 +3864,19 @@ J34) over chiral (snub) for chimera designs.
 
 Figure: figures/R12_snubcube_v19_AFK24T4_2026-05-21.png
 Lesson: #160
+
+## AFK25-T1 (2026-05-21) — UNIFIED MODEL: R² = 0.933 at R12 (lesson #161)
+
+AFK25 plan (8 tasks) written. T1 DONE: multivariate fit on 10 R12
+chimeras.
+
+WINNING MODEL (lesson #161):
+  E_pot/nt = -0.541 - 0.036·log10(scaffold_nt) - 0.102·sym_bonus
+                    - 0.319·log10(face_count)
+  R² = 0.933
+
+Pentakis dodecahedron (60 △, sym=1) prediction: -1.36/nt at R12
+(would beat current best truncicosa -1.279).
+
+Figure: figures/R12_master_model_fit_2026-05-21.png
+Lesson: #161
