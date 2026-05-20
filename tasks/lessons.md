@@ -638,3 +638,30 @@ high-face-count Catalan dual = best chimera architecture. R8 likely
 even better but DNAxiS emitter fails below R9.
 
 Date: 2026-05-21.
+
+## Lesson #168 — 3-tier chimera dual-splice strategy validated (-0.93/nt cost)
+
+3-tier R20 hemi + J34 + tetra survived V16+V17+oxDNA min at -0.929/nt
+STABLE. Existing splice_chimera_3tier.py output preserved through
+relaxation despite V16 leaving 12 stretched bonds (worst 4.3 nm) —
+oxDNA min handled remaining strain.
+
+ENERGY COST vs 2-tier at same R:
+  R20+icosa (2-tier):     -0.990
+  R20+J34   (2-tier):     -0.980
+  3-tier R20+J34+tetra:   -0.929
+  Cost: ~0.05/nt for the added tier (extra splice strain)
+
+When to use 3-tier:
+  - Novel topologies (capped barrels, dumbbells, towers)
+  - When stability is not the constraint (decorative caps OK)
+  - For functional payload (cap can carry binding ligands)
+
+When to avoid:
+  - Pure stability optimization (use 2-tier pkdodeca instead)
+
+Implementation: dual splice = two NN-pair splice operations chained
+on a single closed scaffold loop. V16/V17/oxDNA pipeline works on
+3-tier without modification.
+
+Date: 2026-05-21.

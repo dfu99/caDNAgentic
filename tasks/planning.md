@@ -4002,3 +4002,14 @@ Model 4 slope: +18 milli-units/nm. Direction correct; magnitude within 30%.
 Linear-R correction is sufficient for the [R=10, R=20] regime.
 
 Figure: figures/R20_pkdodeca_v19_AFK27T2_2026-05-21.png
+
+## AFK27-T3 (2026-05-21) — 3-tier chimera VALIDATED (lesson #168)
+
+3-tier R20+J34+tetra survives V16+V17+oxDNA min at -0.929/nt STABLE.
+9042 nt, 129 strands, bbox 39x38x55 nm (tall tower).
+
+NEW splice strategy (dual splice) validated. Cost vs 2-tier: ~0.05/nt
+for added tier. Use for novel topologies, not pure stability.
+
+Figure: figures/3tier_AFK27T3_2026-05-21.png
+Lesson: #168
