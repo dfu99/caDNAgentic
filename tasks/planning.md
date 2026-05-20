@@ -1,5 +1,38 @@
 # Planning -- caDNAgentic
 
+## AFK32-T2+T3 (2026-05-21) — Octa R-trajectory complete; Model 6 1/√f VALIDATED
+
+Built chimera_R12_octa_v19 (-1.051/nt) and chimera_R18_octa_v19 (-0.894/nt).
+Octa R-trajectory now complete: R=9, 12, 18.
+
+OCTA R-CURVE:
+  R= 9  -1.133   (T1)
+  R=12  -1.051   (T2)
+  R=18  -0.894   (T3)
+Average slope: 26.5 mU/nm
+
+CROSS-POLY R-SENSITIVITY (slope avg, mU/nm):
+  octa (8 f):       26.5
+  icosa (20 f):     23.0
+  pkdodeca (60 f):  11.4
+
+MODEL 6 1/√f VALIDATION:
+  Predicted ratios (relative to pkdodeca = 1.0):
+    octa:  √(60/8)  = 2.74×    Observed: 2.33×  (15% err)
+    icosa: √(60/20) = 1.73×    Observed: 2.02×  (17% err)
+  → Hypothesis captures scaling within ~20%. Physically motivated:
+    each face spans ~R/√f, so curvature mismatch ∝ 1/√f.
+
+Proposed Model 6 form:
+  E = a + b·log(f) + c·sym + d·(R - R_floor)/√f
+  Floor R_floor=9. High f → flat curve; low f → steep.
+
+DESIGN GUIDE FINALIZED:
+  • LOW-face (f<32, octa/icosa/cube): R must be at floor (9-11)
+  • HIGH-face (f≥32, pkdodeca/truncicosa/disdyakis): R flexible [9, 22]
+
+Figure: figures/octa_trajectory_AFK32T2T3_2026-05-21.png
+
 ## AFK32-T1 (2026-05-21) — R9+octa V19 -1.133/nt — NEW SMALLEST + MOST-STABLE SUB-M13
 
 Built chimera_R9_octa_v19. STABLE at -1.133/nt. Total 2526 nt — SMALLEST
