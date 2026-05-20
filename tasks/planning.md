@@ -1,5 +1,30 @@
 # Planning -- caDNAgentic
 
+## NEW (2026-05-21) — R9+icosahedron V19 -1.226/nt — 3rd SUB-M13 chimera
+
+Built chimera_R9_icosa_v19. First Platonic icosahedron chimera in the
+library. STABLE at -1.226/nt with only 4904 nt — 3rd sub-M13.
+
+Metrics: 4904 nt (68% M13), 37 strands, bbox ~32 nm, E_pot -1.226.
+
+Model 4 prediction -1.223, actual -1.226 — error just 3 mU/nt (0.3%)!
+By far the BEST Model 4 fit at R=9. Reveals Model 4 calibration regime:
+fits moderate face-count well, breaks down for high face count at
+saturation floor.
+
+R=9 cross-poly trend (3 polys, log-scale):
+  icosa (20 △ I_h)        -1.226    ← THIS
+  disdyakis (48 mixed)     -1.291
+  pkdodeca (60 △ I_h)     -1.313
+  → ΔE ~80 mU per log(faces) at R=9, consistent with Model 4 face term.
+
+SUB-M13 LIBRARY now 3 candidates, different niches:
+  R11+cube_v19    2648 nt  -1.089  smallest, cheapest IDT
+  R9+icosa_v19    4904 nt  -1.226  Platonic, mid-stability
+  R10+trunc_octa  5940 nt  -1.236  most stable sub-M13
+
+Figure: figures/R9_icosa_v19_NEW_2026-05-21.png
+
 ## AFK30-T4 (2026-05-21) — Rotated splice strategy — NEGATIVE RESULT (informative)
 
 Implemented rotate_poly_z.py — rigid-rotates an oxDNA structure around the
