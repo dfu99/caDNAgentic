@@ -3954,3 +3954,13 @@ now tested.
 
 Figure: figures/R12_disdyakis_v19_AFK26T2_2026-05-21.png
 Lesson: #166
+
+## AFK26-T3 (2026-05-21) — R12+trunc_cuboct: Model 4 BEST FIT 0.3%
+
+chimera_R12_trunccuboct_v19: nt=11418, strands=81, E_pot=-1.230/nt STABLE.
+Model 4 predicted -1.234; actual -1.230. Error 0.3% — BEST FIT EVER.
+
+Confirms plateau at ~26 faces (rhomcuboct -1.22, trunc_cuboct -1.23).
+Pkdodeca wins because uniform edges + high face count combined.
+
+R12 library now 14 polys. Figure: figures/R12_trunccuboct_v19_AFK26T3_2026-05-21.png
