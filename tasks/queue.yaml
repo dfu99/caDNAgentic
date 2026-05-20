@@ -3742,22 +3742,45 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 03:17
   source: manual
   started: 2026-05-20 12:26
+  completed: 2026-05-20 12:29
+  commits: 2
+  notes: "AFK21 plan + T6 DONE: NEW chimera_R12_J34_v18 (lesson #151)\n\n8-task AFK21\
+    \ plan queued. T6 done.\n\nNEW VARIANT chimera_R12_J34_v18 via canonical V18 pipeline:\n\
+    \  R12 hemi + J34 rotunda\n  V14: predicted pair 4.66 nm WARN\n  V16: 0 stretched\
+    \ bonds (max 1.50 nm)\n  V17: 80 strand IDs renumbered to 1..80\n  oxDNA min:\
+    \ -1.128/nt = among top 3 stable in library\n\nR+J34 family pattern: ANY R-hemi\
+    \ + J34 produces -1.13 to -1.16/nt\n(highly stable). J34's inner-ring geometry\
+    \ is the universal stability\nprovider ac"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 03:17
   source: manual
+  started: 2026-05-20 12:29
+  completed: 2026-05-20 12:32
+  commits: 29
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 03:17
   source: manual
+  started: 2026-05-20 12:32
+  completed: 2026-05-20 12:35
+  commits: 1
+  notes: "NEW chimera_R16_J34_v19 via V19 universal pipeline (lesson #153)\n\nFirst-ever\
+    \ R16+J34 chimera. R16 hemi (eq 13.74) + J34 rotunda.\n|dR|=8.98 nm. V14 predicted\
+    \ WARN.\n\nV19 V18-path:\n  V16: 0 stretched bonds (max 1.50 nm)\n  V17: ~85 strand\
+    \ IDs renumbered\n  oxDNA min: -1.038/nt STABLE\n  No V16b fallback needed.\n\n\
+    R+J34 FAMILY FULLY CHARACTERIZED R9-R20:\n  R9+J34   -1.16\n  R10+J34  -1.16\n\
+    \  R12+J34  -1.13\n  R16+J34  -1.04 NEW\n  R20+J34  -0.98\n\nLibrary census: 27\
+    \ oxDNA-validated chimeras.\n\nLESSON #153 cod"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3767,28 +3790,54 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-06 03:17
   source: afk
+  started: 2026-05-20 12:35
+  completed: 2026-05-20 13:57
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 03:47
   source: manual
+  started: 2026-05-20 13:57
+  completed: 2026-05-20 13:59
+  commits: 1
+  notes: "WET-LAB HANDOFF: R12_cube_v12 package shipped (lesson #154)\n\nBundled wetlab_handoff/R12_cube_v12/\
+    \ with:\n  README.md          — full design summary + lineage + caveats\n  handoff_card.png\
+    \   — 1-page wet-lab card\n  chimera.top        — oxDNA topology (3110 nt, 29\
+    \ strands)\n  3 .conf states: V12b init, min-relaxed (-1.02/nt), 300K-MD (-0.99/nt)\n\
+    \  seq.fasta + annotated_seq.fasta (poly-T spacers)\n  staples.csv + idt_order.csv\
+    \ (IDT-orderable)\n  3D and oxDNA-validation figures\n\nCAVEAT IN README: replace "
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 03:47
   source: manual
+  started: 2026-05-20 13:59
+  completed: 2026-05-20 14:06
+  commits: 26
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 03:47
   source: manual
+  started: 2026-05-20 14:06
+  completed: 2026-05-20 14:06
+  commits: 1
+  notes: "[2026-05-20] AFK21-T2 — Equator splicer iteration: R15+cube V18 validated.\n\
+    \nFound existing chimera_R15_cube_v18 with full V19 pipeline output (oxDNA\nmin\
+    \ complete). Validated:\n  3992 nt | 41 strands | bbox relaxed 25.7 x 25.7 x 29.1\
+    \ nm\n  E_potential/nt = -0.959 (canonical dsDNA = -1.0)\n  STABLE — V19 universal\
+    \ pipeline applied directly (no V16b needed)\n\nAdds R15 to R+cube V18/V19 family\
+    \ (R10,R12,R15,R18,R20 now all\nvalidated). Energy in band -1.16 to -0.95 across\
+    \ the family.\n\nFigure: figures/R15_"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -3798,9 +3847,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 03:47
   source: afk
+  started: 2026-05-20 14:06
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -18489,58 +18539,113 @@ queue:
   status: pending
   added: 2026-05-20 18:00
   source: afk
-- objective: 'AFK21-T1: Wet-lab handoff package for chimera_R12_cube_v12. Bundle
-    seq.fasta + staples.csv + idt_order.csv + final.conf + 3D figure + 1-page
-    summary into wetlab_handoff/R12_cube_v12/. Success = complete deliverable.'
+- objective: 'AFK21-T1: Wet-lab handoff package for chimera_R12_cube_v12. Bundle seq.fasta
+    + staples.csv + idt_order.csv + final.conf + 3D figure + 1-page summary into wetlab_handoff/R12_cube_v12/.
+    Success = complete deliverable.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
-- objective: 'AFK21-T2: PCA across all 25 validated chimeras post-relaxation.
-    Extend lessons #134/#145 — measure bimodal flatness across the whole library
-    after oxDNA. Success = comprehensive PCA figure showing class-by-class shape.'
+- objective: 'AFK21-T2: PCA across all 25 validated chimeras post-relaxation. Extend
+    lessons #134/#145 — measure bimodal flatness across the whole library after oxDNA.
+    Success = comprehensive PCA figure showing class-by-class shape.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
-- objective: 'AFK21-T3: LIBRARY_MANIFEST v4 refresh — add V18-tagged column,
-    final oxDNA energy, WC-ready/IDT-ready marks. Re-rank by stability + size.
-    Success = manifest reflects current state with full validation metadata.'
+- objective: 'AFK21-T3: LIBRARY_MANIFEST v4 refresh — add V18-tagged column, final
+    oxDNA energy, WC-ready/IDT-ready marks. Re-rank by stability + size. Success =
+    manifest reflects current state with full validation metadata.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
-- objective: 'AFK21-T4: Final project arc figure (May 5 → May 20). Show 7.67 nm
-    catastrophe → 25 oxDNA-validated chimeras. Annotate with 150 codified lessons.
-    Save figures/project_final_arc_2026-05-20.png. Success = comprehensive timeline.'
+- objective: 'AFK21-T4: Final project arc figure (May 5 → May 20). Show 7.67 nm catastrophe
+    → 25 oxDNA-validated chimeras. Annotate with 150 codified lessons. Save figures/project_final_arc_2026-05-20.png.
+    Success = comprehensive timeline.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
 - objective: 'AFK21-T5: V19 splicer — V18 + automatic V16b fallback when V18 oxDNA
-    fails. Single command, all chimeras. Success = V19 handles both regular and
-    matched-R cases without manual fallback.'
+    fails. Single command, all chimeras. Success = V19 handles both regular and matched-R
+    cases without manual fallback.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
-- objective: 'AFK21-T6: NEW chimera R12+J34 via V18. Untested combo. Success =
-    pipeline-validated -0.7 to -1.2/nt energy + library expansion.'
+- objective: 'AFK21-T6: NEW chimera R12+J34 via V18. Untested combo. Success = pipeline-validated
+    -0.7 to -1.2/nt energy + library expansion.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
-- objective: 'AFK21-T7: AFK21 summary + final lessons audit. Re-verify lessons
-    #100-#150 against current state. Update cron-prompt with project-complete
-    status. Success = clean audit + cron pointing to next phase.'
+- objective: 'AFK21-T7: AFK21 summary + final lessons audit. Re-verify lessons #100-#150
+    against current state. Update cron-prompt with project-complete status. Success
+    = clean audit + cron pointing to next phase.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
   source: afk
 - objective: 'AFK21-T8: AFK_COMPLETE marker + transition note. Library is wet-lab
-    ready. Document the new phase (synth + AFM characterization). Success =
-    AFK21_COMPLETE marker + cron-prompt steers to wet-lab phase.'
+    ready. Document the new phase (synth + AFM characterization). Success = AFK21_COMPLETE
+    marker + cron-prompt steers to wet-lab phase.'
   priority: 3
   status: pending
   added: 2026-05-20 19:00
+  source: afk
+
+# AFK22 (2026-05-20 22:00) — Continue chimera work; R14 hemi now available, expand library
+- objective: 'AFK22-T1: NEW R14+J34 V19 chimera. R14 hemi available; pair with J34 rotunda
+    (proven splice partner). Success = oxDNA E_pot/nt in -0.95 to -1.16 band + figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T2: NEW R14+octa V19 chimera. Octahedron pyDAEDALUS poly + R14 hemi.
+    Untested combo. Success = pipeline-validated, render, commit.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T3: NEW R14+tetra V19 chimera. Tetrahedron + small hemi smallest-pair
+    combo. Success = oxDNA-validated + figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T4: PCA shape master figure across ALL V18-validated chimeras
+    (R+cube, R+J34, R+octa, R+tetra, R+icosa, R+dodeca families). Per-half flatness
+    vs poly type. Success = comprehensive PCA panel + commit.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T5: Library manifest v5 — add R14 chimeras, R15+cube, V19 validation
+    column. Re-rank by stability. Success = manifest reflects full library with V19
+    metadata.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T6: Energy-vs-R landscape figure for R+cube family (R10/R12/R14/R15/R18/R20).
+    Plot E_pot/nt vs R_eq; identify optimum. Success = landscape plot + interpretation
+    of R12 leader status.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T7: V20 multi-cut splice exploration. Instead of single NN pair,
+    splice scaffold at 2-3 points around equator for strain distribution. Prototype
+    on R12+cube. Success = v20_multicut.py exists + comparison vs V12b.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
+  source: afk
+- objective: 'AFK22-T8: AFK22 summary + project library final report. Tally TRUE
+    chimeras, validated chimeras, V19 pipeline coverage. Success = report figure +
+    AFK22_COMPLETE marker + cron-prompt update.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:00
   source: afk

@@ -3684,3 +3684,27 @@ between R12 (leader) and R15.
 
 Figure: figures/R14_cube_v19_NEW_2026-05-20.png
 Lesson: #155 (DNAxiS lower-R limit is between R8 and R9)
+
+## AFK22 (2026-05-20) — 8 task plan written; T1 done
+
+AFK22 plan written to queue.yaml (8 tasks):
+  T1 R14+J34 V19 chimera (NEW)
+  T2 R14+octa V19 chimera (NEW)
+  T3 R14+tetra V19 chimera (NEW)
+  T4 PCA shape master figure across V18-validated chimeras
+  T5 Library manifest v5 with R14 + V19 metadata
+  T6 Energy-vs-R landscape for R+cube family
+  T7 V20 multi-cut splice exploration
+  T8 AFK22 summary + final library report
+
+AFK22-T1 DONE: chimera_R14_J34_v19 NEW
+  nt:           8466
+  strands:      90
+  bbox relax:   25.1 x 25.1 x 27.0 nm
+  E_pot/nt:     -1.083  STABLE  (exceeds canonical dsDNA by 0.08)
+  V19 V18-path, 27 V16 iterations (J34 has internal stretched bonds)
+
+R+J34 V19 family: R9 -1.16, R10 -1.16, R12 -1.13, R14 -1.08 NEW, R16 -1.04, R20 -0.98
+Continuous monotonic decrease in stability with R.
+
+Figure: figures/R14_J34_v19_NEW_2026-05-20.png
