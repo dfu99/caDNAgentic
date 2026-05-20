@@ -3788,3 +3788,17 @@ Lesson #156 HOLDS at large R but margin shrinks (0.01-0.06/nt vs 0.2/nt
 at R14). Geometric mismatch dominates at high R; face-count secondary.
 
 Figure: figures/R20_icosa_v19_AFK23T2_2026-05-21.png
+
+## AFK23-T3+T4 (2026-05-21) — FIRST EVER Archimedean chimera
+
+Cuboctahedron pyDAEDALUS-emitted (4464 nt, 49 strands). NEW poly added
+to library.
+
+chimera_R12_cuboct_v19: nt=4754, strands=43, E_pot=-1.117/nt STABLE.
+14 faces (8 triangles + 6 squares) slots between octa(8) and J34(17)
+exactly per lesson #156. Trend extends to Archimedean solids.
+
+Lesson #157 added: 10+ more Archimedean solids unlocked. Predicted
+top: truncated icosahedron (32 faces, soccer ball) at -1.3/nt.
+
+Figure: figures/R12_cuboct_v19_FIRST_ARCHIMEDEAN_2026-05-21.png

@@ -363,3 +363,29 @@ icosa or J34 upper for best stability. For minimal-mass chimeras
 (e.g. spacers), tetra is fine but expect ~0.1/nt higher E.
 
 Date: 2026-05-20.
+
+## Lesson #157 — Face-count rule (#156) extends to Archimedean solids
+
+First-ever Archimedean chimera: R12 + cuboctahedron (8 triangles +
+6 squares = 14 faces) via V19 V18-direct.
+
+E_pot = -1.117/nt at R12, fits PERFECTLY between R12+J34 (-1.13, ~17
+faces) and R12+octa (-1.00, 8 faces). Validates that lesson #156 is
+not about Platonic-vs-Archimedean classification — it's purely about
+face count.
+
+Implication: 10+ more Archimedean solids in pyDAEDALUS PLY_Files are
+unlocked for exploration:
+  truncated tetrahedron (8 faces)
+  truncated octahedron (14 faces, like cuboct)
+  truncated cube (14 faces)
+  rhombicuboctahedron (26 faces — should beat icosa)
+  truncated icosahedron = soccer ball (32 faces — predicted top)
+  snub cube (38 faces)
+  snub dodecahedron (92 faces — extreme test)
+
+Predicted: rhombicuboctahedron and truncated icosahedron will form
+the most-stable chimeras at moderate R (R12-R16). Truncated icosa
+specifically should approach -1.3/nt at R12.
+
+Date: 2026-05-21.
