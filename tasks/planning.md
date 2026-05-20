@@ -40,6 +40,20 @@ V14 pipeline demoed:
   R12+R12 (homo)  -> REJECTED (lesson #130 violation)
   R12+cube (TRUE) -> pre-flight GO -> V12b builds clean
 
+## NEW R+cube matrix gaps (2026-05-20) — R18+cube + R20+cube (lesson #136)
+
+2 NEW TRUE chimeras via V14 --require-chimera, filling matrix gaps:
+  R18+cube v14   pair 4.89, scaffold 4.98 nm  (|dR|=7.63)
+  R20+cube v14   pair 6.54 nm  (|dR|=9.51)
+
+V15 predictor under-predicted both — pair grew faster than the
+hemi+poly linear fit slope (0.44) suggests. R+cube linear extrap:
+~0.65·|dR| - 0.5, steeper than the generic fit.
+
+Confirms lesson #118 (wide-base failure) generalizes from tetra to cube.
+
+Lesson #136 codifies. Figure: figures/R_cube_sweep_2026-05-20.png
+
 ## AFK17-T3 (2026-05-20) — ssDNA-loop annotator (lesson #135)
 
 NEW TOOL: annotate_ssdna_loops.py — replaces 'N' positions with poly-T
