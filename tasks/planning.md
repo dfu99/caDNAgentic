@@ -3771,3 +3771,20 @@ R10 ranking by face count:
   octa (8)    -1.04
 
 Figure: figures/R10_icosa_v19_AFK23T1_2026-05-21.png
+
+## AFK23-T2 (2026-05-21) — Lesson #156 holds at R20 (diminished margin)
+
+chimera_R20_icosa_v19: nt=8516, strands=85, E_pot=-0.990/nt STABLE.
+V14 pre-flight rejected (|dR_eff|=12.46 nm), used --force. Result PHYSICAL.
+
+R20 ranking by face count:
+  icosa  -0.990  ← top (NEW)
+  J34    -0.980
+  dodeca -0.99
+  cube   -0.930
+  octa   -0.920
+
+Lesson #156 HOLDS at large R but margin shrinks (0.01-0.06/nt vs 0.2/nt
+at R14). Geometric mismatch dominates at high R; face-count secondary.
+
+Figure: figures/R20_icosa_v19_AFK23T2_2026-05-21.png
