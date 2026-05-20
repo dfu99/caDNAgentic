@@ -3891,3 +3891,20 @@ the calibration.
 
 Figure: figures/R15_icosa_v19_AFK25T2_2026-05-21.png
 Lesson: #162
+
+## AFK25-T3+T4 (2026-05-21) — NEW PROJECT RECORD: pentakis dodecahedron chimera
+
+chimera_R12_pkdodeca_v19: 14874 nt, 113 strands, E_pot=-1.287/nt STABLE.
+NEW most-stable chimera in project library. Beat prior best truncicosa
+(-1.279) by 0.008/nt.
+
+Model 3 predicted -1.36; actual -1.29. Error 6%. Directionally correct.
+
+FIRST Catalan-solid chimera. Unlocks duals (rhombic triacontahedron,
+disdyakis dodeca, triakis tetra) for future exploration.
+
+Figure: figures/R12_pkdodeca_v19_NEW_RECORD_2026-05-21.png
+Lesson: #163
+
+Project library now has 36+ TRUE chimeras with V19 oxDNA validation,
+covering Platonic, Archimedean, Johnson, and Catalan solid classes.

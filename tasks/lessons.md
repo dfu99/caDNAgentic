@@ -522,3 +522,26 @@ correction for R > 12. AFK25-T6 pentakis_dodeca prediction at R12
 remains valid (~-1.36/nt).
 
 Date: 2026-05-21.
+
+## Lesson #163 — PENTAKIS DODECAHEDRON wins: model directionally correct
+
+R12+pkdodeca_v19 STABLE -1.287/nt. NEW PROJECT RECORD (beats prior best
+truncicosa -1.279 by 0.008/nt). 14874 nt, 113 strands.
+
+Model 3 PREDICTED -1.36/nt; ACTUAL -1.29. Error 0.08/nt or 6%.
+Directionally CORRECT (pkdodeca > truncicosa as predicted) but
+magnitude slightly under-shot.
+
+The model successfully GUIDED discovery — first time a chimera was
+designed-by-prediction rather than by trial-and-error in this project.
+
+Insights:
+  - 60 △ faces is near the saturation point; adding more faces yields
+    diminishing returns vs trade-offs in scaffold mass/edge angle
+  - Catalan solids (duals of Archimedean) are first-class chimera
+    candidates; opens rhombic triacontahedron, disdyakis dodeca, etc.
+  - For DNA origami practical wet-lab synthesis, pkdodeca requires
+    very large scaffold (18060 nt for poly alone) → only p8064+
+    constructs feasible
+
+Date: 2026-05-21.
