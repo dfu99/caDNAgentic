@@ -1,5 +1,47 @@
 # Planning -- caDNAgentic
 
+## AFK47-T2 (2026-05-20) — R10+J17 -1.193/nt — D_4d all-tri; D_nd top tier confirmed
+
+Built R10+gyroelongated_square_bipyramid (Johnson J17, 16△ all-tri, D_4d
+antiprismatic = 16 elements). V12b auto-splice 1.20 nm; V16 confirmed.
+
+RESULT: **4215 nt, 35 strands**, E_pot/nt = **-1.193 STABLE**, 58% M13.
+
+D_4d DOUBLE TEST (J17 all-tri vs J29 mixed):
+  J17 (16△ all-tri D_4d, f=16):    **-1.193**  ← NEW
+  J29 (8△+10□ mixed D_4d, f=18):   -1.214
+
+  Δ vs Model 4 sb=1 (-1.180): +13 mU/nt — SAME as J29!
+
+⚡ D_nd ANTIPRISMATIC BEHAVES LIKE O_h (sb=1) REGARDLESS OF FACE_CLASS:
+  Both J17 and J29 beat Model 4 sb=1 by SAME +13 mU.
+  Confirms D_nd at top sym tier (1.00) — antiprism rotation rigidity
+  > number of group elements.
+
+VALIDATED 5-TIER sym_bonus:
+  O_h, I_h, D_nd     = 1.00  ← D_nd in top tier
+  T_d, D_nh          = 0.85
+  chiral O/I         = 0.65
+  C_nv               = 0.30  (J11, J32 anchored)
+  C_1                = 0.00
+
+J17 vs J11 (both f=16, ~all-tri, different sym):
+  J17 (D_4d): -1.193 — sym wins by 32 mU
+  J11 (C_5v): -1.161
+
+JOHNSON SERIES NOW 6 ENTRIES (spans f=6-27):
+  J11 (C_5v, f=16):       -1.161
+  J12 (D_3h, f=6):        -1.066  ← COMPACTNESS
+  J13 (D_5h, f=10):       -1.138
+  J17 (D_4d, f=16):       **-1.193**  ← NEW
+  J29 (D_4d, f=18):       -1.214
+  J32 (C_5v, f=27):       -1.190
+
+LIBRARY: 38+ chimeras across all polyhedron families + nested.
+
+Figure: figures/R10_J17_v19_AFK47T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J17_v19.py
+
 ## AFK47-T1 (2026-05-20) — R10+nested_cube -1.347/nt — 🎉 NEW PROJECT FLOOR!
 
 AFK47 plan: 8 tasks (nested_cube, J17, J34, enneagonal_trapez, Pareto v3,
