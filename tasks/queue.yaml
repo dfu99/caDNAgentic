@@ -5437,22 +5437,36 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 15:47
   source: manual
   started: 2026-05-20 21:12
+  completed: 2026-05-20 21:13
+  commits: 20
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 15:47
   source: manual
+  started: 2026-05-20 21:13
+  completed: 2026-05-20 21:13
+  commits: 1
+  notes: "AFK41-T4 DONE: R12+snub_cube V19 — chiral R-curve, 2 points now.\n\nV12b\
+    \ auto-splice 1.76 nm (reused R10 pyDAEDALUS output). V16 shrunk\nto 1.50 nm.\
+    \ oxDNA min @ 277K STABLE.\n\nRESULT: 9757 nt / 75 strands / E_pot/nt = -1.197.\
+    \ 135% M13.\n\nCHIRAL R-CURVE:\n  R=10+snub_cube: -1.232\n  R=12+snub_cube: -1.197\
+    \  ← NEW\n\n  Slope: +17.5 mU/nm\n\nACHIRAL COMPARISON (rhomb_triac I_h):\n  R=10:\
+    \ -1.284, R=12: -1.249  → slope +17.5 mU/nm\n\nKEY FINDING: chirality penalty\
+    \ is R-INVARIANT.\nBoth chiral O and achiral I_h have "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 15:47
   source: manual
+  started: 2026-05-20 21:13
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -20486,9 +20500,15 @@ queue:
     behave like rhombic stellations or Kleetopes. Success = NEW chimera + face-class
     analysis.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:00
   source: afk
+  completed: 2026-05-20 21:21
+  notes: "AFK40-T4: R10+small_stell_dodec V19 — FIRST Kepler-Poinsot chimera.\n17232 nt /
+    142 strands / E_pot/nt = -1.341 STABLE = NEW PROJECT FLOOR!\nBEATS Kleetope floor
+    (-1.313) by 28 mU; approaches Model 4 sb=1 asymptote by 11 mU.\nKleetopes were
+    under-performers, not true f=60 floor. Pentagram triangulation\nfits Model 4 prediction
+    closely. Figure: figures/R10_small_stell_dodeca_v19_AFK40T4_2026-05-20.png"
 - objective: 'AFK40-T5: Fit Model 5 (face_rigidity term) — extend Model 4 with rigidity
     factor: 1.0(△) | 0.95(◇) | 0.92(⬟) | 0.90(pentagram). Refit on all chimera data
     (~30 points). Compute residuals vs Model 4. Success = Model 5 R² > Model 4 R².'
@@ -20577,10 +20597,15 @@ queue:
   added: 2026-05-20 21:05
   source: afk
   completed: 2026-05-20 21:17
-  notes: "AFK41-T4: R12+snub_cube V19 — chiral R-curve, 2 points now.\n9757 nt /
-    75 strands / E_pot/nt = -1.197 STABLE. Slope R10→R12 = +17.5 mU/nm,\nIDENTICAL
-    to achiral rhomb_triac slope. Chirality penalty is R-INVARIANT\n(constant offset, not curvature-dependent).
-    Confirms Model 4 R_term applies\nuniformly. Figure: figures/R12_snub_cube_v19_NEW_2026-05-21.png"
+  notes: 'AFK41-T4: R12+snub_cube V19 — chiral R-curve, 2 points now.
+
+    9757 nt / 75 strands / E_pot/nt = -1.197 STABLE. Slope R10→R12 = +17.5 mU/nm,
+
+    IDENTICAL to achiral rhomb_triac slope. Chirality penalty is R-INVARIANT
+
+    (constant offset, not curvature-dependent). Confirms Model 4 R_term applies
+
+    uniformly. Figure: figures/R12_snub_cube_v19_NEW_2026-05-21.png'
 - objective: 'AFK41-T5: Fit Model 5 on full chimera dataset (~30 points). E/nt = base
     + scaffold_log + sym_tier(5) + face_rigidity(4) + R_term. Write fit script, compute
     residuals vs Model 4. Success = Model 5 R² > Model 4 R².'

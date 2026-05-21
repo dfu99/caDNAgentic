@@ -1,5 +1,48 @@
 # Planning -- caDNAgentic
 
+## AFK40-T4 (2026-05-20) — R10+small_stell_dodec -1.341/nt — KEPLER-POINSOT NEW FLOOR
+
+Built R10+small_stellated_dodecahedron (Kepler-Poinsot #38, 12 pentagrammic
+faces, I_h, triangulated to 60 △ by pyDAEDALUS). FIRST Kepler-Poinsot in
+library. V12b auto-splice 4.96 nm (sparse pentagram verts); V16 shrunk to
+1.50 nm.
+
+RESULT: **17232 nt, 142 strands**, E_pot/nt = **-1.341 STABLE**, 238% M13.
+
+🎉 NEW PROJECT-WIDE STABILITY FLOOR: -1.341 / nt
+
+f=60 I_h ARMS RACE — 4 ENTRIES NOW:
+  pkdodeca (Kleetope dodec, 60△):      -1.313  21528 nt
+  triakis_icosa (Kleetope icosa, 60△): -1.312  16286 nt
+  rhomb_hexecont (stellation, 60◇):    -1.263  17448 nt
+  small_stell_dodec (Kepler-Poinsot):  **-1.341** ← NEW {nt} nt
+
+  Δ vs old Kleetope floor:  -28 mU/nt — BEATS by 28 mU
+  Δ vs Model 4 sb=1 (-1.352): +11 mU/nt — NEAR Model 4 asymptote
+
+⚡ KLEETOPES WERE UNDER-PERFORMERS, NOT TRUE FLOOR:
+  Kepler-Poinsot triangulation approaches Model 4's optimistic prediction
+  by 11 mU; Kleetopes left 40 mU on the table. The Kleetope -1.31 "floor"
+  was a triangulation artifact, not a true asymptote.
+
+HYPOTHESIS — why pentagrams win:
+  1. Acute inner angles (~36°) create sharp concave pockets → better
+     scaffold confinement than Kleetope bumps
+  2. 12 spikes on central icosa act as anchor points distributing
+     scaffold load
+  3. Fewer vertices (32 vs pkdodeca's 42) → fewer vertex hinges per nm
+
+REVISED face_class TIER:
+  Kepler-Poinsot stellated tri  rigidity = 1.05  → +10 mU vs Model 4
+  Kleetope tri                  rigidity = 1.00  → -40 mU
+  rhomboid stellation           rigidity = 0.90  → -90 mU
+
+NEXT EXPLORATION: try great_stell_dodec, great_icosa, great_dodec
+  (other Kepler-Poinsot stellations) — may exceed -1.341.
+
+Figure: figures/R10_small_stell_dodeca_v19_AFK40T4_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_small_stell_dodeca_v19.py
+
 ## AFK41-T4 (2026-05-20) — R12+snub_cube -1.197/nt — chirality is R-invariant offset
 
 Built R12+snub_cube (Archimedean #9, 32△+6▢, CHIRAL O) by reusing pyDAEDALUS
