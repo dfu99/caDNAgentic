@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK39-T3 (2026-05-20) — R10+trunc_tetra -1.076/nt — LAST Archimedean; T_d < O_h at f=8
+
+Built R10+truncated_tetrahedron (Archimedean #15, smallest Archimedean,
+4 triangle + 4 hexagon faces, T_d, 12 verts, 18 edges). Full V19 pipeline;
+splice pair 0.84 nm.
+
+RESULT: **3268 nt, 26 strands**, E_pot/nt = **-1.076 STABLE.** 45% M13 — TINY.
+
+f=8 SYMMETRY-CLASS HEAD-TO-HEAD AT R=10:
+  R10+octa (8△, O_h)                  -1.119   (Δ Model 4 = -19 mU)
+  R10+trunc_tetra (4△+4⬡, T_d)       **-1.076**   ← NEW (Δ Model 4 = +35 mU)
+
+  Δ between polys: +43 mU/nt — O_h octa MORE STABLE than T_d trunc_tetra
+  at same f=8. Both have sym_bonus=1 in Model 4, so this gap is NEW info.
+
+⚡ INTRA-CLASS SYMMETRY MATTERS — Model 4 needs refinement:
+  Currently Model 4 treats O_h and T_d identically. But observed:
+  O_h chimeras out-perform T_d by 30-50 mU at same f. Candidate reasons:
+  1. O_h has more symmetry axes (3C4+4C3+6C2) than T_d (4C3+3C2);
+     more crossover anchor possibilities for V12b splicer
+  2. trunc_tetra has MIXED faces (hex+tri); octa is uniform (tri only).
+     Mixed faces → uneven edge lengths → variable scaffold stretching
+  3. T_d trunc_tetra has 12 verts vs octa 6 — more vertex hinges per nm
+
+MODEL 4 REFINEMENT PROPOSAL:
+  Add sym_bonus tier: 1.0 (O_h, I_h), 0.95 (T_d), 0.0 (chiral).
+  Would close the f=8 O_h vs T_d gap.
+
+PROJECT MILESTONE — All standard Archimedeans now characterized:
+  5 Platonic + 13 Archimedean + 8+ Catalan + 1 Johnson (J34) = 27+
+  polyhedron types in chimera library.
+
+R10+trunc_tetra is the SMALLEST stable chimera at R=10 (3268 nt vs
+R10+octa 2652 nt — actually trunc_tetra LARGER despite same f=8).
+Wait: 2652 < 3268, so OCTA is SMALLEST. trunc_tetra is 2nd-smallest.
+
+Figure: figures/R10_trunc_tetra_v19_AFK39T3_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_trunc_tetra_v19.py
+
 ## NEW (2026-05-20) — R20+3×octa -0.874/nt — BIMODAL multi-poly curve
 
 NEW chimera variant: validated `chimera_R20_3xocta_v11` (R20 hemi + 3
