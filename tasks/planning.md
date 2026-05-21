@@ -1,5 +1,51 @@
 # Planning -- caDNAgentic
 
+## AFK51-T3 (2026-05-21) — R11+nested_cube -1.344/nt — PLATEAU + JUMP discovered
+
+Built R11+nested_cube (reused R10 pyDAEDALUS). V12b auto-splice 7.61 nm.
+7940 nt / 70 strands / 110% M13.
+
+RESULT: E_pot/nt = **-1.344 STABLE** — only 10 mU above project floor.
+
+⚡ 4-POINT NESTED_CUBE R-CURVE REVEALS PLATEAU + SHARP JUMP:
+  R=9:  -1.354 (project floor)
+  R=10: -1.347
+  R=11: -1.344 ← NEW (this work)
+  R=12: -1.304
+
+  R9→R10  slope: +7.0 mU/nm
+  R10→R11 slope: +2.9 mU/nm ← SHALLOWEST
+  R11→R12 slope: +40.1 mU/nm ← STEEP JUMP
+
+⚡ PLATEAU + JUMP STRUCTURE:
+  R=9 to R=11: PLATEAU at ~-1.35 (all 3 within 10 mU)
+  R=11 to R=12: JUMPS 40 mU in 1 nm of R increase
+
+Hypothesis: between R=11 and R=12, nested_cube hits a structural
+transition — crossover angle exceeds critical strain, OR inner cube
+becomes geometrically incompatible with hemi curvature.
+
+DESIGN IMPLICATION — SAFE OPERATING REGIME R ≤ 11:
+  R=9, 10, 11 all give ~-1.35 floor.
+  R=11 is excellent: -1.344, just 10 mU above floor.
+  R≥12: substantial penalty (+40 mU/nm).
+
+Model 6 revision (piecewise):
+  E_R(R) = E_plateau,                       if R ≤ R_c
+         = E_plateau + alpha·(R - R_c)^2,   if R > R_c
+  with R_c ~ 11.5 nm for nested_cube.
+
+TOPOLOGY SHAPES R-CURVE PROFILE:
+  nested_cube 4pt: PLATEAU + jump (this curve)
+  nested_octa 3pt: smooth shallowing
+  trunc_dodec 2pt: shallow linear
+  hept_bipyr  2pt: steep linear
+
+Library: 50+ chimeras.
+
+Figure: figures/R11_nested_cube_v19_AFK51T3_2026-05-21.png
+Render: experiments/chimera_v0/render_R11_nested_cube_v19.py
+
 ## AFK51-T2 (2026-05-21) — R9+pure cube -1.094/nt — NESTED BONUS = 260 mU
 
 Built R9+pure cube (single-shell, NOT nested). 2438 nt / 20 strands / 34% M13.
