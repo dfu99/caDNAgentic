@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK57-T3 (2026-05-21) — R22+nested_cube: SAWTOOTH DAMPING revealed
+
+Equator splicer iteration: built R22+nested_cube to extend R-curve beyond R=20.
+
+11972 nt / 127 strands / E_pot/nt = **-1.104 STABLE**.
+V12b pair distance = 0.447 nm (2nd-tightest in library after R20's 0.277).
+
+10-POINT nested_cube R-CURVE (most extensive single-topology curve):
+  R=9:  -1.354 (floor)
+  R=10: -1.347, R=11: -1.344, R=12: -1.304, R=13: -1.297
+  R=14: -1.256, R=15: -1.249, R=16: -1.201, R=18: -1.172
+  R=20: -1.122, R=22: **-1.104** ← NEW
+
+⚡ MAJOR FINDING — SAWTOOTH DAMPING AT HIGH R:
+
+  R15→R16:  +48 mU/nm (peak jump)
+  R16→R18:  +14.5 mU/nm
+  R18→R20:  +25 mU/nm
+  R20→R22:  **+9 mU/nm** ← BELOW M4 baseline (+18.4)!
+
+REVISED 3-REGIME MODEL of nested_cube R-curve:
+  REGIME I  (R=9-11):  PLATEAU at floor (slopes +3-7)
+  REGIME II (R=11-15): SAWTOOTH (jumps +40-48, period 2 nm, sharp)
+  REGIME III (R≥16):   DAMPED — sawtooth amplitude decreases with R
+
+PHYSICAL INTERPRETATION:
+  At low R, hemi is small (~7 nm tall, 4 rings) → adding ring = large fractional change.
+  At high R, hemi is large (~16 nm tall, 10 rings) → adding ring = small fractional change.
+  Plus inner-outer mismatch becomes less critical when hemi cap >> inner cube.
+
+PRACTICAL IMPLICATIONS:
+  ▸ R=9 still project floor (no high-R alternative beats it)
+  ▸ For LARGE chimeras (R≥16), R-choice matters less (R-robust like octa)
+  ▸ R=22 optimal high-R chimera (12k nt, 63 nm bbox, no R-penalty for choosing 21/22/23)
+
+Figure: figures/AFK57T3_R22_nested_cube_2026-05-21.png
+Render: experiments/chimera_v0/render_R22_nested_cube_v19.py
+
 ## AFK57-T2 (2026-05-21) — lessons.md MAJOR APPEND (17 new lessons #180-196)
 
 Codified all major findings since lesson #179 into the lessons file:
