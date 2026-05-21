@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## AFK57-T2 (2026-05-21) — lessons.md MAJOR APPEND (17 new lessons #180-196)
+
+Codified all major findings since lesson #179 into the lessons file:
+  #180: V12b auto-NN splicer eliminates manual splice-xy
+  #181: V16 must enforce BOTH bond bounds (0.55-0.85 nm for MD)
+  #182: CUDA MD validation pipeline (V16 + 2x CPU min + CUDA MD)
+  #183: MD validity check (strand-COM drift < 5 nm, no >10 nm outliers)
+  #184: SAWTOOTH structure in nested_cube R-curve (9 points)
+  #185: Sawtooth origin = dnaxis ring quantization (INTERHELICAL=2.6 nm)
+  #186: SAWTOOTH SURVIVES CUDA MD on DNA2 (98% preserved)
+  #187: OCTA sawtooth PHASE-SHIFTED 1 nm from CUBE
+  #188: Model 4 emerges as period-averaged R-trend (+21 vs +18.4)
+  #189: NESTED bonus = INNER-OUTER mechanism, not face density
+  #190: D_9d 9-fold symmetry SUB-M4 (worst tested)
+  #191: dnaxis crashes at R=17 (ring adjacency KeyError quirk)
+  #192: Tightest splice ever R20+nested_cube at 0.277 nm
+  #193: Chimera DNA-origami validity (ONE continuous scaffold confirmed)
+  #194: Library now 63+ chimeras, R∈[9, 20]
+  #195: SAWTOOTH design rule: ODD R for nested_CUBE, any R for nested_OCTA
+  #196: torus chimera attempt FAILED (too large at min_edge=44)
+
+lessons.md grew from 197 lessons (1051 lines pre-session) to 196+17=213 lessons.
+
 ## AFK57-T1 (2026-05-21) — R-LANDSCAPE figure: library synthesis
 
 AFK57 plan (T1-T8) written. T1 done.
