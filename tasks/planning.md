@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## NEW VARIANT (2026-05-21) — R9+reinforced_cube CALIBRATES the NESTED bonus
+
+PLY 46_reinforced_cube.ply spliced for the first time. Tests if NESTED bonus is generic
+to dense polyhedra or specific to true concentric inner shells.
+
+R9+reinforced_cube: 3744 nt / 32 strands / E_pot/nt = **-1.135 STABLE**
+
+R=9 LEADERBOARD (sorted):
+  R9+nested_CUBE        -1.354  (floor, has CONCENTRIC inner shell)
+  R9+trunc_icosa        -1.310
+  R9+nested_OCTA        -1.277
+  R9+J34 D_5h           -1.207
+  R9+J11 D_5d           -1.176
+  R9+reinforced_CUBE    -1.135  ← NEW (face-diagonals, no inner shell)
+  R9+cube alone         -1.094  (baseline)
+
+KEY FINDING — NESTED bonus mechanism is INNER-OUTER concentric shell, NOT density:
+  cube → nested_cube:        +260 mU (concentric inner shell)
+  octa → nested_octa:         +77 mU (concentric inner shell)
+  cube → reinforced_cube:     +41 mU (only face triangulation, no inner core)
+
+reinforced_cube has only 3744 nt (half of nested_cube's 7730) and 12 faces (vs 24).
+Per Model 4 scaffold penalty ~30 mU + face penalty ~58 mU → expect 88 mU deficit.
+Observed deficit: 219 mU. Extra 131 mU is the "missing inner scaffold core" effect.
+
+DESIGN PRESCRIPTION: A polyhedron is only a strong chimera dome if it has
+a CONCENTRIC inner shell. Face triangulation alone does NOT replicate the effect.
+
+Splice quality NOTE: V12b pair distance 0.893 nm — TIGHTEST in library to date.
+So poor energy is NOT a splice geometry issue.
+
+Figure: figures/R9_reinforced_cube_v19_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_reinforced_cube_v19.py
+
 ## AFK55-T3 (2026-05-21) — R16+nested_cube + R18 EXTENSION — SAWTOOTH CONFIRMED
 
 Built R16 and R18 (R17 dnaxis crash, ring adjacency KeyError at radius 17.0).
