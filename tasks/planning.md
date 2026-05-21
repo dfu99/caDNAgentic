@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## AFK58-T4 (2026-05-21) — R9+Goldberg dk5dgD: FIRST Goldberg chimera, RANK 3 at R=9
+
+Splicer iteration with NEW topology — PLY 40_goldberg_dk5dgD.ply spliced for the
+first time. Goldberg polyhedra are duals of geodesic polyhedra (HIV-1 capsid family).
+
+29696 nt / 188 strands / E_pot/nt = **-1.329 STABLE**.
+V12b splice pair distance 0.743 nm (very tight).
+bbox 145 nm (large I_h structure with mixed 5/6-fold faces).
+
+R=9 LEADERBOARD UPDATE — Goldberg is rank 3:
+  R9+enneagonal (artifact):   -1.363  (23k nt random)
+  R9+nested_cube:              -1.354  (FLOOR, M13-realizable)
+  R9+Goldberg dk5dgD (NEW):   **-1.329**
+  R9+trunc_icosa:              -1.310
+  R9+nested_octa:              -1.277
+  ...
+
+⚡ Goldberg is the BEST PURE-TOPOLOGY (non-nested) chimera at R=9.
+   Beats trunc_icosa (soccer ball, Goldberg-1) by +19 mU/nt.
+   Confirms: denser face count (60+ vs 32) gives measurable stability.
+
+HOWEVER:
+  Goldberg has 29.7k nt — NOT M13-realizable (used randomscaf).
+  Per Model 4 with that scaffold size, would predict -1.397. Observed -1.329 → +68 mU sub-M4.
+  So Goldberg's I_h is GOOD but still sub-M4 (better than enneagonal's D_9d).
+
+Confirms: NESTED bonus is UNIQUELY strong; cannot be matched by simple I_h
+dense polyhedra even with 4x the scaffold.
+
+Figure: figures/AFK58T4_R9_goldberg_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_goldberg_AFK58T4.py
+
 ## AFK58-T3 (2026-05-21) — R16+nested_octa: SECOND OCTA JUMP discovered (+62 mU/nm)
 
 Splicer iteration: built R16+nested_octa.
