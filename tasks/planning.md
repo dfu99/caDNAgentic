@@ -1,5 +1,49 @@
 # Planning -- caDNAgentic
 
+## AFK41-T1 (2026-05-20) — R10+pent_icositetra -1.282/nt — 2nd CHIRAL; sweet spot trumps chirality
+
+AFK41 plan: 8 tasks centered on Model 5 (sym_tier × face_rigidity × sweet_spot).
+Started T1: R10+pentagonal_icositetra V19 (Catalan #29, 24 pentagonal faces,
+CHIRAL O, dual of snub_cube). V12b auto-splice 1.33 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **10676 nt, 78 strands**, E_pot/nt = **-1.282 STABLE**, 147% M13.
+
+f=24 + CHIRALITY DOUBLE TEST AT R=10:
+  R10+triakis_octa (24△, O_h achiral):    -1.267
+  R10+tetrakis_hexa (24△, O_h achiral):   -1.238
+  R10+deltoidal (24⬟, O_h achiral):       -1.278
+  R10+pent_icositetra (24⬠, CHIRAL O):    **-1.282** ← NEW
+
+  Δ Model 4 sb=0 chiral:  -109 mU/nt — BEATS by 109 mU
+  Δ Model 4 sb=1 achiral: -28 mU/nt — BEATS even fully achiral prediction
+
+⚡ f=24 SWEET SPOT TRUMPS CHIRALITY PENALTY:
+  A chiral O polyhedron at f=24 OUT-PERFORMS Model 4's most optimistic
+  achiral prediction. f=24 has an INDEPENDENT ~80 mU stability bonus.
+
+REVISED MODEL 5 — INDEPENDENT ADDITIVE TERMS:
+  E/nt = base + scaffold_log + sym_tier + face_rigidity
+         + R_term + sweet_spot(f)
+
+  sweet_spot(f) empirical shape:
+    f<14:  0   no bonus
+    f=14:  -20 mU  (trunc_octa)
+    f=24:  -80 mU  ← PEAK (4 polys confirmed)
+    f=26:  -50 mU  (rhomcuboct, trunc_cuboct)
+    f=48:  -30 mU  (disdyakis)
+    f≥60:  -50 mU  (Kleetope only, topology-bound)
+
+CHIRAL DOUBLE CONFIRMATION:
+  R10+snub_cube (32△+6▢, f=38):     -1.232  (sb=0 +28, sb=1 -54)
+  R10+pent_icositetra (24⬠, f=24):  -1.282  (sb=0 +109, sb=1 +27)
+
+  Both chiral polys beat sb=0 prediction. f-dependence of the residual:
+  - f=38: residual +28 mU (no sweet spot)
+  - f=24: residual +109 mU (sweet spot dominates by ~80 mU)
+
+Figure: figures/R10_pent_icositetra_v19_AFK41T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_pent_icositetra_v19.py
+
 ## AFK40-T1 (2026-05-20) — R10+snub_cube -1.232/nt — FIRST CHIRAL chimera; sym_bonus tier needed
 
 AFK40 plan: 8 tasks centered on Model 5 (face_rigidity + sym_tier refinement).

@@ -5346,10 +5346,19 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 14:47
   source: manual
   started: 2026-05-20 20:59
+  completed: 2026-05-20 20:59
+  commits: 1
+  notes: "AFK40-T1 DONE (NEW chimera variant — different topology + first chiral entry):\n\
+    R10+snub_cube V19 — first CHIRAL chimera in project.\n\nV12b auto-splice landed\
+    \ at 1.52 nm; V16 shrunk to 1.50 nm. oxDNA min @ 277K\nconverged STABLE.\n\nRESULT:\
+    \ 9211 nt / 68 strands / E_pot/nt = -1.232 STABLE. 127% M13.\n\nCHIRALITY TEST:\
+    \ snub_cube (chiral O, 32△+6▢, f=38) at R=10:\n  Model 4 sym_bonus=0 prediction:\
+    \ -1.204 (BEATEN by 28 mU)\n  Model 4 sym_bonus=1 prediction: -1.286 (missed by\
+    \ 54 mU)\n\nKEY FINDING: sym_bonus is"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5359,9 +5368,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 14:47
   source: afk
+  started: 2026-05-20 20:59
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -20422,9 +20432,9 @@ queue:
   added: 2026-05-20 21:00
   source: afk
   completed: 2026-05-20 21:01
-  notes: "AFK40-T1: R10+snub_cube V19 — FIRST CHIRAL chimera. 9211 nt / 68 strands /
-    E_pot/nt = -1.232 STABLE. BEATS sym_bonus=0 by 28 mU, falls short of sym_bonus=1
-    by 54 mU. Proposes 5-tier sym_bonus refinement (O_h=1.0, T_d=0.95, chiral=0.65)."
+  notes: 'AFK40-T1: R10+snub_cube V19 — FIRST CHIRAL chimera. 9211 nt / 68 strands
+    / E_pot/nt = -1.232 STABLE. BEATS sym_bonus=0 by 28 mU, falls short of sym_bonus=1
+    by 54 mU. Proposes 5-tier sym_bonus refinement (O_h=1.0, T_d=0.95, chiral=0.65).'
 - objective: 'AFK40-T2: Build R20+5xocta multi-poly chimera — probe 5-fold packing
     on hemi axis. Adds to bimodal multi-poly curve (N=1,2,3,4 known; N=5 unknown).
     Tests if pentagonal frustration matches tripod or recovers like N=4. Success =
@@ -20475,4 +20485,65 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK41-T1: Build R10+pentagonal_icositetrahedron V19 — 2nd chiral chimera
+    (Catalan, f=24, chiral O). Tests if chiral 0.65 sym_bonus tier generalizes; also
+    fits f=24 sweet spot. Success = NEW chimera + sym_tier confirmation.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 21:05
+  source: afk
+  completed: 2026-05-20 21:07
+  notes: "AFK41-T1: R10+pent_icositetra V19 — 2nd CHIRAL chimera.\n10676 nt / 78
+    strands / E_pot/nt = -1.282 STABLE. BEATS Model 4 sb=1 by 28 mU even when\nfully achiral assumed.
+    f=24 sweet spot DOMINATES chirality penalty by ~80 mU.\nConfirms Model 5
+    sweet_spot(f) is independent additive term.\nFigure: figures/R10_pent_icositetra_v19_AFK41T1_2026-05-20.png"
+- objective: 'AFK41-T2: Build R10+triakis_tetrahedron V19 — T_d Catalan dual (12 △
+    faces), tests T_d at SMALLER f than AFK39-T3 trunc_tetra (f=8). Adds 2nd data point
+    to T_d tier. Success = NEW chimera + T_d at f=12.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK41-T3: Build R10+rhombic_dodecahedron V19 — 12 rhombic faces O_h,
+    tests face_rigidity at SMALL f (rhombic faces should under-perform octa). Success
+    = NEW chimera + small-f rhombic vs triangulated plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK41-T4: Build R12+snub_cube V19 — R-curve for chiral chimera. Combined
+    with R10+snub_cube (AFK40-T1) gives slope. Test if chiral R-decay differs from
+    achiral. Success = NEW chimera + chiral R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK41-T5: Fit Model 5 on full chimera dataset (~30 points). E/nt = base
+    + scaffold_log + sym_tier(5) + face_rigidity(4) + R_term. Write fit script, compute
+    residuals vs Model 4. Success = Model 5 R² > Model 4 R².'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK41-T6: Render Model 5 calibration figure — observed vs Model 4 vs
+    Model 5 prediction for all chimeras; color-coded by chirality + face_class. Success
+    = figures/AFK41_model5_calibration.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK41-T7: Render Pareto frontier v3 figure — ≥55 chimeras, color-coded
+    by chirality (achiral vs chiral) + face_class (△/◇/⬡). Highlight Pareto-optimal
+    points. Success = figures/AFK41_pareto_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK41-T8: Update tasks/lessons.md with #186-210 (chirality matters but
+    not binary; sym_bonus 5-tier; face_rigidity term; Kleetope floor topology-specific;
+    bimodal multi-poly curve). Success = lessons.md appended with new entries.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:05
   source: afk
