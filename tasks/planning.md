@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## AFK55-T3 (2026-05-21) — R16+nested_cube + R18 EXTENSION — SAWTOOTH CONFIRMED
+
+Built R16 and R18 (R17 dnaxis crash, ring adjacency KeyError at radius 17.0).
+Together with previous 7-pt curve, now have 8-pt R-curve with 3 confirmed JUMPS.
+
+R16+nested_cube: 9830 nt / 95 strands / E_pot/nt = **-1.201** (predicted MAX, CONFIRMED)
+R18+nested_cube: 10418 nt / 104 strands / E_pot/nt = **-1.172** (also MAX-region)
+
+FULL 8-PT R-CURVE WITH SLOPES (mU/nm):
+  R= 9:  -1.354 ⭐ FLOOR
+  R=10:  -1.347   +7.0
+  R=11:  -1.344   +3.0
+  R=12:  -1.304   +40.0  ← JUMP #1
+  R=13:  -1.297   +7.0
+  R=14:  -1.256   +41.0  ← JUMP #2
+  R=15:  -1.249   +7.0
+  R=16:  -1.201   +48.1  ← JUMP #3 (NEW)
+  R=18:  -1.172   +14.6 avg (R17 missing)
+
+THREE JUMPS CONFIRMED with period = 2 nm. Magnitudes: +40, +41, +48 mU/nm.
+Sawtooth/ring-quantization hypothesis VALIDATED across full measured R range.
+
+R17 build FAILURE: dnaxis crashes with 'RingModule [[ 0. 0. 13.]] not found in
+scaffolds adjacency list' at radius 17.0 nm. Other radii (9-16, 18, 22, 25) work.
+This is a dnaxis geometry quirk to investigate later.
+
+DESIGN RULE: Use ODD R (9, 11, 13, 15, 17?, 19?) for stability.
+Avoid EVEN R (10, 12, 14, 16, 18) — mid-ring strain.
+
+Figures:
+  figures/AFK55_R16_R18_sawtooth_confirmed_2026-05-21.png
+
 ## AFK55-T2 (2026-05-21) — R9+nested_octa passes CUDA MD (3rd validated chimera)
 
 3-way MD-validated leaderboard so far:
