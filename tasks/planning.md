@@ -1,5 +1,54 @@
 # Planning -- caDNAgentic
 
+## AFK44-T2 (2026-05-20) — R10+hept_bipyr -1.287/nt — NEW f=14 WINNER; all-△ D_7h
+
+Built R10+heptagonal_bipyramid (non-Johnson, 14△ all-tri, D_7h sym = 28
+elements, 9 verts, 21 edges). V12b auto-splice 0.94 nm; V16 confirmed.
+
+RESULT: **7085 nt, 65 strands**, E_pot/nt = **-1.287 STABLE**, 97.7% M13
+(near-perfect sub-M13 fit).
+
+🎉 NEW f=14 WINNER — face_rigidity DOMINATES SYMMETRY:
+
+f=14 QUARTET AT R=10:
+  R10+hept_bipyr (14△ D_7h):     **-1.287** ← NEW WINNER (7085 nt)
+  R10+trunc_octa (8⬡+6▢ O_h):    -1.236  prior winner (5022 nt)
+  R10+cuboct (8△+6▢ O_h):        -1.172  Model 4 anchor (4208 nt)
+  R10+trunc_cube (8△+6⬡ O_h):    -1.163  prior loser (5940 nt)
+
+  Spread at f=14: 124 mU/nt — LARGEST single-f variability in project
+  Δ hept_bipyr vs Model 4 sb=1: BEATS by 95 mU!
+
+⚡ KEY FINDING — ALL-△ TOPOLOGY DOMINATES AT SMALL f:
+  D_7h (28 elements) is LOWER sym than O_h (48 elements), yet hept_bipyr
+  (D_7h all-△) BEATS trunc_octa (O_h mixed) by 51 mU.
+  All-△ face_rigidity adds ~+95 mU bonus at f=14 — DOMINATES sym_tier.
+
+REFINED face_rigidity BONUS (4 data points):
+  J13 (10△, D_5h, f=10):       +11 mU bonus
+  triakis_tetra (12△, T_d, f=12): +52 mU bonus
+  hept_bipyr (14△, D_7h, f=14): +95 mU bonus  ← BONUS GROWS WITH f
+  small Kleetope avg pure-△:    +30-50 mU
+
+  Face_rigidity bonus SCALES POSITIVELY with f within all-△ regime.
+
+REVISED REGIME MAP:
+  Small f (≤14, all-△):   face_rigidity DOMINATES — +50-95 mU bonus
+  Small f (≤14, mixed):   sym_tier dominates
+  Mid f (24-32):          sweet spot (f=24 peak)
+  High f (≥48):           face_rigidity + sym both matter
+
+PARETO CHAMPION — hept_bipyr at -1.287 / 7085 nt:
+  Sub-M13 (98%), near triakis_octa stability (-1.267) but at much lower f.
+  Beats f=24 sweet spot pent_icositetra (-1.282)!
+  CANDIDATE for WET-LAB demo: SMALL + ULTRA-STABLE.
+
+DESIGN RULE: For max stability/nt at small f, prefer all-△ bipyramids/
+  Kleetopes over mixed-face Archimedeans. face_rigidity dominates sym.
+
+Figure: figures/R10_hept_bipyr_v19_AFK44T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_hept_bipyr_v19.py
+
 ## AFK44-T1 (2026-05-20) — R10+J29 sq_gyrobicup -1.214/nt — 3rd Johnson; D_4d test
 
 AFK44 plan: 8 tasks for Johnson series + Model 5 + Pareto v3 + lessons.md.
