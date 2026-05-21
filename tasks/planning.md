@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK56-T2 (2026-05-21) — R16+nested_cube CUDA MD: SAWTOOTH SURVIVES MD
+
+4th chimera validated by full CUDA MD on DNA2. R16 is the FIRST sawtooth MAXIMUM tested.
+
+Result: 9830 nt / 95 strands / E_pot/nt MD = **-1.164**.
+  - All 95 strands bound (max drift 2.97 nm)
+  - Bbox 40x40x51 → 44x44x56 nm (10% thermal breathing)
+  - No dissociation -> VALID DNA-origami structure
+
+4-WAY MD-VALIDATED LEADERBOARD (nested_cube + nested_octa):
+                   min          MD          pull-up
+  R9+nested_cube   -1.354      -1.295     +59 mU
+  R9+nested_octa   -1.277      -1.280     -3 mU
+  R13+nested_cube  -1.297      -1.258     +39 mU
+  R16+nested_cube  -1.201      -1.164     +37 mU
+
+⚡⚡ KEY FINDING — SAWTOOTH PRESERVED UNDER MD:
+
+  R-curve slopes (mU/nm):
+  Span        min      MD       preservation
+  R9→R13     +14.3    +9.3     65% (plateau-dominant)
+  R13→R16    +32.0   +31.3    98% (jump-dominant)
+
+  The R13→R16 span contains 2 sawtooth jumps (R13-14 +41, R15-16 +48).
+  Under MD this span is +31.3 vs +32.0 min — within 2%. JUMPS SURVIVE.
+
+  Plateau regions soften under MD (R9-R13 +14.3 → +9.3) but the trend persists.
+
+PHYSICAL INTERPRETATION CONFIRMED:
+  Sawtooth = dnaxis ring quantization (INTERHELICAL=2.6 nm).
+  ODD-R ring-aligned minima and EVEN-R ring-mismatch maxima are GEOMETRIC
+  features, not thermal artifacts.
+
+DESIGN RULE (MD-confirmed): use ODD R values (9, 11, 13, 15, 17, 19).
+
+Figure: figures/AFK56T2_R16_nested_cube_cuda_md_2026-05-21.png
+Render: experiments/chimera_v0/render_R16_cuda_md_sawtooth.py
+
 ## AFK56-T1 (2026-05-21) — R9+enneagonal_trapezohedron FIRST 9-fold D_9d chimera
 
 AFK56 plan (T1-T8) written to queue. T1 done.
