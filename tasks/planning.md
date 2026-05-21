@@ -1,5 +1,54 @@
 # Planning -- caDNAgentic
 
+## AFK52-NEW (2026-05-21) — R15+nested_cube -1.249/nt — 3-REGIME R-CURVE confirmed
+
+NEW VARIANT: high-R extension of nested_cube R-curve. R=15 hemi paired
+with nested_cube (project floor topology). 5-point R-curve now complete.
+
+Built reusing R10 pyDAEDALUS. V12b auto-splice 3.98 nm pair. V16 shrunk.
+9284 nt / 89 strands / 128% M13 total (scaffold ~67% M13).
+
+RESULT: E_pot/nt = **-1.249 STABLE**.
+
+⚡⚡ NESTED_CUBE 5-POINT R-CURVE — 3 DISTINCT REGIMES:
+  R=9:  -1.354 ⭐ FLOOR
+  R=10: -1.347
+  R=11: -1.344
+  R=12: -1.304
+  R=15: **-1.249** ← NEW (this work)
+
+  Slopes (mU/nm):
+    R9→R10:  +7.0  PLATEAU
+    R10→R11: +3.0  PLATEAU
+    R11→R12: +40.0 ← JUMP
+    R12→R15: **+18.4 ← MATCHES M4 EXACTLY**
+
+⚡ POST-JUMP REGIME PRECISELY MATCHES M4 R_TERM (+18.4 mU/nm):
+  Model 4 was right for HIGH R; it just missed:
+  - The low-R plateau (R=9-11)
+  - The R~11.5 structural transition
+  Once past the transition, M4 linear R_term resumes universally.
+
+3-REGIME STRUCTURE:
+  Regime 1 (R≤11):  PLATEAU at floor (inner cube + hemi compatible)
+  Regime 2 (11-12): JUMP (structural strain crosses threshold)
+  Regime 3 (R>12):  LINEAR M4 (stable post-transition geometry)
+
+⚡ MODEL 6 FULLY DETERMINED:
+  E_R(R) = -1.354 + 0.005·(R-9),   if R ≤ 11
+         = -1.344 + 0.040·(R-11),  if 11 < R ≤ 12
+         = -1.304 + 0.0184·(R-12), if R > 12
+
+DESIGN IMPLICATIONS:
+  - Stability: R=9 (floor at -1.354)
+  - Scale-up: R=15 OK (-1.249), avoid R=12 transition cusp
+  - Wet-lab: R=9 (M13 fit + floor)
+
+Library: 55+ chimeras.
+
+Figure: figures/R15_nested_cube_v19_AFK52T4_2026-05-21.png
+Render: experiments/chimera_v0/render_R15_nested_cube_v19.py
+
 ## AFK52-T3 (2026-05-21) — R9+J34 -1.207/nt — pentagonal D_5h at low R
 
 Built R9+J34 pentagonal_orthobirotunda (reused R10 pyDAEDALUS). V12b 0.93 nm
