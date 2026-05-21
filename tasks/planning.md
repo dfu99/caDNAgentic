@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## NEW VARIANT (2026-05-21) — R20+nested_cube: 9-pt R-curve + RECORD splice
+
+NEW chimera built via splicer: R20+nested_cube. Extends nested_cube R-curve to R=20.
+
+11342 nt / 118 strands / **E_pot/nt = -1.122 STABLE** / bbox 63 nm.
+
+⚡ **RECORD-TIGHT V12b SPLICE: pair distance = 0.277 nm**
+(previous record 0.893 nm for R9+reinforced_cube)
+The R20 hemi geometry happened to perfectly align with a nested_cube
+nt at the equator.
+
+FULL 9-POINT nested_cube R-CURVE:
+  R= 9:  -1.354 ⭐ FLOOR
+  R=10:  -1.347
+  R=11:  -1.344
+  R=12:  -1.304
+  R=13:  -1.297
+  R=14:  -1.256
+  R=15:  -1.249
+  R=16:  -1.201
+  R=18:  -1.172
+  R=20:  **-1.122** ← NEW
+
+R18→R20 slope = +25 mU/nm (avg of MIN-MAX cycle ≈ jump/2).
+Sawtooth amplitude appears roughly constant at high R; or possibly DAMPING.
+Need R19 to distinguish (dnaxis crashed at R=17; try R=19).
+
+OVERALL TREND: R9→R20 ascent = +232 mU over 11 nm = +21 mU/nm average.
+This matches Model 4 R-term (+18.4) within 15% — sawtooth AVERAGES to M4.
+
+DESIGN INSIGHT — Two regimes:
+  R≤15: sharp sawtooth (period 2 nm, amplitude 30-40 mU/nm)
+  R≥15: still sawtooth but M4-averaged behavior dominates
+
+Figure: figures/R20_nested_cube_v19_2026-05-21.png
+Render: experiments/chimera_v0/render_R20_nested_cube_v19.py
+
 ## AFK56-T3 (2026-05-21) — R13+nested_octa: OCTA SAWTOOTH PHASE-SHIFTED from CUBE
 
 Equator splicer iteration: built NEW chimera R13+nested_octa.
