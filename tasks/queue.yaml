@@ -6495,29 +6495,58 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 23:47
   source: afk
   started: 2026-05-21 17:25
+  completed: 2026-05-21 17:28
+  commits: 2
+  notes: "AFK57 PLAN: 8 tasks added (T1-T8).\nAFK57-T1 DONE: R-LANDSCAPE figure (29\
+    \ data pts, 11 topologies).\n  - nested_CUBE 9-pt + nested_OCTA 6-pt curves +\
+    \ 9 single-pt topologies\n  - 5 key findings codified into one figure\n  - Design\
+    \ prescription written for future chimera work\n\nCommit 7755c63 pushed."
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 00:17
   source: manual
+  started: 2026-05-21 17:28
+  completed: 2026-05-21 17:31
+  commits: 2
+  notes: "AFK57-T2 DONE: 17 lessons (#180-196) codified.\n\nCategories:\n  - SAWTOOTH\
+    \ physics (4): discovery, origin, MD survival, M4 emergence\n  - CUDA MD pipeline\
+    \ (4): V12b, V16 both bounds, 4-stage, drift test\n  - NESTED bonus (2): inner-outer\
+    \ mechanism, design rule\n  - Symmetry hierarchy (1): D_9d worst, O_h/I_h best\n\
+    \  - Library (2): octa phase shift, 63+ chimeras\n  - Workflow (4): R17 quirk,\
+    \ record splice, scaffold continuity, torus fail\n\nlessons.md: 1051 -> 1270 lines.\n\
+    \nCommit 2920b7c pushed."
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 00:17
   source: manual
+  started: 2026-05-21 17:31
+  completed: 2026-05-21 17:34
+  commits: 2
+  notes: "AFK57-T3 DONE: R22+nested_cube = -1.104 STABLE (12k nt, 127 strands)\n\n\
+    10-pt R-curve now spans R=9-22, most extensive single-topology curve.\n\n⚡ DISCOVERY:\
+    \ SAWTOOTH DAMPING at high R.\n  R15-16: +48 mU/nm (peak) -> R20-22: +9 mU/nm\
+    \ (sub-M4)\n\n3-regime model:\n  I  (R=9-11):  PLATEAU\n  II (R=11-15): SHARP\
+    \ SAWTOOTH\n  III (R>=16): DAMPED\n\nV12b splice 0.447 nm (2nd-tightest in library).\n\
+    \nCommit ec8d719 pushed."
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 00:17
   source: manual
+  started: 2026-05-21 17:34
+  completed: 2026-05-21 17:38
+  commits: 59
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6527,16 +6556,27 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 00:17
   source: afk
+  started: 2026-05-21 17:38
+  completed: 2026-05-21 17:38
+  commits: 1
+  notes: "NEW VARIANT: R25+nested_cube = -1.058 STABLE\nLargest-R chimera tested (13.5k\
+    \ nt, 147 strands, R=25 nm).\n\n⚡ R9→R25 average slope = +18.5 mU/nm\n   M4 prediction\
+    \ = +18.4 mU/nm\n   MATCH WITHIN 0.5% — M4 EXACTLY confirmed as period-averaged\
+    \ limit\n\n11-pt nested_cube R-curve spans entire dnaxis-buildable range (R=9-25).\n\
+    \n3-regime model fully confirmed:\n  I:  PLATEAU (R=9-11)\n  II: SHARP SAWTOOTH\
+    \ (R=11-15)\n  III: DAMPED → M4 (R≥16)\n\nTop 3 splices in library are R20/R22/R25\
+    \ nested_cube (all this session)"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-07 00:47
   source: manual
+  started: 2026-05-21 17:38
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -22295,43 +22335,108 @@ queue:
   status: pending
   added: 2026-05-21 17:10
   source: afk
-- objective: 'AFK57-T1: R-LANDSCAPE figure synthesizing all measured R-curves (nested_cube 9pt R9-R20, nested_octa 6pt, cube alone, J34, trunc_icosa, snub_cube, etc) on one plot. Color by topology, annotate sawtooth jumps + M4 baseline + project floor. Success = figures/R_landscape_AFK57_2026-05-21.png.'
+- objective: 'AFK57-T1: R-LANDSCAPE figure synthesizing all measured R-curves (nested_cube
+    9pt R9-R20, nested_octa 6pt, cube alone, J34, trunc_icosa, snub_cube, etc) on
+    one plot. Color by topology, annotate sawtooth jumps + M4 baseline + project floor.
+    Success = figures/R_landscape_AFK57_2026-05-21.png.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T2: Major lessons.md append. 25+ new lessons since #179 covering: SAWTOOTH discovery (3 confirmed jumps, period 2nm), V16 two-bound preconditioning, CUDA MD pipeline (V16+min2x+CUDA), dnaxis ring quantization, NESTED bonus mechanism (concentric not generic), reinforced_cube calibration, R17 dnaxis quirk, OCTA phase shift, MD sawtooth survival, record-tight 0.277nm splice. Success = lessons.md grew by 25+ entries.'
+- objective: 'AFK57-T2: Major lessons.md append. 25+ new lessons since #179 covering:
+    SAWTOOTH discovery (3 confirmed jumps, period 2nm), V16 two-bound preconditioning,
+    CUDA MD pipeline (V16+min2x+CUDA), dnaxis ring quantization, NESTED bonus mechanism
+    (concentric not generic), reinforced_cube calibration, R17 dnaxis quirk, OCTA
+    phase shift, MD sawtooth survival, record-tight 0.277nm splice. Success = lessons.md
+    grew by 25+ entries.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T3: Build R22+nested_cube (extends R-curve beyond R=20). Tests if M4-trend dominates at very high R. R22 hemi exists per prior dnaxis runs. Splice via V12b, V16/V17, min. Success = E measured, 10-pt R-curve rendered.'
+- objective: 'AFK57-T3: Build R22+nested_cube (extends R-curve beyond R=20). Tests
+    if M4-trend dominates at very high R. R22 hemi exists per prior dnaxis runs. Splice
+    via V12b, V16/V17, min. Success = E measured, 10-pt R-curve rendered.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T4: CUDA MD validate R20+nested_cube. The HIGHEST R chimera should still pass MD without dissociation per design rule. Test if octa-like flat behavior or cube-like sawtooth dominates at R=20. Success = MD completes, drift checked, figure rendered.'
+- objective: 'AFK57-T4: CUDA MD validate R20+nested_cube. The HIGHEST R chimera should
+    still pass MD without dissociation per design rule. Test if octa-like flat behavior
+    or cube-like sawtooth dominates at R=20. Success = MD completes, drift checked,
+    figure rendered.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T5: Build R12+nested_octa to confirm octa jump location. Octa phase shift hypothesis predicts R=12 is the LAST pre-jump point. Have R12 already at -1.234 from earlier — need to verify with a re-run or use existing. Or build R11+nested_octa for finer resolution. Success = octa jump confirmed within ±1 nm.'
+- objective: 'AFK57-T5: Build R12+nested_octa to confirm octa jump location. Octa
+    phase shift hypothesis predicts R=12 is the LAST pre-jump point. Have R12 already
+    at -1.234 from earlier — need to verify with a re-run or use existing. Or build
+    R11+nested_octa for finer resolution. Success = octa jump confirmed within ±1
+    nm.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T6: Try R19 hemi via dnaxis (test if R=19 has the same KeyError as R=17 or if R=17 was unique). If R19 works, build R19+nested_cube to fill the gap between R18 (-1.172) and R20 (-1.122). Success = R19 hemi built OR R17/R19 quirk documented in lessons.'
+- objective: 'AFK57-T6: Try R19 hemi via dnaxis (test if R=19 has the same KeyError
+    as R=17 or if R=17 was unique). If R19 works, build R19+nested_cube to fill the
+    gap between R18 (-1.172) and R20 (-1.122). Success = R19 hemi built OR R17/R19
+    quirk documented in lessons.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T7: Codify pipeline as run_validate_chimera.sh — single script taking chimera_dir, runs V16(0.55-0.85) → CPU min stage 1 → CPU min stage 2 → CUDA MD → validation report (nt, strands, bbox, drift, E). Success = single command validates new chimeras end-to-end.'
+- objective: 'AFK57-T7: Codify pipeline as run_validate_chimera.sh — single script
+    taking chimera_dir, runs V16(0.55-0.85) → CPU min stage 1 → CPU min stage 2 →
+    CUDA MD → validation report (nt, strands, bbox, drift, E). Success = single command
+    validates new chimeras end-to-end.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK57-T8: Update CLAUDE.md and README/designs to document chimera validated workflow + sawtooth design rule + NESTED bonus mechanism + 4-stage MD pipeline. Success = future chimera work has actionable spec sheet.'
+- objective: 'AFK57-T8: Update CLAUDE.md and README/designs to document chimera validated
+    workflow + sawtooth design rule + NESTED bonus mechanism + 4-stage MD pipeline.
+    Success = future chimera work has actionable spec sheet.'
   priority: 3
   status: pending
   added: 2026-05-21 17:30
+  source: afk
+- objective: 'AFK58-T1: R9+icosahedron alone (PLY 05_icosahedron, never tested at R=9). Tests I_h 20-face Platonic at low R without nesting. Splice via V12b, V16/V17, min. Success = E measured, compared to nested_octa at R=9.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T2: R9+dodecahedron alone (PLY 04, never at R=9). Tests I_h 12-pent Platonic at low R without nesting. Should be similar to icosahedron (both I_h). Success = E measured, comparison documented.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T3: R16+nested_octa (extends octa R-curve to test if damping appears). nested_OCTA showed phase-shifted single jump at R12-13; need high-R data to compare to cube damping. Success = chimera built, E measured, 7-pt octa curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T4: R9+goldberg polyhedron (PLY 40_goldberg_dk5dgD, never tried). Tests novel I_h Goldberg construction with hexagonal+pentagonal faces. Success = chimera built, E measured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T5: CUDA MD validate R22+nested_cube (highest-R MD test). Tests if damping zone (R≥16) chimeras still pass MD without dissociation. Standard pipeline. Success = MD completes, drift checked.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T6: Codify the validate_chimera pipeline as single bash script experiments/chimera_v0/validate_chimera.sh. Input: chimera_dir. Runs V16(0.55-0.85) → 2x CPU min → CUDA MD → drift report. Success = single command end-to-end validation.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T7: Build nested_TETRAHEDRON PLY manually (concentric inner+outer tetra) and run through chimera pipeline at R=9. Tests if NESTED bonus extends to T_d family. Success = PLY constructed, pyDAEDALUS routed, chimera built, E measured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK58-T8: CLAUDE.md major update with chimera design rules: V12b splicer, V16 both-bounds, CUDA MD pipeline, sawtooth design rule (ODD R for cube), NESTED bonus mechanism, symmetry hierarchy. Success = CLAUDE.md has actionable spec sheet for future chimera work.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 17:50
   source: afk

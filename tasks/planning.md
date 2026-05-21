@@ -1,5 +1,33 @@
 # Planning -- caDNAgentic
 
+## AFK58 (2026-05-21) — 8-task plan + T1+T2: Platonic I_h chimeras at R=9
+
+AFK58 plan T1-T8 added to queue.
+
+T1 + T2 done in same flow (both quick I_h Platonic builds):
+
+R9+ICOSAHEDRON  (20-face I_h △) = -1.188 (4904 nt, 37 strands)
+R9+DODECAHEDRON (12-face I_h ⬠) = -1.205 (4992 nt, 37 strands)
+
+⚡ DODECA BEATS ICOSA by 17 mU/nt at R=9.
+Pentagonal faces > triangular alone at small R hemi.
+
+FACE-TYPE PATTERN AT R=9 (now codified):
+  Pentagonal faces:    -1.205 to -1.310 (dodeca, J34, trunc_icosa)
+  Triangular alone:    -1.188 (icosa)
+  Square alone:        -1.094 (cube)
+  Mixed (nested):       -1.277 to -1.354 (concentric shell bonus)
+
+Design rule: for wet-lab chimeras WITHOUT nested topology:
+  1st choice: trunc_icosa (soccer ball, -1.310)
+  2nd choice: dodecahedron or J34 (-1.205 to -1.207)
+  Avoid: cube alone (-1.094), icosa alone (-1.188)
+
+R=9 leaderboard expanded to 11 measured chimeras.
+
+Figure: figures/AFK58T1T2_R9_icosa_dodeca_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_icosa_dodeca_AFK58.py
+
 ## NEW VARIANT (2026-05-21) — R25+nested_cube: 11-pt curve, M4 EXACTLY confirmed
 
 Largest hemi in dnaxis range. 13484 nt / 147 strands / E_pot/nt = **-1.058 STABLE**.
