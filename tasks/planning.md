@@ -1,5 +1,52 @@
 # Planning -- caDNAgentic
 
+## AFK49-T1 (2026-05-20) — R10+J43 -1.226/nt — D_5d at f=42; pent-mixed penalty
+
+Built R10+elongated_pentagonal_gyrobirotunda (Johnson J43, 42 faces
+20△+10□+12⬟, D_5d antiprismatic = 20 elements, 40 verts). V12b auto-splice
+0.41 nm (excellent).
+
+RESULT: **12022 nt, 95 strands**, E_pot/nt = **-1.226 STABLE**, 166% M13.
+
+D_5d AT f=42 TEST:
+  Model 4 sb=1:                -1.306   Δ +81 mU (under)
+  Model 5 sb=1 + pent-mixed:   -1.246   Δ +21 mU
+  Observed (D_5d):             **-1.226**
+
+Model 5 (with pent-mixed face_class penalty) predicts within 21 mU.
+
+D_5d f-TREND (3 data points):
+  J39 (D_5d, f=32, sq-mixed):   -1.269  Δ M4 sb=1 = +3 mU (top tier holds)
+  J43 (D_5d, f=42, pent-mixed): **-1.226**  Δ M4 sb=1 = +81 mU
+  Combined penalty ~80 mU = 60 face + 20 large-f.
+
+⚡ D_nd ANTIPRISMATIC LARGE-f BREAKDOWN — REVISED:
+  Earlier J45 anomaly (f=34 -33 mU) was structure-specific. But J43 at f=42
+  ALSO under-performs. Pattern: D_nd top tier degrades for f≥30, especially
+  with pent-mixed face_class.
+
+REFINED Model 5 sub-rule for D_nd:
+  D_nd at f≤25: sym_bonus = 1.00 (top tier — J17, J29, J39)
+  D_nd at f≥30 + mixed face: sym_bonus = 0.85 (T_d tier)
+  Apply face_class penalty on top.
+
+JOHNSON SERIES — 10 ENTRIES (spans f=6-42):
+  J11 C_5v f=16: -1.161
+  J12 D_3h f=6:  -1.066 (COMPACTNESS)
+  J13 D_5h f=10: -1.138
+  J17 D_4d f=16: -1.193
+  J29 D_4d f=18: -1.214
+  J32 C_5v f=27: -1.190
+  J34 D_5h f=32: -1.199
+  J39 D_5d f=32: -1.269 (best Johnson)
+  J43 D_5d f=42: **-1.226** ← NEW
+  J45 D_4d f=34: -1.241
+
+LIBRARY: 42+ chimeras.
+
+Figure: figures/R10_J43_v19_AFK49T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J43_v19.py
+
 ## AFK48-T2 (2026-05-20) — R10+J39 -1.269/nt — REAL D_5d test; top tier confirmed
 
 Built R10+elongated_pentagonal_gyrobicupola (Johnson J39, 32 faces 10△+22□,
