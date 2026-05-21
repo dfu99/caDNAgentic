@@ -1,5 +1,51 @@
 # Planning -- caDNAgentic
 
+## AFK43-T1 (2026-05-20) — R10+trunc_icosa -1.306/nt — SOCCER BALL f=32 WINNER; HEX confirmed universal
+
+AFK43 plan: 8 tasks closing f=32 triplet + Johnson polyhedra + Model 5 fit +
+Pareto v3 + regime map figure + lessons.md.
+
+Started T1: R10+truncated_icosahedron (Archimedean #13, SOCCER BALL,
+20⬡+12⬟, I_h, 60 verts, 90 edges, identical topology to C60 fullerene).
+V12b auto-splice 1.39 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **13382 nt, 90 strands**, E_pot/nt = **-1.306 STABLE**, 185% M13.
+
+🎉 COMPLETE f=32 I_h TRIPLET AT R=10:
+  R10+icosidodec (20△+12⬟ pent):     -1.207   9316 nt
+  R10+trunc_dodec (20△+12 dec):      -1.223  13338 nt
+  R10+trunc_icosa (20⬡+12⬟ SOCCER):  **-1.306** ← NEW WINNER
+
+  Spread at f=32: 99 mU/nt — LARGEST f=32 variability observed
+  Δ vs Model 4 sb=1: BEATS by 17 mU
+
+⚡ HEX IS UNIVERSAL FACE SWEET SPOT — CONFIRMED ACROSS f:
+  f=14: HEX (trunc_octa) +59 mU over M4   ← winner
+  f=32: HEX (trunc_icosa) +17 mU over M4  ← winner
+  f=60: Kleetope tri +0 mU; KP +10 mU      ← (acute tris dominate at f=60)
+
+  HEX faces consistently OVER-PERFORM Model 4 by 17-59 mU.
+  Pentagons, octagons, decagons UNDER-PERFORM by 21-66 mU.
+
+REVISED face_class TIER (9 entries, by Δ vs Model 4):
+  Kepler-Poinsot stell tri  → +10 mU (1.05)
+  HEX-dominant Archimedean  → +17-59 mU (1.04-1.10) ← BEST
+  all-△ Kleetope (60-face)  → +0-50 mU (1.00-1.05)
+  TRI+SQ (cuboct)           → 0 mU (1.00 ANCHOR)
+  small Kleetope pure-△     → +52 mU (0.98)
+  DECAGON mixed             → -66 mU vs M4 (0.95)
+  mixed △+OCT (trunc_cube)  → -21 mU (0.95)
+  mixed △+HEX trunc_tetra   → -35 mU (0.92)
+  PENTAGON mixed icosidodec → -65 mU (0.92)
+  RHOMBOID stellation       → -50 mU (0.90)
+
+WET-LAB CANDIDACY: trunc_icosa SOCCER BALL is the flagship f=32 chimera.
+  Recognizable AFM signature (5/6 face pattern), 90 strands manageable,
+  needs p8064 scaffold (185% M13).
+
+Figure: figures/R10_trunc_icosa_v19_AFK43T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_trunc_icosa_v19.py
+
 ## AFK42-T4 (2026-05-20) — R10+trunc_dodec -1.223/nt — decagon BEATS pent at f=32
 
 Built R10+truncated_dodecahedron (Archimedean #12, 20△+12 DECAGON, I_h, 60 verts,

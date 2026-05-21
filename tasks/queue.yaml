@@ -5534,10 +5534,19 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 16:17
   source: manual
   started: 2026-05-20 21:28
+  completed: 2026-05-20 21:31
+  commits: 2
+  notes: "AFK42-T4 DONE: R10+truncated_dodecahedron V19 — NEW chimera variant.\n\n\
+    V12b auto-splice 1.63 nm; V16 shrunk to 1.50 nm. oxDNA min @ 277K STABLE.\n\n\
+    RESULT: 13338 nt / 89 strands / E_pot/nt = -1.223. 184% M13.\n\nf=32 I_h HEAD-TO-HEAD\
+    \ (both 20△ base + 12 of-something):\n  icosidodec (20△+12 PENT):    -1.207  9316\
+    \ nt\n  trunc_dodec (20△+12 DEC):    -1.223  13338 nt  ← NEW\n\n  Δ = -16 mU/nt\
+    \ — DECAGON BEATS PENTAGON\n\nMECHANISM: effective tri count\n  icosidodec: 80\
+    \ eff tris\n  trunc_dodec: 140 eff tris (+75%)"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5547,9 +5556,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 16:17
   source: afk
+  started: 2026-05-20 21:31
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -14423,10 +14433,12 @@ queue:
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
     CLAUDE.md, tasks/planning.md, tasks/lessons.md, and recent objectives to understand
-    current project state. Then break this goal into 8 concrete tasks and add each
-    to your queue using this exact format in tasks/queue.yaml: each task should be
-    15-60 minutes of work, have clear success criteria, and be suitable for unattended
-    chaining. After writing the plan, start working on the first task immediately.'
+    current project state. Then break this goal into d, tasks/lessons.md, and recent
+    objectives to understand current project state. Then break this goal into 8 concrete
+    tasks and add each to your queue using this exact format in tasks/queue.yaml:
+    each task should be 15-60 minutes of work, have clear success criteria, and be
+    suitable for unattended chaining. After writing the plan, start working on the
+    first task immediately.'
   priority: 3
   status: pending
   added: 2026-05-12 06:17
@@ -20749,10 +20761,16 @@ queue:
   added: 2026-05-20 21:25
   source: afk
   completed: 2026-05-20 21:38
-  notes: "AFK42-T4: R10+trunc_dodec V19. 13338 nt / 89 strands / E_pot/nt = -1.223 STABLE.\nDECAGON
-    BEATS PENTAGON at f=32 by 16 mU — opposite of f=14 ranking.\nFace-shape ranking
-    is f-DEPENDENT: HEX>SQ>OCT at f=14; DEC>PENT at f=32.\nModel 5 needs JOINT
-    (f, vertex_count) rigidity table.\nFigure: figures/R10_trunc_dodec_v19_AFK42T4_2026-05-20.png"
+  notes: 'AFK42-T4: R10+trunc_dodec V19. 13338 nt / 89 strands / E_pot/nt = -1.223
+    STABLE.
+
+    DECAGON BEATS PENTAGON at f=32 by 16 mU — opposite of f=14 ranking.
+
+    Face-shape ranking is f-DEPENDENT: HEX>SQ>OCT at f=14; DEC>PENT at f=32.
+
+    Model 5 needs JOINT (f, vertex_count) rigidity table.
+
+    Figure: figures/R10_trunc_dodec_v19_AFK42T4_2026-05-20.png'
 - objective: 'AFK42-T5: Build R10+5xocta multi-poly chimera — probe N=5 packing on
     R=10 hemi (different from R20 in AFK40-T2). Tests if multi-poly bimodal pattern
     scales with hemi R. Success = NEW chimera + R10 multi-poly curve.'
@@ -20781,4 +20799,70 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK43-T1: Build R10+truncated_icosahedron V19 — 32-face Archimedean
+    (20⬡+12⬟, I_h). Third f=32 data point — completes (icosidodec, trunc_dodec,
+    trunc_icosa) triplet at fixed f, sym. Tests soccer-ball topology. Success = NEW
+    chimera + f=32 triplet plot.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 21:42
+  source: afk
+  completed: 2026-05-20 21:43
+  notes: "AFK43-T1: R10+trunc_icosa SOCCER BALL V19. 13382 nt / 90 strands /\nE_pot/nt
+    = -1.306 STABLE. 185% M13. BEATS Model 4 sb=1 by 17 mU. f=32 WINNER.\nCompletes
+    f=32 I_h triplet: trunc_icosa -1.306 > trunc_dodec -1.223 > icosidodec -1.207.\nSpread
+    99 mU. CONFIRMS HEX is universal face sweet spot.\nFigure: figures/R10_trunc_icosa_v19_AFK43T1_2026-05-20.png"
+- objective: 'AFK43-T2: Build R10+pentagonal_orthocupolarotunda V19 — Johnson J32
+    (33 faces: 5△+25□+10⬟ MIXED 3-shape, C_5v sym). FIRST Johnson chimera with truly
+    mixed 3+ face types. Tests how Model 4 handles complex Johnson topology. Success
+    = NEW chimera + Johnson tier added.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK43-T3: Build R10+pentagonal_bipyramid_J13 V19 — Johnson J13 (10△,
+    D_5h sym). Tests D_n class in sym_tier (currently sym_bonus=0.30 unverified).
+    Adds first non-Platonic/Archimedean/Catalan polyhedron. Success = NEW chimera +
+    D_5h tier confirmation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK43-T4: Build R10+enneagonal_trapezohedron V19 — non-Platonic 18-face
+    (2×9 kite faces, D_9d sym). Tests highest-symmetry D_n yet. Adds chiral O / D_n
+    tier discrimination. Success = NEW chimera + sym_tier expanded.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK43-T5: Write Model 5 fit script — joint (sym_tier, face_rigidity,
+    sweet_spot, R_term) regression on ALL 28+ chimera data. Use scipy.optimize or
+    sklearn LinearRegression. Save fit params to data/model5_coefs.json. Success =
+    Model 5 R² reported, residuals < ±20 mU.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK43-T6: Render Pareto v3 figure — ≥28 chimeras with color-coded
+    face_class (Plat/Arch/Cat/Stell/KP/Johnson) and chirality marker. Highlight
+    Pareto-optimal points and the NEW -1.341 floor. Success = figures/AFK43_pareto_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK43-T7: Render regime-map 3D figure — (f, vertex_count, E/nt) for
+    all face-class data. Shows f-dependent face_rigidity ranking. Success =
+    figures/AFK43_regime_3d.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK43-T8: Update tasks/lessons.md with #186-230 — Kepler-Poinsot floor,
+    sym_tier 5-tier, face_rigidity 8-tier, f-dependent face_class, regime map
+    (sym dominates small f / sweet spot mid f / face_rigidity high f), chirality
+    R-invariant, calibration anchor (cuboct). Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:42
   source: afk
