@@ -1,5 +1,32 @@
 # Planning -- caDNAgentic
 
+## AFK59 (2026-05-21) — 8-task plan + T1: Goldberg min_edge scaling test
+
+AFK59 plan T1-T8 added to queue (M13-Goldberg, MD validations, codify pipeline,
+nested_tetra, paper-ready figure, R-landscape v2, CLAUDE.md update, batch MD).
+
+AFK59-T1 done: R9+Goldberg with min_edge=22 (smaller routing, halved edges).
+
+R9+Goldberg min22: 15792 nt / 82 strands / E_pot/nt = **-1.269 STABLE**
+
+GOLDBERG ROUTING COMPARISON (same PLY, different routing density):
+  min_edge=44 (prior): 29696 nt / E = -1.329 — rank 3 at R=9 (NOT M13)
+  min_edge=22 (new):    15792 nt / E = -1.269 — between nested_octa and J34 (NOT M13)
+  Δ:                                  +60 mU/nt (worse when smaller edges)
+
+⚡ FINDING: SMALLER MIN_EDGE = HIGHER E (less stable).
+   Longer edges = more scaffold per face = more interlocking = lower E.
+   Edge-length affects chimera stability beyond just scaffold size.
+
+M13 REALIZABILITY: Goldberg dk5dgD is INTRINSICALLY TOO LARGE for M13.
+  Even at min_edge=22, 15.8k nt > 8064 (p8064 max).
+  Goldberg-1 (= trunc_icosa, soccer ball, 32 faces) IS M13-realizable at -1.310.
+
+CONCLUSION: For wet-lab chimeras, the best Goldberg-style is trunc_icosa
+(already characterized). R9+nested_cube remains M13-realizable floor (-1.354).
+
+Figure: figures/AFK59T1_R9_goldberg_min22_vs_min44_2026-05-21.png
+
 ## AFK58-T4 (2026-05-21) — R9+Goldberg dk5dgD: FIRST Goldberg chimera, RANK 3 at R=9
 
 Splicer iteration with NEW topology — PLY 40_goldberg_dk5dgD.ply spliced for the

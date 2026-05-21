@@ -6573,22 +6573,59 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-07 00:47
   source: manual
   started: 2026-05-21 17:38
+  completed: 2026-05-21 17:42
+  commits: 2
+  notes: "AFK58 PLAN: 8 tasks added (T1-T8).\nAFK58-T1+T2 DONE: 2 Platonic I_h chimeras\
+    \ at R=9.\n\nR9+icosahedron  = -1.188 (20 △ I_h, 4904 nt)\nR9+dodecahedron = -1.205\
+    \ (12 ⬠ I_h, 4992 nt)\n\n⚡ DODECA beats ICOSA by 17 mU/nt — pentagonal > triangular\
+    \ alone at R=9.\n\nR=9 face-type pattern codified across 11 measurements:\n  pentagonal:\
+    \ -1.205 to -1.310\n  triangular: -1.188\n  square:     -1.094\n  nested:    \
+    \ -1.277 to -1.354\n\nCommit c18a89a pushed."
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 00:47
   source: manual
+  started: 2026-05-21 17:42
+  completed: 2026-05-21 17:45
+  commits: 2
+  notes: "AFK58-T3 DONE: R16+nested_octa = -1.125 STABLE\n\n⚡⚡ SECOND OCTA JUMP at\
+    \ R15→R16 (+62 mU/nm)\nBiggest single jump in library (cube max was +48).\n\n\
+    7-pt octa curve shows period-3-nm rhythm:\n  plateau (R9-12) → JUMP +44 → FLAT\
+    \ (R13-15) → BIG JUMP +62\n\nCube period 2nm, octa period 3nm. Both match M4 averaged\
+    \ (+21 vs +18.4).\n\nTopology-specific ring-snap radii confirmed.\n\nCommit 1c4b853\
+    \ pushed."
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 00:47
   source: manual
+  started: 2026-05-21 17:45
+  completed: 2026-05-21 17:50
+  commits: 2
+  notes: 'NEW VARIANT (also splicer iteration): R9+Goldberg dk5dgD = -1.329 STABLE
+
+
+    First Goldberg-polyhedron chimera (PLY 40, never spliced).
+
+    29696 nt / 188 strands / V12b splice 0.743 nm (tight).
+
+
+    Rank 3 at R=9 leaderboard (-1.354 floor, -1.363 enneagonal artifact ahead).
+
+    Best PURE-TOPOLOGY (non-nested) chimera at R=9.
+
+
+    Confirms: NESTED bonus is uniquely strong; cannot be matched by dense I_h.
+
+
+    Commit fb00ef9 pushed.'
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6598,9 +6635,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-07 00:47
   source: afk
+  started: 2026-05-21 17:51
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -22400,43 +22438,101 @@ queue:
   status: pending
   added: 2026-05-21 17:30
   source: afk
-- objective: 'AFK58-T1: R9+icosahedron alone (PLY 05_icosahedron, never tested at R=9). Tests I_h 20-face Platonic at low R without nesting. Splice via V12b, V16/V17, min. Success = E measured, compared to nested_octa at R=9.'
+- objective: 'AFK58-T1: R9+icosahedron alone (PLY 05_icosahedron, never tested at
+    R=9). Tests I_h 20-face Platonic at low R without nesting. Splice via V12b, V16/V17,
+    min. Success = E measured, compared to nested_octa at R=9.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T2: R9+dodecahedron alone (PLY 04, never at R=9). Tests I_h 12-pent Platonic at low R without nesting. Should be similar to icosahedron (both I_h). Success = E measured, comparison documented.'
+- objective: 'AFK58-T2: R9+dodecahedron alone (PLY 04, never at R=9). Tests I_h 12-pent
+    Platonic at low R without nesting. Should be similar to icosahedron (both I_h).
+    Success = E measured, comparison documented.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T3: R16+nested_octa (extends octa R-curve to test if damping appears). nested_OCTA showed phase-shifted single jump at R12-13; need high-R data to compare to cube damping. Success = chimera built, E measured, 7-pt octa curve.'
+- objective: 'AFK58-T3: R16+nested_octa (extends octa R-curve to test if damping appears).
+    nested_OCTA showed phase-shifted single jump at R12-13; need high-R data to compare
+    to cube damping. Success = chimera built, E measured, 7-pt octa curve.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T4: R9+goldberg polyhedron (PLY 40_goldberg_dk5dgD, never tried). Tests novel I_h Goldberg construction with hexagonal+pentagonal faces. Success = chimera built, E measured.'
+- objective: 'AFK58-T4: R9+goldberg polyhedron (PLY 40_goldberg_dk5dgD, never tried).
+    Tests novel I_h Goldberg construction with hexagonal+pentagonal faces. Success
+    = chimera built, E measured.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T5: CUDA MD validate R22+nested_cube (highest-R MD test). Tests if damping zone (R≥16) chimeras still pass MD without dissociation. Standard pipeline. Success = MD completes, drift checked.'
+- objective: 'AFK58-T5: CUDA MD validate R22+nested_cube (highest-R MD test). Tests
+    if damping zone (R≥16) chimeras still pass MD without dissociation. Standard pipeline.
+    Success = MD completes, drift checked.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T6: Codify the validate_chimera pipeline as single bash script experiments/chimera_v0/validate_chimera.sh. Input: chimera_dir. Runs V16(0.55-0.85) → 2x CPU min → CUDA MD → drift report. Success = single command end-to-end validation.'
+- objective: 'AFK58-T6: Codify the validate_chimera pipeline as single bash script
+    experiments/chimera_v0/validate_chimera.sh. Input: chimera_dir. Runs V16(0.55-0.85)
+    → 2x CPU min → CUDA MD → drift report. Success = single command end-to-end validation.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T7: Build nested_TETRAHEDRON PLY manually (concentric inner+outer tetra) and run through chimera pipeline at R=9. Tests if NESTED bonus extends to T_d family. Success = PLY constructed, pyDAEDALUS routed, chimera built, E measured.'
+- objective: 'AFK58-T7: Build nested_TETRAHEDRON PLY manually (concentric inner+outer
+    tetra) and run through chimera pipeline at R=9. Tests if NESTED bonus extends
+    to T_d family. Success = PLY constructed, pyDAEDALUS routed, chimera built, E
+    measured.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK58-T8: CLAUDE.md major update with chimera design rules: V12b splicer, V16 both-bounds, CUDA MD pipeline, sawtooth design rule (ODD R for cube), NESTED bonus mechanism, symmetry hierarchy. Success = CLAUDE.md has actionable spec sheet for future chimera work.'
+- objective: 'AFK58-T8: CLAUDE.md major update with chimera design rules: V12b splicer,
+    V16 both-bounds, CUDA MD pipeline, sawtooth design rule (ODD R for cube), NESTED
+    bonus mechanism, symmetry hierarchy. Success = CLAUDE.md has actionable spec sheet
+    for future chimera work.'
   priority: 3
   status: pending
   added: 2026-05-21 17:50
+  source: afk
+- objective: 'AFK59-T1: M13-realizable Goldberg — rerun pyDAEDALUS on PLY 40_goldberg_dk5dgD.ply with smaller min_edge (22 instead of 44) to fit in p8064 scaffold. Then splice with R9 hemi. Tests if Goldberg can beat nested_cube within M13 constraint. Success = M13-realizable Goldberg chimera built, E measured, compared to nested_cube floor.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T2: CUDA MD validate R9+Goldberg dk5dgD (rank 3 at R=9, NEW topology). Standard pipeline. Tests if Goldberg passes dissociation check. Success = MD completes, drift checked, figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T3: Codify validate_chimera.sh as single command pipeline. Input: chimera_dir. Stages: V16(0.55-0.85) → CPU min stage 1 → CPU min stage 2 → CUDA MD → drift report. Success = single script reproduces the AFK54+ pipeline end-to-end.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T4: Construct nested_TETRAHEDRON PLY manually (concentric inner+outer tetra) and test via chimera pipeline at R=9. Extends NESTED family beyond cube/octa. Success = PLY constructed, pyDAEDALUS routed, chimera built, E measured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T5: Paper-ready 3D render of R9+nested_cube project floor. High DPI, custom camera angle, color-coded scaffold/staples/inner-shell, with title block. Success = figures/PAPER_R9_nested_cube_floor_2026-05-21.png suitable for publication.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T6: R-LANDSCAPE v2 figure with MD-validated points overlaid. Same as AFK57-T1 but with the 4 MD-validated chimeras specifically highlighted as separate points connected by lines to min-only. Success = updated figure showing min vs MD distinction across the library.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T7: CLAUDE.md major update — append "Chimera Validated Workflow" section with V12b splicer, V16 both-bounds, CUDA MD pipeline, sawtooth design rule (ODD R for cube), NESTED bonus mechanism, R=9 leaderboard, symmetry hierarchy. Success = CLAUDE.md has actionable spec sheet for future chimera work.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK59-T8: Use codified script (after AFK59-T3) to MD-validate the top 5 chimeras still in min-only mode: R9+trunc_icosa, R9+Goldberg, R12+nested_cube, R20+nested_cube, R13+nested_octa. Compares min vs MD ranking across 9 total validated. Success = 5 MD runs complete + comparison figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 18:00
   source: afk
