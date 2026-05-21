@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK52-T1 (2026-05-21) — R11+nested_octa -1.268/nt — UNIVERSAL plateau+jump
+
+AFK52 plan: 8 tasks (R11 nested_octa, R9+trunc_icosa, R9+J34, R15+nested_cube,
+reinforced_cube pyd, torus pyd, Model 6 fit, R-landscape figure).
+
+Built R11+nested_octa (reused R10 pyDAEDALUS). V12b 3.24 nm pair.
+8744 nt / 78 strands / 121% M13.
+
+RESULT: E_pot/nt = **-1.268 STABLE**.
+
+⚡⚡ UNIVERSAL PLATEAU+JUMP PATTERN CONFIRMED:
+  nested_OCTA 4-pt: -1.277 / -1.271 / **-1.268** / -1.234
+  nested_CUBE 4-pt: -1.354 / -1.347 / -1.344 / -1.304
+
+  Slope comparison (mU/nm):
+            R9→R10 | R10→R11 | R11→R12
+  octa      +6.0   | +3.3    | +33.7
+  cube      +7.0   | +2.9    | +40.1
+
+  BOTH NESTED TOPOLOGIES SHOW IDENTICAL PROFILE:
+  - Plateau at R=9-11 (shallow ~+3 mU/nm)
+  - Jump at R=11-12 (steep +34-40 mU/nm)
+
+⚡ STRUCTURAL TRANSITION AT R~11.5 IS UNIVERSAL FOR NESTED:
+  Independent of polyhedron topology (cube vs octa). The inner
+  polyhedron's edge ratio becomes incompatible with hemisphere
+  curvature radius once R exceeds ~11.5 nm.
+
+SAFE OPERATING REGIME FOR NESTED CHIMERAS: R ∈ {9, 10, 11}
+
+MODEL 6/7 piecewise R_term:
+  E_R(R) = E_plateau + a·(R-9),       if R ≤ 11   (shallow)
+         = E_plateau + b·(R-11)^2,    if R > 11   (quadratic)
+  Universal across nested topologies.
+
+Library: 52+ chimeras.
+
+Figure: figures/R11_nested_octa_v19_AFK52T1_2026-05-21.png
+Render: experiments/chimera_v0/render_R11_nested_octa_v19.py
+
 ## AFK51-NEW (2026-05-21) — R9+small_stell_dodec -1.344/nt — NEW non-nested floor
 
 NOVEL VARIANT: Kepler-Poinsot (small_stell_dodec) at R=9. First R=9

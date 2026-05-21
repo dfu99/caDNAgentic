@@ -6087,29 +6087,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 20:47
   source: afk
   started: 2026-05-21 00:10
+  completed: 2026-05-21 00:13
+  commits: 1
+  notes: "AFK51 PLAN APPENDED (8 tasks) + AFK51-T1 DONE\n\nAFK51 PLAN (8 tasks added\
+    \ to queue):\n  T1: R9+nested_octa — test R-invariance at low R\n  T2: R9+cube_v19\
+    \ — isolate nested-bonus from low-R bonus\n  T3: R11+nested_cube — fill R-curve\
+    \ gap (4-point)\n  T4: R9+J39 — D_5d at low R\n  T5: R9+J11 — all-tri C_5v at\
+    \ low R\n  T6: R9+ball — organic shape at low R\n  T7: Fit Model 7 with R-strain\
+    \ × face_rigidity\n  T8: R-curve landscape figure\n\nAFK51-T1 DONE: R9+nested_octa\
+    \ V19\n  Stats: 8534 nt / 76 strands / E_pot/"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 21:17
   source: manual
+  started: 2026-05-21 00:13
+  completed: 2026-05-21 00:15
+  commits: 2
+  notes: "AFK51-T2 DONE — R9+pure cube -1.094/nt — NESTED BONUS quantified\n\nBuilt\
+    \ R9+pure cube (single-shell, isolates the nested-bonus).\nV12b 0.49 nm pair (excellent),\
+    \ V16 shrunk, V17 20 strands.\n\nStats: 2438 nt / 20 strands / E_pot/nt = -1.094\
+    \ STABLE / 34% M13\n\nKEY FINDING — NESTED BONUS QUANTIFIED:\n  R=9+PURE   cube:\
+    \ -1.094\n  R=9+NESTED cube: -1.354\n  --------------------\n  NESTED BONUS: \
+    \   -260 mU/nt\n\nThis is the LARGEST face_class effect ever measured:\n  - Larger\
+    \ than sym_bonus (~80 mU)\n  - Larger th"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 21:17
   source: manual
+  started: 2026-05-21 00:15
+  completed: 2026-05-21 00:17
+  commits: 2
+  notes: "AFK51-T3 DONE — R11+nested_cube -1.344/nt — 4-pt R-curve PLATEAU+JUMP\n\n\
+    Built R11+nested_cube reusing R10 pyDAEDALUS output. V12b 7.61 nm pair,\nV16 shrunk,\
+    \ V17 70 strands.\n\nStats: 7940 nt / 70 strands / E_pot/nt = -1.344 STABLE /\
+    \ 110% M13\n\nKEY FINDING — 4-POINT R-CURVE REVEALS PLATEAU + JUMP:\n  R=9:  -1.354\
+    \ (project floor)\n  R=10: -1.347\n  R=11: -1.344 (NEW, this work)\n  R=12: -1.304\n\
+    \  \n  Slopes: +7.0 / +2.9 / +40.1 mU/nm\n  R=9-11 PLATEAU, R=11-12 SHARP JUMP\n\
+    \nTopology shapes R-curve PROFILE, not "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 21:17
   source: manual
+  started: 2026-05-21 00:17
+  completed: 2026-05-21 00:21
+  commits: 2
+  notes: "NEW VARIANT DONE — R9+small_stell_dodec (Kepler-Poinsot at R=9)\n\nBuilt\
+    \ R9+small_stell_dodec by reusing R10 pyDAEDALUS output.\nV12b 5.26 nm pair, V16\
+    \ shrunk, V17 140 strands.\n\nStats: 17106 nt / 140 strands / E_pot/nt = -1.344\
+    \ STABLE / 236% M13\n\nKEY FINDING — NEW non-nested floor; low-R bonus topology-dependent:\n\
+    \  nested_cube R9->R10:    +7.0 mU/nm\n  nested_octa R9->R10:    +5.6 mU/nm\n\
+    \  KP small_stell R9->R10: +3.3 mU/nm (VERY SHALLOW)\n\nKP is already maximally\
+    \ compact at R=10 — the self-intersecti"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6119,9 +6158,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 21:17
   source: afk
+  started: 2026-05-21 00:21
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -21730,9 +21770,9 @@ queue:
   status: pending
   added: 2026-05-21 00:30
   source: afk
-- objective: 'AFK51-T2: R9+cube_v19 — ISOLATE nested-bonus from low-R bonus. Pure cube
-    (single shell) at R=9. Compares to R9+nested_cube (-1.354) to quantify how much
-    of the floor comes from nesting vs low-R. Success = NEW chimera + comparison.'
+- objective: 'AFK51-T2: R9+cube_v19 — ISOLATE nested-bonus from low-R bonus. Pure
+    cube (single shell) at R=9. Compares to R9+nested_cube (-1.354) to quantify how
+    much of the floor comes from nesting vs low-R. Success = NEW chimera + comparison.'
   priority: 3
   status: pending
   added: 2026-05-21 00:30
@@ -21758,15 +21798,14 @@ queue:
   added: 2026-05-21 00:30
   source: afk
 - objective: 'AFK51-T6: R9+ball V19 — organic shape at LOW R. Tests if high-f saturation
-    interacts with low-R sweet spot. Success = R9 ball measurement + saturation
-    comparison.'
+    interacts with low-R sweet spot. Success = R9 ball measurement + saturation comparison.'
   priority: 3
   status: pending
   added: 2026-05-21 00:30
   source: afk
-- objective: 'AFK51-T7: Fit Model 7 — add R-strain × face_rigidity nonlinear term to
-    Model 5. Use 5 R-curves (nested_cube, nested_octa, trunc_dodec, hept_bipyr, J11)
-    + new R9 data. Target: capture nested_cube non-linearity. Success = fit_model7.py
+- objective: 'AFK51-T7: Fit Model 7 — add R-strain × face_rigidity nonlinear term
+    to Model 5. Use 5 R-curves (nested_cube, nested_octa, trunc_dodec, hept_bipyr,
+    J11) + new R9 data. Target: capture nested_cube non-linearity. Success = fit_model7.py
     + comparison render.'
   priority: 3
   status: pending
@@ -21778,4 +21817,59 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK52-T1: R11+nested_octa V19 — 4-point nested_octa R-curve. Currently
+    we have R9/R10/R12; R11 fills the gap, tests if nested_octa has plateau like
+    nested_cube. Success = 4-pt octa R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T2: R9+trunc_icosa V19 — SOCCER BALL at low R. Trunc_icosa was
+    f=32 winner at R=10 (-1.306); does low-R bonus apply? Success = NEW chimera +
+    comparison to nested_cube R=9.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T3: R9+J34 V19 — pentagonal orthobirotunda (Johnson D_5h, f=32)
+    at low R. Tests if Johnson series benefits from low-R bonus. Success = NEW chimera
+    + comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T4: R15+nested_cube V19 — test high-R extension of nested_cube
+    R-curve. Already have R9/R10/R11/R12; R15 tests if R-strain continues parabolically
+    or saturates. Success = 5-pt R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T5: Run pyDAEDALUS on 46_reinforced_cube.ply — NEW polyhedron
+    variant (nested-like reinforced cube). If successful, splice with R9 hemi. Success
+    = NEW chimera + AFM-distinguishable variant.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T6: Run pyDAEDALUS on 44_torus.ply — FIRST genus-1 topology in
+    library. Splice with R10 hemi. Success = NEW chimera + first torus chimera ever.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T7: Fit Model 6 with piecewise R_term (plateau + jump). Use 4-pt
+    nested_cube curve + 3-pt nested_octa curve. Output: fit_model6.py + comparison
+    figure. Success = improved RMSE over Model 5.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK52-T8: Render R-CURVE LANDSCAPE figure — all 8+ R-curves on one
+    plot, colored by face_class, with Model 4/5/6 prediction lines, highlighting
+    the plateau-jump pattern. Success = figures/AFK52_R_landscape.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 01:30
   source: afk
