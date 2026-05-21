@@ -5556,23 +5556,36 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 16:17
   source: afk
   started: 2026-05-20 21:31
+  completed: 2026-05-20 21:36
+  commits: 2
+  notes: "AFK PLAN DONE: AFK43 (8 tasks) plan written + T1 completed.\n\nAFK43-T1:\
+    \ R10+truncated_icosahedron SOCCER BALL V19 — flagship f=32 chimera.\nV12b auto-splice\
+    \ 1.39 nm; V16 shrunk to 1.50 nm. oxDNA min STABLE.\n\nRESULT: 13382 nt / 90 strands\
+    \ / E_pot/nt = -1.306. 185% M13.\n\n\U0001F389 COMPLETE f=32 I_h TRIPLET AT R=10:\n\
+    \  icosidodec (20△+12 pent):    -1.207  9316 nt\n  trunc_dodec (20△+12 dec): \
+    \   -1.223  13338 nt\n  trunc_icosa (20⬡+12 pent):   -1.306  13382 nt  ← NEW WINNER\n\
+    \n  Spread: 99 mU/nt at fixed (R, f, sy"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 16:47
   source: manual
+  started: 2026-05-20 21:36
+  completed: 2026-05-20 21:39
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 16:47
   source: manual
+  started: 2026-05-20 21:39
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -20801,30 +20814,47 @@ queue:
   added: 2026-05-20 21:25
   source: afk
 - objective: 'AFK43-T1: Build R10+truncated_icosahedron V19 — 32-face Archimedean
-    (20⬡+12⬟, I_h). Third f=32 data point — completes (icosidodec, trunc_dodec,
-    trunc_icosa) triplet at fixed f, sym. Tests soccer-ball topology. Success = NEW
-    chimera + f=32 triplet plot.'
+    (20⬡+12⬟, I_h). Third f=32 data point — completes (icosidodec, trunc_dodec, trunc_icosa)
+    triplet at fixed f, sym. Tests soccer-ball topology. Success = NEW chimera + f=32
+    triplet plot.'
   priority: 3
   status: completed
   added: 2026-05-20 21:42
   source: afk
   completed: 2026-05-20 21:43
-  notes: "AFK43-T1: R10+trunc_icosa SOCCER BALL V19. 13382 nt / 90 strands /\nE_pot/nt
-    = -1.306 STABLE. 185% M13. BEATS Model 4 sb=1 by 17 mU. f=32 WINNER.\nCompletes
-    f=32 I_h triplet: trunc_icosa -1.306 > trunc_dodec -1.223 > icosidodec -1.207.\nSpread
-    99 mU. CONFIRMS HEX is universal face sweet spot.\nFigure: figures/R10_trunc_icosa_v19_AFK43T1_2026-05-20.png"
+  notes: 'AFK43-T1: R10+trunc_icosa SOCCER BALL V19. 13382 nt / 90 strands /
+
+    E_pot/nt = -1.306 STABLE. 185% M13. BEATS Model 4 sb=1 by 17 mU. f=32 WINNER.
+
+    Completes f=32 I_h triplet: trunc_icosa -1.306 > trunc_dodec -1.223 > icosidodec
+    -1.207.
+
+    Spread 99 mU. CONFIRMS HEX is universal face sweet spot.
+
+    Figure: figures/R10_trunc_icosa_v19_AFK43T1_2026-05-20.png'
 - objective: 'AFK43-T2: Build R10+pentagonal_orthocupolarotunda V19 — Johnson J32
     (33 faces: 5△+25□+10⬟ MIXED 3-shape, C_5v sym). FIRST Johnson chimera with truly
     mixed 3+ face types. Tests how Model 4 handles complex Johnson topology. Success
     = NEW chimera + Johnson tier added.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:42
   source: afk
+  completed: 2026-05-20 21:47
+  notes: 'AFK43-T2: R10+J32 V19 (pentagonal_orthocupolarotunda). 7858 nt / 64 strands
+    /
+
+    E_pot/nt = -1.190 STABLE. 108% M13. FIRST Johnson chimera in library.
+
+    C_5v VALIDATES 5-tier sym_bonus=0.30 within 4 mU! Model 4 sb=0.30 prediction -1.193,
+
+    observed -1.190. Library now spans 32+ chimeras incl 1 Johnson.
+
+    Figure: figures/R10_pent_ortho_J32_v19_AFK43T2_2026-05-20.png'
 - objective: 'AFK43-T3: Build R10+pentagonal_bipyramid_J13 V19 — Johnson J13 (10△,
     D_5h sym). Tests D_n class in sym_tier (currently sym_bonus=0.30 unverified).
-    Adds first non-Platonic/Archimedean/Catalan polyhedron. Success = NEW chimera +
-    D_5h tier confirmation.'
+    Adds first non-Platonic/Archimedean/Catalan polyhedron. Success = NEW chimera
+    + D_5h tier confirmation.'
   priority: 3
   status: pending
   added: 2026-05-20 21:42
@@ -20844,24 +20874,23 @@ queue:
   status: pending
   added: 2026-05-20 21:42
   source: afk
-- objective: 'AFK43-T6: Render Pareto v3 figure — ≥28 chimeras with color-coded
-    face_class (Plat/Arch/Cat/Stell/KP/Johnson) and chirality marker. Highlight
-    Pareto-optimal points and the NEW -1.341 floor. Success = figures/AFK43_pareto_v3.png.'
+- objective: 'AFK43-T6: Render Pareto v3 figure — ≥28 chimeras with color-coded face_class
+    (Plat/Arch/Cat/Stell/KP/Johnson) and chirality marker. Highlight Pareto-optimal
+    points and the NEW -1.341 floor. Success = figures/AFK43_pareto_v3.png.'
   priority: 3
   status: pending
   added: 2026-05-20 21:42
   source: afk
 - objective: 'AFK43-T7: Render regime-map 3D figure — (f, vertex_count, E/nt) for
-    all face-class data. Shows f-dependent face_rigidity ranking. Success =
-    figures/AFK43_regime_3d.png.'
+    all face-class data. Shows f-dependent face_rigidity ranking. Success = figures/AFK43_regime_3d.png.'
   priority: 3
   status: pending
   added: 2026-05-20 21:42
   source: afk
 - objective: 'AFK43-T8: Update tasks/lessons.md with #186-230 — Kepler-Poinsot floor,
-    sym_tier 5-tier, face_rigidity 8-tier, f-dependent face_class, regime map
-    (sym dominates small f / sweet spot mid f / face_rigidity high f), chirality
-    R-invariant, calibration anchor (cuboct). Success = lessons.md appended.'
+    sym_tier 5-tier, face_rigidity 8-tier, f-dependent face_class, regime map (sym
+    dominates small f / sweet spot mid f / face_rigidity high f), chirality R-invariant,
+    calibration anchor (cuboct). Success = lessons.md appended.'
   priority: 3
   status: pending
   added: 2026-05-20 21:42

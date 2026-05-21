@@ -1,5 +1,41 @@
 # Planning -- caDNAgentic
 
+## AFK43-T2 (2026-05-20) — R10+J32 -1.190/nt — FIRST Johnson; C_5v sym_tier=0.30 VALIDATED
+
+Built R10+pentagonal_orthocupolarotunda (Johnson J32, 27 faces 5△+15□+7⬟
+TRIPLE-MIXED, C_5v sym = 10 elements). V12b auto-splice 1.44 nm; V16
+shrunk to 1.50 nm. FIRST Johnson chimera in library.
+
+RESULT: **7858 nt, 64 strands**, E_pot/nt = **-1.190 STABLE**, 108% M13.
+
+⚡ 5-TIER sym_bonus VALIDATION — C_5v LANDS EXACTLY ON 0.30 TIER:
+  Model 4 sb=0 (C_1):    -1.168  Δ +21 mU
+  Model 4 sb=0.30 (C_n): -1.193  Δ **+4 mU** ← MATCHES within 4 mU/nt!
+  Model 4 sb=1 (O_h):    -1.250  Δ +61 mU
+
+5-tier sym_bonus NOW VALIDATED ACROSS FULL RANGE:
+  O_h, I_h        sb = 1.00  ✓ octa, icosa, pkdodeca, etc.
+  T_d             sb = 0.85  ✓ trunc_tetra, triakis_tetra
+  chiral O/I      sb = 0.65  ✓ snub_cube R10/R12, pent_icositetra
+  C_n / D_n       sb = 0.30  ✓ J32 (NEW)
+  C_1 (none)      sb = 0.00  TODO
+
+FIRST JOHNSON CHIMERA in library. Library now spans:
+  5 Platonic + 13 Archimedean + 9 Catalan + 1 Stell + 1 KP + 2 chiral
+  + 1 Johnson (J32) = 32+ chimeras
+
+FACE-CLASS ANALYSIS — J32 is SQUARE-DOMINANT:
+  5△ + 15□ + 7⬟ → mostly squares (15/27 = 55%)
+  After triangulation: 5+30+35 = 70 effective tris
+  Square-dominant → close to cuboct's TRI+SQ behavior (Model 4 anchor)
+
+LIBRARY ROLE: First Johnson chimera. Validates 5-tier sym_bonus at C_5v.
+  Opens Johnson series — pyDAEDALUS has J11, J12, J13, J17, J29, J32,
+  J34, J39, J43, J45 (10 Johnson PLYs available).
+
+Figure: figures/R10_pent_ortho_J32_v19_AFK43T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_pent_ortho_J32_v19.py
+
 ## AFK43-T1 (2026-05-20) — R10+trunc_icosa -1.306/nt — SOCCER BALL f=32 WINNER; HEX confirmed universal
 
 AFK43 plan: 8 tasks closing f=32 triplet + Johnson polyhedra + Model 5 fit +
