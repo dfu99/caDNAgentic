@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK42-T3 (2026-05-20) — R10+trunc_cube -1.163/nt — completes f=14 triplet, OCT faces hurt
+
+Built R10+truncated_cube (Archimedean #10, 8△+6⬡ mixed, O_h, 24 verts, 36 edges).
+V12b auto-splice 2.27 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **5940 nt, 44 strands**, E_pot/nt = **-1.163 STABLE**, 82% M13.
+
+COMPLETE f=14 TRIPLET AT R=10 (all O_h, all mixed Archimedean):
+  R10+trunc_octa (8⬡+6▢):  -1.236  ← WINNER  (+59 mU over M4)
+  R10+cuboct (8△+6▢):      -1.172  ← Model 4 ANCHOR (within 3 mU)
+  R10+trunc_cube (8△+6⬡):  **-1.163** ← LOSER  (-21 mU vs M4)
+
+  Spread: 73 mU/nt at fixed (R, f, sym) — LARGEST single-f variability.
+
+⚡ FACE-SHAPE RANKING AT f=14:
+  TOP:    HEX (⬡) — +59 mU over Model 4
+  MID:    SQUARE (▢) — matches Model 4 exactly (CALIBRATION ANCHOR)
+  BOTTOM: OCTAGON (⬡8) — under-performs Model 4 by 21 mU
+
+HYPOTHESIS — face SIZE/edge count matters:
+  HEX (6-vert): sweet spot for tile triangulation, no floppy diagonals
+  SQUARE (4-vert): baseline (Model 4's implicit assumption)
+  OCTAGON (8-vert): TOO FLEXIBLE — multiple floppy diagonals → local stress
+
+REVISED face_class TIER (8 entries, ranked by Δ vs M4):
+  Kepler-Poinsot stell tri  → +10 mU
+  HEX+SQ (trunc_octa)       → +59 mU
+  all-△ Kleetope            → +30-50 mU
+  TRI+SQ (cuboct)           → +0 mU ANCHOR
+  pure-△ small Kleetope     → +52 mU
+  mixed △+OCT (trunc_cube)  → -21 mU
+  mixed △+HEX (trunc_tetra) → -35 mU
+  rhomboid stellation       → -50 mU
+
+LIBRARY ROLE: Completes f=14 triplet — first time 3 polys at same R, f, sym
+  class characterized. Maps full face-shape variability for Model 5 fit.
+
+Figure: figures/R10_trunc_cube_v19_AFK42T3_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_trunc_cube_v19.py
+
 ## AFK42-T2 (2026-05-20) — R10+cuboct -1.172/nt — f=14 HEX+SQ BEATS TRI+SQ
 
 Built R10+cuboctahedron (Archimedean #6, 8△+6▢ MIXED, O_h, 12 verts, 24 edges).

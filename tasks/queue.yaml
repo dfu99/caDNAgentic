@@ -5502,16 +5502,26 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 16:17
   source: manual
   started: 2026-05-20 21:21
+  completed: 2026-05-20 21:24
+  commits: 2
+  notes: "AFK42-T2 DONE: R10+cuboctahedron V19. 4208 nt / 36 strands / E_pot/nt =\
+    \ -1.172 STABLE.\n58% M13 (TINY).\n\nf=14 FACE-SHAPE HEAD-TO-HEAD (both O_h, both\
+    \ mixed):\n  cuboct (8△+6▢):    -1.172  ← NEW\n  trunc_octa (8⬡+6▢): -1.236  (prior)\n\
+    \n  Δ = +64 mU/nt — trunc_octa BEATS cuboct\n  Δ vs Model 4 sb=1 (cuboct): -3\
+    \ mU/nt → MATCHES Model 4 within 3 mU!\n\nKEY: cuboct is the MODEL 4 CALIBRATION\
+    \ ANCHOR (matches prediction).\ntrunc_octa is the over-performer (+59 mU over\
+    \ Model 4).\n\nINSIGHT: pyDAEDALUS triangulate"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 16:17
   source: manual
+  started: 2026-05-20 21:24
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -20692,18 +20702,28 @@ queue:
   added: 2026-05-20 21:25
   source: afk
   completed: 2026-05-20 21:30
-  notes: "AFK42-T2: R10+cuboct V19. 4208 nt / 36 strands / E_pot/nt = -1.172 STABLE.\nMATCHES
-    Model 4 sb=1 within 3 mU — calibration anchor for the model.\nCOUNTERINTUITIVE:
-    trunc_octa HEX+SQ BEATS cuboct TRI+SQ by 64 mU at f=14.\nLikely due to effective tri
-    count after triangulation (48 vs 8).\nFigure: figures/R10_cuboct_v19_AFK42T2_2026-05-20.png"
+  notes: 'AFK42-T2: R10+cuboct V19. 4208 nt / 36 strands / E_pot/nt = -1.172 STABLE.
+
+    MATCHES Model 4 sb=1 within 3 mU — calibration anchor for the model.
+
+    COUNTERINTUITIVE: trunc_octa HEX+SQ BEATS cuboct TRI+SQ by 64 mU at f=14.
+
+    Likely due to effective tri count after triangulation (48 vs 8).
+
+    Figure: figures/R10_cuboct_v19_AFK42T2_2026-05-20.png'
 - objective: 'AFK42-T3: Build R10+truncated_cube V19 — 14-face Archimedean (8△+6⬡
     mixed, O_h). Same f as cuboctahedron but different face combo. Tests how octagonal
     faces (8-vert flexible) compare to square+tri. Success = NEW chimera + face-shape
     comparison at f=14.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:25
   source: afk
+  completed: 2026-05-20 21:34
+  notes: "AFK42-T3: R10+trunc_cube V19. 5940 nt / 44 strands / E_pot/nt = -1.163 STABLE.\n82%
+    M13. Completes f=14 TRIPLET: trunc_octa (HEX+SQ) -1.236 > cuboct (TRI+SQ) -1.172\n>
+    trunc_cube (TRI+OCT) -1.163. Spread 73 mU at fixed (R,f,sym) — LARGEST single-f
+    variability.\nOCT faces under-perform Model 4 by 21 mU.\nFigure: figures/R10_trunc_cube_v19_AFK42T3_2026-05-20.png"
 - objective: 'AFK42-T4: Build R10+truncated_dodecahedron V19 — 32-face Archimedean
     (20△+12 decagon). Compares with icosidodec (f=32 mixed △+pent) — both f=32 I_h
     so isolates face_class. Success = NEW chimera + f=32 face-class plot.'
