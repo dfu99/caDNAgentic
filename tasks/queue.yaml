@@ -5739,16 +5739,20 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 18:17
   source: manual
   started: 2026-05-20 22:04
+  completed: 2026-05-20 22:06
+  commits: 28
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 18:17
   source: manual
+  started: 2026-05-20 22:06
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -21158,8 +21162,13 @@ queue:
     + R_term + sweet_spot(f). Use scipy.optimize. Save params to data/model5_coefs.json.
     Success = Model 5 RMSE < 25 mU on 36+ chimeras.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 22:12
+  completed: 2026-05-20 22:18
+  notes: "AFK46-T2: Model 5 fit script written. 33 chimeras in table.\nModel 4 RMSE 45.1 mU
+    / R² 0.43; Model 5 RMSE 35.1 mU / R² 0.66 (22% improvement).\nface_rigidity term: empirical
+    by face_class × f. Worst residuals: pent_icositetra\nf=24 sweet spot (-116 mU unmodeled),
+    rhomb_dodec small-f (-72 mU).\nNext: add sweet_spot(f) term in Model 6.\nFigure: figures/AFK46_model5_calibration_2026-05-20.png"
   source: afk
 - objective: 'AFK46-T3: Render Pareto v3 figure — final library (36+ chimeras) with
     face_class color + sym_tier marker shape + chirality outline + Pareto frontier

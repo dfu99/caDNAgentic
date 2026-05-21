@@ -1,0 +1,25 @@
+{
+  "n_data": 33,
+  "model4": {
+    "base": -0.682,
+    "scaffold_log": -0.102,
+    "sym_tier": -0.082,
+    "face_log": -0.191,
+    "R_term": 0.0184,
+    "rmse_mU": 45.09511779145146,
+    "r2": 0.4331992667350981
+  },
+  "model5_additions": {
+    "face_rigidity_term": "Empirical mU bonuses by face_class \u00d7 f",
+    "sym_tier_5tier": {
+      "O_h_I_h_D_nd": 1.0,
+      "T_d_D_nh": 0.85,
+      "chiral_O_I": 0.65,
+      "C_nv": 0.3,
+      "C_1": 0.0
+    },
+    "rmse_mU": 35.07039221298013,
+    "r2": 0.6571906979876756,
+    "improvement_pct": 22.230179384012345
+  }
+}

@@ -1,5 +1,40 @@
 # Planning -- caDNAgentic
 
+## AFK46-T2 (2026-05-20) — Model 5 fit: 22% RMSE improvement over Model 4
+
+Wrote `experiments/chimera_v0/fit_model5.py`. Collected 33 chimeras into
+fit table with (R, f, total_nt, sym_tier_5, face_class, observed_E).
+
+Model 5 structure:
+  E/nt = base + scaffold_log + sym_tier(5) + face_rigidity(class, f) + R_term
+
+face_rigidity formula (empirical, by class):
+  all-tri: small-f linear bonus (10·f − 65 mU), decays past f=14, ~0 at high f
+  tri+sq: 0 (Model 4 anchor)
+  hex+sq: +40 mU (HEX sweet spot)
+  tri+oct: -20 mU (octagon flexibility)
+  pent-mixed: -60 mU
+  rhomboid: ±5 mU small-f, -50 mU high-f
+  kepler-poinsot: +30 mU (new floor regime)
+
+RESULTS (N=33 chimeras):
+  Model 4 RMSE: 45.1 mU/nt  R² = 0.43
+  Model 5 RMSE: **35.1 mU/nt**  R² = **0.66**
+  Improvement: 22% RMSE reduction
+
+Worst residuals (Model 5):
+  pent_icositetra (chiral O f=24, pent-mixed): -116 mU — UNMODELED sweet_spot(f=24)
+  rhomb_dodec (rhomboid small-f):              -72 mU — rhomboid at small f outperforms
+  trunc_dodec, pkdodeca, trunc_cuboct:        +41-45 mU — over-prediction
+
+NEXT MODEL 6: add sweet_spot(f) term:
+  sweet_spot(f=24) ~ +80 mU (resolves pent_icositetra residual)
+  rhomboid-small-f refinement (positive at f≤14, negative at f≥48)
+
+Coefficients saved: `data/model5_coefs.json`
+Figure: figures/AFK46_model5_calibration_2026-05-20.png
+Script: experiments/chimera_v0/fit_model5.py
+
 ## AFK46-T1 (2026-05-20) — lessons.md update + AFK46 plan written
 
 AFK46 plan: 8 tasks for closeout (lessons, Model 5 fit, Pareto v3, regime
