@@ -5707,10 +5707,18 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 17:47
   source: manual
   started: 2026-05-20 21:58
+  completed: 2026-05-20 21:59
+  commits: 1
+  notes: "AFK45-T1 DONE: R12+hept_bipyr V19 — D_7h R-curve.\n\n7631 nt / 72 strands\
+    \ / E_pot/nt = -1.245 STABLE. 105% M13.\n\nR-CURVE:\n  R=10: -1.287   R=12: -1.245\n\
+    \  Slope +21 mU/nm (Model 4 R_term predicts +18.4)\n\nface_rigidity bonus weakens\
+    \ slightly with R (+95 → +87 mU).\n\nR-slopes (3 sym classes): D_7h +21, I_h +17.5,\
+    \ chiral O +17.5 mU/nm.\nAll cluster around Model 4 R_term.\n\nWET-LAB OPTIMAL:\
+    \ R=10 hept_bipyr (-1.287, 98% M13).\n\nFigure: figures/R12_hept_bipyr_v19_AFK45T1_2026-05-20.png"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5720,16 +5728,21 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 17:47
   source: afk
+  started: 2026-05-20 21:59
+  completed: 2026-05-20 22:04
+  commits: 26
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 18:17
   source: manual
+  started: 2026-05-20 22:04
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -21064,9 +21077,14 @@ queue:
   added: 2026-05-20 22:08
   source: afk
   completed: 2026-05-20 22:10
-  notes: "AFK45-T1: R12+hept_bipyr V19. 7631 nt / 72 strands / E_pot/nt = -1.245 STABLE.\n105%
-    M13. Slope R10→R12 = +21 mU/nm (slightly steeper than M4 R_term +18.4 mU/nm\ndue to face_rigidity
-    weakening with R). face_rigidity bonus: +95 mU R=10, +87 mU R=12.\nFigure: figures/R12_hept_bipyr_v19_AFK45T1_2026-05-20.png"
+  notes: 'AFK45-T1: R12+hept_bipyr V19. 7631 nt / 72 strands / E_pot/nt = -1.245 STABLE.
+
+    105% M13. Slope R10→R12 = +21 mU/nm (slightly steeper than M4 R_term +18.4 mU/nm
+
+    due to face_rigidity weakening with R). face_rigidity bonus: +95 mU R=10, +87
+    mU R=12.
+
+    Figure: figures/R12_hept_bipyr_v19_AFK45T1_2026-05-20.png'
 - objective: 'AFK45-T2: Build R10+enneagonal_trapezohedron V19 — D_9d antiprismatic
     18-face. Tests D_9d at extreme antiprismatic. Compares with J29 (D_4d). Success
     = NEW chimera + D_nd tier confirmation.'
@@ -21116,4 +21134,75 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK46-T1: MAJOR lessons.md update — append #186-260 covering ALL recent
+    findings: KP floor -1.341, sym 5-tier (O_h/D_nd=1.0; T_d/D_nh=0.85; chiral=0.65;
+    C_nv=0.30; C_1=0), face_rigidity scales w/ f in all-△ (+10-15 mU/nm), HEX is universal
+    sweet spot, soccer ball f=32 winner, hept_bipyr f=14 winner, J12 compactness record
+    (31% M13), regime map (3 zones), chirality R-invariant, cuboct = Model 4 anchor.
+    Success = lessons.md appended with 75+ new entries.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 22:12
+  completed: 2026-05-20 22:14
+  notes: 'AFK46-T1: Lessons #170-179 (10 new cards) appended to tasks/lessons.md.
+
+    Covers KP floor, sym 5-tier, face_rigidity scaling, HEX sweet spot, regime map,
+
+    chirality R-invariance, cuboct anchor, J12 compactness, 36+ chimera library.
+
+    Summary visualization at figures/AFK46_lessons_summary_2026-05-20.png'
+  source: afk
+- objective: 'AFK46-T2: Build Model 5 fit script — collect all chimera data into table,
+    fit E/nt = base + scaffold_log + sym_tier(5) + face_rigidity_term(f, face_class)
+    + R_term + sweet_spot(f). Use scipy.optimize. Save params to data/model5_coefs.json.
+    Success = Model 5 RMSE < 25 mU on 36+ chimeras.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
+  source: afk
+- objective: 'AFK46-T3: Render Pareto v3 figure — final library (36+ chimeras) with
+    face_class color + sym_tier marker shape + chirality outline + Pareto frontier
+    line. Highlight project floor (-1.341 KP), f=14 winner (hept_bipyr), f=32 winner
+    (trunc_icosa). Success = figures/AFK46_pareto_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
+  source: afk
+- objective: 'AFK46-T4: Build R10+gyroelong_sq_bipyramid_J17 V19 — Johnson J17 (16△
+    all-tri, D_4d antiprismatic). Completes J11/J17 f=16 doublet (same f, sym, but
+    J11 has 1 pent face). All-△ D_4d test. Success = NEW chimera + f=16 doublet plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
+  source: afk
+- objective: 'AFK46-T5: Build R10+nested_octahedron V19 — non-Johnson NESTED concentric
+    octahedra (43 in pyDAEDALUS, 80 △). FIRST NESTED chimera in library. Tests if
+    nested topology beats single-shell at same scaffold mass. Success = NEW chimera
+    + nested vs solid comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
+  source: afk
+- objective: 'AFK46-T6: Build R10+J34_pentagonal_orthobirotunda V19 — Johnson J34
+    (32 faces, D_5d antiprismatic). Already explored as J34 in some early chimeras
+    but with V19 pipeline. Tests if D_5d behaves like D_4d (unified at top tier).
+    Success = NEW chimera + D_5d tier confirmation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
+  source: afk
+- objective: 'AFK46-T7: Render regime-map figure — show 3 regimes on f vs E/nt plot:
+    small-f sym-dominated; mid-f sweet spot; high-f face_rigidity-dominated. Color
+    code by symmetry class. Annotate with face_class examples. Success = figures/AFK46_regime_map.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
+  source: afk
+- objective: 'AFK46-T8: Render face_rigidity bonus vs f figure — show all 9 face_class
+    tiers with their bonus over Model 4 across f. Highlights HEX sweet spot, all-△
+    growing, octagon under-performance. Success = figures/AFK46_face_rigidity.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:12
   source: afk

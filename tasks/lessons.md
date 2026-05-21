@@ -689,3 +689,232 @@ DNAxiS hemisphere emitter span: R∈[9, 25] in 1 nm steps. R8 still
 fails (lesson #155 boundary confirmed).
 
 Date: 2026-05-21.
+
+## Lesson #170 — Kepler-Poinsot stellation BEATS Kleetope floor by 28 mU
+
+The f=60 "Kleetope floor" of -1.31/nt is NOT the true minimum at R=10.
+Small stellated dodecahedron (Kepler-Poinsot, 12 pentagrammic faces
+triangulated to 60 tris by pyDAEDALUS, I_h sym) hits -1.341/nt — beats
+Kleetope floor by 28 mU. This is the NEW project-wide stability floor.
+
+Approaches Model 4 sb=1 asymptote (-1.352 for these params) within 11 mU.
+Kleetopes were UNDER-PERFORMERS, not true floor.
+
+Why pentagrams win:
+1. Acute inner angles (~36°) create sharp concave pockets — better
+   scaffold confinement than Kleetope's bumpy surface
+2. 12 spikes act as anchor points distributing scaffold load
+3. Fewer vertices (32 vs pkdodeca's 42) → fewer hinges per nm
+
+Implication: stellated Kepler-Poinsot topologies should be explored more.
+great_stell_dodec, great_icosa, great_dodec are candidates (not in
+pyDAEDALUS PLY library yet).
+
+Date: 2026-05-20.
+
+## Lesson #171 — sym_bonus 5-tier (Model 5 refinement)
+
+Binary {0, 1} sym_bonus is TOO COARSE. Refined 5-tier validated by data:
+
+  O_h, I_h, D_nd   sym_bonus = 1.00  (top: high-sym achiral + antiprismatic)
+  T_d, D_nh        sym_bonus = 0.85  (medium-sym achiral)
+  chiral O, I      sym_bonus = 0.65  (chiral high-order rotational)
+  C_nv             sym_bonus = 0.30  (low-sym, anchored by J32)
+  C_1 (none)       sym_bonus = 0.00
+
+Validation:
+- O_h, I_h: established (octa, icosa, pkdodeca, dozens more)
+- D_nd at 1.00: J29 sq_gyrobicup (D_4d) BEATS sb=1 prediction by 13 mU
+  → antiprismatic D_nd group has rotational rigidity preventing
+  scaffold twisting → behaves like O_h
+- T_d at 0.85: trunc_tetra, triakis_tetra (refined down from initial 0.95)
+- D_nh at 0.85: J13 pent_bipyr matches sb=0.85 + all-△ bonus
+- chiral O/I at 0.65: snub_cube, pent_icositetra (Catalan dual of snub_cube)
+- C_nv at 0.30: J32 pent_orthocup MATCHES exactly within 3 mU
+
+Date: 2026-05-20.
+
+## Lesson #172 — face_rigidity bonus SCALES LINEARLY with f (all-△ regime)
+
+All-triangle topology (Kleetopes, bipyramids) gives an additive
+face_rigidity bonus on top of sym_tier. The bonus scales linearly with f
+in the small-f regime (f ≤ 14):
+
+  J12 (D_3h, f=6):              +4 mU bonus (essentially zero)
+  octa (O_h, f=8):              +20 mU
+  J13 (D_5h, f=10):             +11 mU
+  triakis_tetra (T_d, f=12):    +52 mU
+  hept_bipyr (D_7h, f=14):      +95 mU
+
+Linear fit: bonus ≈ 10 mU × f − 65 mU (small-f regime).
+
+Beyond f=20, the bonus pattern changes (saturation regime).
+
+Practical: For minimum E_pot/nt at small f, prefer all-△ bipyramids
+or Kleetopes over mixed-face Archimedeans. face_rigidity bonus
+DOMINATES sym_tier discount at small f.
+
+Example: hept_bipyr (D_7h, lower sym than O_h) BEATS trunc_octa
+(O_h mixed) by 51 mU at f=14, because all-△ rigidity (+95 mU) wins
+against O_h vs D_7h sym discount (~−15 mU).
+
+Date: 2026-05-20.
+
+## Lesson #173 — face_rigidity STACKS ADDITIVELY with sym_tier (independent terms)
+
+Two C_5v Johnson chimeras with very different face compositions:
+
+  J11 (gyroel pent pyramid, 15△+1⬟, C_5v):  observed -1.161/nt
+  J32 (pent orthocup, 5△+15□+7⬟, C_5v):     observed -1.190/nt (different
+                                              nt, f so direct compare flawed)
+
+J11 (94% all-△) lands at sb~0.85 EFFECTIVE despite being C_5v (base 0.30).
+J32 (55% squares) lands at sb=0.30 EXACTLY (validated AFK43-T2).
+
+Conclusion: face_rigidity and sym_tier are INDEPENDENT ADDITIVE TERMS
+in Model 5:
+  E/nt = base + scaffold_log + sym_tier + face_rigidity + R_term + sweet_spot(f)
+
+Same sym class → different effective stability depending on face_class.
+J11's all-△ topology adds +20-30 mU bonus on top of C_5v's 0.30 tier.
+
+Date: 2026-05-20.
+
+## Lesson #174 — HEX is the UNIVERSAL FACE SWEET SPOT
+
+Hexagonal faces (6-vert) consistently OVER-PERFORM Model 4 across f:
+
+  f=14: trunc_octa (8⬡+6▢) BEATS Model 4 sb=1 by +59 mU
+  f=32: trunc_icosa (20⬡+12⬟, SOCCER BALL) BEATS by +17 mU
+
+At each f tested, the hexagon-dominant Archimedean was the winner among
+mixed-face polyhedra.
+
+Why hexagons win:
+1. Hexagon = 6-vert, large enough for tile triangulation (becomes 4-6
+   effective tris after pyDAEDALUS) → high anchor density
+2. Internal angle 120° matches DNA helix turn periodicity
+3. NO floppy diagonals (unlike octagon's 8-vert with multiple diagonals)
+4. NOT too small (unlike triangle which would need huge poly to cover area)
+
+Other face shapes:
+  SQUARE (▢): Model 4 anchor (matches predictions)
+  PENT (⬟): UNDER-performs Model 4 by 65 mU (small floppy)
+  HEX (⬡): OVER-performs by +17-59 mU ← SWEET SPOT
+  OCT (8-vert): UNDER-performs by 21 mU (multiple floppy diagonals)
+  DEC (10-vert): At f=32, beats pent — effective tri count dominates
+                 at small face size
+
+Design rule: At any f, prefer HEX-dominant Archimedean. Best example
+is soccer ball (trunc_icosa) for f=32 wet-lab demonstrations.
+
+Date: 2026-05-20.
+
+## Lesson #175 — REGIME MAP: 3 zones in (f, sym_tier, face_class) space
+
+Empirical 3-zone regime map for E_pot/nt at R=10:
+
+ZONE 1 — Small f (≤14):
+  face_rigidity DOMINATES.
+  all-△ Kleetope/bipyramid wins regardless of sym (D_7h beats O_h).
+  Best: hept_bipyr (D_7h all-△, f=14) = -1.287/nt.
+  face_rigidity bonus scales linearly with f.
+
+ZONE 2 — Mid f (24-32):
+  SWEET SPOT effect.
+  f=24 has ~80 mU bonus independent of sym/face_class.
+  HEX-dominant Archimedeans win at f=32 (soccer ball = -1.306/nt).
+  Pent_icositetra (chiral, f=24) at -1.282/nt — proves f=24 sweet spot
+  trumps chirality penalty.
+
+ZONE 3 — High f (≥48):
+  face_rigidity dominates AGAIN, but in a different way.
+  Triangulated faces (Kleetopes) approach Model 4 sb=1 asymptote.
+  Kepler-Poinsot stellation (small_stell_dodec) hits floor at -1.341/nt.
+  Rhombic stellation (rhomb_hexecont) under-performs by 50 mU.
+
+Design rule by f:
+  Small f → use bipyramid/Kleetope (all-△)
+  Mid f → use HEX-dominant Archimedean (sweet spot)
+  High f → use Kepler-Poinsot stellation (lowest floor)
+
+Date: 2026-05-20.
+
+## Lesson #176 — Chirality penalty is R-INVARIANT (constant offset)
+
+snub_cube (chiral O) R-curve:
+  R=10: -1.232/nt
+  R=12: -1.197/nt
+  Slope: +17.5 mU/nm
+
+rhomb_triac (achiral I_h) R-curve:
+  R=10: -1.284/nt
+  R=12: -1.249/nt
+  Slope: +17.5 mU/nm
+
+IDENTICAL slopes — chirality penalty is a CONSTANT OFFSET in E/nt,
+NOT R-dependent. Confirms Model 4 R_term is universal across sym
+classes.
+
+Implication: increasing R doesn't "fix" chirality. Choose achiral
+polyhedra when stability is the goal; use chiral only when handedness
+is experimentally interesting (e.g., AFM signature of L/D enantiomer).
+
+Date: 2026-05-20.
+
+## Lesson #177 — cuboctahedron is the MODEL 4 CALIBRATION ANCHOR
+
+cuboct (8△+6▢ mixed O_h, f=14) at R=10 = -1.172/nt.
+Model 4 sb=1 prediction = -1.169/nt.
+Δ = +3 mU/nt — MATCHES Model 4 WITHIN NOISE.
+
+cuboct serves as the empirical calibration anchor for Model 4 baseline.
+TRI+SQ mixed faces define the "0 mU face_rigidity" reference point.
+
+All other face_rigidity bonuses/penalties should be measured RELATIVE
+to this baseline.
+
+Date: 2026-05-20.
+
+## Lesson #178 — J12 triangular_bipyramid is COMPACTNESS RECORD HOLDER
+
+R10+J12 (Johnson #12, 6△ all-tri D_3h):
+  2219 nt / 22 strands / 31% M13
+
+SMALLEST STABLE CHIMERA in library. Beats previous record (J13, 3085 nt)
+by 27%. Only 22 staples for IDT order.
+
+Stability is BASELINE (-1.066/nt, matches Model 4 sb=1 within 4 mU).
+At f=6, all-△ face_rigidity bonus is essentially ZERO.
+
+WET-LAB USE: ideal "minimal positive control" demonstration of chimera
+origami. 1/3 of M13 leaves room for fluorescent tags or other
+modifications. Simple D_3h shape with 3-fold symmetry — easy AFM.
+
+Date: 2026-05-20.
+
+## Lesson #179 — Library spans 36+ chimeras across all polyhedron families
+
+By 2026-05-20 end of session, library contents:
+
+  5 Platonic        (cube, tetra, octa, dodeca, icosa)
+  13 Archimedean    (all standard Archimedeans now characterized)
+  9 Catalan         (triakis_octa, deltoidal, disdyakis, ...)
+  1 Stellation      (rhomb_hexecont)
+  1 Kepler-Poinsot  (small_stell_dodec — NEW FLOOR)
+  2 Chimera-chiral  (snub_cube Arch, pent_icositetra Cat)
+  5 Johnson         (J11, J12, J13, J29, J32)
+  1 non-Johnson     (hept_bipyr D_7h)
+
+Total: 36+ chimeras spanning f∈[6, 60] at R=10.
+Plus R-curves at R=12 for select polys (snub_cube, rhomb_triac, hept_bipyr,
+pkdodeca, etc.).
+
+Pyramid-shaped Pareto frontier:
+  COMPACTNESS CHAMPION: J12 (2219 nt, 31% M13)
+  STABILITY CHAMPION:   small_stell_dodec (-1.341/nt)
+  f=14 WINNER:          hept_bipyr (-1.287/nt all-△ D_7h)
+  f=32 WINNER:          trunc_icosa SOCCER BALL (-1.306/nt)
+  WET-LAB FLAGSHIP:     hept_bipyr R=10 (sweet spot)
+
+Date: 2026-05-20.

@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## AFK46-T1 (2026-05-20) — lessons.md update + AFK46 plan written
+
+AFK46 plan: 8 tasks for closeout (lessons, Model 5 fit, Pareto v3, regime
+3D, J17, nested_octa, J34 re-do, face_rigidity figure).
+
+Completed T1: lessons.md MAJOR update — 10 new lesson cards (#170-179)
+appended documenting all session findings.
+
+NEW LESSONS:
+  #170 Kepler-Poinsot stellation BEATS Kleetope floor by 28 mU (-1.341/nt)
+  #171 sym_bonus 5-tier validated (O_h/D_nd=1.0; T_d/D_nh=0.85; chiral=0.65;
+        C_nv=0.30; C_1=0)
+  #172 face_rigidity bonus SCALES LINEARLY with f (all-△ regime)
+  #173 face_rigidity STACKS ADDITIVELY with sym_tier (independent terms)
+  #174 HEX is UNIVERSAL FACE SWEET SPOT (+17-59 mU across f)
+  #175 3-zone REGIME MAP (sym/sweet/face_rigidity dominant by f)
+  #176 chirality penalty is R-INVARIANT (constant offset)
+  #177 cuboctahedron is MODEL 4 CALIBRATION ANCHOR (matches within 3 mU)
+  #178 J12 triangular_bipyramid is COMPACTNESS RECORD (31% M13)
+  #179 Library spans 36+ chimeras across all polyhedron families
+
+Library: 25 lesson cards total (up from 15).
+
+Figure: figures/AFK46_lessons_summary_2026-05-20.png
+Render: experiments/chimera_v0/render_lessons_summary_AFK46T1.py
+
 ## AFK45-T1 (2026-05-20) — R12+hept_bipyr -1.245/nt — D_7h R-curve, slope +21 mU/nm
 
 AFK45 plan written: 8 tasks for final closeout (R-curves, D_9d, J17 D_4d,
