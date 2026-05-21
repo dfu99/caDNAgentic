@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK49-T4 (2026-05-20) — R12+nested_cube -1.304/nt — NESTED CUBE R-curve
+
+Built R12+nested_cube (reused R10 pyDAEDALUS output). V12b auto-splice
+6.69 nm (large, V16 shrunk to 1.50 nm). 8402 nt / 77 strands / 116% M13.
+
+RESULT: E_pot/nt = **-1.304 STABLE**.
+
+NESTED CUBE R-CURVE:
+  R=10+nested_cube: -1.347  7856 nt  108% M13  ← PROJECT FLOOR
+  R=12+nested_cube: **-1.304** 8402 nt  116% M13 ← NEW
+
+  Slope: +21.5 mU/nm  (M4 R_term: +18.4)
+  Δ vs M4 sb=1 at R=12: +131 mU bonus (R=10 was +140 mU)
+
+NESTED R-INVARIANCE COMPARISON:
+  nested_OCTA: +49 mU at both R=10 and R=12 (R-INVARIANT)
+  nested_CUBE: +140 mU (R=10) → +131 mU (R=12) — slight decay ~9 mU
+
+Hypothesis: nested_CUBE has rigid cubic crossover linkages slightly
+strained at larger R; nested_OCTA's triangular shells accommodate
+curvature better.
+
+R-SLOPE COMPARISON (6 face_class entries):
+  hept_bipyr D_7h all-△:  +21.2 mU/nm
+  nested_CUBE:            +21.5 mU/nm ← NEW (similar to hept_bipyr)
+  nested_OCTA:            +18.3 mU/nm (R-invariant)
+  rhomb_triac I_h:        +17.5 mU/nm
+  snub_cube chiral O:     +17.5 mU/nm
+  Model 4 R_term:         +18.4 mU/nm
+
+PARETO IMPACT: R=12 nested_cube approaches trunc_icosa (-1.306).
+  Alternative wet-lab option with smaller scaffold (8402 vs 13382 nt).
+  R=10 nested_cube remains PROJECT CHAMPION at -1.347.
+
+Library: 45+ chimeras.
+
+Figure: figures/R12_nested_cube_v19_AFK49T4_2026-05-20.png
+Render: experiments/chimera_v0/render_R12_nested_cube_v19.py
+
 ## AFK49-T2 (2026-05-20) — R10+ball -1.305/nt — FIRST ORGANIC shape; high-f saturation
 
 Built R10+ball (pyDAEDALUS #47, non-Johnson abstract sphere approximation,

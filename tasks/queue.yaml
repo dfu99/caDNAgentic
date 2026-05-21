@@ -5972,10 +5972,34 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 20:17
   source: manual
   started: 2026-05-20 22:43
+  completed: 2026-05-20 22:47
+  commits: 2
+  notes: 'AFK49-T2 DONE: R10+ball V19 — FIRST organic shape chimera.
+
+
+    17607 nt / 119 strands / E_pot/nt = -1.305 STABLE. 243% M13.
+
+
+    f=80 approx-sphere with 80 triangulated faces.
+
+    Model 4 OVER-predicts by 72 mU (saturation regime).
+
+    Lands NEAR Kleetope floor (-1.31), NOT below.
+
+
+    KEY: High-f saturation. Extra faces beyond ~60 give diminishing returns.
+
+    Model 6 needs asymptotic face_log term.
+
+
+    Library: 44+ chimeras.
+
+
+    Figure: figures/R10_ball_v19_AFK49T2_2026-05-20.png'
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5985,16 +6009,21 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 20:17
   source: afk
+  started: 2026-05-20 22:47
+  completed: 2026-05-20 23:52
+  commits: 32
+  notes: Recovered stale in_progress item via 32 commit(s).
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 20:47
   source: manual
+  started: 2026-05-20 23:52
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -21524,10 +21553,17 @@ queue:
   added: 2026-05-20 23:00
   source: afk
   completed: 2026-05-20 23:20
-  notes: "AFK49-T2: R10+ball V19. 17607 nt / 119 strands / E_pot/nt = -1.305 STABLE.\n243%
-    M13. FIRST organic shape chimera (80 triangulated faces, approx sphere).\nHigh-f saturation:
-    Model 4 over-predicts by 72 mU at f=80. Ball lands NEAR\nKleetope floor (-1.31), confirming
-    saturation regime. Need Model 6 with\nasymptotic face_log term.\nFigure: figures/R10_ball_v19_AFK49T2_2026-05-20.png"
+  notes: 'AFK49-T2: R10+ball V19. 17607 nt / 119 strands / E_pot/nt = -1.305 STABLE.
+
+    243% M13. FIRST organic shape chimera (80 triangulated faces, approx sphere).
+
+    High-f saturation: Model 4 over-predicts by 72 mU at f=80. Ball lands NEAR
+
+    Kleetope floor (-1.31), confirming saturation regime. Need Model 6 with
+
+    asymptotic face_log term.
+
+    Figure: figures/R10_ball_v19_AFK49T2_2026-05-20.png'
 - objective: 'AFK49-T3: Build R10+rod V19 — pyDAEDALUS #50 (rod elongated shape).
     Tests extreme elongation (cylindrical). Compares with bipyramid stability. Success
     = NEW chimera + rod test.'
@@ -21539,9 +21575,14 @@ queue:
     (nested topology). Combined with R10 (-1.347) gives slope. Validates nested face_class
     scaling. Success = NEW chimera + nested R-curve.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 23:00
   source: afk
+  completed: 2026-05-20 23:30
+  notes: "AFK49-T4: R12+nested_cube V19. 8402 nt / 77 strands / E_pot/nt = -1.304 STABLE.\n116%
+    M13. Nested CUBE R-slope +21.5 mU/nm (slightly steeper than M4 R_term).\nBonus +140 mU (R=10)
+    → +131 mU (R=12) — slight decay ~9 mU. Nested OCTA was\nR-INVARIANT; nested CUBE has small R-decay.
+    R=10 nested_cube remains floor (-1.347).\nFigure: figures/R12_nested_cube_v19_AFK49T4_2026-05-20.png"
 - objective: 'AFK49-T5: Render Pareto v3 FINAL figure — 41+ chimeras with face_class
     color, sym_tier marker, chirality outline. Highlight nested_cube floor (-1.347).
     Success = figures/AFK49_pareto_final.png.'
