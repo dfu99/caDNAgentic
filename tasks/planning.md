@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK53-NEW2 (2026-05-21) — R13+nested_cube -1.297/nt — 7-pt R-curve reveals SAWTOOTH
+
+GAP-FILL between R=12 and R=14 (testing the R~14 deviation from M4).
+V12b auto pair distance 5.77 nm. 8570 nt / 80 strands.
+
+RESULT: E_pot/nt = **-1.297 STABLE**.
+
+NESTED_CUBE 7-POINT R-CURVE (now most-characterized in library):
+  R=9:  -1.354 (FLOOR)
+  R=10: -1.347
+  R=11: -1.344
+  R=12: -1.304
+  R=13: **-1.297** ← NEW (this work)
+  R=14: -1.256
+  R=15: -1.249
+
+Slopes (mU/nm): +7.0 / +3.0 / +40.0 / **+6.9** / **+41.1** / +7.0
+
+⚡⚡ POST-JUMP REGIME IS SAWTOOTH, NOT M4-LINEAR:
+  - R=12-13: shallow (+7)   ← was hidden in 5-pt curve
+  - R=13-14: JUMP #2 (+41)  ← was hidden in 5-pt curve
+  - R=14-15: shallow (+7)
+  - 5-pt average emerges as +18.4 (M4) but TRUE structure is period-2 oscillation
+
+PHYSICAL CAUSE: dnaxis hemi adds ~2.6 nm/ring (INTERHELICAL).
+Odd-nm R values (9,11,13,15) snap to ring boundaries.
+Even-nm R values (12,14,16) fall mid-ring, spike strain.
+
+Revised Model 7: piecewise sawtooth R_term, no smooth M4 region above R=12.
+
+DESIGN RULE: prefer ODD R (R∈{9,11,13,15}) for chimera scale-up.
+R=13 is the best high-R choice at -1.297.
+
+Library: 58+ chimeras, 1 seven-point R-curve.
+
+Figure: figures/R13_nested_cube_v19_sawtooth_2026-05-21.png
+Render: experiments/chimera_v0/render_R13_nested_cube_v19.py
+
 ## AFK53-NEW (2026-05-21) — R14+nested_cube -1.256/nt — 6-pt R-curve, R~14 saddle?
 
 Filled post-jump regime between R=12 and R=15. V12b 4.87 nm pair.
