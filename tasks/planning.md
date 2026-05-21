@@ -1,5 +1,46 @@
 # Planning -- caDNAgentic
 
+## AFK58-T3 (2026-05-21) — R16+nested_octa: SECOND OCTA JUMP discovered (+62 mU/nm)
+
+Splicer iteration: built R16+nested_octa.
+10634 nt / 103 strands / E_pot/nt = **-1.125 STABLE** / bbox 81 nm.
+
+7-POINT nested_octa R-CURVE:
+  R= 9: -1.277
+  R=10: -1.271
+  R=11: -1.268
+  R=12: -1.234
+  R=13: -1.190
+  R=15: -1.187
+  R=16: **-1.125** ← NEW
+
+⚡⚡ DISCOVERY: SECOND OCTA JUMP AT R=15→16 (+62 mU/nm)
+   BIGGEST single jump observed in the library (cube max was +48).
+
+OCTA RHYTHM (different from cube):
+  plateau → JUMP (R12-13, +44.5) → FLAT (R13-15) → BIG JUMP (R15-16, +62)
+  Period ~3 nm; sparser jumps but bigger amplitude
+
+CUBE rhythm: period 2 nm, every-other-R jumps, smaller (+40-48)
+OCTA rhythm: period ~3 nm, sparser jumps, bigger (+44-62)
+
+⚡ PERIOD-AVERAGED IDENTICAL:
+   octa R9→R16 = +21.7 mU/nm
+   cube R9→R16 = +21.9 mU/nm
+   Both match M4 (+18.4) within 18%.
+
+CONJECTURE: jump locations are TOPOLOGY-SPECIFIC ring-snap radii.
+  Cube (4-fold symmetry): jumps at R=12, 14, 16, 18 (every 2 nm)
+  Octa (3-fold symmetry): jumps at R=13, 16 (every 3 nm)
+  Need more data to confirm pattern.
+
+DESIGN: octa has FEWER bad R-choices (one big jump vs multiple smaller ones)
+but each bad R is WORSE. Trade-off depends on whether you can guarantee
+R precision in fabrication.
+
+Figure: figures/AFK58T3_R16_nested_octa_2026-05-21.png
+Render: experiments/chimera_v0/render_R16_nested_octa_AFK58T3.py
+
 ## AFK58 (2026-05-21) — 8-task plan + T1+T2: Platonic I_h chimeras at R=9
 
 AFK58 plan T1-T8 added to queue.
