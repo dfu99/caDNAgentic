@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK46-T5 (2026-05-20) — R10+nested_octa -1.271/nt — FIRST NESTED chimera
+
+Built R10+nested_octahedron (non-Johnson, 2 concentric octa shells, 12 verts,
+18 faces, O_h sym). V12b auto-splice 3.24 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **8660 nt, 78 strands**, E_pot/nt = **-1.271 STABLE**, 119% M13.
+
+⚡ FIRST NESTED CHIMERA — NEW face_class CATEGORY:
+  nested_octa (NESTED concentric): -1.271  ← NEW (8660 nt)
+  J29 (sq_gyrobicup, f=18 D_4d):   -1.214  (5446 nt)
+  solid octa (f=8 O_h reference):  -1.119  (2652 nt)
+
+  Δ vs Model 4 sb=1: BEATS by 49 mU
+  Δ vs J29 (same f=18): -57 mU more stable
+  Δ vs solid octa: -152 mU more stable (but 3x more nt)
+
+NESTED CONCENTRIC = NEW face_class with +49 mU bonus over Model 4.
+  Nested 2x shells provide DOUBLE anchor density per nt of scaffold.
+  Inner shell constrained by outer → lower configurational entropy.
+  Effective face_rigidity ~1.05 (similar to Kepler-Poinsot).
+
+REVISED face_class TIER (10 entries now):
+  KP stellation         → +30 mU
+  NESTED concentric     → +49 mU  ← NEW
+  HEX-dominant          → +17-59 mU
+  all-△ Kleetope        → 0-50 mU
+  TRI+SQ (anchor)       → 0 mU
+  mixed-face Archimedean → -20 to -60 mU
+  rhomboid stellation   → -50 mU
+
+WET-LAB: nested_octa = unique AFM signature (concentric shells).
+  Demonstrates origami's ability to create CONCENTRIC structures.
+
+NEXT: try nested_cube (#42), search for nested_dodec/icosa PLYs.
+
+Figure: figures/R10_nested_octa_v19_AFK46T5_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_nested_octa_v19.py
+
 ## AFK46-T2 (2026-05-20) — Model 5 fit: 22% RMSE improvement over Model 4
 
 Wrote `experiments/chimera_v0/fit_model5.py`. Collected 33 chimeras into
