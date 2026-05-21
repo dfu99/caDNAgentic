@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK52-T2 (2026-05-21) — R9+trunc_icosa SOCCER -1.310/nt — shallow low-R bonus
+
+Built R9+trunc_icosa (reused R10 pyDAEDALUS). V12b 1.26 nm pair (clean).
+13256 nt / 88 strands / 183% M13.
+
+RESULT: E_pot/nt = **-1.310 STABLE**.
+
+⚡ LOW-R BONUS CATALOG (5 topologies measured at R9→R10):
+  nested_cube:   +7.0 mU/nm  (LARGEST)
+  nested_octa:   +5.6 mU/nm
+  trunc_icosa:   +4.0 mU/nm  ← NEW (Archimedean f=32)
+  small_stell:   +3.3 mU/nm
+  M4 baseline:   +18.4 mU/nm
+
+Pattern: nested > non-nested > KP > all SHALLOW vs M4 (which over-predicts).
+
+R9 CHIMERA RANKINGS (5 measured):
+  1. R9+nested_cube:       -1.354  (FLOOR, 107% M13)
+  2. R9+small_stell_dodec: -1.344  (236% M13)
+  3. R9+trunc_icosa:       **-1.310** ← NEW (183% M13)
+  4. R9+nested_octa:       -1.277  (118% M13)
+  5. R9+pure cube:         -1.094  (34% M13, isolation test)
+
+⚡ NESTED REMAINS DOMINANT — 40 mU gap between best non-nested
+(soccer ball) and best nested (cube). NESTED bonus (~260 mU) cannot
+be matched by topology optimization alone.
+
+PARETO ALTERNATIVES:
+  - Floor:        R9+nested_cube
+  - Aesthetic:    R9+trunc_icosa (soccer ball)
+  - Visual drama: R9+small_stell (stellated)
+  - Compactness:  R9+nested_cube (best E/nt at small nt)
+
+Library: 53+ chimeras.
+
+Figure: figures/R9_trunc_icosa_v19_AFK52T2_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_trunc_icosa_v19.py
+
 ## AFK52-T1 (2026-05-21) — R11+nested_octa -1.268/nt — UNIVERSAL plateau+jump
 
 AFK52 plan: 8 tasks (R11 nested_octa, R9+trunc_icosa, R9+J34, R15+nested_cube,
