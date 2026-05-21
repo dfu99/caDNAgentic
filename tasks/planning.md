@@ -1,5 +1,36 @@
 # Planning -- caDNAgentic
 
+## AFK42-T2 (2026-05-20) — R10+cuboct -1.172/nt — f=14 HEX+SQ BEATS TRI+SQ
+
+Built R10+cuboctahedron (Archimedean #6, 8△+6▢ MIXED, O_h, 12 verts, 24 edges).
+V12b auto-splice 2.97 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **4208 nt, 36 strands**, E_pot/nt = **-1.172 STABLE**, 58% M13.
+
+f=14 FACE-SHAPE HEAD-TO-HEAD (both O_h, both mixed):
+  R10+cuboct (8△+6▢):       **-1.172** ← NEW  (4208 nt)
+  R10+trunc_octa (8⬡+6▢):   -1.236         (5022 nt)
+
+  Δ = +64 mU/nt — trunc_octa BEATS cuboct
+  Δ vs Model 4 sb=1 (cuboct, -1.169): -3 mU/nt — MATCHES Model 4 within 3 mU!
+
+⚡ COUNTERINTUITIVE — HEX+SQ BEATS TRI+SQ at f=14:
+  Expected: triangulated face (cuboct △) > truncated hexagon (trunc_octa ⬡).
+  Observed: trunc_octa OVER-PERFORMS Model 4 by 59 mU. cuboct matches Model 4.
+
+  Possible mechanism: pyDAEDALUS triangulates faces internally. trunc_octa's
+  6 hexagons → 6 tris each = 48 effective tris; cuboct's 8 △ stay 8 tris.
+  Effective tri count: 48 vs 8 → trunc_octa has 6x more anchors per face count.
+
+KEY INSIGHT for Model 5: face_rigidity should count EFFECTIVE triangles
+  AFTER triangulation, not surface-level face count. Naive face shape
+  classification misses this.
+
+cuboct serves as MODEL 4 CALIBRATION ANCHOR — matches prediction exactly.
+
+Figure: figures/R10_cuboct_v19_AFK42T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_cuboct_v19.py
+
 ## AFK42-T1 (2026-05-20) — R10+icosidodec -1.207/nt — f=32 transition zone, mixed-face penalty
 
 AFK42 plan: 8 tasks centered on filling Archimedean gaps + Model 5 fit + Pareto v3.
