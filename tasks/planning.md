@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## NEW VARIANT (2026-05-21) — R25+nested_cube: 11-pt curve, M4 EXACTLY confirmed
+
+Largest hemi in dnaxis range. 13484 nt / 147 strands / E_pot/nt = **-1.058 STABLE**.
+V12b splice pair distance 0.514 nm (3rd-tightest after R20=0.277 and R22=0.447).
+
+FULL 11-POINT nested_cube R-CURVE (R=9-25, spans entire dnaxis range):
+  R=9: -1.354 (floor)
+  R=10: -1.347, R=11: -1.344, R=12: -1.304, R=13: -1.297
+  R=14: -1.256, R=15: -1.249, R=16: -1.201
+  R=18: -1.172, R=20: -1.122, R=22: -1.104
+  R=25: **-1.058** ← NEW
+
+⚡ R9→R25 AVERAGE SLOPE = +18.5 mU/nm
+   Model 4 R-term prediction: +18.4 mU/nm
+   MATCH WITHIN 0.5%! Model 4 confirmed as period-averaged limit.
+
+3-REGIME MODEL FULLY CONFIRMED:
+  I  (R=9-11):  PLATEAU at floor (~+5 mU/nm)
+  II (R=11-15): SHARP SAWTOOTH (jumps +40-48, plateaus +7, period 2 nm)
+  III (R≥16):  DAMPED → M4-linear at very high R (+15-25 mU/nm noisy)
+
+Physical: at R=25 hemi cap is so wide that nested_cube inner shell occupies
+only a fraction of the equator. Ring-snap selection no longer matters; bulk
+DNA elasticity (M4) takes over.
+
+Splice quality: V12b at 0.514 nm. Top 3 tightest splices in library are all
+from THIS session (R20, R22, R25 nested_cube) — large-R hemis happen to
+geometrically align with nested_cube equator scaffold positions.
+
+Figure: figures/R25_nested_cube_v19_2026-05-21.png
+Render: experiments/chimera_v0/render_R25_nested_cube_v19.py
+
 ## AFK57-T3 (2026-05-21) — R22+nested_cube: SAWTOOTH DAMPING revealed
 
 Equator splicer iteration: built R22+nested_cube to extend R-curve beyond R=20.
