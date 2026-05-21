@@ -1,5 +1,28 @@
 # Planning -- caDNAgentic
 
+## AFK55-T2 (2026-05-21) — R9+nested_octa passes CUDA MD (3rd validated chimera)
+
+3-way MD-validated leaderboard so far:
+                            min-only    MD       Δ MD-min (mU)
+  R9+nested_CUBE             -1.354    -1.295    +59
+  R9+nested_OCTA             -1.277    -1.280    -3   (NEW; min was already accurate)
+  R13+nested_CUBE            -1.297    -1.258    +39
+
+Findings:
+  - MD pulls energies up 0-60 mU from min-only floor (thermal sampling exposes E)
+  - nested_OCTA min was MOST accurate (pulled up only 3 mU)
+  - nested_CUBE min OVERESTIMATED stability by 39-59 mU
+  - R9+cube still floor in MD but margin SHRANK 77→15 mU vs octa
+
+R9+nested_octa specifics:
+  - 8534 nt / 76 strands
+  - bbox 56x55x61 → 59x59x69 nm (slight thermal expansion)
+  - max strand drift 4.21 nm (no dissociation)
+  - E_pot/nt MD = -1.280 STABLE
+
+Figure: figures/AFK55T2_R9_nested_octa_cuda_md_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_octa_cuda_md_validation.py
+
 ## AFK55 (2026-05-21) — 8-task plan + T1: R13+nested_cube passes CUDA MD
 
 AFK55 plan written to queue (T1-T8): MD-validate library candidates, test sawtooth at R16/R17,
