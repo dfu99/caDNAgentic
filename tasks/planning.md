@@ -1,5 +1,54 @@
 # Planning -- caDNAgentic
 
+## AFK50-NEW (2026-05-21) — R9+nested_cube **-1.354/nt — NEW PROJECT FLOOR**
+
+NOVEL VARIANT: lowest possible R (R9, hemi R8 fails) paired with our
+best topology (nested_cube). NEW chimera variant — never tried before.
+
+Built R9+nested_cube reusing R10 pyDAEDALUS output. V12b auto-splice
+**8.54 nm** (very large — V16 needed 90 iters to shrink). 7730 nt /
+68 strands / 107% M13 — near-perfect M13mp18 fit.
+
+RESULT: E_pot/nt = **-1.354 STABLE**  ⭐ NEW PROJECT FLOOR
+  (prior: R10+nested_cube at -1.347, +7 mU improvement)
+
+⭐ NESTED_CUBE 3-POINT R-CURVE IS NON-LINEAR:
+  R=9+nested_cube:  **-1.354**  ← NEW FLOOR (107% M13)
+  R=10+nested_cube: -1.347  (108% M13, prior floor)
+  R=12+nested_cube: -1.304  (116% M13)
+
+  R9→R10 slope:  +6.6 mU/nm  (SHALLOW — near floor)
+  R10→R12 slope: +21.5 mU/nm (STEEP — strain accumulates)
+  Avg slope:     +16.7 mU/nm  (close to M4 +18.4)
+
+⚡ NEW INSIGHT — R-CURVE SHAPE IS TOPOLOGY-DEPENDENT:
+  - nested_OCTA (triangular): LINEAR R-invariant
+  - nested_CUBE (rigid):      NON-LINEAR, steepens with R
+  - trunc_dodec (decagon):    LINEAR, shallow (+12.1)
+  - hept_bipyr (all-△):       LINEAR, steepest (+21.2)
+
+  Model 4/5 linear R_term insufficient for rigid polyhedra.
+  Model 7 needs R-strain term scaled by face_rigidity.
+
+DESIGN INSIGHT — NESTED_CUBE HAS NATURAL OPTIMUM AT R~9:
+  At low R, cube edges align well with hemisphere curvature.
+  At high R, rigid cubic linkages strain progressively.
+  R9 is the optimum (R8 dnaxis fails).
+
+WET-LAB IMPLICATIONS:
+  PRIMARY CANDIDATE — R9+nested_cube:
+  - 7730 nt = 107% M13 (perfect fit)
+  - 68 strands (very manageable)
+  - Compact bbox (~52 nm cube)
+  - Unique concentric AFM signature
+
+  Δ vs Model 4 sb=1 at R=9: -128 mU (HUGE NESTED bonus at low R)
+
+Library: 47+ chimeras.
+
+Figure: figures/R9_nested_cube_v19_NEW_FLOOR_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_nested_cube_v19.py
+
 ## AFK50-T2 (2026-05-21) — R12+trunc_dodec -1.199/nt — DECAGON R-curve
 
 Built R12+trunc_dodec (reused R10 pyDAEDALUS, truncated_dodecahedron_44).
