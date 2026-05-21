@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## AFK42-T4 (2026-05-20) — R10+trunc_dodec -1.223/nt — decagon BEATS pent at f=32
+
+Built R10+truncated_dodecahedron (Archimedean #12, 20△+12 DECAGON, I_h, 60 verts,
+90 edges). V12b auto-splice 1.63 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **13338 nt, 89 strands**, E_pot/nt = **-1.223 STABLE**, 184% M13.
+
+f=32 I_h MIXED-FACE HEAD-TO-HEAD AT R=10:
+  R10+icosidodec (20△+12⬟ pent):       -1.207   9316 nt
+  R10+trunc_dodec (20△+12 decagon):    **-1.223** ← NEW (13338 nt)
+
+  Δ = -16 mU/nt — decagon BEATS pentagon by 16 mU
+  Δ vs Model 4 sb=1: +66 mU/nt (still under Model 4 by 66 mU)
+
+⚡ COUNTERINTUITIVE — DECAGON BEATS PENTAGON AT f=32:
+  Expected: pentagon (5-vert, golden-ratio constraint) → more rigid than
+  decagon (10-vert, multiple floppy diagonals).
+  Observed: opposite. Effective tri count probably explains it:
+    icosidodec pent → 60 tris (12×5) + 20 = 80 effective tris
+    trunc_dodec dec → 120 tris (12×10) + 20 = 140 effective tris
+    +75% more anchor density → 16 mU stability bonus.
+
+⚡ FACE-SHAPE RANKING IS f-DEPENDENT:
+  f=14: HEX (6-vert) > SQ (4-vert) > OCT (8-vert)
+  f=32: DECAGON (10-vert) > PENT (5-vert)
+
+  At small f (large faces), vertex-count flexibility dominates.
+  At mid f (small faces), effective tri count dominates.
+  HEX is universal sweet spot.
+
+MODEL 5 REFINEMENT — face_class is JOINT (f, vertex_count):
+  Single 'face_rigidity' tier is INSUFFICIENT.
+  Need 2D rigidity(f, n_vert) table — interaction effect.
+
+Figure: figures/R10_trunc_dodec_v19_AFK42T4_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_trunc_dodec_v19.py
+
 ## AFK42-T3 (2026-05-20) — R10+trunc_cube -1.163/nt — completes f=14 triplet, OCT faces hurt
 
 Built R10+truncated_cube (Archimedean #10, 8△+6⬡ mixed, O_h, 24 verts, 36 edges).

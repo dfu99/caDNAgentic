@@ -5518,16 +5518,26 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 16:17
   source: manual
   started: 2026-05-20 21:24
+  completed: 2026-05-20 21:28
+  commits: 2
+  notes: "AFK42-T3 DONE (Iterate splicer): R10+truncated_cube V19.\nV12b auto-splice\
+    \ 2.27 nm; V16 shrunk to 1.50 nm. oxDNA min @ 277K STABLE.\n\nRESULT: 5940 nt\
+    \ / 44 strands / E_pot/nt = -1.163. 82% M13.\n\nCOMPLETE f=14 TRIPLET AT R=10\
+    \ (all O_h, all mixed):\n  trunc_octa (8⬡+6▢): -1.236  WINNER\n  cuboct (8△+6▢):\
+    \     -1.172  Model 4 ANCHOR (3 mU)\n  trunc_cube (8△+6⬡): -1.163  LOSER  ← NEW\n\
+    \nSpread: 73 mU at fixed (R, f, sym) — LARGEST single-f variability observed.\n\
+    \nFACE-SHAPE RANKING at f=14:\n  TOP:    HEX (⬡) "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 16:17
   source: manual
+  started: 2026-05-20 21:28
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -20720,17 +20730,29 @@ queue:
   added: 2026-05-20 21:25
   source: afk
   completed: 2026-05-20 21:34
-  notes: "AFK42-T3: R10+trunc_cube V19. 5940 nt / 44 strands / E_pot/nt = -1.163 STABLE.\n82%
-    M13. Completes f=14 TRIPLET: trunc_octa (HEX+SQ) -1.236 > cuboct (TRI+SQ) -1.172\n>
-    trunc_cube (TRI+OCT) -1.163. Spread 73 mU at fixed (R,f,sym) — LARGEST single-f
-    variability.\nOCT faces under-perform Model 4 by 21 mU.\nFigure: figures/R10_trunc_cube_v19_AFK42T3_2026-05-20.png"
+  notes: 'AFK42-T3: R10+trunc_cube V19. 5940 nt / 44 strands / E_pot/nt = -1.163 STABLE.
+
+    82% M13. Completes f=14 TRIPLET: trunc_octa (HEX+SQ) -1.236 > cuboct (TRI+SQ)
+    -1.172
+
+    > trunc_cube (TRI+OCT) -1.163. Spread 73 mU at fixed (R,f,sym) — LARGEST single-f
+    variability.
+
+    OCT faces under-perform Model 4 by 21 mU.
+
+    Figure: figures/R10_trunc_cube_v19_AFK42T3_2026-05-20.png'
 - objective: 'AFK42-T4: Build R10+truncated_dodecahedron V19 — 32-face Archimedean
     (20△+12 decagon). Compares with icosidodec (f=32 mixed △+pent) — both f=32 I_h
     so isolates face_class. Success = NEW chimera + f=32 face-class plot.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:25
   source: afk
+  completed: 2026-05-20 21:38
+  notes: "AFK42-T4: R10+trunc_dodec V19. 13338 nt / 89 strands / E_pot/nt = -1.223 STABLE.\nDECAGON
+    BEATS PENTAGON at f=32 by 16 mU — opposite of f=14 ranking.\nFace-shape ranking
+    is f-DEPENDENT: HEX>SQ>OCT at f=14; DEC>PENT at f=32.\nModel 5 needs JOINT
+    (f, vertex_count) rigidity table.\nFigure: figures/R10_trunc_dodec_v19_AFK42T4_2026-05-20.png"
 - objective: 'AFK42-T5: Build R10+5xocta multi-poly chimera — probe N=5 packing on
     R=10 hemi (different from R20 in AFK40-T2). Tests if multi-poly bimodal pattern
     scales with hemi R. Success = NEW chimera + R10 multi-poly curve.'
