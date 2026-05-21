@@ -1,5 +1,29 @@
 # Planning -- caDNAgentic
 
+## AFK57-T1 (2026-05-21) — R-LANDSCAPE figure: library synthesis
+
+AFK57 plan (T1-T8) written. T1 done.
+
+R-LANDSCAPE figure synthesizes 29 measured R-data points across 11 topologies:
+  - nested_CUBE 9-pt curve (R9-R20, most-characterized)
+  - nested_OCTA 6-pt curve (R9-R15, phase-shifted from cube)
+  - 9 single-point topologies at R=9 and R=12
+
+Codifies 5 KEY FINDINGS into one figure:
+  1. SAWTOOTH structure (period 2 nm, jumps 30-50 mU/nm, R-quantization)
+  2. TOPOLOGY-DEPENDENT PHASE SHIFT (cube vs octa)
+  3. NESTED bonus = inner-outer mechanism (not just density)
+  4. Model 4 = period-averaged limit (+21 vs +18.4 mU/nm)
+  5. Symmetry hierarchy O_h ≥ I_h > T_d > D_nh > D_9d
+
+Design prescription written into figure:
+  - E-floor: R9+nested_CUBE
+  - R-robust scale-up: nested_OCTA
+  - Avoid: even R for cube, D_9d 9-fold, non-nested polyhedra
+
+Figure: figures/AFK57T1_R_landscape_2026-05-21.png
+Render: experiments/chimera_v0/render_R_landscape_AFK57.py
+
 ## NEW VARIANT (2026-05-21) — R20+nested_cube: 9-pt R-curve + RECORD splice
 
 NEW chimera built via splicer: R20+nested_cube. Extends nested_cube R-curve to R=20.
