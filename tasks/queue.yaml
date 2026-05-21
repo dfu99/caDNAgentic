@@ -5295,10 +5295,13 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 14:17
   source: manual
   started: 2026-05-20 20:53
+  completed: 2026-05-20 20:54
+  commits: 15
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5308,28 +5311,45 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 14:17
   source: afk
+  started: 2026-05-20 20:54
+  completed: 2026-05-20 20:56
+  commits: 15
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 14:47
   source: manual
+  started: 2026-05-20 20:56
+  completed: 2026-05-20 20:57
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 14:47
   source: manual
+  started: 2026-05-20 20:58
+  completed: 2026-05-20 20:59
+  notes: "AFK39-T4 DONE (Iterate on equator splicer): R10+rhomb_hexecont V19.\n\n\
+    V12b auto-splice landed 4.77 nm (sparse rhombic vertices) → V16 shrunk to 1.50\
+    \ nm.\noxDNA min @ 277K converged STABLE.\n\nRESULT: 17448 nt / 126 strands /\
+    \ E_pot/nt = -1.263.\n\nf=60 TOPOLOGY HEAD-TO-HEAD (3 polys now):\n  pkdodeca\
+    \ (Kleetope, 60△)         -1.313   ← floor\n  triakis_icosa (Kleetope, 60△)  \
+    \  -1.312   ← floor\n  rhomb_hexecont (stellation, 60◇) -1.263   ← MISSES BY 50\
+    \ mU\n\nKEY FINDING: -1.31 Kleetope floor does NOT general"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 14:47
   source: manual
+  started: 2026-05-20 20:59
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -20390,6 +20410,68 @@ queue:
 - objective: 'AFK39-T8: Update lessons.md with #155-185 (Model 4 non-linear regime
     map: f<24 linear, f=24 sweet spot, f∈[32,50] linear, f≥60 saturation; multi-poly
     R20+4xocta validated). Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T1: Build R10+snub_cube V19 — chiral O symmetry (sym_bonus=0 in
+    Model 4). Tests Model 4 sym_bonus prediction at f=38. Success = NEW chimera +
+    chiral-vs-achiral plot at fixed f.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 21:00
+  source: afk
+  completed: 2026-05-20 21:01
+  notes: "AFK40-T1: R10+snub_cube V19 — FIRST CHIRAL chimera. 9211 nt / 68 strands /
+    E_pot/nt = -1.232 STABLE. BEATS sym_bonus=0 by 28 mU, falls short of sym_bonus=1
+    by 54 mU. Proposes 5-tier sym_bonus refinement (O_h=1.0, T_d=0.95, chiral=0.65)."
+- objective: 'AFK40-T2: Build R20+5xocta multi-poly chimera — probe 5-fold packing
+    on hemi axis. Adds to bimodal multi-poly curve (N=1,2,3,4 known; N=5 unknown).
+    Tests if pentagonal frustration matches tripod or recovers like N=4. Success =
+    NEW chimera + N stability curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T3: Build R10+rhombic_dodecahedron V19 — 12 rhombic faces, O_h.
+    Tests face_rigidity term at SMALL f. Compares with R10+cube (6 squares) and R10+octa
+    (8 △) at f∈[6,12]. Success = NEW chimera + small-f rigidity plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T4: Build R10+small_stell_dodeca V19 — Kepler-Poinsot stellation
+    (12 pentagrams, I_h). FIRST Kepler-Poinsot in library. Tests if star-faced polys
+    behave like rhombic stellations or Kleetopes. Success = NEW chimera + face-class
+    analysis.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T5: Fit Model 5 (face_rigidity term) — extend Model 4 with rigidity
+    factor: 1.0(△) | 0.95(◇) | 0.92(⬟) | 0.90(pentagram). Refit on all chimera data
+    (~30 points). Compute residuals vs Model 4. Success = Model 5 R² > Model 4 R².'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T6: Render Model 5 calibration figure — plot observed E_pot/nt
+    vs Model 4 prediction AND Model 5 prediction for ~30 chimeras. Color-coded by
+    face_class. Success = figures/AFK40_model5_calibration.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T7: Render R=10 cross-poly grid v3 — now ~15 polys, color-coded
+    by face_class (rigid-△ / rhomboid-◇ / mixed-⬡△ / pentagram-⭐). Model 5 prediction
+    curve overlaid. Success = figures/AFK40_R10_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:00
+  source: afk
+- objective: 'AFK40-T8: Update tasks/lessons.md with #186-200 (Kleetope floor topology-specific,
+    T_d under-performs O_h, BIMODAL multi-poly curve, face_rigidity heuristic, AFK39
+    closeout). Success = lessons.md appended.'
   priority: 3
   status: pending
   added: 2026-05-20 21:00

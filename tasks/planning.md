@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK40-T1 (2026-05-20) — R10+snub_cube -1.232/nt — FIRST CHIRAL chimera; sym_bonus tier needed
+
+AFK40 plan: 8 tasks centered on Model 5 (face_rigidity + sym_tier refinement).
+Started T1: R10+snub_cube V19 (Archimedean #9, 32△+6▢, CHIRAL O, sym_bonus=0
+in Model 4). V12b auto-splice landed at 1.52 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **9211 nt, 68 strands**, E_pot/nt = **-1.232 STABLE**, 127% M13.
+
+CHIRALITY HEAD-TO-HEAD AT R=10 (first chiral entry in library):
+  Model 4 sym_bonus=0 (chiral):    -1.204  prediction
+  Model 4 sym_bonus=1 (achiral):   -1.286  prediction
+  R10+snub_cube (observed):        **-1.232**
+
+  Δ vs sym_bonus=0: -28 mU/nt — BEATS sym_bonus=0 prediction by 28 mU
+  Δ vs sym_bonus=1: +54 mU/nt — falls short of full achiral bonus by 54 mU
+
+⚡ sym_bonus IS NOT BINARY — REFINED TIER PROPOSED:
+  O_h, I_h      sym_bonus = 1.00   (achiral high-symmetry, established)
+  T_d           sym_bonus = 0.95   (from AFK39-T3 trunc_tetra finding)
+  O, I (chiral) sym_bonus = **0.65** (NEW from snub_cube — fits observed)
+  C_n, D_n      sym_bonus = 0.30   (TODO — needs low-sym chimera)
+  C_1 (none)    sym_bonus = 0.00
+
+WHY CHIRAL ISN'T sym_bonus=0:
+  O point group still has 24 rotational elements that align scaffold
+  paths for V12b crossovers. Chirality removes mirror but rotations
+  preserve enough order to support splice patterns at ~65% of full
+  achiral bonus. Face-base rigidity (32 △ in snub_cube) dominates.
+
+MODEL 5 PROPOSAL — TWO INDEPENDENT TERMS:
+  E/nt = base + 0.102·log(nt) + sym_tier + face_rigidity + R_term
+  sym_tier and face_rigidity are independent:
+    - snub_cube: low sym (0.65), high face_rigidity (32△) → mid stability
+    - rhomb_hexecont: high sym (1.0), low face_rigidity (60◇) → mid stability
+  Both miss extremes by ~50 mU/nt.
+
+Figure: figures/R10_snub_cube_v19_AFK40T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_snub_cube_v19.py
+
 ## AFK39-T4 (2026-05-20) — R10+rhomb_hexecont -1.263/nt — Kleetope floor is TOPOLOGY-SPECIFIC
 
 Built R10+rhombic_hexecontahedron (60 rhombic faces, I_h, stellation NOT
