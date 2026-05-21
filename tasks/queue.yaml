@@ -6319,10 +6319,19 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 22:47
   source: manual
   started: 2026-05-21 16:41
+  completed: 2026-05-21 16:48
+  commits: 1
+  notes: "NEW CHIMERA VARIANT: R13+nested_cube = -1.297/nt\n   -> Discovered SAWTOOTH\
+    \ structure in R-curve (period-2nm ring quantization)\n   -> 7-pt curve: odd-R\
+    \ minima, even-R maxima\n   -> Committed 2a2afad\n\nPLUS CUDA MD VALIDATION (PI\
+    \ ask): R9+nested_cube passed 50k MD steps.\n   -> NO staple dissociation (max\
+    \ drift 3.1 nm of 7730 nt structure)\n   -> First chimera in library validated\
+    \ by full MD on DNA2 model\n   -> Patched V16 preconditioner with lower bond bound\
+    \ + rebuilt oxDNA with CUDA"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6332,9 +6341,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 22:47
   source: afk
+  started: 2026-05-21 16:48
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -22078,4 +22088,44 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK55-T1: CUDA MD validate R13+nested_cube (E=-1.297 in min). Use pipeline V16(0.55-0.85) → CPU min 2-stage → CUDA MD 50k DNA2 T=300K. Success = MD completes, strand drift documented, figure rendered.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T2: CUDA MD validate R9+nested_octa (E=-1.277 in min, 2nd-best floor). Same pipeline. Success = MD completes, dissociation check, figure compares vs R9+nested_cube.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T3: Build R16+nested_cube (sawtooth hypothesis predicts MAXIMUM at even R). Reuse pyDAEDALUS nested_cube output, build R16 hemi via dnaxis, splice, V12b/V16/V17, min. Success = E_pot/nt measured, sawtooth test.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T4: Build R17+nested_cube (sawtooth predicts MINIMUM at odd R). Same pipeline. Together with T3 closes 9-pt curve from R9 to R17. Success = E measured, sawtooth confirmed/refuted.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T5: Fill R13+nested_octa to test sawtooth universality on octa. Predicts -1.21 in min (between R12=-1.234 and R15=-1.187). Same pipeline. Success = 6th data point in octa curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T6: NEW CHIMERA: triangular antiprism (D_3d) on R9 hemi via pyDAEDALUS PLY. Tests 3-fold symmetry low-R bonus distinct from existing 4-fold (cube), 6-fold (hex). Success = chimera built, E measured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T7: Render TWO-LEADERBOARD comparison: min-only ranking (current) vs MD-validated ranking (T1+T2+R9 nested_cube). Documents the PI distinction. Success = figures/leaderboard_min_vs_md_2026-05-21.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
+  source: afk
+- objective: 'AFK55-T8: Major lessons.md append since #179: SAWTOOTH (ring quantization), V16 lower-bond bound, CUDA workflow, two-stage min protocol, MD vs min metric. Success = lessons.md grew by 15+ entries.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:50
   source: afk

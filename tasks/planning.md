@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## AFK55 (2026-05-21) — 8-task plan + T1: R13+nested_cube passes CUDA MD
+
+AFK55 plan written to queue (T1-T8): MD-validate library candidates, test sawtooth at R16/R17,
+fill nested_octa gaps, NEW 3-fold symmetry chimera, two-leaderboard figure, lessons append.
+
+AFK55-T1 DONE: R13+nested_cube passes CUDA MD.
+  - 50k MD DNA2 T=300K steps via V16+min2x+CUDA pipeline
+  - E_pot/nt MD: -1.258 (vs min -1.297) stable
+  - 80 strands ALL bound (max drift 3.84 nm)
+  - No dissociation
+
+COMPARISON: R9 vs R13 in MD:
+  R9 MD = -1.295 (project floor)
+  R13 MD = -1.258
+  R9 wins by 37 mU/nt in MD; both VIABLE per dissociation test.
+
+Larger scaffold structures preferred? R13 has 8570 nt vs R9's 7730 nt (10% bigger).
+
+Figure: figures/AFK55T1_R13_nested_cube_cuda_md_2026-05-21.png
+Render: experiments/chimera_v0/render_R13_cuda_md_validation.py
+
 ## AFK54-T1+T2+T3 (2026-05-21) — FIRST CUDA MD VALIDATION on R9+nested_cube
 
 PI Slack ask: "oxdna min is not enough. you have to run all the way through MD on CUDA on DNA2."
