@@ -1,5 +1,34 @@
 # Planning -- caDNAgentic
 
+## AFK42-T1 (2026-05-20) — R10+icosidodec -1.207/nt — f=32 transition zone, mixed-face penalty
+
+AFK42 plan: 8 tasks centered on filling Archimedean gaps + Model 5 fit + Pareto v3.
+Started T1: R10+icosidodecahedron V19 (Archimedean #7, 20△+12⬟ MIXED, I_h, 30 verts).
+V12b auto-splice 1.99 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **9316 nt, 76 strands**, E_pot/nt = **-1.207 STABLE**, 129% M13.
+
+f=32 ARCHIMEDEAN AT R=10:
+  R10+icosidodec (20△+12⬟, I_h):  **-1.207** ← NEW (mixed △+⬟)
+
+  Δ vs Model 4 sb=1 (-1.272):  +65 mU/nt — LARGEST mixed-face penalty observed
+
+⚡ f=32 IS IN TRANSITION ZONE (between sweet spot and floor):
+  f=24:  -1.282 (pent_icositetra) — sweet spot peak
+  f=30:  -1.284 (rhomb_triac)     — still in sweet zone
+  f=32:  -1.207 (icosidodec NEW)  ← TRANSITION (mixed penalty visible)
+  f=48:  -1.287 (disdyakis tri)   — recovers (pure-tri rigidity)
+  f=60:  -1.341 (small_stell_KP)  — project floor
+
+R=10 CROSS-POLY GRID v3: 17 chimeras spanning f∈[8,60]:
+  Platonic 2, Archimedean 4, Catalan 7, Stellation 1, Kepler-Poinsot 1, chiral 2
+
+LIBRARY ROLE: Fills f=32 with first Archimedean data point. Confirms mixed
+  △+⬟ penalty in transition zone. R=10 grid now richest sampling in project.
+
+Figure: figures/R10_icosidodec_v19_AFK42T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_icosidodec_v19.py
+
 ## AFK40-T4 (2026-05-20) — R10+small_stell_dodec -1.341/nt — KEPLER-POINSOT NEW FLOOR
 
 Built R10+small_stellated_dodecahedron (Kepler-Poinsot #38, 12 pentagrammic

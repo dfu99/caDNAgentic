@@ -5463,10 +5463,19 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 15:47
   source: manual
   started: 2026-05-20 21:13
+  completed: 2026-05-20 21:18
+  commits: 2
+  notes: "AFK40-T4 DONE (NEW chimera variant — Kepler-Poinsot stellation):\nR10+small_stellated_dodecahedron\
+    \ V19 — FIRST Kepler-Poinsot in library.\n\nV12b auto-splice 4.96 nm (sparse pentagram\
+    \ verts); V16 shrunk to 1.50 nm.\noxDNA min @ 277K STABLE.\n\nRESULT: 17232 nt\
+    \ / 142 strands / E_pot/nt = -1.341 STABLE. 238% M13.\n\n\U0001F389 NEW PROJECT-WIDE\
+    \ STABILITY FLOOR: -1.341/nt\n\nf=60 I_h ARMS RACE (4 entries now):\n  pkdodeca\
+    \ (Kleetope dodec, 60△):      -1.313  21528 nt\n  triakis_icosa (Kleetope icosa,\
+    \ 60△): -1.312  16286 "
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5476,9 +5485,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 15:47
   source: afk
+  started: 2026-05-20 21:18
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -20445,9 +20455,14 @@ queue:
     truncicosa (32 hex+pent Archimedean). Tests if Model 4 holds at f=32 for second
     topology. Success = NEW chimera + f=32 head-to-head.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:00
   source: afk
+  completed: 2026-05-20 21:25
+  notes: "Completed via AFK42-T1 carryover. R10+icosidodec V19. 9316 nt / 76 strands /\nE_pot/nt
+    = -1.207 STABLE. f=32 mixed △+⬟ falls 65 mU short of Model 4 sb=1 —\nLARGEST mixed-face
+    penalty observed. Confirms f=32 transition zone (between sweet\nspot and floor).
+    Figure: figures/R10_icosidodec_v19_AFK42T1_2026-05-20.png"
 - objective: 'AFK39-T6: Render Pareto frontier v2 figure — incorporate all AFK38 data
     points + f=24 sweet spot + f=60 floor. Recompute Pareto envelope. Success = figures/AFK39_pareto_v2.png
     with ≥50 chimeras.'
@@ -20504,11 +20519,16 @@ queue:
   added: 2026-05-20 21:00
   source: afk
   completed: 2026-05-20 21:21
-  notes: "AFK40-T4: R10+small_stell_dodec V19 — FIRST Kepler-Poinsot chimera.\n17232 nt /
-    142 strands / E_pot/nt = -1.341 STABLE = NEW PROJECT FLOOR!\nBEATS Kleetope floor
-    (-1.313) by 28 mU; approaches Model 4 sb=1 asymptote by 11 mU.\nKleetopes were
-    under-performers, not true f=60 floor. Pentagram triangulation\nfits Model 4 prediction
-    closely. Figure: figures/R10_small_stell_dodeca_v19_AFK40T4_2026-05-20.png"
+  notes: 'AFK40-T4: R10+small_stell_dodec V19 — FIRST Kepler-Poinsot chimera.
+
+    17232 nt / 142 strands / E_pot/nt = -1.341 STABLE = NEW PROJECT FLOOR!
+
+    BEATS Kleetope floor (-1.313) by 28 mU; approaches Model 4 sb=1 asymptote by 11
+    mU.
+
+    Kleetopes were under-performers, not true f=60 floor. Pentagram triangulation
+
+    fits Model 4 prediction closely. Figure: figures/R10_small_stell_dodeca_v19_AFK40T4_2026-05-20.png'
 - objective: 'AFK40-T5: Fit Model 5 (face_rigidity term) — extend Model 4 with rigidity
     factor: 1.0(△) | 0.95(◇) | 0.92(⬟) | 0.90(pentagram). Refit on all chimera data
     (~30 points). Compute residuals vs Model 4. Success = Model 5 R² > Model 4 R².'
@@ -20633,4 +20653,67 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 21:05
+  source: afk
+- objective: 'AFK42-T1: Build R10+icosidodecahedron V19 — AFK39-T5 carryover. 32-face
+    Archimedean (20△+12⬟ mixed faces, I_h). Compares with truncicosa (32-face) and
+    pent_icositetra (24-face). Tests f=32 sweet spot proximity. Success = NEW chimera
+    + f=32 head-to-head.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 21:25
+  source: afk
+  completed: 2026-05-20 21:25
+  notes: "AFK42-T1: R10+icosidodec V19. 9316 nt / 76 strands / E_pot/nt = -1.207 STABLE.\nf=32
+    mixed △+⬟ falls 65 mU short of Model 4 sb=1 — LARGEST mixed-face penalty.\nFills
+    f=32 transition zone in regime map. R=10 grid now 17 chimeras.\nFigure: figures/R10_icosidodec_v19_AFK42T1_2026-05-20.png"
+- objective: 'AFK42-T2: Build R10+cuboctahedron V19 — 14-face Archimedean (8△+6▢
+    mixed, O_h). Fills f=14 gap with mixed-face vs trunc_octa pure-tri at f=14.
+    Tests intra-f face_rigidity. Success = NEW chimera + f=14 mixed-vs-tri plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK42-T3: Build R10+truncated_cube V19 — 14-face Archimedean (8△+6⬡
+    mixed, O_h). Same f as cuboctahedron but different face combo. Tests how
+    octagonal faces (8-vert flexible) compare to square+tri. Success = NEW chimera
+    + face-shape comparison at f=14.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK42-T4: Build R10+truncated_dodecahedron V19 — 32-face Archimedean
+    (20△+12 decagon). Compares with icosidodec (f=32 mixed △+pent) — both f=32 I_h
+    so isolates face_class. Success = NEW chimera + f=32 face-class plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK42-T5: Build R10+5xocta multi-poly chimera — probe N=5 packing on
+    R=10 hemi (different from R20 in AFK40-T2). Tests if multi-poly bimodal pattern
+    scales with hemi R. Success = NEW chimera + R10 multi-poly curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK42-T6: Write Model 5 fit script — fit E/nt = base + scaffold_log +
+    sym_tier(5) + face_rigidity(5) + R_term + sweet_spot(f) on all chimera data
+    (~35 points). Use sklearn or scipy.optimize. Success = Model 5 R² reported.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK42-T7: Render Pareto frontier v3 figure — ≥35 chimeras, color-coded
+    by face_class (Kleetope/Kepler-Poinsot/rhomboid/mixed). Highlight new floor
+    (-1.341) and Pareto-optimal points. Success = figures/AFK42_pareto_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
+  source: afk
+- objective: 'AFK42-T8: Update tasks/lessons.md with #186-220 — Kepler-Poinsot
+    floor at -1.341 (BEATS Kleetope), Kleetope-was-not-true-floor, sym_tier 5-tier
+    refinement, chirality R-invariant, regime map (small-f sym_tier dominates,
+    mid-f sweet spot, high-f face_rigidity). Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:25
   source: afk
