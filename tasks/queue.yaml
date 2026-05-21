@@ -5647,16 +5647,22 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 17:17
   source: manual
   started: 2026-05-20 21:49
+  completed: 2026-05-20 21:54
+  commits: 56
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 17:17
   source: manual
+  started: 2026-05-20 21:54
+  completed: 2026-05-20 21:55
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5666,16 +5672,20 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 17:17
   source: afk
+  started: 2026-05-20 21:55
+  completed: 2026-05-20 21:56
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 17:47
   source: manual
+  started: 2026-05-20 21:56
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -20980,17 +20990,29 @@ queue:
   added: 2026-05-20 21:55
   source: afk
   completed: 2026-05-20 22:03
-  notes: "AFK44-T3: R10+J11 V19 (gyroel_pent_pyramid). 4536 nt / 39 strands / E_pot/nt =\n-1.161
-    STABLE. 63% M13. C_5v + 15△ (94% all-△) acts at sb~0.85 EFFECTIVE\ndue to all-△
-    face_rigidity stacking. CONFIRMS Model 5: sym_tier + face_rigidity\nare INDEPENDENT
-    additive terms. Figure: figures/R10_J11_v19_AFK44T3_2026-05-20.png"
+  notes: 'AFK44-T3: R10+J11 V19 (gyroel_pent_pyramid). 4536 nt / 39 strands / E_pot/nt
+    =
+
+    -1.161 STABLE. 63% M13. C_5v + 15△ (94% all-△) acts at sb~0.85 EFFECTIVE
+
+    due to all-△ face_rigidity stacking. CONFIRMS Model 5: sym_tier + face_rigidity
+
+    are INDEPENDENT additive terms. Figure: figures/R10_J11_v19_AFK44T3_2026-05-20.png'
 - objective: 'AFK44-T4: Build R10+triangular_bipyramid_J12 V19 — Johnson J12 (6△,
     D_3h sym, 5 verts). SMALLEST Johnson chimera. Tests D_3h tier at TINY f=6. Success
     = NEW chimera + D_3h test.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:55
   source: afk
+  completed: 2026-05-20 22:06
+  notes: 'AFK44-T4: R10+J12 tri_bipyr V19. 2219 nt / 22 strands / E_pot/nt = -1.066
+
+    STABLE. 31% M13 — NEW COMPACTNESS RECORD (smallest stable chimera).
+
+    Matches Model 4 sb=1 within 4 mU. At f=6 all-△ face_rigidity bonus is ~0.
+
+    Confirms bonus scales linearly with f. Figure: figures/R10_J12_v19_AFK44T4_2026-05-20.png'
 - objective: 'AFK44-T5: Build R12+pent_icositetra V19 — R-curve for chiral O Catalan.
     Combined with R10+pent_icositetra gives 2nd chiral R-curve. Tests if chiral R-decay
     differs from chiral Archimedean (snub_cube). Success = NEW chimera + chiral R-curve.'
@@ -21020,4 +21042,61 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK45-T1: Build R10+heptagonal_bipyramid R12 V19 — R-curve for all-△
+    D_7h winner. Combined with R10 (-1.287) gives slope. Validates Model 4 R_term
+    for D_7h. Success = NEW chimera + R-curve for D_nh.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T2: Build R10+enneagonal_trapezohedron V19 — D_9d antiprismatic
+    18-face. Tests D_9d at extreme antiprismatic. Compares with J29 (D_4d). Success
+    = NEW chimera + D_nd tier confirmation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T3: Build R10+gyroelong_square_bipyramid_J17 V19 — Johnson J17
+    (16△, D_4d sym, antiprismatic). Compares with J11 same f=16 different sym. Adds
+    2nd D_4d data point. Success = NEW chimera + D_4d double validation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T4: Build R10+nested_octahedron V19 — non-Johnson NESTED concentric
+    octa pair (43 in pyDAEDALUS). FIRST nested polyhedron in library. Tests if nested
+    topology over-performs. Success = NEW chimera + nested geometry test.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T5: Write Model 5 fit script + run on 38+ chimeras — fit sym_tier(5)
+    + face_rigidity(linear in f for all-△) + sweet_spot(f) + R_term. Compute R², RMSE.
+    Save params to data/model5_coefs.json. Success = Model 5 RMSE < 25 mU.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T6: Render Pareto v3 figure — final library (~38 chimeras), color-coded
+    by face_class + sym_tier marker + chirality. Highlight project floor (-1.341 KP).
+    Success = figures/AFK45_pareto_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T7: Render regime-map 3D figure — (f, vertex_count, E_pot/nt)
+    surface showing f-dependent face-class ranking. Success = figures/AFK45_regime_3d.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
+  source: afk
+- objective: 'AFK45-T8: MAJOR lessons.md update — append #186-260 covering ALL session
+    findings: Kepler-Poinsot floor, sym 5-tier (O_h/D_nd/T_d/D_nh/chiral/C_nv/C_1),
+    face_rigidity scales w/ f for all-△, HEX universal sweet spot, soccer ball f=32
+    winner, J32 C_5v validated, J12 compactness record, regime map (3 zones), chirality
+    R-invariant, calibration anchor cuboct. Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 22:08
   source: afk

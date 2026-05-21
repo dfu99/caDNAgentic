@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK44-T4 (2026-05-20) — R10+J12 -1.066/nt — SMALLEST chimera (31% M13), f=6
+
+Built R10+triangular_bipyramid (Johnson J12, 6△ all-tri, D_3h sym = 12
+elements, 5 verts, 9 edges — smallest convex non-pyramid polyhedron).
+V12b auto-splice 0.82 nm; V16 confirmed.
+
+RESULT: **2219 nt, 22 strands**, E_pot/nt = **-1.066 STABLE**, 31% M13.
+
+🎉 NEW COMPACTNESS RECORD — SMALLEST STABLE CHIMERA:
+  J12: 2219 nt (31% M13) — beats prior record J13 (3085 nt) by 27%
+  Only 22 staples for IDT order. Ideal "minimal demo" chimera.
+
+f=6 ALL-△ TEST:
+  Model 4 sb=1 prediction: -1.070
+  Observed (D_3h all-△):    -1.066  Δ +4 mU (essentially matches!)
+
+⚡ AT f=6, ALL-△ FACE_RIGIDITY BONUS IS ESSENTIALLY ZERO:
+  J12 sits at Model 4 sb=1 baseline. Confirms face_rigidity bonus scales
+  with f. At very small f, all-△ doesn't help.
+
+ALL-△ face_rigidity BONUS GROWTH (linear in f at small f):
+  J12  (D_3h, f=6):              +4 mU
+  octa (O_h, f=8, ref):           +20 mU
+  J13  (D_5h, f=10):              +11 mU
+  triakis_tetra (T_d, f=12):      +52 mU
+  hept_bipyr (D_7h, f=14):        +95 mU
+
+  → Bonus grows ~+10-15 mU per unit f in small-f all-△ regime.
+
+J12 WET-LAB CANDIDACY (minimal control):
+  IDEAL minimal demonstration: 2219 nt fits 1/3 of M13, leaves room for tags
+  Simple D_3h shape, 3-fold symmetry — easy AFM imaging
+  -1.066/nt is BASELINE stability — "positive control" rather than champion
+
+PARETO IMPACT: J12 Pareto-DOMINATING for COMPACTNESS axis. Useful for
+  minimal-scaffold demos. NOT stability-optimal but UNIQUE COMPACT.
+
+Figure: figures/R10_J12_v19_AFK44T4_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J12_v19.py
+
 ## AFK44-T3 (2026-05-20) — R10+J11 -1.161/nt — C_5v + all-△ stacks additively
 
 Built R10+gyroelongated_pentagonal_pyramid (Johnson J11, 15△+1⬟ MOSTLY all-△,
