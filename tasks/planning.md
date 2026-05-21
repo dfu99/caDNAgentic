@@ -1,5 +1,46 @@
 # Planning -- caDNAgentic
 
+## AFK41-T3 (2026-05-20) — R10+rhombic_dodec -1.225/nt — sym_tier > face_rigidity at small f
+
+Built R10+rhombic_dodecahedron (Catalan #26, dual of cuboctahedron, 12 rhombic
+faces, O_h, 14 verts, 24 edges). V12b auto-splice 0.22 nm (BEST splice this
+session!); V16 confirmed 1.50 nm.
+
+RESULT: **4384 nt, 38 strands**, E_pot/nt = **-1.225 STABLE**, 60% M13.
+
+f=12 DOUBLE TEST AT R=10 (sym_tier × face_rigidity):
+  R10+rhombic_dodec (12◇, O_h):     **-1.225** ← NEW
+  R10+triakis_tetra (12△, T_d):     -1.207   (T2)
+
+  Δ = +18 mU/nt — rhomb O_h BEATS tri T_d AT SAME f=12
+  Δ vs Model 4 sb=1:  +67 mU/nt — BEATS prediction
+
+⚡ COUNTERINTUITIVE — sym_tier > face_rigidity AT SMALL f:
+  At f=12, O_h (48 elements) beats T_d (24 elements) by 18 mU even though
+  rhombic faces are LOWER rigidity than triangular. Sym_tier dominates at
+  small f; face_rigidity dominates at high f.
+
+REFINED REGIME MAP:
+  Small f (≤24):   sym_tier dominates (O_h > T_d by 18-30 mU)
+  Mid f (24-48):   sweet spot effect (~80 mU at f=24)
+  High f (≥60):    face_rigidity dominates (Kleetope > stellation by 50 mU)
+
+REVISED sym_tier (with O_h vs T_d intra-achiral discrimination):
+  O_h, I_h        sym_bonus = 1.00   (48+ elements)
+  T_d             sym_bonus = 0.85   (24 elements, refined from 0.95)
+  O, I (chiral)   sym_bonus = 0.65
+  C_n, D_n        sym_bonus = 0.30   (TODO)
+
+WAIT — O_h vs T_d gap was MASKED in trunc_tetra vs octa (both f=8) because
+BOTH had mixed/all-△ asymmetry. At f=12 (both Kleetope-like) the pure sym
+gap emerges: 18 mU/nt O_h advantage.
+
+PARETO: Best 12-face chimera at R=10 = rhombic_dodec O_h (-1.225, 60% M13).
+  Pareto envelope shifts: ◇ O_h beats △ T_d at small f.
+
+Figure: figures/R10_rhombic_dodec_v19_AFK41T3_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_rhombic_dodec_v19.py
+
 ## AFK41-T2 (2026-05-20) — R10+triakis_tetra -1.207/nt — T_d Kleetope; all-△ vs mixed +131 mU
 
 Built R10+triakis_tetrahedron (Catalan #35, Kleetope of tetrahedron, 12 △

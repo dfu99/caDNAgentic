@@ -5385,22 +5385,36 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 15:17
   source: manual
   started: 2026-05-20 21:04
+  completed: 2026-05-20 21:07
+  commits: 2
+  notes: "AFK41-T2 DONE: R10+triakis_tetrahedron V19 — T_d Kleetope (all-△ at f=12).\n\
+    \nV12b auto-splice 1.92 nm; V16 shrunk to 1.50 nm. oxDNA min @ 277K STABLE.\n\n\
+    RESULT: 4127 nt / 37 strands / E_pot/nt = -1.207. 57% M13 (TINY).\n\nT_d FACE-RIGIDITY\
+    \ HEAD-TO-HEAD:\n  trunc_tetra (4△+4⬡, T_d, f=8):    -1.076   MIXED faces\n  triakis_tetra\
+    \ (12△, T_d, f=12):   -1.207   ← NEW all-△ Kleetope\n\n  Δ = +131 mU — Kleetope\
+    \ all-△ BEATS mixed-face HUGE margin\n  Δ vs Model 4 sb=1: +52 mU — BEATS Model\
+    \ 4 by 50 mU\n\nKEY FINDING:"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 15:17
   source: manual
+  started: 2026-05-20 21:07
+  completed: 2026-05-20 21:10
+  commits: 19
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 15:17
   source: manual
+  started: 2026-05-20 21:10
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -20522,17 +20536,32 @@ queue:
   added: 2026-05-20 21:05
   source: afk
   completed: 2026-05-20 21:09
-  notes: "AFK41-T2: R10+triakis_tetra V19 — T_d Kleetope, all-△.\n4127 nt / 37 strands /
-    E_pot/nt = -1.207 STABLE. BEATS trunc_tetra (mixed-face T_d) by 131 mU,\nbeats
-    Model 4 sb=1 by 52 mU. Confirms face_rigidity as independent term.\nSmallest T_d
-    Kleetope in library (57% M13). Figure: figures/R10_triakis_tetra_v19_AFK41T2_2026-05-20.png"
+  notes: 'AFK41-T2: R10+triakis_tetra V19 — T_d Kleetope, all-△.
+
+    4127 nt / 37 strands / E_pot/nt = -1.207 STABLE. BEATS trunc_tetra (mixed-face
+    T_d) by 131 mU,
+
+    beats Model 4 sb=1 by 52 mU. Confirms face_rigidity as independent term.
+
+    Smallest T_d Kleetope in library (57% M13). Figure: figures/R10_triakis_tetra_v19_AFK41T2_2026-05-20.png'
 - objective: 'AFK41-T3: Build R10+rhombic_dodecahedron V19 — 12 rhombic faces O_h,
     tests face_rigidity at SMALL f (rhombic faces should under-perform octa). Success
     = NEW chimera + small-f rhombic vs triangulated plot.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:05
   source: afk
+  completed: 2026-05-20 21:13
+  notes: 'AFK41-T3: R10+rhombic_dodec V19 — small-f rhomb O_h. 4384 nt / 38 strands
+    /
+
+    E_pot/nt = -1.225 STABLE. V12b BEST splice 0.22 nm.
+
+    COUNTERINTUITIVE: rhomb O_h BEATS tri T_d at f=12 by 18 mU. Sym_tier dominates
+
+    at small f; face_rigidity dominates at high f. REFINED REGIME MAP added.
+
+    Figure: figures/R10_rhombic_dodec_v19_AFK41T3_2026-05-20.png'
 - objective: 'AFK41-T4: Build R12+snub_cube V19 — R-curve for chiral chimera. Combined
     with R10+snub_cube (AFK40-T1) gives slope. Test if chiral R-decay differs from
     achiral. Success = NEW chimera + chiral R-curve.'
