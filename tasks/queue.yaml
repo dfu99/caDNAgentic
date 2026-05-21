@@ -5592,10 +5592,19 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 16:47
   source: manual
   started: 2026-05-20 21:40
+  completed: 2026-05-20 21:42
+  commits: 1
+  notes: "AFK43-T3 DONE (NEW variant — first D_nh sym test):\nR10+pentagonal_bipyramid\
+    \ (Johnson J13) V19.\n\nV12b auto-splice 0.91 nm; V16 confirmed. oxDNA min @ 277K\
+    \ STABLE.\n\nRESULT: 3085 nt / 29 strands / E_pot/nt = -1.138. 43% M13 (SMALLEST\
+    \ chimera).\n\nD_5h SYM TIER TEST (D_5h = 20 elements):\n  Model 4 sb=0.85 (T_d):\
+    \ -1.115  Δ +23 mU\n  Model 4 sb=1 (O_h):    -1.127  Δ +11 mU\n  Observed (D_5h\
+    \ all-△): -1.138\n\nD_5h BEATS sb=1 by 11 mU — all-△ face_rigidity bonus stacks\
+    \ on top of sym_tier.\nsb=0.85 (T_d-tier) +"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5605,9 +5614,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 16:47
   source: afk
+  started: 2026-05-20 21:42
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -20864,9 +20874,14 @@ queue:
   added: 2026-05-20 21:42
   source: afk
   completed: 2026-05-20 21:50
-  notes: "AFK43-T3: R10+J13 pent_bipyr V19. 3085 nt / 29 strands / E_pot/nt = -1.138 STABLE.\n43%
-    M13 — SMALLEST chimera. D_5h beats sb=1 by 11 mU; matches sb=0.85 + all-△\nface_rigidity
-    bonus (+20-30 mU). REFINES sym_tier: D_nh joins T_d at 0.85.\nFigure: figures/R10_pent_bipyr_J13_v19_AFK43T3_2026-05-20.png"
+  notes: 'AFK43-T3: R10+J13 pent_bipyr V19. 3085 nt / 29 strands / E_pot/nt = -1.138
+    STABLE.
+
+    43% M13 — SMALLEST chimera. D_5h beats sb=1 by 11 mU; matches sb=0.85 + all-△
+
+    face_rigidity bonus (+20-30 mU). REFINES sym_tier: D_nh joins T_d at 0.85.
+
+    Figure: figures/R10_pent_bipyr_J13_v19_AFK43T3_2026-05-20.png'
 - objective: 'AFK43-T4: Build R10+enneagonal_trapezohedron V19 — non-Platonic 18-face
     (2×9 kite faces, D_9d sym). Tests highest-symmetry D_n yet. Adds chiral O / D_n
     tier discrimination. Success = NEW chimera + sym_tier expanded.'
@@ -20902,4 +20917,67 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 21:42
+  source: afk
+- objective: 'AFK44-T1: Build R10+square_gyrobicupola_J29 V19 — Johnson J29 (18 faces:
+    8△+10□, D_4d sym = 16 elements). Tests D_4d sym tier (between T_d and chiral O?).
+    Adds 3rd Johnson chimera. Success = NEW chimera + D_4d tier confirmation.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 21:55
+  source: afk
+  completed: 2026-05-20 21:55
+  notes: "AFK44-T1: R10+J29 sq_gyrobicup V19. 5446 nt / 47 strands / E_pot/nt = -1.214\nSTABLE.
+    75% M13. D_4d BEATS sb=1 by 13 mU. Refines sym_tier: D_nd antiprismatic\nbehaves like
+    O_h (top tier). Johnson series now 3 entries.\nFigure: figures/R10_J29_sq_gyrobicup_v19_AFK44T1_2026-05-20.png"
+- objective: 'AFK44-T2: Build R10+heptagonal_bipyramid V19 — non-Johnson (14△ all-tri,
+    D_7h sym, 9 verts). Tests D_7h at f=14 — compares with cuboct (8△+6▢) at same f.
+    All-△ D_n vs mixed O_h face_rigidity test. Success = NEW chimera + f=14 all-△
+    vs mixed plot.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK44-T3: Build R10+gyroelongated_pent_pyramid_J11 V19 — Johnson J11
+    (16 faces: 15△+1⬟, C_5v sym, 11 verts). 2nd C_5v data point (J32 was first).
+    Verifies sym_tier=0.30 holds. Success = NEW chimera + C_5v double confirmation.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK44-T4: Build R10+triangular_bipyramid_J12 V19 — Johnson J12 (6△,
+    D_3h sym, 5 verts). SMALLEST Johnson chimera. Tests D_3h tier at TINY f=6.
+    Success = NEW chimera + D_3h test.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK44-T5: Build R12+pent_icositetra V19 — R-curve for chiral O Catalan.
+    Combined with R10+pent_icositetra gives 2nd chiral R-curve. Tests if chiral R-decay
+    differs from chiral Archimedean (snub_cube). Success = NEW chimera + chiral R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK44-T6: Write Model 5 fit script — joint regression of E/nt across
+    35+ chimera data points using validated 5-tier sym_bonus + all-△ rigidity. Use
+    scipy.optimize. Save fit params to data/model5_coefs.json. Success = Model 5 R²
+    reported + residuals < ±20 mU.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK44-T7: Render Pareto v3 figure — ≥35 chimeras with face_class color
+    + sym_tier marker shape + chirality outline. Highlight project floor (-1.341 KP).
+    Success = figures/AFK44_pareto_v3.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
+  source: afk
+- objective: 'AFK44-T8: Update tasks/lessons.md with #186-240 — full session findings:
+    KP floor, sym 5-tier, face_rigidity 9-class, regime map, chirality R-invariant,
+    Johnson-Catalan family, all-△ face_rigidity stacks, HEX universal sweet spot.
+    Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 21:55
   source: afk

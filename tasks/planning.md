@@ -1,5 +1,41 @@
 # Planning -- caDNAgentic
 
+## AFK44-T1 (2026-05-20) — R10+J29 sq_gyrobicup -1.214/nt — 3rd Johnson; D_4d test
+
+AFK44 plan: 8 tasks for Johnson series + Model 5 + Pareto v3 + lessons.md.
+Started T1: R10+square_gyrobicupola (Johnson J29, 8△+10□ MIXED, D_4d
+antiprismatic, 16 verts). V12b auto-splice 1.13 nm; V16 confirmed.
+
+RESULT: **5446 nt, 47 strands**, E_pot/nt = **-1.214 STABLE**, 75% M13.
+
+D_4d SYM TIER TEST at R=10, f=18:
+  Model 4 sb=0.85 (T_d): -1.190    Δ +24 mU
+  Model 4 sb=1 (O_h):    -1.201    Δ +13 mU
+  Observed (D_4d):       **-1.214**
+
+⚡ D_4d BEATS sb=1 BY 13 mU — high D_n acts like O_h:
+  D_4d (16 elements) over-performs sb=1 (O_h, 48 elements) prediction.
+  Hypothesis: antiprismatic D_nd group has lower effective flexibility
+  than D_nh because gyrated antiprism prevents scaffold twisting.
+
+REFINED sym_tier (D_nd antiprismatic at top):
+  O_h, I_h, D_nd    sb = 1.00 (D_nd unified at TOP, antiprismatic rigidity)
+  T_d, D_nh         sb = 0.85
+  chiral O/I        sb = 0.65
+  C_nv              sb = 0.30 (J32 anchor)
+  C_1               sb = 0.00
+
+JOHNSON SERIES at R=10 (3 entries now, f-monotonic):
+  J13 (pent_bipyr, 10△ D_5h, f=10):        -1.138  3085 nt
+  J29 (sq_gyrobicup, 8△+10□ D_4d, f=18):   **-1.214** 5446 nt ← NEW
+  J32 (pent_orthocup, mixed C_5v, f=27):    -1.190  7858 nt
+
+LIBRARY ROLE: 3rd Johnson; D_4d test point; refines sym_tier with D_nd
+  antiprismatic tier. Library: 33+ chimeras.
+
+Figure: figures/R10_J29_sq_gyrobicup_v19_AFK44T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_sq_gyrobicup_J29_v19.py
+
 ## AFK43-T3 (2026-05-20) — R10+J13 pent_bipyr -1.138/nt — D_5h sym + all-△ stack
 
 Built R10+pentagonal_bipyramid (Johnson J13, 10△ all-triangle, D_5h sym
