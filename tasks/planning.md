@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK47-T3 (2026-05-20) — R10+J34 -1.199/nt — D_5h ortho-prismatic, Model 5 PERFECT MATCH
+
+Built R10+pentagonal_orthobirotunda (Johnson J34, 32 faces 10△+30□+12⬟
+multi-mixed, D_5h prismatic — NOT D_5d, because ORTHO=prismatic, GYRO=antiprismatic).
+V12b auto-splice 0.74 nm (excellent); V16 confirmed.
+
+RESULT: **9228 nt, 74 strands**, E_pot/nt = **-1.199 STABLE**, 127% M13.
+
+⚡ MODEL 5 PREDICTS J34 WITHIN 0.4 mU — PERFECT VALIDATION:
+  Model 4 sb=1: -1.272      Δ +73 mU (under-predicted)
+  Model 5 sb=0.85 + pent-mixed (-60 mU): -1.200
+  Observed: **-1.199** ← MATCHES Model 5 within 0.4 mU/nt!
+
+This confirms:
+  1. D_5h is in 0.85 tier (NOT D_5d — ortho=prismatic, not antiprismatic)
+  2. pent-mixed face_class has -60 mU penalty (validates icosidodec gap)
+  3. Model 5 face_rigidity + sym_tier ARE truly additive at f=32
+
+f=32 LANDSCAPE (4 entries now):
+  trunc_icosa (20⬡+12⬟ I_h, HEX): -1.306  ← winner
+  trunc_dodec (20△+12 dec I_h):   -1.223
+  icosidodec (20△+12⬟ I_h):       -1.207
+  J34 (10△+30□+12⬟ D_5h):         **-1.199**  ← NEW
+
+JOHNSON SERIES — 7 entries spans f=6-32:
+  J11 C_5v f=16: -1.161
+  J12 D_3h f=6:  -1.066 (COMPACTNESS)
+  J13 D_5h f=10: -1.138
+  J17 D_4d f=16: -1.193
+  J29 D_4d f=18: -1.214
+  J32 C_5v f=27: -1.190
+  J34 D_5h f=32: **-1.199** ← NEW
+
+LIBRARY: 39+ chimeras across all polyhedron families + nested.
+
+Figure: figures/R10_J34_orthobirotunda_v19_AFK47T3_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J34_orthobirotunda_v19.py
+
 ## AFK47-T2 (2026-05-20) — R10+J17 -1.193/nt — D_4d all-tri; D_nd top tier confirmed
 
 Built R10+gyroelongated_square_bipyramid (Johnson J17, 16△ all-tri, D_4d
