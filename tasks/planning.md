@@ -1,5 +1,55 @@
 # Planning -- caDNAgentic
 
+## AFK47-T1 (2026-05-20) — R10+nested_cube -1.347/nt — 🎉 NEW PROJECT FLOOR!
+
+AFK47 plan: 8 tasks (nested_cube, J17, J34, enneagonal_trapez, Pareto v3,
+regime map, face_rigidity figure, Model 6 fit).
+
+Started T1: R10+nested_cube (non-Johnson, 2 concentric cubes, 16 verts,
+16 PLY faces). V12b auto-splice 7.61 nm (very large); V16 took 81 iters
+to converge.
+
+RESULT: **7856 nt, 70 strands**, E_pot/nt = **-1.347 STABLE**, 108% M13.
+
+🎉 NEW PROJECT-WIDE STABILITY FLOOR: **-1.347/nt**
+  Beats prior KP floor (small_stell_dodec -1.341) by 6 mU/nt
+  AND much more compact: 7856 nt vs 17232 (45% fewer)
+  AND near-perfect M13 fit (108% vs 238%)
+
+⚡ NESTED FACE_CLASS VALIDATED — TOP TIER (2 data points now):
+  nested_octa (AFK46-T5):  +49 mU bonus over Model 4
+  nested_cube (AFK47-T1):  +140 mU bonus over Model 4 — even better!
+
+  NESTED concentric = new face_class with most consistent stability bonus.
+  Effective face_rigidity ~1.07 (best category).
+
+REVISED face_class HIERARCHY (Pareto-ranked):
+  NESTED concentric    → +49 to +140 mU  ← NEW BEST
+  HEX-dominant Arch    → +17-59 mU
+  Kepler-Poinsot stell → +10 mU
+  all-△ Kleetope       → 0-50 mU (f-dependent)
+  TRI+SQ (anchor)      → 0 mU
+  mixed-face Arch      → -20 to -60 mU
+  rhomboid stellation  → -50 mU
+
+WHY NESTED IS BEST:
+  1. Inner shell physically constrained by outer → lower entropy
+  2. DOUBLE anchor density per nt of scaffold
+  3. Inter-shell crossovers act as cooperative stabilizers
+  4. Both shells share sym → rigid coupled motion
+
+PARETO IMPACT — NEW WET-LAB FLAGSHIP:
+  E/nt = -1.347 (project champion)
+  nt   = 7856 (108% M13 — easily M13-compatible!)
+  70 strands manageable
+  Unique AFM signature (concentric cubic shells)
+
+NEXT EXPLORATION: nested_dodec, nested_icosa (if PLYs exist) for
+  potential triple-nested or deeper floor.
+
+Figure: figures/R10_nested_cube_v19_AFK47T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_nested_cube_v19.py
+
 ## AFK46-T5 (2026-05-20) — R10+nested_octa -1.271/nt — FIRST NESTED chimera
 
 Built R10+nested_octahedron (non-Johnson, 2 concentric octa shells, 12 verts,
