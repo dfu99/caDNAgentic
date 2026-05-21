@@ -6020,22 +6020,64 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 20:47
   source: manual
   started: 2026-05-20 23:52
+  completed: 2026-05-20 23:55
+  commits: 1
+  notes: "AFK49-T4 DONE: R12+nested_cube V19 — NESTED R-curve for PROJECT FLOOR.\n\
+    \n8402 nt / 77 strands / E_pot/nt = -1.304 STABLE. 116% M13.\n\nNESTED CUBE R-CURVE:\n\
+    \  R=10+nested_cube: -1.347 (project floor)\n  R=12+nested_cube: -1.304\n\n  Slope:\
+    \ +21.5 mU/nm\n  Bonus vs M4: +140 mU (R=10) → +131 mU (R=12)\n\nKEY: nested CUBE\
+    \ has SMALL R-decay (~9 mU per 2 nm), unlike nested OCTA\nwhich was R-INVARIANT.\
+    \ Hypothesis: cubic crossover linkages slightly\nstrained at larger R; octa triangular\
+    \ shells accommodate curvature"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 20:47
   source: manual
+  started: 2026-05-20 23:55
+  completed: 2026-05-21 00:06
+  commits: 2
+  notes: "AFK50-T2 DONE — R12+trunc_dodec V19 (DECAGON R-curve)\n\nBuilt by re-using\
+    \ R10 pyDAEDALUS output for trunc_dodec (Archimedean,\n20 triangles + 12 decagons,\
+    \ I_h, f=32).\n\nV12b auto-splice: 1.45 nm pair distance (clean)\nV16: shrunk\
+    \ 338 stretched bonds → 0\nV17: renumbered 96 strands to 1..96\noxDNA min: E_pot/nt\
+    \ = -1.199 STABLE (44s sim, 2000 steps)\n\nStats: 13884 nt / 96 strands / 191%\
+    \ M13 / bbox 105 nm cubed\n\nDECAGON R-curve:\n  R=10+trunc_dodec: -1.223\n  R=12+trunc_dodec:\
+    \ -1.199  ← NEW\n  Slope: +12.1 m"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 20:47
   source: manual
+  started: 2026-05-21 00:06
+  completed: 2026-05-21 00:10
+  commits: 1
+  notes: 'NEW CHIMERA VARIANT DONE — R9+nested_cube *** NEW PROJECT FLOOR ***
+
+
+    Novelty: lowest possible R (R9, since R8 dnaxis fails) paired with best
+
+    topology (nested_cube). Never tried before.
+
+
+    Built by reusing R10 pyDAEDALUS output for nested_cube.
+
+    V12b auto-splice: 8.54 nm pair distance (very large)
+
+    V16: 90 iters to shrink 50 stretched bonds -> 0
+
+    V17: renumbered 68 strands to 1..68
+
+    oxDNA min: E_pot/nt = -1.354 STABLE  *** NEW PROJECT FLOOR ***
+
+
+    Stats: 7730 nt / 68 strands / 107% M13 (perfect M13mp18 f'
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6045,9 +6087,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 20:47
   source: afk
+  started: 2026-05-21 00:10
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -21579,10 +21622,16 @@ queue:
   added: 2026-05-20 23:00
   source: afk
   completed: 2026-05-20 23:30
-  notes: "AFK49-T4: R12+nested_cube V19. 8402 nt / 77 strands / E_pot/nt = -1.304 STABLE.\n116%
-    M13. Nested CUBE R-slope +21.5 mU/nm (slightly steeper than M4 R_term).\nBonus +140 mU (R=10)
-    → +131 mU (R=12) — slight decay ~9 mU. Nested OCTA was\nR-INVARIANT; nested CUBE has small R-decay.
-    R=10 nested_cube remains floor (-1.347).\nFigure: figures/R12_nested_cube_v19_AFK49T4_2026-05-20.png"
+  notes: 'AFK49-T4: R12+nested_cube V19. 8402 nt / 77 strands / E_pot/nt = -1.304
+    STABLE.
+
+    116% M13. Nested CUBE R-slope +21.5 mU/nm (slightly steeper than M4 R_term).
+
+    Bonus +140 mU (R=10) → +131 mU (R=12) — slight decay ~9 mU. Nested OCTA was
+
+    R-INVARIANT; nested CUBE has small R-decay. R=10 nested_cube remains floor (-1.347).
+
+    Figure: figures/R12_nested_cube_v19_AFK49T4_2026-05-20.png'
 - objective: 'AFK49-T5: Render Pareto v3 FINAL figure — 41+ chimeras with face_class
     color, sym_tier marker, chirality outline. Highlight nested_cube floor (-1.347).
     Success = figures/AFK49_pareto_final.png.'
@@ -21673,4 +21722,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK51-T1: R9+nested_octa V19 — test R-invariance hypothesis at LOW R.
+    Nested_octa was linear R-invariant at R10/R12; does it hold at R9 (the sweet spot
+    for nested_cube)? Success = 3-point nested_octa R-curve + render.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T2: R9+cube_v19 — ISOLATE nested-bonus from low-R bonus. Pure cube
+    (single shell) at R=9. Compares to R9+nested_cube (-1.354) to quantify how much
+    of the floor comes from nesting vs low-R. Success = NEW chimera + comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T3: R11+nested_cube V19 — fill R-curve gap between R9 and R12.
+    Currently we have R=9, 10, 12; R=11 will test whether the non-linear curve is
+    smooth or has a kink. Success = 4-point nested_cube R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T4: R9+J39 V19 — D_5d top tier at LOW R. Does pentagonal symmetry
+    penalty decrease at low R like nested_cube does? Success = NEW chimera + low-R
+    pent-mixed data.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T5: R9+J11 V19 — 94% all-△ C_5v at LOW R. Tests if all-△ also
+    has non-linear R-curve like nested_cube. Success = 3-point J11 R-curve (R9/R10/R12).'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T6: R9+ball V19 — organic shape at LOW R. Tests if high-f saturation
+    interacts with low-R sweet spot. Success = R9 ball measurement + saturation
+    comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T7: Fit Model 7 — add R-strain × face_rigidity nonlinear term to
+    Model 5. Use 5 R-curves (nested_cube, nested_octa, trunc_dodec, hept_bipyr, J11)
+    + new R9 data. Target: capture nested_cube non-linearity. Success = fit_model7.py
+    + comparison render.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
+  source: afk
+- objective: 'AFK51-T8: Render comprehensive R-CURVE LANDSCAPE figure — all 7+ R-curves
+    on one plot, colored by face_class, with Model 4/5/7 prediction lines. Success
+    = figures/AFK51_R_landscape.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 00:30
   source: afk

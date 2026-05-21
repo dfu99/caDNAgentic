@@ -1,5 +1,46 @@
 # Planning -- caDNAgentic
 
+## AFK51-T1 (2026-05-21) — R9+nested_octa -1.277/nt — overturns R-INVARIANCE
+
+AFK51 plan: 8 tasks (R9+nested_octa, R9+cube, R11+nested_cube, R9+J39,
+R9+J11, R9+ball, Model 7 fit, R-landscape figure).
+
+Built R9+nested_octahedron (reused R10 pyDAEDALUS). V12b auto-splice
+2.55 nm, V16 shrunk. 8534 nt / 76 strands / 118% M13.
+
+RESULT: E_pot/nt = **-1.277 STABLE**.
+
+⚡ NESTED_OCTA 3-POINT R-CURVE — NON-LINEAR (overturns R-invariance):
+  R=9:  -1.277 ← NEW (NEW best nested_octa)
+  R=10: -1.271
+  R=12: -1.234
+
+  R9→R10:  +5.6 mU/nm  (shallow)
+  R10→R12: +18.5 mU/nm (matches M4)
+
+PRIOR HYPOTHESIS WAS WRONG: nested_octa was claimed "R-INVARIANT linear"
+based on 2 points (R10, R12). With 3 points (R9, R10, R12), it's
+clearly NON-LINEAR — same shape as nested_cube.
+
+⚡ BOTH NESTED TOPOLOGIES HAVE SAME R-CURVE SHAPE:
+  - Shallow at low R (~+6 mU/nm)
+  - Matches/exceeds M4 at high R (~+18-21 mU/nm)
+  - The "R-invariant linear" was an artifact of missing R<10 data
+
+⚡ R9 IS GLOBAL SWEET SPOT FOR NESTED TOPOLOGIES:
+  Both nested chimeras sit at their floor at R=9.
+  Below R9 not testable (R8 dnaxis fails).
+
+MODEL 6 R-TERM NEEDED — QUADRATIC R-STRAIN:
+  Replace linear +0.0184·R with quadratic:
+    +alpha · (R - R0)^2 for R > R0
+  where R0 ~ 8.5 nm is strain-free curvature.
+
+Library: 48+ chimeras, 8 R-curves.
+
+Figure: figures/R9_nested_octa_v19_AFK51T1_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_nested_octa_v19.py
+
 ## AFK50-NEW (2026-05-21) — R9+nested_cube **-1.354/nt — NEW PROJECT FLOOR**
 
 NOVEL VARIANT: lowest possible R (R9, hemi R8 fails) paired with our
