@@ -6158,17 +6158,30 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 21:17
   source: afk
   started: 2026-05-21 00:21
+  completed: 2026-05-21 00:24
+  commits: 1
+  notes: "AFK52 PLAN APPENDED (8 tasks) + AFK52-T1 DONE — UNIVERSAL plateau+jump\n\
+    \nAFK52 PLAN (8 tasks to queue.yaml):\n  T1: R11+nested_octa — 4-pt octa R-curve\
+    \ [DONE]\n  T2: R9+trunc_icosa — SOCCER BALL at low R\n  T3: R9+J34 — Johnson\
+    \ D_5h at low R\n  T4: R15+nested_cube — high-R extension\n  T5: 46_reinforced_cube\
+    \ pyDAEDALUS (NEW poly)\n  T6: 44_torus pyDAEDALUS (genus-1, NEW topology)\n \
+    \ T7: Fit Model 6 with piecewise R_term\n  T8: R-landscape figure\n\nAFK52-T1:\
+    \ R11+nested_octa V19\n  Stats: 8744 nt / 78 strand"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 21:47
   source: manual
+  started: 2026-05-21 00:24
+  completed: 2026-05-21 00:26
+  commits: 13
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -21819,8 +21832,8 @@ queue:
   added: 2026-05-21 00:30
   source: afk
 - objective: 'AFK52-T1: R11+nested_octa V19 — 4-point nested_octa R-curve. Currently
-    we have R9/R10/R12; R11 fills the gap, tests if nested_octa has plateau like
-    nested_cube. Success = 4-pt octa R-curve.'
+    we have R9/R10/R12; R11 fills the gap, tests if nested_octa has plateau like nested_cube.
+    Success = 4-pt octa R-curve.'
   priority: 3
   status: pending
   added: 2026-05-21 01:30
@@ -21866,9 +21879,9 @@ queue:
   status: pending
   added: 2026-05-21 01:30
   source: afk
-- objective: 'AFK52-T8: Render R-CURVE LANDSCAPE figure — all 8+ R-curves on one
-    plot, colored by face_class, with Model 4/5/6 prediction lines, highlighting
-    the plateau-jump pattern. Success = figures/AFK52_R_landscape.png.'
+- objective: 'AFK52-T8: Render R-CURVE LANDSCAPE figure — all 8+ R-curves on one plot,
+    colored by face_class, with Model 4/5/6 prediction lines, highlighting the plateau-jump
+    pattern. Success = figures/AFK52_R_landscape.png.'
   priority: 3
   status: pending
   added: 2026-05-21 01:30
