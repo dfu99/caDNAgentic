@@ -1,5 +1,36 @@
 # Planning -- caDNAgentic
 
+## AFK41-T2 (2026-05-20) — R10+triakis_tetra -1.207/nt — T_d Kleetope; all-△ vs mixed +131 mU
+
+Built R10+triakis_tetrahedron (Catalan #35, Kleetope of tetrahedron, 12 △
+all-triangle faces, T_d, 8 verts, 18 edges). V12b auto-splice 1.92 nm;
+V16 shrunk to 1.50 nm. SMALLEST T_d Kleetope in library.
+
+RESULT: **4127 nt, 37 strands**, E_pot/nt = **-1.207 STABLE**, 57% M13.
+
+T_d FACE-RIGIDITY HEAD-TO-HEAD (fixed sym class):
+  R10+trunc_tetra (4△+4⬡, T_d, f=8):    -1.076   MIXED faces
+  R10+triakis_tetra (12△, T_d, f=12):   **-1.207** ← NEW all-△ Kleetope
+
+  Δ = +131 mU/nt — Kleetope all-△ BEATS mixed-face by HUGE margin
+  Δ vs Model 4 sb=1 prediction:   +52 mU/nt — BEATS Model 4 by ~50 mU
+
+⚡ FACE_RIGIDITY IS A REAL INDEPENDENT TERM:
+  At fixed T_d symmetry, all-△ delivers +50 mU bonus over Model 4;
+  mixed-face under-performs by 35 mU. Total swing ~85 mU at fixed sym.
+
+REFINED face_rigidity TIER (5 data points now):
+  all-△ (Kleetope, Catalan-tri)    rigidity = 1.00  → +30-50 mU
+  mixed-△+▢ (rhomcuboct, snub)     rigidity = 0.95  → +0 mU
+  mixed-△+⬡ (trunc_tetra)          rigidity = 0.92  → -35 mU
+  rhomboid (rhomb_hexecont)        rigidity = 0.90  → -50 mU
+
+PARETO IMPACT: triakis_tetra is smallest T_d Kleetope (4127 nt = 57% M13).
+  Beats trunc_tetra by 131 mU. Best T_d small-f wet-lab candidate.
+
+Figure: figures/R10_triakis_tetra_v19_AFK41T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_triakis_tetra_v19.py
+
 ## AFK41-T1 (2026-05-20) — R10+pent_icositetra -1.282/nt — 2nd CHIRAL; sweet spot trumps chirality
 
 AFK41 plan: 8 tasks centered on Model 5 (sym_tier × face_rigidity × sweet_spot).

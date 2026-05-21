@@ -5368,17 +5368,27 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 14:47
   source: afk
   started: 2026-05-20 20:59
+  completed: 2026-05-20 21:04
+  commits: 2
+  notes: "AFK PLAN DONE: AFK41 (8 tasks) plan written + T1 completed.\n\nAFK41-T1:\
+    \ R10+pent_icositetra V19 — 2nd CHIRAL chimera at f=24.\n10676 nt / 78 strands\
+    \ / E_pot/nt = -1.282 STABLE.\n\nKEY FINDING: chiral O at f=24 BEATS even Model\
+    \ 4 sym_bonus=1 (achiral)\nprediction by 28 mU. f=24 sweet spot dominates chirality\
+    \ penalty.\nConfirms Model 5 must include INDEPENDENT sweet_spot(f) term.\n\n\
+    AFK41 plan covers Model 5 development:\n  T1 (done): pent_icositetra chiral\n\
+    \  T2 triakis_tetra (T_d)\n  T3 rhombic_dodec (smal"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 15:17
   source: manual
+  started: 2026-05-20 21:04
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -20494,17 +20504,28 @@ queue:
   added: 2026-05-20 21:05
   source: afk
   completed: 2026-05-20 21:07
-  notes: "AFK41-T1: R10+pent_icositetra V19 — 2nd CHIRAL chimera.\n10676 nt / 78
-    strands / E_pot/nt = -1.282 STABLE. BEATS Model 4 sb=1 by 28 mU even when\nfully achiral assumed.
-    f=24 sweet spot DOMINATES chirality penalty by ~80 mU.\nConfirms Model 5
-    sweet_spot(f) is independent additive term.\nFigure: figures/R10_pent_icositetra_v19_AFK41T1_2026-05-20.png"
+  notes: 'AFK41-T1: R10+pent_icositetra V19 — 2nd CHIRAL chimera.
+
+    10676 nt / 78 strands / E_pot/nt = -1.282 STABLE. BEATS Model 4 sb=1 by 28 mU
+    even when
+
+    fully achiral assumed. f=24 sweet spot DOMINATES chirality penalty by ~80 mU.
+
+    Confirms Model 5 sweet_spot(f) is independent additive term.
+
+    Figure: figures/R10_pent_icositetra_v19_AFK41T1_2026-05-20.png'
 - objective: 'AFK41-T2: Build R10+triakis_tetrahedron V19 — T_d Catalan dual (12 △
-    faces), tests T_d at SMALLER f than AFK39-T3 trunc_tetra (f=8). Adds 2nd data point
-    to T_d tier. Success = NEW chimera + T_d at f=12.'
+    faces), tests T_d at SMALLER f than AFK39-T3 trunc_tetra (f=8). Adds 2nd data
+    point to T_d tier. Success = NEW chimera + T_d at f=12.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:05
   source: afk
+  completed: 2026-05-20 21:09
+  notes: "AFK41-T2: R10+triakis_tetra V19 — T_d Kleetope, all-△.\n4127 nt / 37 strands /
+    E_pot/nt = -1.207 STABLE. BEATS trunc_tetra (mixed-face T_d) by 131 mU,\nbeats
+    Model 4 sb=1 by 52 mU. Confirms face_rigidity as independent term.\nSmallest T_d
+    Kleetope in library (57% M13). Figure: figures/R10_triakis_tetra_v19_AFK41T2_2026-05-20.png"
 - objective: 'AFK41-T3: Build R10+rhombic_dodecahedron V19 — 12 rhombic faces O_h,
     tests face_rigidity at SMALL f (rhombic faces should under-perform octa). Success
     = NEW chimera + small-f rhombic vs triangulated plot.'
