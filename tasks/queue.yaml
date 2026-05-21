@@ -5411,10 +5411,13 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 15:17
   source: manual
   started: 2026-05-20 21:10
+  completed: 2026-05-20 21:11
+  commits: 26
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5424,16 +5427,20 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 15:17
   source: afk
+  started: 2026-05-20 21:11
+  completed: 2026-05-20 21:12
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 15:47
   source: manual
+  started: 2026-05-20 21:12
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -20566,9 +20573,14 @@ queue:
     with R10+snub_cube (AFK40-T1) gives slope. Test if chiral R-decay differs from
     achiral. Success = NEW chimera + chiral R-curve.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:05
   source: afk
+  completed: 2026-05-20 21:17
+  notes: "AFK41-T4: R12+snub_cube V19 — chiral R-curve, 2 points now.\n9757 nt /
+    75 strands / E_pot/nt = -1.197 STABLE. Slope R10→R12 = +17.5 mU/nm,\nIDENTICAL
+    to achiral rhomb_triac slope. Chirality penalty is R-INVARIANT\n(constant offset, not curvature-dependent).
+    Confirms Model 4 R_term applies\nuniformly. Figure: figures/R12_snub_cube_v19_NEW_2026-05-21.png"
 - objective: 'AFK41-T5: Fit Model 5 on full chimera dataset (~30 points). E/nt = base
     + scaffold_log + sym_tier(5) + face_rigidity(4) + R_term. Write fit script, compute
     residuals vs Model 4. Success = Model 5 R² > Model 4 R².'

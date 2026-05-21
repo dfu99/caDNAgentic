@@ -1,5 +1,40 @@
 # Planning -- caDNAgentic
 
+## AFK41-T4 (2026-05-20) — R12+snub_cube -1.197/nt — chirality is R-invariant offset
+
+Built R12+snub_cube (Archimedean #9, 32△+6▢, CHIRAL O) by reusing pyDAEDALUS
+output. V12b auto-splice 1.76 nm; V16 shrunk to 1.50 nm.
+
+RESULT: **9757 nt, 75 strands**, E_pot/nt = **-1.197 STABLE**, 135% M13.
+
+CHIRAL R-CURVE (2 points now):
+  R=10+snub_cube:  -1.232  (9211 nt)
+  R=12+snub_cube:  **-1.197** ← NEW  (9757 nt)
+
+  Slope R10→R12: +17.5 mU/nm
+
+ACHIRAL COMPARISON (rhomb_triac I_h):
+  R=10+rhomb_triac: -1.284
+  R=12+rhomb_triac: -1.249
+  Slope: +17.5 mU/nm
+
+⚡ KEY FINDING — CHIRALITY IS R-INVARIANT:
+  Chiral O and achiral I_h R-curves have IDENTICAL slopes (+17.5 mU/nm
+  each). Chirality penalty is a CONSTANT OFFSET in E/nt, not R-dependent.
+  Confirms Model 4 R_term is unchanged across sym classes.
+
+LESSON #160 R-INVARIANCE CONFIRMED at R=12:
+  Predicted chiral (sb=0): -1.170, err 27 mU → BEATS by 27 mU
+  Predicted achiral (sb=1): -1.252, err 55 mU → falls short by 55 mU
+  → Same residual pattern as R=10 → chirality penalty is intrinsic to poly
+
+DESIGN INSIGHT: For best stability/nt, AVOID chiral polys when achiral
+  alternatives exist. Use chiral ONLY when handedness is experimentally
+  interesting (AFM signature of L/D enantiomer).
+
+Figure: figures/R12_snub_cube_v19_NEW_2026-05-21.png
+Render: experiments/chimera_v0/render_R12_snub_cube_v19.py
+
 ## AFK41-T3 (2026-05-20) — R10+rhombic_dodec -1.225/nt — sym_tier > face_rigidity at small f
 
 Built R10+rhombic_dodecahedron (Catalan #26, dual of cuboctahedron, 12 rhombic
