@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK51-NEW (2026-05-21) — R9+small_stell_dodec -1.344/nt — NEW non-nested floor
+
+NOVEL VARIANT: Kepler-Poinsot (small_stell_dodec) at R=9. First R=9
+non-nested chimera measured. Tests if low-R bonus generalizes beyond
+nested topologies.
+
+Built R9+small_stell_dodec (reused R10 pyDAEDALUS). V12b auto-splice
+5.26 nm. 17106 nt / 140 strands / 236% M13.
+
+RESULT: E_pot/nt = **-1.344 STABLE** — NEW non-nested floor.
+
+⚡ LOW-R BONUS IS TOPOLOGY-DEPENDENT:
+  nested_cube R9→R10:     +7.0 mU/nm  (moderate)
+  nested_octa R9→R10:     +5.6 mU/nm  (moderate)
+  small_stell KP R9→R10:  +3.3 mU/nm  (VERY SHALLOW)
+
+Kepler-Poinsot is already maximally compact at R=10 — the
+self-intersecting stellation has little room to further compactify
+at lower R. Nested cubes have inter-shell strain that decreases at
+lower R, hence larger low-R bonus.
+
+TOP-3 CHIMERAS:
+  1. R9+nested_cube:       -1.354  (PROJECT FLOOR, 107% M13)
+  2. R9+small_stell_dodec: **-1.344**  (NEW, 236% M13)
+  3. R10+nested_cube:      -1.347  (108% M13)
+
+DESIGN INSIGHT — TWO ROUTES TO PROJECT FLOOR:
+  (A) NESTED: -1.35 at R=9 (PRIMARY)
+      - 7730 nt, perfect M13 fit
+      - Requires nested pyDAEDALUS input (rare)
+  (B) KEPLER-POINSOT: -1.34 at R=9 (SECONDARY)
+      - 17106 nt, needs p8064 or 2x M13
+      - Visually distinctive stellated structure
+
+Library: 51+ chimeras.
+
+Figure: figures/R9_small_stell_dodec_v19_NEW_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_small_stell_dodec_v19.py
+
 ## AFK51-T3 (2026-05-21) — R11+nested_cube -1.344/nt — PLATEAU + JUMP discovered
 
 Built R11+nested_cube (reused R10 pyDAEDALUS). V12b auto-splice 7.61 nm.
