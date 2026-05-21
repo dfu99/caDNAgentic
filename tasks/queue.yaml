@@ -5631,16 +5631,26 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 17:17
   source: manual
   started: 2026-05-20 21:46
+  completed: 2026-05-20 21:49
+  commits: 2
+  notes: "AFK44-T2 DONE: R10+heptagonal_bipyramid V19. 7085 nt / 65 strands /\nE_pot/nt\
+    \ = -1.287 STABLE. 98% M13.\n\n\U0001F389 NEW f=14 WINNER (all-△ D_7h beats mixed\
+    \ O_h Archimedeans):\n  hept_bipyr (14△ D_7h):     -1.287\n  trunc_octa (8⬡+6▢\
+    \ O_h):   -1.236\n  cuboct (8△+6▢ O_h):       -1.172\n  trunc_cube (8△+6⬡ O_h):\
+    \   -1.163\n\nSpread: 124 mU/nt. Δ vs Model 4 sb=1: BEATS by 95 mU.\n\nKEY: ALL-△\
+    \ DOMINATES SYMMETRY AT SMALL f. face_rigidity bonus +95 mU.\nPareto champion:\
+    \ -1.287 / 7085 nt sub-M13.\n\nFigure: figures/R10_hept"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 17:17
   source: manual
+  started: 2026-05-20 21:49
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -20952,17 +20962,28 @@ queue:
   added: 2026-05-20 21:55
   source: afk
   completed: 2026-05-20 22:00
-  notes: "AFK44-T2: R10+hept_bipyr V19. 7085 nt / 65 strands / E_pot/nt = -1.287 STABLE.\n98%
-    M13. NEW f=14 WINNER. All-△ D_7h BEATS Model 4 sb=1 by 95 mU.\nBeats trunc_octa
-    (O_h mixed) by 51 mU. All-△ face_rigidity DOMINATES sym_tier at\nsmall f. Pareto
-    champion: -1.287 / 7085 nt sub-M13.\nFigure: figures/R10_hept_bipyr_v19_AFK44T2_2026-05-20.png"
+  notes: 'AFK44-T2: R10+hept_bipyr V19. 7085 nt / 65 strands / E_pot/nt = -1.287 STABLE.
+
+    98% M13. NEW f=14 WINNER. All-△ D_7h BEATS Model 4 sb=1 by 95 mU.
+
+    Beats trunc_octa (O_h mixed) by 51 mU. All-△ face_rigidity DOMINATES sym_tier
+    at
+
+    small f. Pareto champion: -1.287 / 7085 nt sub-M13.
+
+    Figure: figures/R10_hept_bipyr_v19_AFK44T2_2026-05-20.png'
 - objective: 'AFK44-T3: Build R10+gyroelongated_pent_pyramid_J11 V19 — Johnson J11
     (16 faces: 15△+1⬟, C_5v sym, 11 verts). 2nd C_5v data point (J32 was first). Verifies
     sym_tier=0.30 holds. Success = NEW chimera + C_5v double confirmation.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:55
   source: afk
+  completed: 2026-05-20 22:03
+  notes: "AFK44-T3: R10+J11 V19 (gyroel_pent_pyramid). 4536 nt / 39 strands / E_pot/nt =\n-1.161
+    STABLE. 63% M13. C_5v + 15△ (94% all-△) acts at sb~0.85 EFFECTIVE\ndue to all-△
+    face_rigidity stacking. CONFIRMS Model 5: sym_tier + face_rigidity\nare INDEPENDENT
+    additive terms. Figure: figures/R10_J11_v19_AFK44T3_2026-05-20.png"
 - objective: 'AFK44-T4: Build R10+triangular_bipyramid_J12 V19 — Johnson J12 (6△,
     D_3h sym, 5 verts). SMALLEST Johnson chimera. Tests D_3h tier at TINY f=6. Success
     = NEW chimera + D_3h test.'

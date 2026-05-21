@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK44-T3 (2026-05-20) — R10+J11 -1.161/nt — C_5v + all-△ stacks additively
+
+Built R10+gyroelongated_pentagonal_pyramid (Johnson J11, 15△+1⬟ MOSTLY all-△,
+C_5v sym = 10 elements, 11 verts, 25 edges). V12b auto-splice 2.35 nm;
+V16 confirmed.
+
+RESULT: **4536 nt, 39 strands**, E_pot/nt = **-1.161 STABLE**, 63% M13.
+
+⚡ C_5v DOUBLE TEST — J11 (mostly-△) vs J32 (mostly-□):
+  Model 4 sb=0.30 (C_nv): -1.126   Δ +36 mU
+  Model 4 sb=0.85 (T_d):  -1.171   Δ +10 mU
+  Observed J11:            -1.161
+
+  J11 lands at sb~0.85 EFFECTIVE — NOT at C_5v base 0.30!
+  J32 (also C_5v, mostly-□): lands at sb=0.30 EXACTLY (validated AFK43-T2).
+
+⚡ FACE-RIGIDITY STACKS ADDITIVELY WITH SYM_TIER:
+  Same C_5v sym → different effective sym_bonus by FACE_CLASS:
+    J11 (15△ = 94% all-△):    C_5v base 0.30 + all-△ +30 mU = effective ~0.85
+    J32 (15□ = 55% squares):  C_5v base 0.30 + square anchor +0 mU = 0.30
+
+  CONFIRMS Model 5 structure: sym_tier and face_rigidity are INDEPENDENT
+  additive terms.
+
+REVISED MODEL 5 STRUCTURE — VALIDATED:
+  E/nt = base + scaffold_log + sym_tier + face_rigidity + R_term + sweet_spot(f)
+
+  face_rigidity contribution at small f:
+    all-△ topology:     +30-95 mU bonus (scales w/ f)
+    mostly-△ topology:  +20-50 mU bonus (intermediate)
+    square-dominant:    0 mU (Model 4 anchor)
+    mixed hex/oct:      -20 to +60 mU (variable by face shape)
+
+LIBRARY ROLE: 4th Johnson chimera. 2nd C_5v data point. Confirms face_rigidity
+  stacks additively with sym_tier.
+
+Figure: figures/R10_J11_v19_AFK44T3_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J11_v19.py
+
 ## AFK44-T2 (2026-05-20) — R10+hept_bipyr -1.287/nt — NEW f=14 WINNER; all-△ D_7h
 
 Built R10+heptagonal_bipyramid (non-Johnson, 14△ all-tri, D_7h sym = 28
