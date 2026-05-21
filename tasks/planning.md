@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK50-T2 (2026-05-21) — R12+trunc_dodec -1.199/nt — DECAGON R-curve
+
+Built R12+trunc_dodec (reused R10 pyDAEDALUS, truncated_dodecahedron_44).
+V12b auto-splice 1.45 nm (clean), V16 shrunk 338→0 bonds >1.5 nm.
+
+RESULT: **13884 nt / 96 strands**, E_pot/nt = **-1.199 STABLE**, 191% M13.
+
+DECAGON R-CURVE (2 points):
+  R=10+trunc_dodec: -1.223  13338 nt
+  R=12+trunc_dodec: **-1.199** 13884 nt ← NEW
+
+  Slope: **+12.1 mU/nm**  (Model 4 R_term: +18.4 mU/nm)
+  Δ from M4 R_term: -6.3 mU/nm — SHALLOWER than M4
+
+⚡ DECAGON R-CURVE IS SHALLOWER THAN M4 BASELINE:
+  Going R10→R12 only added +24 mU (vs M4's +37 mU expectation).
+  Interpretation: decagon faces become RELATIVELY less penalized at
+  larger R — flexible 10-gons better tolerate hemisphere curvature.
+
+R-SLOPE COMPARISON (7 face_class entries now):
+  hept_bipyr D_7h all-△:   +21.2 mU/nm  (steepest)
+  nested_CUBE:             +21.5 mU/nm
+  Model 4 R_term:          +18.4 mU/nm
+  nested_OCTA:             +18.3 mU/nm
+  rhomb_triac I_h:         +17.5 mU/nm
+  snub_cube chiral O:      +17.5 mU/nm
+  trunc_dodec DECAGON:     **+12.1 mU/nm** ← SHALLOWEST
+
+PATTERN EMERGING:
+  - all-△ topologies: steeper R-curves (+21 mU/nm)
+  - hex/sq/sym I_h:   M4 baseline (+17-18 mU/nm)
+  - LARGE faces (decagon): shallower (+12 mU/nm)
+
+Δ vs M4 sb=1 at R=12: +54.5 mU (still ABOVE M4, pent-mixed penalty)
+
+Library: 46+ chimeras.
+
+Figure: figures/R12_trunc_dodec_v19_AFK50T2_2026-05-21.png
+Render: experiments/chimera_v0/render_R12_trunc_dodec_v19.py
+
 ## AFK49-T4 (2026-05-20) — R12+nested_cube -1.304/nt — NESTED CUBE R-curve
 
 Built R12+nested_cube (reused R10 pyDAEDALUS output). V12b auto-splice
