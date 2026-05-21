@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## AFK45-T1 (2026-05-20) — R12+hept_bipyr -1.245/nt — D_7h R-curve, slope +21 mU/nm
+
+AFK45 plan written: 8 tasks for final closeout (R-curves, D_9d, J17 D_4d,
+nested octa, Model 5 fit, Pareto v3, regime 3D, MAJOR lessons.md update).
+
+Built R12+heptagonal_bipyramid (D_7h all-△, reused R10 pyDAEDALUS output).
+V12b auto-splice 0.68 nm; V16 confirmed.
+
+RESULT: **7631 nt, 72 strands**, E_pot/nt = **-1.245 STABLE**, 105% M13.
+
+D_7h R-CURVE (2 points):
+  R=10+hept_bipyr: -1.287  7085 nt  (98% M13)
+  R=12+hept_bipyr: **-1.245**  7631 nt  (105% M13) ← NEW
+
+  Slope: +21 mU/nm
+  Model 4 R_term: +18.4 mU/nm
+  Δ: +2.6 mU/nm steeper than pure R_term
+
+⚡ FACE_RIGIDITY BONUS WEAKENS SLIGHTLY WITH R:
+  R=10 bonus: +95 mU (vs M4 sb=1)
+  R=12 bonus: +87 mU
+  Δ ~-7 mU per +2 nm R — face_rigidity declines slightly with R.
+
+R-SLOPE COMPARISON (3 sym classes now):
+  hept_bipyr (D_7h all-△):    +21 mU/nm ← NEW
+  rhomb_triac (I_h achiral):  +17.5 mU/nm
+  snub_cube (chiral O):       +17.5 mU/nm
+
+  All cluster around Model 4 R_term (+18.4 mU/nm). D_7h slightly steeper
+  due to face_rigidity weakening.
+
+WET-LAB OPTIMAL: R=10 hept_bipyr is sweet spot (-1.287/nt, 98% M13).
+  R=12 over-shoots M13 slightly (105%).
+
+Figure: figures/R12_hept_bipyr_v19_AFK45T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R12_hept_bipyr_v19.py
+
 ## AFK44-T4 (2026-05-20) — R10+J12 -1.066/nt — SMALLEST chimera (31% M13), f=6
 
 Built R10+triangular_bipyramid (Johnson J12, 6△ all-tri, D_3h sym = 12

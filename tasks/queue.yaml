@@ -5682,22 +5682,35 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 17:47
   source: manual
   started: 2026-05-20 21:56
+  completed: 2026-05-20 21:57
+  commits: 27
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 17:47
   source: manual
+  started: 2026-05-20 21:57
+  completed: 2026-05-20 21:58
+  notes: "AFK PLAN DONE: AFK45 (8 tasks) plan written + AFK44-T4 (J12) just completed.\n\
+    \nAFK44-T4: R10+triangular_bipyramid (Johnson J12) V19.\n2219 nt / 22 strands\
+    \ / E_pot/nt = -1.066 STABLE. 31% M13.\n\n\U0001F389 NEW COMPACTNESS RECORD —\
+    \ SMALLEST STABLE CHIMERA.\n\nAt f=6, all-△ face_rigidity bonus is ~0 (matches\
+    \ Model 4 sb=1 within 4 mU).\nConfirms bonus scales linearly with f in all-△ regime.\n\
+    \nFigure: figures/R10_J12_v19_AFK44T4_2026-05-20.png\n\nAFK45 plan covers final\
+    \ closeout:\n  T1 R12+hept_bipyr (R-curve for D_7h "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 17:47
   source: manual
+  started: 2026-05-20 21:58
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -21047,9 +21060,13 @@ queue:
     D_7h winner. Combined with R10 (-1.287) gives slope. Validates Model 4 R_term
     for D_7h. Success = NEW chimera + R-curve for D_nh.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 22:08
   source: afk
+  completed: 2026-05-20 22:10
+  notes: "AFK45-T1: R12+hept_bipyr V19. 7631 nt / 72 strands / E_pot/nt = -1.245 STABLE.\n105%
+    M13. Slope R10→R12 = +21 mU/nm (slightly steeper than M4 R_term +18.4 mU/nm\ndue to face_rigidity
+    weakening with R). face_rigidity bonus: +95 mU R=10, +87 mU R=12.\nFigure: figures/R12_hept_bipyr_v19_AFK45T1_2026-05-20.png"
 - objective: 'AFK45-T2: Build R10+enneagonal_trapezohedron V19 — D_9d antiprismatic
     18-face. Tests D_9d at extreme antiprismatic. Compares with J29 (D_4d). Success
     = NEW chimera + D_nd tier confirmation.'
