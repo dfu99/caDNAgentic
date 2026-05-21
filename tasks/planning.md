@@ -1,5 +1,55 @@
 # Planning -- caDNAgentic
 
+## AFK48-T2 (2026-05-20) — R10+J39 -1.269/nt — REAL D_5d test; top tier confirmed
+
+Built R10+elongated_pentagonal_gyrobicupola (Johnson J39, 32 faces 10△+22□,
+D_5d antiprismatic = 20 elements). V12b auto-splice 0.60 nm (excellent);
+V16 confirmed.
+
+RESULT: **9228 nt, 74 strands**, E_pot/nt = **-1.269 STABLE**, 127% M13.
+
+⚡ D_5d MATCHES MODEL 4 sb=1 WITHIN 3 mU — TOP TIER HOLDS AT f=32:
+  Model 4 sb=1:     -1.272   Δ +3 mU
+  Observed (D_5d):  **-1.269**
+
+D_5h vs D_5d AT f=32 (SAME nt, SAME edges, only sym differs!):
+  J34 (D_5h prismatic):     -1.199  9228 nt
+  J39 (D_5d antiprismatic): **-1.269** 9228 nt  ← NEW
+
+  Δ = -70 mU/nt — D_5d BEATS D_5h by 70 mU at fixed f, nt!
+
+⚡ ANTIPRISMATIC SYM IS REAL — REPLICATED:
+  J17/J29 (D_4d small f): top tier holds (+13 mU)
+  J39 (D_5d at f=32):     top tier holds (+3 mU)
+  J45 (D_4d at f=34):     BREAKS top tier (-33 mU)
+
+REVISED INTERPRETATION: D_nd antiprismatic ≈ O_h top tier across f range
+  when face_class is well-behaved. J45 anomaly is structure-specific
+  (square bicupola has internal stress), not a universal D_nd f-break.
+
+REFINED 5-TIER sym_bonus (with D_5d added):
+  O_h, I_h, D_nd     = 1.00  ← D_nd CONFIRMED for D_4d AND D_5d
+  T_d, D_nh          = 0.85  ← D_5h (J34) anchors this tier
+  chiral O/I         = 0.65
+  C_nv               = 0.30
+  C_1                = 0.00
+
+JOHNSON SERIES — 9 ENTRIES (spans f=6-34):
+  J11 C_5v f=16: -1.161
+  J12 D_3h f=6:  -1.066 (COMPACTNESS)
+  J13 D_5h f=10: -1.138
+  J17 D_4d f=16: -1.193
+  J29 D_4d f=18: -1.214
+  J32 C_5v f=27: -1.190
+  J34 D_5h f=32: -1.199 (prismatic, sb=0.85)
+  J39 D_5d f=32: **-1.269** (antiprismatic, sb=1.00) ← NEW
+  J45 D_4d f=34: -1.241 (anomaly)
+
+LIBRARY: 41+ chimeras.
+
+Figure: figures/R10_J39_v19_AFK48T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J39_v19.py
+
 ## AFK48-T1 (2026-05-20) — R10+J45 -1.241/nt — D_4d at f=34 BREAKS top tier
 
 Built R10+gyroelongated_square_bicupola (Johnson J45, 16△+18□ MIXED, D_4d

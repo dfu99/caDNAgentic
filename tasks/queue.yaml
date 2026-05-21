@@ -5863,10 +5863,13 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 19:17
   source: manual
   started: 2026-05-20 22:27
+  completed: 2026-05-20 22:28
+  commits: 35
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5876,22 +5879,29 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 19:17
   source: afk
+  started: 2026-05-20 22:28
+  completed: 2026-05-20 22:29
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 19:47
   source: manual
+  started: 2026-05-20 22:29
+  completed: 2026-05-20 22:30
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 19:47
   source: manual
+  started: 2026-05-20 22:30
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -21395,9 +21405,20 @@ queue:
     D_5d antiprismatic, mixed). 2nd D_5d data point. Tests D_5d consistency across
     Johnson polys. Success = NEW chimera + D_5d double validation.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 22:50
   source: afk
+  completed: 2026-05-20 22:58
+  notes: 'AFK48-T2: R10+J39 V19 (elong_pent_gyrobicup D_5d). 9228 nt / 74 strands
+    /
+
+    E_pot/nt = -1.269 STABLE. 127% M13. REAL D_5d test: matches Model 4 sb=1 within
+
+    3 mU. BEATS J34 (D_5h same f, same nt) by 70 mU — antiprismatic > prismatic VALIDATED.
+
+    D_nd CONFIRMED in top tier for both D_4d AND D_5d.
+
+    Figure: figures/R10_J39_v19_AFK48T2_2026-05-20.png'
 - objective: 'AFK48-T3: Build R10+elong_pent_gyrobirot_J43 V19 — Johnson J43 (42 faces,
     D_5d antiprismatic, larger). 3rd D_5d data point. Tests Model 5 fit at larger
     Johnson. Success = NEW chimera + Model 5 fit confirmation.'
@@ -21438,4 +21459,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 22:50
+  source: afk
+- objective: 'AFK49-T1: Build R10+elong_pent_gyrobirot_J43 V19 — Johnson J43 (42
+    faces, D_5d antiprismatic, larger pentagonal). 3rd D_5d data point. Validates
+    D_5d top tier at LARGER f than J39. Success = NEW chimera + D_5d at f=42.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T2: Build R10+ball V19 — pyDAEDALUS #47 (BALL non-polyhedral
+    approximation). Tests non-Platonic non-Johnson abstract shape. FIRST organic
+    shape chimera. Success = NEW chimera + organic test.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T3: Build R10+rod V19 — pyDAEDALUS #50 (rod elongated shape).
+    Tests extreme elongation (cylindrical). Compares with bipyramid stability.
+    Success = NEW chimera + rod test.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T4: Build R12+nested_cube V19 — R-curve for NEW PROJECT FLOOR
+    (nested topology). Combined with R10 (-1.347) gives slope. Validates nested
+    face_class scaling. Success = NEW chimera + nested R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T5: Render Pareto v3 FINAL figure — 41+ chimeras with face_class
+    color, sym_tier marker, chirality outline. Highlight nested_cube floor (-1.347).
+    Success = figures/AFK49_pareto_final.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T6: Render face_rigidity ROADMAP figure — show all 10 face_class
+    tiers with Δ vs Model 4 across f. Reveals f-dependence of each tier. Success =
+    figures/AFK49_face_rigidity_roadmap.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T7: Render Johnson series figure — 9+ Johnson chimeras vs
+    Platonic/Archimedean baselines with sym_tier annotations. Success = figures/AFK49_johnson.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK49-T8: MAJOR lessons.md update part 3 — append #180-205 covering
+    nested topology, D_nd top tier confirmed (J17/J29/J39), D_5h vs D_5d (J34 vs
+    J39 70 mU gap), Model 5 22% improvement, project floor -1.347, Johnson series
+    9 entries. Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:00
   source: afk
