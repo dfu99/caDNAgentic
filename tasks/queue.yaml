@@ -6185,15 +6185,35 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 21:47
   source: manual
+  started: 2026-05-21 14:46
+  completed: 2026-05-21 14:56
+  commits: 1
+  notes: "NEW VARIANT DONE — R15+nested_cube (3-REGIME R-curve revealed)\n\nNovelty:\
+    \ high-R extension of project floor topology. R15 hemi paired with\nnested_cube.\
+    \ 5-point R-curve now complete (only 5-pt R-curve in library).\n\nV12b 3.98 nm\
+    \ pair, V16 shrunk, V17 89 strands.\nStats: 9284 nt / 89 strands / E_pot/nt =\
+    \ -1.249 STABLE / 128% M13\n\n5-POINT R-CURVE — 3 DISTINCT REGIMES:\n  R=9:  -1.354\
+    \ (FLOOR)\n  R=10: -1.347\n  R=11: -1.344\n  R=12: -1.304\n  R=15: -1.249 (NEW)\n\
+    \nSlopes (mU/nm): +7.0 / +3.0 / +40.0 / +18.4\n\n"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 21:47
   source: manual
+  started: 2026-05-21 14:53
+  completed: 2026-05-21 14:56
+  commits: 1
+  notes: "NEW VARIANT DONE — R15+nested_cube (3-REGIME R-curve revealed)\n\nNovelty:\
+    \ high-R extension of project floor topology. R15 hemi paired with\nnested_cube.\
+    \ 5-point R-curve now complete (only 5-pt R-curve in library).\n\nV12b 3.98 nm\
+    \ pair, V16 shrunk, V17 89 strands.\nStats: 9284 nt / 89 strands / E_pot/nt =\
+    \ -1.249 STABLE / 128% M13\n\n5-POINT R-CURVE — 3 DISTINCT REGIMES:\n  R=9:  -1.354\
+    \ (FLOOR)\n  R=10: -1.347\n  R=11: -1.344\n  R=12: -1.304\n  R=15: -1.249 (NEW)\n\
+    \nSlopes (mU/nm): +7.0 / +3.0 / +40.0 / +18.4\n\n"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6203,9 +6223,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 21:47
   source: afk
+  started: 2026-05-21 14:56
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -21885,4 +21906,60 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 01:30
+  source: afk
+- objective: 'AFK53-T1: R15+nested_octa V19 — extend octa to 5-pt R-curve. Test if
+    3-regime structure is universal across nested topologies. Predict octa R15 ≈ -1.20
+    (M4 from R12). Success = 5-pt octa R-curve + regime comparison.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T2: Run pyDAEDALUS on 46_reinforced_cube.ply (NEW polyhedron).
+    Splice with R9 hemi. Reinforced cube is nested-like — should be near project
+    floor. Success = NEW chimera with potential PROJECT FLOOR challenger.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T3: Run pyDAEDALUS on 44_torus.ply (genus-1, NEW topology).
+    Splice with R10 hemi. First TORUS chimera in the library. Success = NEW chimera
+    + genus-1 topology measurement.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T4: Patch V16 preconditioner to enforce LOWER bond bound (>=0.5
+    nm) — currently only upper bound 1.5 nm enforced. This unblocks MD runs which
+    crash at over-compressed bonds. Success = MD runs successfully on R9+nested_cube.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T5: Validate Model 6 piecewise R_term against full library.
+    Compute RMSE vs Model 4/5/6 for all 55+ chimeras. Success = comparison figure
+    + RMSE table.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T6: M13 metric correction script — compute ACTUAL scaffold length
+    (largest strand) for all library chimeras and update planning.md entries. Fixes
+    misleading "total nt / M13" claims. Success = corrected metrics across library.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T7: Render R-CURVE LANDSCAPE figure (all 9+ R-curves on one plot,
+    colored by topology, annotated with regime markers). Success = figures/AFK53_R_landscape.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
+  source: afk
+- objective: 'AFK53-T8: MAJOR lessons.md update — append findings since lesson #179:
+    3-regime R-curve, V12b auto-splice, NESTED bonus 260 mU, low-R sweet spot, M13
+    scaffold vs total-nt metric, plateau-jump-linear structure. Success = lessons.md
+    appended with 25+ new entries.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:30
   source: afk

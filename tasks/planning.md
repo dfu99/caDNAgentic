@@ -1,5 +1,49 @@
 # Planning -- caDNAgentic
 
+## AFK53-T1 (2026-05-21) — R15+nested_octa -1.187/nt — 3-regime UNIVERSAL
+
+AFK53 plan: 8 tasks (R15 nested_octa, reinforced_cube pyd, torus pyd, V16
+min-bond fix, Model 6 validation, M13 metric fix, R-landscape, lessons.md).
+
+Built R15+nested_octa. V12b 5.90 nm pair, V16 shrunk, V17 97 strands.
+10088 nt / 97 strands.
+
+RESULT: E_pot/nt = **-1.187 STABLE**.
+
+⚡⚡ 3-REGIME STRUCTURE UNIVERSAL ACROSS NESTED TOPOLOGIES:
+
+NESTED_OCTA 5-POINT R-CURVE:
+  R=9:  -1.277  | R=10: -1.271 | R=11: -1.268
+  R=12: -1.234  | R=15: **-1.187** ← NEW
+
+  Slopes (mU/nm): +6.0 / +3.0 / +34.0 / +15.6
+
+NESTED_CUBE 5-POINT R-CURVE (for comparison):
+  Slopes (mU/nm): +7.0 / +3.0 / +40.0 / +18.3
+
+BOTH show PLATEAU → JUMP → LINEAR. Differs only in:
+  - cube post-jump slope: +18.3 (matches M4 exactly)
+  - octa post-jump slope: +15.6 (shallower than M4)
+
+⚡ POST-JUMP DIVERGENCE IS TOPOLOGY-DEPENDENT:
+  CUBE post-jump = M4 (+18.4): rigid square faces accumulate R-strain
+  OCTA post-jump < M4 (+15.6): triangular faces accommodate R-strain
+                                better than squares
+
+Model 6 refined to TOPOLOGY-SPECIFIC high-R term:
+  E_R_cube(R>12) = -1.304 + 0.0184·(R-12)
+  E_R_octa(R>12) = -1.234 + 0.0157·(R-12)
+
+⚡ DESIGN INSIGHT — TOPOLOGY MATCHES USE-CASE:
+  - Small scale (R≤11) + stability: nested_CUBE (floor)
+  - Large scale (R≥15) + scale-up:  nested_OCTA (better R-tolerance)
+  - octa loses 90 mU at R=15; cube loses 105 mU
+
+Library: 56+ chimeras, 2 five-point R-curves.
+
+Figure: figures/R15_nested_octa_v19_AFK53T1_2026-05-21.png
+Render: experiments/chimera_v0/render_R15_nested_octa_v19.py
+
 ## AFK52-NEW (2026-05-21) — R15+nested_cube -1.249/nt — 3-REGIME R-CURVE confirmed
 
 NEW VARIANT: high-R extension of nested_cube R-curve. R=15 hemi paired
