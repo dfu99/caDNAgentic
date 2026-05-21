@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK51-T2 (2026-05-21) — R9+pure cube -1.094/nt — NESTED BONUS = 260 mU
+
+Built R9+pure cube (single-shell, NOT nested). 2438 nt / 20 strands / 34% M13.
+V12b auto-splice 0.49 nm (excellent). V16 shrunk cleanly.
+
+RESULT: E_pot/nt = **-1.094 STABLE**.
+
+⚡ NESTED BONUS QUANTIFIED — 260 mU AT R=9:
+  R=9+PURE   cube:   -1.094  2438 nt
+  R=9+NESTED cube:   -1.354  7730 nt
+  -------------------------------
+  NESTED BONUS:      -260 mU/nt   ← LARGEST face_class EFFECT
+
+⚡ NESTING IS THE DOMINANT LEVER FOR CHIMERA STABILITY:
+  - Larger than sym_bonus (~80 mU)
+  - Larger than face_rigidity (~30-75 mU)
+  - Larger than topology choice within single-shell
+
+DECOMPOSITION OF -1.354 (R=9 nested cube floor):
+  Pure cube R9 baseline:  -1.094
+  + NESTED bonus:         -0.260
+  -------------------------
+  R=9 nested cube floor:  -1.354 ✓
+
+⚡ R-TUNING ALONE (without nesting) DOES NOT YIELD STABILITY:
+  Pure cube at R9 (-1.094) is mediocre. Low-R bonus requires nesting
+  to activate. The "low-R sweet spot" exists INSIDE the nested regime.
+
+DESIGN STRATEGY:
+  1. NESTING is the primary lever — build nested polyhedra
+  2. R-tuning is a secondary multiplier on the nested base
+  3. Future stable chimeras should be NESTED, not single-shell
+  4. Untested: nested_dodeca, nested_icosa, nested_truncicosa
+     - Expected range: -1.30 to -1.40 at R=9
+
+Library: 49+ chimeras.
+
+Figure: figures/R9_pure_cube_v19_AFK51T2_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_cube_v19.py
+
 ## AFK51-T1 (2026-05-21) — R9+nested_octa -1.277/nt — overturns R-INVARIANCE
 
 AFK51 plan: 8 tasks (R9+nested_octa, R9+cube, R11+nested_cube, R9+J39,
