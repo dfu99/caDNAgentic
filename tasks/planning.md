@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## AFK39-T4 (2026-05-20) — R10+rhomb_hexecont -1.263/nt — Kleetope floor is TOPOLOGY-SPECIFIC
+
+Built R10+rhombic_hexecontahedron (60 rhombic faces, I_h, stellation NOT
+Kleetope, 62 verts, 120 edges). Full V19 pipeline; V12b auto-splice landed
+at 4.77 nm (high — sparse rhombic vertices), V16 shrunk to 1.50 nm.
+
+RESULT: **17448 nt, 126 strands**, E_pot/nt = **-1.263 STABLE.** 240% M13.
+
+f=60 TOPOLOGY HEAD-TO-HEAD AT R=10 (now 3 polys at f=60):
+  R10+pkdodeca (60 △, Kleetope of dodec)       -1.313   21528 nt
+  R10+triakis_icosa (60 △, Kleetope of icosa)  -1.312   16286 nt
+  R10+rhomb_hexecont (60 ◇, STELLATION)        **-1.263**  17448 nt ← NEW
+
+  Δ vs Kleetope floor: **+50 mU/nt** — MISSES THE FLOOR.
+  Δ vs Model 4 (-1.347): **+89 mU/nt** — Model 4 over-predicts.
+
+⚡ KEY FINDING — KLEETOPE FLOOR IS TOPOLOGY-SPECIFIC, NOT f-SATURATION:
+  The -1.31/nt floor seen for pkdodeca+triakis_icosa at f=60 does NOT
+  generalize to rhombic stellations. Triangulated meshes (Kleetopes,
+  Catalan triangulations) have RIGID faces (3 verts fix a plane);
+  rhombic stellations have FLEXIBLE faces (4 verts can flex along
+  diagonals). The 50 mU gap = residual stress in flexible rhombic faces.
+
+REFINED FACE-RIGIDITY RULE for Model 4:
+  Add rigidity_factor: 1.0 (triangle) | 0.95 (rhombus) | 0.90 (mixed hex/tri)
+  Would close pkdodeca vs rhomb_hexecont gap at fixed f.
+
+NEXT NEXT MODEL DIRECTION:
+  Model 5: E/nt = base + scaffold_log + sym_class + topology_class + rigidity
+  Each face-type contributes independently. Test with mixed-face polys.
+
+LIBRARY ROLE: 3rd validated f=60 chimera. Reveals floor is f-AND-topology
+  bound: triangulated → -1.31; rhombic stellation → -1.26. Future Model 4
+  refinements should add explicit topology classification.
+
+Figure: figures/R10_rhomb_hexecont_v19_AFK39T4_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_rhomb_hexecont_v19.py
+
 ## AFK39-T3 (2026-05-20) — R10+trunc_tetra -1.076/nt — LAST Archimedean; T_d < O_h at f=8
 
 Built R10+truncated_tetrahedron (Archimedean #15, smallest Archimedean,

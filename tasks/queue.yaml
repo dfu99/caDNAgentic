@@ -5188,29 +5188,68 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 13:17
   source: afk
   started: 2026-05-20 19:03
+  completed: 2026-05-20 19:16
+  commits: 2
+  notes: "AFK39 plan (8 tasks) + T1 done.\n\nAFK39-T1: R10+tetrakis_hexa V19 — third\
+    \ f=24 chimera.\n6336 nt / 52 strands / -1.238/nt STABLE / 87.4% M13.\nSMALLEST\
+    \ sub-M13 chimera with E < -1.20 in library.\n\nKEY: f=24 sweet spot is TOPOLOGY-SELECTIVE,\
+    \ not universal.\n  triakis_octa (octa-base):     -1.267 (sweet spot)\n  deltoidal\
+    \ (rhomcuboct-base):  -1.278 (sweet spot)\n  tetrakis_hexa (CUBE-base):    -1.238\
+    \ (Model 4 holds!)\n\nCube vertices (3-fold) produce more pyDAEDALUS routing stress\
+    \ than\nocta vertices (4-fol"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:47
   source: manual
+  started: 2026-05-20 19:16
+  completed: 2026-05-20 19:19
+  commits: 2
+  notes: "AFK39-T2: R10+rhomb_triac V19 — fills f=30 gap.\n9363 nt / 68 strands /\
+    \ -1.284/nt STABLE. Splice 0.21 nm.\n\nModel 4 predicts -1.267, observed -1.284\
+    \ (Δ -17 mU/nt).\nTransition zone between f=24 sweet spot and f=32 regular regime.\n\
+    \nR=10 cross-poly grid now 12 chimeras spanning f∈[8,60]:\n  octa(8), trunc_octa(14),\
+    \ icosa(20),\n  triakis_octa+deltoidal+tetrakis_hexa(24),\n  rhomcuboct+trunc_cuboct(26),\n\
+    \  rhomb_triac(30) NEW, disdyakis(48),\n  triakis_icosa+pkdodeca(60).\n\nFigure:\
+    \ figures/R10_rhombtriac_v19"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:47
   source: manual
+  started: 2026-05-20 19:19
+  completed: 2026-05-20 19:22
+  commits: 2
+  notes: "Splicer iteration: validated R20+2×octa multi-poly chimera.\n7254 nt / 86\
+    \ strands / -1.144/nt STABLE. Splice intact (COM 16.9 nm).\n\n⚡ MULTI-POLY CHAIN\
+    \ STABILITY PEAKS AT N=2:\n  N=1 octa: -0.894/nt  (prior)\n  N=2 octa: -1.144/nt\
+    \  (NEW — most stable per nt)\n  N=4 octa: -1.074/nt  (prior — regresses)\n\n\
+    N=1→2: +250 mU/nt gain (balanced dumbbell forms).\nN=2→4: -70 mU/nt loss (axial\
+    \ bending stress at extra splices).\n\nThe N=2 hemi+poly+poly dumbbell topology\
+    \ is the Goldilocks point\nfor multi-poly archite"
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:47
   source: manual
+  started: 2026-05-20 19:22
+  completed: 2026-05-20 19:24
+  commits: 1
+  notes: "NEW chimera: R20+3×octa V11 — BIMODAL multi-poly curve revealed.\n8898 nt\
+    \ / 93 strands / -0.874/nt STABLE (surprisingly POOR).\n\n⚡ Multi-poly chain stability\
+    \ is BIMODAL:\n  N=2 dumbbell:        -1.144 (peak, axial-symmetric)\n  N=3 tripod\
+    \ (NEW):    -0.874 (FRUSTRATED, asymmetric)\n  N=4 tetrahedral:     -1.074 (recovers\
+    \ via 4-fold packing)\n\nN=2->3: +270 mU/nt loss (huge).\nN=3->4: -200 mU/nt gain\
+    \ (recovery).\n\n3 polyhedra cannot pack symmetrically around a hemi axis -> creates\n\
+    rotational + bending stre"
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -5220,28 +5259,46 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 13:47
   source: afk
+  started: 2026-05-20 19:24
+  completed: 2026-05-20 20:44
+  commits: 17
+  notes: Recovered stale in_progress item via 17 commit(s).
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 14:17
   source: manual
+  started: 2026-05-20 20:44
+  completed: 2026-05-20 20:47
+  commits: 1
+  notes: "AFK39-T3: R10+trunc_tetra V19 — LAST untried Archimedean.\n3268 nt / 26\
+    \ strands / -1.076/nt STABLE / 45% M13.\nSplice pair 0.84 nm.\n\nf=8 SYMMETRY-CLASS\
+    \ TEST AT R=10:\n  R10+octa (O_h):        -1.119\n  R10+trunc_tetra (T_d): -1.076\
+    \ (NEW)\n  Delta = +43 mU/nt — O_h MORE stable\n\nBoth have sym_bonus=1 in Model\
+    \ 4 but observed gap is 43 mU.\nSuggests intra-class refinement needed (O_h/I_h\
+    \ = 1.0, T_d = 0.95).\n\nMechanisms: O_h has more sym axes for splicer anchors;\
+    \ trunc_tetra\nhas MIXED faces (hex+tri) vs un"
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 14:17
   source: manual
+  started: 2026-05-20 20:48
+  completed: 2026-05-20 20:53
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 14:17
   source: manual
+  started: 2026-05-20 20:53
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -20294,9 +20351,21 @@ queue:
     faces), 3rd f=60 chimera in project. Tests if -1.31 floor holds for non-Kleetope
     60-face polys. Success = NEW chimera + floor confirmation.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:00
   source: afk
+  completed: 2026-05-20 20:55
+  notes: 'AFK39-T4: R10+rhomb_hexecont V19 — 60-face stellation.
+
+    17448 nt / 126 strands / E_pot/nt = -1.263 STABLE.
+
+    MISSES Kleetope floor (-1.31) by 50 mU/nt → floor is TOPOLOGY-SPECIFIC.
+
+    Triangulated faces are RIGID; rhombic faces FLEX along diagonals → residual stress.
+
+    Proposes Model 4 refinement: add face_rigidity term.
+
+    Figure: figures/R10_rhomb_hexecont_v19_AFK39T4_2026-05-20.png'
 - objective: 'AFK39-T5: Build R10+icosidodec V19 — 32-face Archimedean. Compares with
     truncicosa (32 hex+pent Archimedean). Tests if Model 4 holds at f=32 for second
     topology. Success = NEW chimera + f=32 head-to-head.'
