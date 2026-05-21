@@ -17,7 +17,6 @@ Usage:
 
 import argparse
 import sys
-from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -79,18 +78,54 @@ def find_stretched_bonds(top_rows, conf_rows, threshold_nm):
     return stretched
 
 
+def find_compressed_bonds(top_rows, conf_rows, min_nm):
+    """Return list of (i, j, d) for bonds < min_nm (below FENE lower bound)."""
+    compressed = []
+    for i, r in enumerate(top_rows):
+        nxt = r[3]
+        if nxt == -1 or nxt >= len(conf_rows):
+            continue
+        d = bond_dist_nm(conf_rows[i][0], conf_rows[nxt][0])
+        if d < min_nm:
+            compressed.append((i, nxt, d))
+    return compressed
+
+
 def relax_step(conf_rows, i, j, step_factor=0.05):
-    """Move nt i and j slightly toward midpoint."""
+    """Move nt i and j slightly toward midpoint (for stretched bonds)."""
     midpoint = (conf_rows[i][0] + conf_rows[j][0]) / 2
     conf_rows[i][0] = conf_rows[i][0] + step_factor * (midpoint - conf_rows[i][0])
     conf_rows[j][0] = conf_rows[j][0] + step_factor * (midpoint - conf_rows[j][0])
+
+
+def expand_step(conf_rows, i, j, target_nm, step_factor=0.10):
+    """Push nt i and j outward along their axis to reach target bond length.
+
+    For bonds compressed below FENE lower bound. Picks the direction along
+    the current i→j vector (if nonzero) or a random direction (if collapsed).
+    """
+    delta = conf_rows[j][0] - conf_rows[i][0]
+    d_oxdna = float(np.linalg.norm(delta))
+    if d_oxdna < 1e-6:
+        # collapsed: pick arbitrary axis
+        delta = np.array([1.0, 0.0, 0.0])
+        d_oxdna = 1.0
+    target_oxdna = target_nm / OXDNA_NM
+    needed = (target_oxdna - d_oxdna) * step_factor
+    unit = delta / d_oxdna
+    conf_rows[i][0] = conf_rows[i][0] - 0.5 * needed * unit
+    conf_rows[j][0] = conf_rows[j][0] + 0.5 * needed * unit
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("chimera_dir")
     ap.add_argument("--threshold", type=float, default=1.5,
-                    help="target bond length (nm), default 1.5")
+                    help="UPPER bond bound (nm), default 1.5")
+    ap.add_argument("--min-bond", type=float, default=0.5,
+                    help="LOWER bond bound (nm), default 0.5 (FENE limit ~0.4)")
+    ap.add_argument("--target-expand", type=float, default=0.7,
+                    help="target bond length to expand compressed bonds to (nm)")
     ap.add_argument("--max-iters", type=int, default=200)
     ap.add_argument("--out-suffix", default="v16",
                     help="suffix for output dir (e.g., 'v16' → chimera_R12_cube_v12_v16)")
@@ -106,36 +141,51 @@ def main():
 
     # Initial assessment
     stretched_init = find_stretched_bonds(top_rows, conf_rows, args.threshold)
+    compressed_init = find_compressed_bonds(top_rows, conf_rows, args.min_bond)
     print(f"Initial stretched bonds (> {args.threshold} nm): {len(stretched_init)}")
+    print(f"Initial compressed bonds (< {args.min_bond} nm): {len(compressed_init)}")
     if stretched_init:
         worst = max(stretched_init, key=lambda b: b[2])
-        print(f"  worst: nt {worst[0]} → {worst[1]} = {worst[2]:.3f} nm")
+        print(f"  worst stretched: nt {worst[0]} → {worst[1]} = {worst[2]:.3f} nm")
+    if compressed_init:
+        worst_c = min(compressed_init, key=lambda b: b[2])
+        print(f"  worst compressed: nt {worst_c[0]} → {worst_c[1]} = {worst_c[2]:.3f} nm")
 
-    # Iterative relaxation
+    # Iterative two-sided relaxation
     for iter_num in range(args.max_iters):
         stretched = find_stretched_bonds(top_rows, conf_rows, args.threshold)
-        if not stretched:
-            print(f"Iter {iter_num}: all bonds ≤ {args.threshold} nm. Done.")
+        compressed = find_compressed_bonds(top_rows, conf_rows, args.min_bond)
+        if not stretched and not compressed:
+            print(f"Iter {iter_num}: all bonds in [{args.min_bond}, {args.threshold}] nm. Done.")
             break
-        for i, j, d_nm in stretched:
+        for i, j, _ in stretched:
             relax_step(conf_rows, i, j, step_factor=0.05)
+        for i, j, _ in compressed:
+            expand_step(conf_rows, i, j, args.target_expand, step_factor=0.10)
     else:
         stretched = find_stretched_bonds(top_rows, conf_rows, args.threshold)
-        print(f"Reached max_iters={args.max_iters}. Remaining stretched: {len(stretched)}")
+        compressed = find_compressed_bonds(top_rows, conf_rows, args.min_bond)
+        print(f"Reached max_iters={args.max_iters}. Stretched={len(stretched)} Compressed={len(compressed)}")
         if stretched:
             worst = max(stretched, key=lambda b: b[2])
-            print(f"  worst: nt {worst[0]} → {worst[1]} = {worst[2]:.3f} nm")
+            print(f"  worst stretched: nt {worst[0]} → {worst[1]} = {worst[2]:.3f} nm")
+        if compressed:
+            worst_c = min(compressed, key=lambda b: b[2])
+            print(f"  worst compressed: nt {worst_c[0]} → {worst_c[1]} = {worst_c[2]:.3f} nm")
 
     # Final assessment
     stretched_final = find_stretched_bonds(top_rows, conf_rows, args.threshold)
-    final_max = max(
-        (bond_dist_nm(conf_rows[i][0], conf_rows[r[3]][0])
-         for i, r in enumerate(top_rows)
-         if r[3] != -1 and r[3] < len(conf_rows)),
-        default=0.0,
-    )
-    print(f"Final max bond: {final_max:.3f} nm")
-    print(f"Final stretched bonds (> {args.threshold} nm): {len(stretched_final)}")
+    compressed_final = find_compressed_bonds(top_rows, conf_rows, args.min_bond)
+    all_bonds = [
+        bond_dist_nm(conf_rows[i][0], conf_rows[r[3]][0])
+        for i, r in enumerate(top_rows)
+        if r[3] != -1 and r[3] < len(conf_rows)
+    ]
+    final_max = max(all_bonds, default=0.0)
+    final_min = min(all_bonds, default=0.0)
+    print(f"Final bond range: [{final_min:.3f}, {final_max:.3f}] nm")
+    print(f"Final stretched (> {args.threshold} nm): {len(stretched_final)}")
+    print(f"Final compressed (< {args.min_bond} nm): {len(compressed_final)}")
 
     # Write output
     out_dir = d.parent / (d.name + "_v16")

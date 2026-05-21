@@ -6223,29 +6223,56 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 21:47
   source: afk
   started: 2026-05-21 14:56
+  completed: 2026-05-21 14:59
+  commits: 2
+  notes: "AFK53 PLAN APPENDED (8 tasks) + AFK53-T1 DONE\n\nAFK53 PLAN:\n  T1: R15+nested_octa\
+    \ [DONE]\n  T2: pyDAEDALUS 46_reinforced_cube\n  T3: pyDAEDALUS 44_torus (first\
+    \ genus-1)\n  T4: V16 min-bond fix (enable MD)\n  T5: Model 6 validation across\
+    \ library\n  T6: M13 metric correction script\n  T7: R-curve landscape figure\n\
+    \  T8: lessons.md major update\n\nAFK53-T1: R15+nested_octa V19\n  Stats: 10088\
+    \ nt / 97 strands / E_pot/nt = -1.187 STABLE\n\nKEY FINDING — 3-REGIME STRUCTURE\
+    \ UNIVERSAL:\nBoth nested topologies show P"
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 22:17
   source: manual
+  started: 2026-05-21 14:59
+  completed: 2026-05-21 16:25
+  commits: 17
+  notes: Recovered stale in_progress item via 17 commit(s).
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 22:17
   source: manual
+  started: 2026-05-21 16:26
+  completed: 2026-05-21 16:28
+  commits: 1
+  notes: "AFK53-NEW DONE — R14+nested_cube -1.256/nt — 6-pt R-curve\n\nBuilt R14+nested_cube\
+    \ reusing R10 pyDAEDALUS. V12b 4.87 nm pair, V16\nshrunk, V17 86 strands.\n\n\
+    Stats: 9074 nt / 86 strands / E_pot/nt = -1.256 STABLE\n\nNESTED_CUBE 6-POINT\
+    \ R-CURVE (most complete in library):\n  R=9: -1.354 (FLOOR)\n  R=10: -1.347\n\
+    \  R=11: -1.344\n  R=12: -1.304\n  R=14: -1.256 (NEW)\n  R=15: -1.249\n\nSlopes\
+    \ (mU/nm): +7.0 / +3.0 / +40.0 / +24.0 / +7.1\n\nKEY FINDING — POST-JUMP REGIME\
+    \ NON-MONOTONIC:\n  R12->R14: +24 (steeper than M4 "
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 22:17
   source: manual
+  started: 2026-05-21 16:28
+  completed: 2026-05-21 16:35
+  commits: 40
+  notes: Recovered completion from done marker after stale session.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6255,28 +6282,47 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 22:17
   source: afk
+  started: 2026-05-21 16:35
+  completed: 2026-05-21 16:36
+  commits: 24
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 22:47
   source: manual
+  started: 2026-05-21 16:36
+  completed: 2026-05-21 16:40
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 22:47
   source: manual
+  started: 2026-05-21 16:40
+  completed: 2026-05-21 16:41
+  notes: 'AFK53-NEW2 DONE: R13+nested_cube = -1.297/nt
+
+    7-pt R-curve reveals SAWTOOTH pattern in post-jump regime.
+
+    Period ~2nm: odd R (9,11,13,15) snap to dnaxis ring boundaries (minima).
+
+    Even R (10,12,14) are mid-ring (maxima).
+
+    The "M4 linear region" was a 5-pt undersampling artifact.'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 22:47
   source: manual
+  started: 2026-05-21 16:41
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -21915,15 +21961,15 @@ queue:
   added: 2026-05-21 14:30
   source: afk
 - objective: 'AFK53-T2: Run pyDAEDALUS on 46_reinforced_cube.ply (NEW polyhedron).
-    Splice with R9 hemi. Reinforced cube is nested-like — should be near project
-    floor. Success = NEW chimera with potential PROJECT FLOOR challenger.'
+    Splice with R9 hemi. Reinforced cube is nested-like — should be near project floor.
+    Success = NEW chimera with potential PROJECT FLOOR challenger.'
   priority: 3
   status: pending
   added: 2026-05-21 14:30
   source: afk
-- objective: 'AFK53-T3: Run pyDAEDALUS on 44_torus.ply (genus-1, NEW topology).
-    Splice with R10 hemi. First TORUS chimera in the library. Success = NEW chimera
-    + genus-1 topology measurement.'
+- objective: 'AFK53-T3: Run pyDAEDALUS on 44_torus.ply (genus-1, NEW topology). Splice
+    with R10 hemi. First TORUS chimera in the library. Success = NEW chimera + genus-1
+    topology measurement.'
   priority: 3
   status: pending
   added: 2026-05-21 14:30
@@ -21935,9 +21981,8 @@ queue:
   status: pending
   added: 2026-05-21 14:30
   source: afk
-- objective: 'AFK53-T5: Validate Model 6 piecewise R_term against full library.
-    Compute RMSE vs Model 4/5/6 for all 55+ chimeras. Success = comparison figure
-    + RMSE table.'
+- objective: 'AFK53-T5: Validate Model 6 piecewise R_term against full library. Compute
+    RMSE vs Model 4/5/6 for all 55+ chimeras. Success = comparison figure + RMSE table.'
   priority: 3
   status: pending
   added: 2026-05-21 14:30
@@ -21962,4 +22007,75 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-21 14:30
+  source: afk
+- objective: oxdna min is not enough. bond distance crashes may be because the design
+    is not actually valid or min was not run for enough steps. you have to run all
+    the way through MD on CUDA. Structures that don't work will typically have many
+    strands that disassociate from the structure, but that won't happen in min, so
+    you need to run MD/CUDA on DNA2 model
+  priority: 3
+  status: pending
+  added: 2026-05-21 14:59
+  source: slack
+  channel_id: C0ARPB7LP1N
+- objective: 'AFK54-T1: Rebuild oxDNA with CUDA=ON. cd .repos/oxDNA/build; cmake ..
+    -DCUDA=ON -DCUDA_COMMON_ARCH=ON; make -j8. Validate by checking that input.txt
+    with backend=CUDA loads. Success = oxDNA binary supports backend=CUDA.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T2: Patch V16 preconditioner to enforce LOWER bond bound (>=0.5
+    nm) in addition to upper bound. Compressed bonds below 0.4 nm crash MD (FENE lower
+    limit). Update experiments/chimera_v0/v16_preconditioner.py. Success = re-run
+    on R9+nested_cube; all bonds in [0.5, 1.5] nm.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T3: Run CUDA MD on R9+nested_cube (project floor -1.354/nt) for
+    200k+ steps with DNA2 model after min relaxation. Watch for staple dissociation.
+    Success = MD completes; render figure showing scaffold + staples remain associated.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T4: Test sawtooth hypothesis at higher R. Build R16+nested_cube
+    and R17+nested_cube (extend 7-pt curve to 9-pt). Per ring-quantization theory
+    R=17 should be a minimum and R=16 a maximum. Success = both chimeras built, 9-pt
+    curve rendered.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T5: Test sawtooth universality in nested_OCTA. Fill gaps: build
+    R13+nested_octa, R14+nested_octa to get 7-pt octa curve. Compare sawtooth period
+    to cube. Success = octa 7-pt curve rendered, period comparison documented.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T6: Build NEW nested topology nobody has tried: nested_dodecahedron
+    OR nested_icosahedron via pyDAEDALUS (need .ply file with outer + inner concentric
+    polyhedra). Splice with R9 hemi. Success = new nested chimera built, E_pot/nt
+    measured.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T7: Render R-CURVE LANDSCAPE figure with all measured R-curves
+    overlaid (nested_cube 7pt, nested_octa, cube, J34, trunc_icosa, small_stell_dodec,
+    etc). Annotate sawtooth regions, M4 baseline, project floor. Success = figures/R_landscape_AFK54_2026-05-21.png
+    shows complete library R-dependence.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
+  source: afk
+- objective: 'AFK54-T8: Major lessons.md append — 25+ new lessons since #179 including:
+    SAWTOOTH discovery, dnaxis ring quantization, NESTED bonus generalization, V12b
+    auto-NN splice, V16 lower bond bound need, CUDA MD requirement (PI slack), M13
+    scaffold-vs-total-nt metric. Success = lessons.md grown by 25+ entries with rationale.'
+  priority: 3
+  status: pending
+  added: 2026-05-21 16:40
   source: afk

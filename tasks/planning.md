@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## AFK54-T1+T2+T3 (2026-05-21) — FIRST CUDA MD VALIDATION on R9+nested_cube
+
+PI Slack ask: "oxdna min is not enough. you have to run all the way through MD on CUDA on DNA2."
+"Structures that don't work will have many strands that disassociate."
+
+DELIVERED:
+  T1: Rebuilt oxDNA with -DCUDA=ON. CUDA 12.0, RTX 3060.
+  T2: Patched V16 preconditioner to enforce BOTH bond bounds:
+      - Upper (1.5 nm or --threshold) shrinks stretched bonds
+      - LOWER (0.5 nm or --min-bond) expands compressed bonds (NEW)
+      - --target-expand sets expansion target (default 0.7 nm)
+      - Iterative two-sided convergence
+  T3: First successful CUDA MD on chimera:
+      Pipeline: V16 patch (0.55-0.85 nm) → CPU min stage 1 (5k) → CPU min stage 2 (10k, force=50)
+                → CUDA MD 50k DNA2 T=300K
+      Result:
+        - E_pot/nt: -1.295 STABLE over 50k steps
+        - Bbox: 40x40x43 → 44x45x49 nm (10% thermal breathing, normal)
+        - Rg drift: +0.16 nm (essentially zero)
+        - Strand COM drift: median 1.30 nm, MAX 3.10 nm
+        - **ALL 68 STRANDS REMAIN BOUND. NO STAPLE DISSOCIATION.**
+
+CONCLUSION: R9+nested_cube IS a DNA-origami-valid structure. PASSED the PI test.
+
+This is the FIRST chimera in the library proven valid by full MD. All prior energies were
+min-only and could not detect dissociation per PI's note.
+
+NEXT: validate other candidates via CUDA MD (R13+nested_cube = -1.297, R9+nested_octa = -1.277).
+
+Figure: figures/AFK54_R9_nested_cube_cuda_md_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_cuda_md_validation.py
+
 ## AFK53-NEW2 (2026-05-21) — R13+nested_cube -1.297/nt — 7-pt R-curve reveals SAWTOOTH
 
 GAP-FILL between R=12 and R=14 (testing the R~14 deviation from M4).
