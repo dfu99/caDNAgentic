@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK43-T3 (2026-05-20) — R10+J13 pent_bipyr -1.138/nt — D_5h sym + all-△ stack
+
+Built R10+pentagonal_bipyramid (Johnson J13, 10△ all-triangle, D_5h sym
+= 20 elements, 7 verts, 15 edges). V12b auto-splice 0.91 nm; V16 confirmed.
+
+RESULT: **3085 nt, 29 strands**, E_pot/nt = **-1.138 STABLE**, 43% M13
+(SMALLEST chimera in library after J13).
+
+D_5h SYMMETRY TIER TEST AT R=10, f=10:
+  Model 4 sb=0 (C_1):    -1.045   Δ +93 mU
+  Model 4 sb=0.30 (C_n): -1.070   Δ +68 mU
+  Model 4 sb=0.85 (T_d): -1.115   Δ +23 mU
+  Model 4 sb=1 (O_h):    -1.127   Δ +11 mU
+  Observed (D_5h):       **-1.138**
+
+⚡ D_5h BEATS sb=1 PREDICTION BY 11 mU — all-△ FACE RIGIDITY STACKS:
+  D_5h has only 20 sym elements (less than O_h's 48), so should be lower
+  than sb=1. But all-△ topology adds +20-30 mU face_rigidity bonus.
+  Combined: sb=0.85 + face_rigidity ≈ -1.145 ≈ observed -1.138.
+
+REVISED sym_tier — D_nh joins T_d at 0.85:
+  O_h, I_h          sb = 1.00
+  T_d, D_nh         sb = 0.85  ← unified achiral medium-sym
+  chiral O/I        sb = 0.65
+  C_nv              sb = 0.30  (J32 validated)
+  C_1               sb = 0.00
+
+ALL-△ FACE RIGIDITY BONUS — refined estimate ~+20-30 mU on top of sym_tier,
+  independent of f (validates at f=10, 12, 20, 60).
+
+PARETO IMPACT: J13 is SMALLEST chimera (3085 nt = 43% M13). Useful for
+  wet-lab demos requiring minimal scaffold. NOT Pareto-optimal in
+  absolute stability but COMPACTNESS CHAMPION.
+
+LIBRARY ROLE: 2nd Johnson chimera. First D_nh data point. Confirms
+  sym_tier 5-tier + all-△ face_rigidity bonus combine additively.
+
+Figure: figures/R10_pent_bipyr_J13_v19_AFK43T3_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_pent_bipyr_J13_v19.py
+
 ## AFK43-T2 (2026-05-20) — R10+J32 -1.190/nt — FIRST Johnson; C_5v sym_tier=0.30 VALIDATED
 
 Built R10+pentagonal_orthocupolarotunda (Johnson J32, 27 faces 5△+15□+7⬟

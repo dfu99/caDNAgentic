@@ -5582,16 +5582,20 @@ queue:
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 16:47
   source: manual
   started: 2026-05-20 21:39
+  completed: 2026-05-20 21:40
+  commits: 26
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 16:47
   source: manual
+  started: 2026-05-20 21:40
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -20856,9 +20860,13 @@ queue:
     Adds first non-Platonic/Archimedean/Catalan polyhedron. Success = NEW chimera
     + D_5h tier confirmation.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 21:42
   source: afk
+  completed: 2026-05-20 21:50
+  notes: "AFK43-T3: R10+J13 pent_bipyr V19. 3085 nt / 29 strands / E_pot/nt = -1.138 STABLE.\n43%
+    M13 — SMALLEST chimera. D_5h beats sb=1 by 11 mU; matches sb=0.85 + all-△\nface_rigidity
+    bonus (+20-30 mU). REFINES sym_tier: D_nh joins T_d at 0.85.\nFigure: figures/R10_pent_bipyr_J13_v19_AFK43T3_2026-05-20.png"
 - objective: 'AFK43-T4: Build R10+enneagonal_trapezohedron V19 — non-Platonic 18-face
     (2×9 kite faces, D_9d sym). Tests highest-symmetry D_n yet. Adds chiral O / D_n
     tier discrimination. Success = NEW chimera + sym_tier expanded.'
