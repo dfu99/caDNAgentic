@@ -1,5 +1,41 @@
 # Planning -- caDNAgentic
 
+## AFK50-T1 (2026-05-20) — R12+nested_octa -1.234/nt — NESTED R-INVARIANT bonus
+
+AFK50 plan: 8 tasks (R-curves for nested, decagon, J11, hept_bipyr, J45;
+plus f=32 quartet, sym_tier validation, lessons.md update).
+
+Built R12+nested_octahedron (reused R10 pyDAEDALUS). V12b auto-splice 3.87 nm
+(V16 shrunk). 9206 nt / 85 strands / 127% M13.
+
+RESULT: E_pot/nt = **-1.234 STABLE**.
+
+NESTED R-CURVE (2 points):
+  R=10+nested_octa: -1.271  8660 nt
+  R=12+nested_octa: **-1.234** 9206 nt  ← NEW
+
+  Slope: +18.3 mU/nm
+  Model 4 R_term: +18.4 mU/nm
+  Δ from R_term: -0.1 mU/nm — EXACT MATCH
+
+⚡ NESTED FACE_CLASS BONUS IS R-INVARIANT:
+  Slope matches Model 4 R_term within 0.1 mU/nm. Nested bonus (+49 mU
+  vs M4 sb=1) is constant across R. Pure R_term + constant face bonus.
+
+R-SLOPE COMPARISON (5 face_class entries):
+  hept_bipyr D_7h all-△:    +21 mU/nm  (slight steepening — rigidity weakens)
+  nested_octa NESTED:       +18.3 mU/nm ← NEW (matches M4 exactly)
+  rhomb_triac I_h:          +17.5 mU/nm
+  snub_cube chiral O:       +17.5 mU/nm
+  Model 4 R_term:           +18.4 mU/nm
+
+All cluster around M4 R_term. NESTED preserves stability advantage at R=12.
+
+LIBRARY: 43+ chimeras.
+
+Figure: figures/R12_nested_octa_v19_AFK50T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R12_nested_octa_v19.py
+
 ## AFK49-T1 (2026-05-20) — R10+J43 -1.226/nt — D_5d at f=42; pent-mixed penalty
 
 Built R10+elongated_pentagonal_gyrobirotunda (Johnson J43, 42 faces

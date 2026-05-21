@@ -5929,23 +5929,46 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 19:47
   source: afk
   started: 2026-05-20 22:34
+  completed: 2026-05-20 22:35
+  commits: 32
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 20:17
   source: manual
+  started: 2026-05-20 22:35
+  completed: 2026-05-20 22:36
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 20:17
   source: manual
+  started: 2026-05-20 22:37
+  completed: 2026-05-20 22:42
+  notes: 'AFK49-T1 DONE: R10+J43 V19. 12022 nt / 95 strands / E_pot/nt = -1.226. 166%
+    M13.
+
+
+    D_5d at f=42 with pent-mixed face. Model 5 (with pent-mixed -60 mU) predicts
+
+    within 21 mU. D_nd top tier BREAKS at f≥30 with mixed face — combined
+
+    penalty ~80 mU.
+
+
+    Johnson series: 10 entries. Library: 42+ chimeras.
+
+
+    Figure: figures/R10_J43_v19_AFK49T1_2026-05-20.png'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -21540,4 +21563,62 @@ queue:
   priority: 3
   status: pending
   added: 2026-05-20 23:00
+  source: afk
+- objective: 'AFK50-T1: Build R10+nested_octahedron R12 V19 — R-curve for nested topology.
+    Tests if nested face_class bonus is R-invariant. Success = NEW chimera + nested
+    R-curve.'
+  priority: 3
+  status: completed
+  added: 2026-05-20 23:10
+  source: afk
+  completed: 2026-05-20 23:15
+  notes: "AFK50-T1: R12+nested_octa V19. 9206 nt / 85 strands / E_pot/nt = -1.234 STABLE.\n127%
+    M13. NESTED R-slope +18.3 mU/nm — MATCHES Model 4 R_term within 0.1 mU/nm!\nNESTED face_class
+    bonus is R-INVARIANT (constant +49 mU vs M4 sb=1 across R).\nFigure: figures/R12_nested_octa_v19_AFK50T1_2026-05-20.png"
+- objective: 'AFK50-T2: Build R10+truncated_dodecahedron at R12 V19 — R-curve for
+    DECAGON-faced f=32 chimera. Tests decagon face_class R-dependence. Success = NEW
+    chimera + decagon R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK50-T3: Build R10+gyroel_pent_pyramid_J11 with R12 hemi V19 — R-curve
+    for 94% all-△ C_5v. Tests if face_class stacking is R-invariant. Success = NEW
+    chimera + J11 R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK50-T4: Build R14+hept_bipyramid V19 — extends D_7h all-△ R-curve
+    to R14 (currently R10, R12). Tests if R-decay slope persists at higher R. Success
+    = NEW chimera + 3-point D_7h R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK50-T5: Build R10+J45_R12 V19 — R-curve for D_4d at f=34. Tests if
+    D_nd top tier breakdown is R-dependent. Success = NEW chimera + D_4d large-f R-curve.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK50-T6: Render f=32 quartet figure — J34, J39, trunc_icosa, trunc_dodec,
+    icosidodec all at f=32 R=10. Color by sym_tier × face_class. Success = figures/AFK50_f32_quartet.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK50-T7: Render sym_tier validation figure — show all 5 sym tiers with
+    their data points (O_h vs D_nd vs T_d vs chiral vs C_nv vs C_1) and Model 4/5
+    prediction lines. Success = figures/AFK50_sym_tier.png.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
+  source: afk
+- objective: 'AFK50-T8: lessons.md MAJOR part 3 — append #180-205 covering nested
+    topology floor, D_nd f-dependence, D_5h vs D_5d 70 mU gap, J34 perfect Model 5
+    match, Johnson series 10 entries. Success = lessons.md appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-20 23:10
   source: afk
