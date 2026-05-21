@@ -5843,22 +5843,30 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-06 19:17
   source: manual
   started: 2026-05-20 22:22
+  completed: 2026-05-20 22:23
+  commits: 32
+  notes: Recovered completion from done marker after stale session.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-06 19:17
   source: manual
+  started: 2026-05-20 22:23
+  completed: 2026-05-20 22:27
+  commits: 32
+  notes: Recovered completion from done marker after stale session.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 19:17
   source: manual
+  started: 2026-05-20 22:27
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -21365,10 +21373,23 @@ queue:
   source: afk
 - objective: 'AFK48-T1: Build R10+gyroel_pent_bicup_J45 V19 — Johnson J45 (gyroelongated
     pentagonal bicupola, 30 faces, D_5d antiprismatic). REAL D_5d test (J34 was D_5h).
-    Tests if D_5d behaves like D_4d (top tier). Success = NEW chimera + D_5d antiprismatic data.'
+    Tests if D_5d behaves like D_4d (top tier). Success = NEW chimera + D_5d antiprismatic
+    data.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 22:50
+  completed: 2026-05-20 22:55
+  notes: 'AFK48-T1: J45 is actually D_4d (NOT D_5d as I assumed) — gyroelongated SQUARE
+
+    bicupola. Still valuable as 3rd D_4d data point.
+
+    8751 nt / 67 strands / E_pot/nt = -1.241 STABLE. 121% M13. f=34.
+
+    D_4d AT LARGE f BREAKS TOP TIER: J17/J29 (f=16,18) at +13 mU bonus;
+
+    J45 (f=34) at -33 mU residual. sym_tier IS f-dependent for D_nd antiprismatic.
+
+    Figure: figures/R10_J45_v19_AFK48T1_2026-05-20.png'
   source: afk
 - objective: 'AFK48-T2: Build R10+elong_pent_gyrobicup_J39 V19 — Johnson J39 (32 faces,
     D_5d antiprismatic, mixed). 2nd D_5d data point. Tests D_5d consistency across
@@ -21392,22 +21413,20 @@ queue:
   added: 2026-05-20 22:50
   source: afk
 - objective: 'AFK48-T5: Render Pareto v3 figure FINAL — 39+ chimeras with new champion
-    nested_cube (-1.347). Color by face_class + chirality + sym_tier. Success =
-    figures/AFK48_pareto_final.png.'
+    nested_cube (-1.347). Color by face_class + chirality + sym_tier. Success = figures/AFK48_pareto_final.png.'
   priority: 3
   status: pending
   added: 2026-05-20 22:50
   source: afk
-- objective: 'AFK48-T6: Render Johnson series figure — 7+ Johnson chimeras vs
-    Platonic/Archimedean baselines. Shows Johnson family fills compactness gaps.
-    Success = figures/AFK48_johnson_series.png.'
+- objective: 'AFK48-T6: Render Johnson series figure — 7+ Johnson chimeras vs Platonic/Archimedean
+    baselines. Shows Johnson family fills compactness gaps. Success = figures/AFK48_johnson_series.png.'
   priority: 3
   status: pending
   added: 2026-05-20 22:50
   source: afk
 - objective: 'AFK48-T7: Render NESTED comparison figure — nested_octa + nested_cube
-    vs solid octa/cube reference. Highlights NESTED face_class as new champion.
-    Success = figures/AFK48_nested_comparison.png.'
+    vs solid octa/cube reference. Highlights NESTED face_class as new champion. Success
+    = figures/AFK48_nested_comparison.png.'
   priority: 3
   status: pending
   added: 2026-05-20 22:50

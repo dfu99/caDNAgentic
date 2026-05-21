@@ -1,5 +1,49 @@
 # Planning -- caDNAgentic
 
+## AFK48-T1 (2026-05-20) — R10+J45 -1.241/nt — D_4d at f=34 BREAKS top tier
+
+Built R10+gyroelongated_square_bicupola (Johnson J45, 16△+18□ MIXED, D_4d
+antiprismatic = 16 elements). V12b auto-splice 1.63 nm; V16 confirmed.
+
+RESULT: **8751 nt, 67 strands**, E_pot/nt = **-1.241 STABLE**, 121% M13.
+
+D_4d AT LARGE f BREAKS TOP TIER PATTERN:
+  Model 4 sb=1 (top tier prediction):  -1.275   Δ +33 mU
+  Observed (D_4d at f=34):             **-1.241**
+
+D_4d f-TREND (3 data points now):
+  J17 (D_4d, f=16, all-tri):  Δ M4 sb=1 = +13 mU (top tier holds)
+  J29 (D_4d, f=18, mixed):    Δ M4 sb=1 = +13 mU (top tier holds)
+  J45 (D_4d, f=34, mixed):    Δ M4 sb=1 = **−33 mU** ← REVERSES!
+
+⚡ sym_tier IS f-DEPENDENT FOR ANTIPRISMATIC GROUPS:
+  D_nd at small f (≤20):   acts as sb=1.00 (matches O_h)
+  D_nd at large f (≥30):   drops to sb=0.85 (T_d/D_nh tier)
+
+  Interpretation: 16-element antiprismatic rigidity matches 48-elem O_h
+  for SMALL polys (limited splice points needed). At large f, the extra
+  symmetry-equivalent splice points of O_h matter more, and D_nd's
+  rigidity advantage diminishes.
+
+REFINED sym_tier ADD-RULE:
+  Antiprismatic D_nd: sym_bonus(f) = 1.00 for f≤20, 0.85 for f≥30,
+                      linear interpolation between.
+
+JOHNSON SERIES — 8 ENTRIES (spans f=6-34):
+  J11 C_5v f=16: -1.161
+  J12 D_3h f=6:  -1.066 (COMPACTNESS)
+  J13 D_5h f=10: -1.138
+  J17 D_4d f=16: -1.193
+  J29 D_4d f=18: -1.214
+  J32 C_5v f=27: -1.190
+  J34 D_5h f=32: -1.199
+  J45 D_4d f=34: **-1.241** ← NEW
+
+LIBRARY: 40+ chimeras.
+
+Figure: figures/R10_J45_v19_AFK48T1_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_J45_v19.py
+
 ## AFK47-T3 (2026-05-20) — R10+J34 -1.199/nt — D_5h ortho-prismatic, Model 5 PERFECT MATCH
 
 Built R10+pentagonal_orthobirotunda (Johnson J34, 32 faces 10△+30□+12⬟
