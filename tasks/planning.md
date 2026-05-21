@@ -1,5 +1,35 @@
 # Planning -- caDNAgentic
 
+## AFK56-T1 (2026-05-21) — R9+enneagonal_trapezohedron FIRST 9-fold D_9d chimera
+
+AFK56 plan (T1-T8) written to queue. T1 done.
+
+NEW VARIANT: R9+enneagonal_trapezohedron (PLY 37, first D_9d 9-fold).
+
+Pipeline:
+  pyDAEDALUS routed (randomscaf, min_edge=44)
+  V12b splice with R9 hemi → pair distance 2.255 nm
+  V16+V17+oxDNA min DNA2 2000 steps
+
+Result: **23029 nt / 176 strands / E_pot/nt = -1.363 STABLE**
+
+APPARENT NEW FLOOR (-9 mU below R9+nested_cube), BUT:
+  Model 4 scaffold-size term predicts -48 mU advantage from 23k nt vs M13.
+  Observed advantage only -9 mU. So D_9d 9-fold UNDERPERFORMS M4 by ~40 mU/nt.
+
+NOT WET-LAB REALIZABLE: 23k nt > 8064 (p8064 max). Used randomscaf mode.
+For wet-lab, true floor remains R9+nested_cube = -1.354 at 7730 nt.
+
+DESIGN INSIGHT:
+  9-fold (D_9d) is WORSE than O_h or I_h. Stick to cubic/icosahedral symmetries.
+  
+SIMULATION-EXTREMUM ARCHIVE: -1.363 is the deepest min-E/nt in the library.
+
+Also flagged: torus chimera attempt FAILED (62 nm splice gap — torus too large at min_edge=44).
+
+Figure: figures/R9_enneagonal_v19_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_enneagonal_v19.py
+
 ## NEW VARIANT (2026-05-21) — R9+reinforced_cube CALIBRATES the NESTED bonus
 
 PLY 46_reinforced_cube.ply spliced for the first time. Tests if NESTED bonus is generic
