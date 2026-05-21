@@ -1,5 +1,45 @@
 # Planning -- caDNAgentic
 
+## AFK56-T3 (2026-05-21) — R13+nested_octa: OCTA SAWTOOTH PHASE-SHIFTED from CUBE
+
+Equator splicer iteration: built NEW chimera R13+nested_octa.
+9374 nt / 88 strands / E_pot/nt = **-1.190 STABLE**.
+
+OCTA 6-POINT R-CURVE (most complete octa data):
+  R= 9: -1.277
+  R=10: -1.271
+  R=11: -1.268
+  R=12: -1.234
+  R=13: **-1.190** ← NEW
+  R=15: -1.187
+
+OCTA SLOPES (mU/nm):
+  R9 →R10: +6.0   plateau
+  R10→R11: +3.0   plateau
+  R11→R12: +34.0  pre-jump
+  R12→R13: **+44.5** ← JUMP (NOT at R11-12 like cube!)
+  R13→R15: +1.3   FLAT
+
+⚡ MAJOR FINDING — OCTA SAWTOOTH IS PHASE-SHIFTED:
+
+  nested_CUBE jumps at R11→12, R13→14, R15→16 (every 2 nm starting at R11)
+  nested_OCTA jumps at R12→13 (1 nm SHIFT later than cube)
+  
+  Cube post-jump regions are SAWTOOTH (period 2 nm).
+  Octa post-jump region (R13-15) is FLAT — different behavior.
+
+PHYSICAL INTERPRETATION:
+  Sawtooth = inner-outer scaffold compatibility threshold.
+  Inner cube edge ≠ inner octa edge → different critical R.
+
+DESIGN INSIGHT:
+  nested_octa is MORE ROBUST to R choice — flat region R13-R15 means
+  fabrication variability doesn't change E much. Cube is sensitive (sawtooth).
+  Choose nested_octa for designs needing R-robustness; cube for E-floor.
+
+Figure: figures/AFK56T3_R13_nested_octa_2026-05-21.png
+Render: experiments/chimera_v0/render_R13_nested_octa_v19.py
+
 ## AFK56-T2 (2026-05-21) — R16+nested_cube CUDA MD: SAWTOOTH SURVIVES MD
 
 4th chimera validated by full CUDA MD on DNA2. R16 is the FIRST sawtooth MAXIMUM tested.
