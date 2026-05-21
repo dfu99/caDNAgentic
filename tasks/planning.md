@@ -1,5 +1,40 @@
 # Planning -- caDNAgentic
 
+## AFK52-T3 (2026-05-21) — R9+J34 -1.207/nt — pentagonal D_5h at low R
+
+Built R9+J34 pentagonal_orthobirotunda (reused R10 pyDAEDALUS). V12b 0.93 nm
+pair (excellent). 9102 nt / 72 strands / 126% M13.
+
+RESULT: E_pot/nt = **-1.207 STABLE**.
+
+⚡ LOW-R BONUS CATALOG NOW 6 TOPOLOGIES:
+  nested_cube  R9→R10:  +7.0 mU/nm  (largest)
+  **J34 D_5h** R9→R10:  **+8.0 mU/nm**  ← NEW (matches nested_cube!)
+  nested_octa  R9→R10:  +5.6 mU/nm
+  trunc_icosa  R9→R10:  +4.0 mU/nm
+  small_stell  R9→R10:  +3.3 mU/nm
+  M4 baseline:           +18.4 mU/nm (over-predicts)
+
+⚡ J34 BEHAVES LIKE NESTED — high low-R bonus (+8 mU/nm).
+  Pentagonal D_5h has 5-fold symmetry mismatching hemisphere lattice;
+  at R=9, hemisphere has shorter equator → less pentagonal mismatch.
+
+R9 RANKINGS (6 measured):
+  1. R9+nested_cube:       -1.354  (FLOOR)
+  2. R9+small_stell_dodec: -1.344
+  3. R9+trunc_icosa:       -1.310
+  4. R9+nested_octa:       -1.277
+  5. R9+J34:               **-1.207** ← NEW
+  6. R9+pure cube:         -1.094
+
+J34 still 147 mU above floor; for stability use nested_cube.
+J34 viable when pentagonal D_5h symmetry is needed (126% M13).
+
+Library: 54+ chimeras.
+
+Figure: figures/R9_J34_v19_AFK52T3_2026-05-21.png
+Render: experiments/chimera_v0/render_R9_J34_v19.py
+
 ## AFK52-T2 (2026-05-21) — R9+trunc_icosa SOCCER -1.310/nt — shallow low-R bonus
 
 Built R9+trunc_icosa (reused R10 pyDAEDALUS). V12b 1.26 nm pair (clean).
