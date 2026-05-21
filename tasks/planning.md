@@ -1,5 +1,44 @@
 # Planning -- caDNAgentic
 
+## AFK53-NEW (2026-05-21) — R14+nested_cube -1.256/nt — 6-pt R-curve, R~14 saddle?
+
+Filled post-jump regime between R=12 and R=15. V12b 4.87 nm pair.
+9074 nt / 86 strands.
+
+RESULT: E_pot/nt = **-1.256 STABLE**.
+
+NESTED_CUBE 6-POINT R-CURVE (most complete in library):
+  R=9:  -1.354 (FLOOR)
+  R=10: -1.347
+  R=11: -1.344
+  R=12: -1.304
+  R=14: **-1.256** ← NEW
+  R=15: -1.249
+
+Slopes (mU/nm): +7.0 / +3.0 / +40.0 / **+24.0** / **+7.1**
+
+⚡ POST-JUMP REGIME NON-MONOTONIC:
+  R12→R14: +24.0 (STEEPER than M4 +18.4)
+  R14→R15: +7.1  (SHALLOWER than M4)
+  R12→R15 avg: +18.4 (matches M4 exactly)
+
+R=14 prediction (M4): -1.267
+R=14 observed:        -1.256  (+11 mU above M4)
+
+Possible mechanisms:
+  (a) Secondary transition / saddle at R~14
+  (b) Statistical noise from 2000-step min
+  (c) Configurational metastability at R=14
+
+Need longer min runs to resolve. For now treat R=14 as a saddle to avoid.
+
+DESIGN INSIGHT: Pick R=13 or R=15 over R=14 for scale-up designs.
+
+Library: 57+ chimeras, 1 six-point R-curve (nested_cube most-characterized).
+
+Figure: figures/R14_nested_cube_v19_AFK53T-NEW_2026-05-21.png
+Render: experiments/chimera_v0/render_R14_nested_cube_v19.py
+
 ## AFK53-T1 (2026-05-21) — R15+nested_octa -1.187/nt — 3-regime UNIVERSAL
 
 AFK53 plan: 8 tasks (R15 nested_octa, reinforced_cube pyd, torus pyd, V16
