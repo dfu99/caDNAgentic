@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## AFK49-T2 (2026-05-20) — R10+ball -1.305/nt — FIRST ORGANIC shape; high-f saturation
+
+Built R10+ball (pyDAEDALUS #47, non-Johnson abstract sphere approximation,
+80 triangulated faces, 42 verts, 120 edges, approx I_h). FIRST organic
+shape chimera. V12b auto-splice 0.92 nm (excellent).
+
+RESULT: **17607 nt, 119 strands**, E_pot/nt = **-1.305 STABLE**, 243% M13.
+
+Model 4 sb=1: -1.377    Δ +72 mU (over-predicts)
+Observed:    -1.305
+
+⚡ HIGH-f SATURATION REGIME — MODEL 4 LIMITATION:
+  Ball at f=80 lands NEAR Kleetope floor (-1.31), not below.
+  Model 4 over-predicts by 72 mU at f=80 — extra faces give diminishing returns.
+
+HIGH-f LANDSCAPE (8 entries, f≥24):
+  triakis_octa (f=24):           -1.267
+  rhomb_triac (f=30):            -1.284
+  trunc_icosa SOCCER (f=32):     -1.306
+  disdyakis (f=48):              -1.287
+  triakis_icosa (f=60):          -1.312
+  pkdodeca (f=60):               -1.313
+  small_stell_dodec KP (f=60):   -1.341 (project champ)
+  ball (f=80 approx sphere):     **-1.305** ← NEW
+
+MODEL 6 NEEDED — replace -0.191·log(f) with asymptotic:
+  -alpha · (1 - exp(-f/f0)) where f0~30
+  Saturation kicks in at f≥60 — extra faces don't help.
+
+DESIGN INSIGHT: High-f organic shapes ≈ Kleetope floor. Going beyond
+polyhedron to topological sphere doesn't help past Kleetope minimum.
+
+LIBRARY: 44+ chimeras (1 ORGANIC class added).
+
+Figure: figures/R10_ball_v19_AFK49T2_2026-05-20.png
+Render: experiments/chimera_v0/render_R10_ball_v19.py
+
 ## AFK50-T1 (2026-05-20) — R12+nested_octa -1.234/nt — NESTED R-INVARIANT bonus
 
 AFK50 plan: 8 tasks (R-curves for nested, decagon, J11, hept_bipyr, J45;

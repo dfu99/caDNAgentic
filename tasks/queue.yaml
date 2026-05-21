@@ -5972,9 +5972,10 @@ queue:
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-06 20:17
   source: manual
+  started: 2026-05-20 22:43
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -21519,9 +21520,14 @@ queue:
     Tests non-Platonic non-Johnson abstract shape. FIRST organic shape chimera. Success
     = NEW chimera + organic test.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-20 23:00
   source: afk
+  completed: 2026-05-20 23:20
+  notes: "AFK49-T2: R10+ball V19. 17607 nt / 119 strands / E_pot/nt = -1.305 STABLE.\n243%
+    M13. FIRST organic shape chimera (80 triangulated faces, approx sphere).\nHigh-f saturation:
+    Model 4 over-predicts by 72 mU at f=80. Ball lands NEAR\nKleetope floor (-1.31), confirming
+    saturation regime. Need Model 6 with\nasymptotic face_log term.\nFigure: figures/R10_ball_v19_AFK49T2_2026-05-20.png"
 - objective: 'AFK49-T3: Build R10+rod V19 — pyDAEDALUS #50 (rod elongated shape).
     Tests extreme elongation (cylindrical). Compares with bipyramid stability. Success
     = NEW chimera + rod test.'
@@ -21572,9 +21578,14 @@ queue:
   added: 2026-05-20 23:10
   source: afk
   completed: 2026-05-20 23:15
-  notes: "AFK50-T1: R12+nested_octa V19. 9206 nt / 85 strands / E_pot/nt = -1.234 STABLE.\n127%
-    M13. NESTED R-slope +18.3 mU/nm — MATCHES Model 4 R_term within 0.1 mU/nm!\nNESTED face_class
-    bonus is R-INVARIANT (constant +49 mU vs M4 sb=1 across R).\nFigure: figures/R12_nested_octa_v19_AFK50T1_2026-05-20.png"
+  notes: 'AFK50-T1: R12+nested_octa V19. 9206 nt / 85 strands / E_pot/nt = -1.234
+    STABLE.
+
+    127% M13. NESTED R-slope +18.3 mU/nm — MATCHES Model 4 R_term within 0.1 mU/nm!
+
+    NESTED face_class bonus is R-INVARIANT (constant +49 mU vs M4 sb=1 across R).
+
+    Figure: figures/R12_nested_octa_v19_AFK50T1_2026-05-20.png'
 - objective: 'AFK50-T2: Build R10+truncated_dodecahedron at R12 V19 — R-curve for
     DECAGON-faced f=32 chimera. Tests decagon face_class R-dependence. Success = NEW
     chimera + decagon R-curve.'
