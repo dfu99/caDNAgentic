@@ -1372,3 +1372,27 @@ Pod setup gotchas:
   - /usr/bin/time is absent on the pod — don't wrap make with it.
 
 Date: 2026-05-27.
+
+## Lesson #201 — oxDNA aborts long/large MD on the default max_io (1 GB) I/O cap
+
+Symptom: an MD run dies and the only stdout tail is
+"you can change it by setting max_io=<float> in the input file." oxDNA caps
+*cumulative* output (trajectory + energy + last_conf rewrites) at max_io GB,
+default 1.0. A multi-thousand-nt chimera over millions of steps blows past 1 GB
+even at a modest print_conf_interval, so the run aborts with no usable result.
+
+Fix: set `max_io = 100.` explicitly in EVERY oxDNA input (added to both
+input_min and input_relax in run_md_runpod_remote.sh). Independently, keep the
+frame count sane (PCI = steps/200 -> ~200 frames) so trajectories stay small.
+
+This silently killed the autonomous RunPod explorer for ~2 days: BOTH
+R_eff-matched hemi pairs logged `md_failed` and the hourly loop sat in
+`exhausted`. Two compounding bugs hid it: (1) no max_io in the generated inputs;
+(2) explore_runpod_cron.py saved only the LAST line of the launcher output, so
+the abort looked like a generic footer. Both fixed — the cron now persists the
+full launcher log to <out_dir>/md_runpod.log and records the last 20 lines.
+
+Takeaway: when a cron-driven pipeline can `md_failed` silently, always persist
+the full child-process log to disk; a one-line tail is not diagnosable.
+
+Date: 2026-05-27.

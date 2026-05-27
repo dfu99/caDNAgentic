@@ -6752,22 +6752,47 @@ queue:
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-07 02:17
   source: manual
   started: 2026-05-27 00:03
+  completed: 2026-05-27 01:04
+  commits: 24
+  notes: Recovered stale in_progress item via 24 commit(s).
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 02:17
   source: manual
+  started: 2026-05-27 03:00
+  completed: 2026-05-27 03:07
+  commits: 1
+  notes: 'AUTOCHAIN 1/10 — Iterate on the equator splicer (dnaxis_hemi)
+
+    =============================================================
+
+    chimera.oxdna did NOT exist in iterations/dnaxis_hemi/ -> took the BUILD path
+
+    from splice_candidates.txt (hemi-equator <-> J34-waist).
+
+
+    RESULT: build correctly REJECTED. The v19 splicer''s V14 pre-flight finds a
+
+    geometric mismatch between the DNAxiS hemisphere equator (R_eff 16.65 nm) and
+
+    the J34 pentagonal-orthobirotunda waist (R_eff 4.76 nm): dR_eff = 11.89 nm ->
+
+    predicted'
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 02:17
   source: manual
+  started: 2026-05-27 03:07
+  completed: 2026-05-27 14:13
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6777,9 +6802,10 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-07 02:17
   source: afk
+  started: 2026-05-27 14:13
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
@@ -22613,24 +22639,56 @@ queue:
   status: completed
   added: 2026-05-27 00:30
   source: afk
-  notes: 'Done. CUDA blocked on host (driver/runtime init fails for all apps incl torch;
-    needs reboot) -> ran DNA2 MD on CPU. Pipeline verified end-to-end on flagship.'
+  notes: Done. CUDA blocked on host (driver/runtime init fails for all apps incl torch;
+    needs reboot) -> ran DNA2 MD on CPU. Pipeline verified end-to-end on flagship.
 - objective: 'AFK60-T2: MD-validate flagship true-chimera R12_cube_v12_v16_v17 (the
-    wet-lab handoff candidate). Render trajectory video + disassociation verdict. Success
-    = traj video + disassoc JSON with STABLE/MARGINAL/UNSTABLE verdict.'
+    wet-lab handoff candidate). Render trajectory video + disassociation verdict.
+    Success = traj video + disassoc JSON with STABLE/MARGINAL/UNSTABLE verdict.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 00:30
   source: afk
-  notes: 'Preview @ step 135k: 7/28 staples off (25%, MARGINAL) and climbing from 0.
-    Energy-min totally missed this. Full 1e6-step run in progress.'
+  notes: 'AUTOCHAIN 1/10 — Iterate on the equator splicer (dnaxis_hemi)
+
+    =============================================================
+
+    chimera.oxdna did NOT exist in iterations/dnaxis_hemi/ -> took the BUILD path
+
+    from splice_candidates.txt (hemi-equator <-> J34-waist).
+
+
+    RESULT: build correctly REJECTED. The v19 splicer''s V14 pre-flight finds a
+
+    geometric mismatch between the DNAxiS hemisphere equator (R_eff 16.65 nm) and
+
+    the J34 pentagonal-orthobirotunda waist (R_eff 4.76 nm): dR_eff = 11.89 nm ->
+
+    predicted'
+  completed: 2026-05-27 03:07
 - objective: 'AFK60-T3: MD-validate R9_nested_cube (energy-min FLOOR, E=-1.354 — our
-    previous "best"). Tests whether energy-min ranking predicts real MD stability. Success
-    = disassoc verdict + side-by-side vs flagship.'
+    previous "best"). Tests whether energy-min ranking predicts real MD stability.
+    Success = disassoc verdict + side-by-side vs flagship.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 00:30
   source: afk
+  completed: 2026-05-27 03:07
+  notes: 'AUTOCHAIN 1/10 — Iterate on the equator splicer (dnaxis_hemi)
+
+    =============================================================
+
+    chimera.oxdna did NOT exist in iterations/dnaxis_hemi/ -> took the BUILD path
+
+    from splice_candidates.txt (hemi-equator <-> J34-waist).
+
+
+    RESULT: build correctly REJECTED. The v19 splicer''s V14 pre-flight finds a
+
+    geometric mismatch between the DNAxiS hemisphere equator (R_eff 16.65 nm) and
+
+    the J34 pentagonal-orthobirotunda waist (R_eff 4.76 nm): dR_eff = 11.89 nm ->
+
+    predicted'
 - objective: 'AFK60-T4: Build a NEW chimera variant (matched equator via effective_radius
     predictor). Success = scaffold-clean novel (R,dome) pairing + MD.'
   priority: 3
@@ -22662,9 +22720,87 @@ queue:
   added: 2026-05-27 00:30
   source: afk
 - objective: 'AFK60-T8: Re-rank the true-chimera leaderboard by MD-disassociation
-    instead of energy-min. Update planning.md with the corrected ranking. Success =
-    MD-ranked leaderboard committed.'
+    instead of energy-min. Update planning.md with the corrected ranking. Success
+    = MD-ranked leaderboard committed.'
   priority: 3
   status: pending
   added: 2026-05-27 00:30
+  source: afk
+- objective: Set up a every ~1h cron to keep exploring the structure design space
+    using our constraints and oxdna on runpod.
+  priority: 3
+  status: completed
+  added: 2026-05-27 03:12
+  source: slack
+  channel_id: C0ARPB7LP1N
+  notes: 'Cron is live (30 * * * * explore_runpod_cron.sh). 2026-05-27: found the
+    sweep had stalled (both matched pairs died on oxDNA max_io abort; loop exhausted
+    9h). Fixed in AFK61-T1.'
+- objective: 'AFK61-T1: Fix the explorer MD pipeline that aborted on oxDNA max_io
+    (1 GB default I/O cap) for ~2 days. Add max_io=100. to run_md_runpod_remote.sh
+    input_min+input_relax; make explore_runpod_cron.py persist the full launcher
+    log + last 20 lines; widen match window 2.0->3.0 nm; clear stuck state. Success
+    = code committed + a verification MD on hemi+hemi_R22 reaches relax_last.conf
+    with no max_io abort in md_runpod.log.'
+  priority: 3
+  status: in_progress
+  added: 2026-05-27 14:25
+  source: afk
+  notes: 'Code fixes + status figure done this session; verification MD launched on
+    RunPod (RTX 2000 Ada), 1e6 steps, running in background.'
+- objective: 'AFK61-T2: Densify the hemisphere R_eff ladder so the explorer has more
+    matched pairs. Generate the missing hemisphere.oxdna confs for the dnaxis_hemi_R*
+    dirs that have .top but no .oxdna (R9-R16, R20). Success = >=4 new
+    hemisphere.oxdna files; explore_runpod_cron.py --pick-only lists >=9 components.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
+  source: afk
+- objective: 'AFK61-T3: Drive the hourly explorer sweep across all newly-matched
+    pairs (now 5 at dR<=3.0 nm) until exhausted, committing each verdict to
+    cron_explore_RESULTS.md. Success = >=3 pairs MD-validated (STABLE/MARGINAL/UNSTABLE)
+    with trajectory figures committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
+  source: afk
+- objective: 'AFK61-T4: Build + MD-validate a genuine hemisphere+DOME equator splice
+    (the core AFK goal, not hemi+hemi). Pick a dome component (cube_dome/octa_dome/
+    dodeca_dome) whose R_eff matches a hemisphere, splice with splice_chimera_v19.py,
+    MD-validate on RunPod. Success = chimera.{top,oxdna} built + disassoc verdict +
+    trajectory figure.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
+  source: afk
+- objective: 'AFK61-T5: Re-rank the TRUE-chimera leaderboard by MD-disassociation
+    fraction (not E_pot/nt). Scan every iterations/*/md_pi/disassoc.json, tabulate
+    frac-shed + verdict, render a sorted bar chart. Success = MD-ranked leaderboard
+    figure + table committed with >=3 entries.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
+  source: afk
+- objective: 'AFK61-T6: MD-validate the wet-lab shortlist (R9_nested_cube, R10_cube,
+    R10_J34) on RunPod with the fixed pipeline. Success = disassoc verdict for >=2
+    of them + a comparison figure vs the flagship R12_cube (25% shed).'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
+  source: afk
+- objective: 'AFK61-T7: Add a RunPod-MD preflight guard against the max_io regression:
+    assert max_io is set and total trajectory frames < 500 before launch; wire into
+    run_md_runpod.sh and append a lesson. Success = guard rejects a max_io-less input
+    in a quick self-test; lesson committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
+  source: afk
+- objective: 'AFK61-T8: Triage the bloated tasks/queue.yaml (2002 pending, 1.1 MB)
+    that is slowing the autochain. Archive completed + stale pre-2026-05 AFK tasks
+    to tasks/archive/, dedupe near-identical objectives. Success = active pending
+    count < 300; archive file written; queue still parses as valid YAML.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 14:25
   source: afk

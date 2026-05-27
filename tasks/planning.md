@@ -1,5 +1,40 @@
 # Planning -- caDNAgentic
 
+## AFK61 (2026-05-27) — UNSTUCK the autonomous explorer (oxDNA max_io abort)
+
+Slack (PI): "How are oxDNA trajectories and progress in continued structural
+space exploration?" Investigating surfaced that the hourly RunPod explorer had
+been DEAD for ~2 days and the loop was sitting in `exhausted`.
+
+ROOT CAUSE: every exploration MD aborted on oxDNA's default `max_io` (1 GB I/O
+cap) — the generated RunPod inputs never set it. Both R_eff-matched hemi pairs
+logged `md_failed`; the cron then had no untried matched pair and idled hourly.
+A second bug hid it: explore_runpod_cron.py saved only the LAST stdout line, so
+the abort looked like a generic footer (lesson #201).
+
+FIXES (this session, committed):
+- run_md_runpod_remote.sh: `max_io = 100.` in input_min AND input_relax.
+- explore_runpod_cron.py: persist full launcher log to <out>/md_runpod.log +
+  log last 20 lines on md_failed (was 1 blind line).
+- explore_runpod_cron.sh: widen match window 2.0 -> 3.0 nm (splicer still does
+  its own 5 nm V14 pre-flight; let MD judge marginal-radius splices — measure,
+  don't pre-reject). Turns 2 stuck hemi pairs into 5 untried pairs.
+- Cleared cron_explore_state.json so the fixed pipeline retries.
+- Verification MD (hemi+hemi_R22, 1e6 steps) launched on RunPod to confirm the
+  fix end-to-end (no max_io abort). Figure: figures/explore_status_2026-05-27.png.
+
+CORRECTION to AFK60-T2: the "full 1e7-step CUDA via RunPod" flagship claim was
+optimistic. The committed verdict (R12_cube = MARGINAL, 7/28 = 25% staples shed)
+comes from a LOCAL CPU input_relax that reached only ~t=280k (md_pi has
+input_relax_cpu + relax_cpu.log; the CUDA relax.log shows the local
+cudaGetDeviceCount failure). The 25%-shed verdict stands; the step count does
+not. A clean 1e7 CUDA run on RunPod is still owed (queued).
+
+AFK61 PLAN (queue.yaml): T1 fix+verify [in progress] · T2 densify hemisphere
+ladder (gen missing .oxdna confs) · T3 drive sweep over 5 matched pairs · T4
+genuine hemi+DOME equator splice · T5 MD-rank leaderboard · T6 MD-validate
+wet-lab shortlist · T7 max_io preflight guard · T8 triage 2002-task queue bloat.
+
 ## AFK60 (2026-05-27) — MD-VALIDATION REFRAME: energy-min is NOT stability (PI)
 
 PI Slack (2026-05-25): "oxdna min is not enough... run all the way through MD on

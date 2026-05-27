@@ -58,6 +58,7 @@ no_stdout_energy = false
 time_scale = linear
 restart_step_counter = 1
 refresh_vel = 1
+max_io = 100.
 EOF
 PCI=$(python3 -c "print(int(float('${RELAX_STEPS}')/200))")
 cat > "$MD/input_relax" <<EOF
@@ -92,6 +93,7 @@ energy_file = energy_relax.dat
 restart_step_counter = 1
 print_energy_every = ${PCI}
 time_scale = linear
+max_io = 100.
 EOF
 cd "$MD"
 echo "=== [$(date +%H:%M:%S)] Stage 1: CPU min (${MIN_STEPS}) ==="
