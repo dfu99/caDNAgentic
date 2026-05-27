@@ -100,13 +100,17 @@ def main():
 
     anim = FuncAnimation(fig, draw, frames=len(frames), interval=80)
     mp4 = f"{args.out}.mp4"
-    try:
-        anim.save(mp4, writer=FFMpegWriter(fps=12, bitrate=2400))
-        print(f"wrote {mp4}")
-    except Exception as e:
-        print(f"ffmpeg failed ({e}); writing gif")
-        anim.save(f"{args.out}.gif", writer=PillowWriter(fps=12))
-        print(f"wrote {args.out}.gif")
+    # conda ffmpeg's libopenh264 is often broken; mpeg4 is always present
+    for codec in ("mpeg4", "h264"):
+        try:
+            anim.save(mp4, writer=FFMpegWriter(fps=12, codec=codec, bitrate=3000))
+            print(f"wrote {mp4} (codec={codec})")
+            break
+        except Exception as e:
+            print(f"  ffmpeg codec={codec} failed: {str(e)[:80]}")
+    # always also write a gif (autoplays inline in Slack)
+    anim.save(f"{args.out}.gif", writer=PillowWriter(fps=12))
+    print(f"wrote {args.out}.gif")
     plt.close(fig)
 
     # static initial-vs-final panel

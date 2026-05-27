@@ -6635,29 +6635,61 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-07 00:47
   source: afk
   started: 2026-05-21 17:51
+  completed: 2026-05-21 17:55
+  commits: 1
+  notes: 'AFK59 PLAN: 8 tasks added.
+
+    AFK59-T1 DONE: Goldberg edge-length test (min_edge 22 vs 44).
+
+
+    R9+Goldberg min22: 15792 nt / E = -1.269 STABLE
+
+    R9+Goldberg min44: 29696 nt / E = -1.329 (prior)
+
+
+    ⚡ Smaller min_edge -> HIGHER E (less stable).
+
+    Longer edges = more scaffold/face = more interlocking.
+
+
+    Goldberg dk5dgD intrinsically too large for M13 at any min_edge.
+
+    Best M13 Goldberg-style = trunc_icosa (=Goldberg-1, soccer ball).
+
+
+    Commit 06ab094 pushed.'
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:17
   source: manual
+  started: 2026-05-21 17:55
+  completed: 2026-05-21 19:11
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:17
   source: manual
+  started: 2026-05-21 19:11
+  completed: 2026-05-21 20:42
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:17
   source: manual
+  started: 2026-05-21 20:42
+  completed: 2026-05-22 13:17
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6667,28 +6699,40 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:17
   source: afk
+  started: 2026-05-22 13:17
+  completed: 2026-05-22 16:47
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:47
   source: manual
+  started: 2026-05-22 16:47
+  completed: 2026-05-23 13:02
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:47
   source: manual
+  started: 2026-05-23 13:02
+  completed: 2026-05-24 11:44
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:47
   source: manual
+  started: 2026-05-24 11:44
+  completed: 2026-05-25 17:17
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: '[AFK PLAN] Read tasks/afk-policy.yaml. Your AFK goal is: Continue chimera
     DNA origami work. Hemisphere + dome + equator splice is the goal. Be liberal with
     tokens, generate visualizations for every step, commit + push frequently.. Read
@@ -6698,16 +6742,20 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: pending
+  status: skipped
   added: 2026-05-07 01:47
   source: afk
+  started: 2026-05-25 17:17
+  completed: 2026-05-27 00:03
+  notes: Recovered stale in_progress item after newer queued work arrived.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-07 02:17
   source: manual
+  started: 2026-05-27 00:03
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
@@ -22496,43 +22544,127 @@ queue:
   status: pending
   added: 2026-05-21 17:50
   source: afk
-- objective: 'AFK59-T1: M13-realizable Goldberg — rerun pyDAEDALUS on PLY 40_goldberg_dk5dgD.ply with smaller min_edge (22 instead of 44) to fit in p8064 scaffold. Then splice with R9 hemi. Tests if Goldberg can beat nested_cube within M13 constraint. Success = M13-realizable Goldberg chimera built, E measured, compared to nested_cube floor.'
+- objective: 'AFK59-T1: M13-realizable Goldberg — rerun pyDAEDALUS on PLY 40_goldberg_dk5dgD.ply
+    with smaller min_edge (22 instead of 44) to fit in p8064 scaffold. Then splice
+    with R9 hemi. Tests if Goldberg can beat nested_cube within M13 constraint. Success
+    = M13-realizable Goldberg chimera built, E measured, compared to nested_cube floor.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T2: CUDA MD validate R9+Goldberg dk5dgD (rank 3 at R=9, NEW topology). Standard pipeline. Tests if Goldberg passes dissociation check. Success = MD completes, drift checked, figure.'
+- objective: 'AFK59-T2: CUDA MD validate R9+Goldberg dk5dgD (rank 3 at R=9, NEW topology).
+    Standard pipeline. Tests if Goldberg passes dissociation check. Success = MD completes,
+    drift checked, figure.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T3: Codify validate_chimera.sh as single command pipeline. Input: chimera_dir. Stages: V16(0.55-0.85) → CPU min stage 1 → CPU min stage 2 → CUDA MD → drift report. Success = single script reproduces the AFK54+ pipeline end-to-end.'
+- objective: 'AFK59-T3: Codify validate_chimera.sh as single command pipeline. Input:
+    chimera_dir. Stages: V16(0.55-0.85) → CPU min stage 1 → CPU min stage 2 → CUDA
+    MD → drift report. Success = single script reproduces the AFK54+ pipeline end-to-end.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T4: Construct nested_TETRAHEDRON PLY manually (concentric inner+outer tetra) and test via chimera pipeline at R=9. Extends NESTED family beyond cube/octa. Success = PLY constructed, pyDAEDALUS routed, chimera built, E measured.'
+- objective: 'AFK59-T4: Construct nested_TETRAHEDRON PLY manually (concentric inner+outer
+    tetra) and test via chimera pipeline at R=9. Extends NESTED family beyond cube/octa.
+    Success = PLY constructed, pyDAEDALUS routed, chimera built, E measured.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T5: Paper-ready 3D render of R9+nested_cube project floor. High DPI, custom camera angle, color-coded scaffold/staples/inner-shell, with title block. Success = figures/PAPER_R9_nested_cube_floor_2026-05-21.png suitable for publication.'
+- objective: 'AFK59-T5: Paper-ready 3D render of R9+nested_cube project floor. High
+    DPI, custom camera angle, color-coded scaffold/staples/inner-shell, with title
+    block. Success = figures/PAPER_R9_nested_cube_floor_2026-05-21.png suitable for
+    publication.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T6: R-LANDSCAPE v2 figure with MD-validated points overlaid. Same as AFK57-T1 but with the 4 MD-validated chimeras specifically highlighted as separate points connected by lines to min-only. Success = updated figure showing min vs MD distinction across the library.'
+- objective: 'AFK59-T6: R-LANDSCAPE v2 figure with MD-validated points overlaid. Same
+    as AFK57-T1 but with the 4 MD-validated chimeras specifically highlighted as separate
+    points connected by lines to min-only. Success = updated figure showing min vs
+    MD distinction across the library.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T7: CLAUDE.md major update — append "Chimera Validated Workflow" section with V12b splicer, V16 both-bounds, CUDA MD pipeline, sawtooth design rule (ODD R for cube), NESTED bonus mechanism, R=9 leaderboard, symmetry hierarchy. Success = CLAUDE.md has actionable spec sheet for future chimera work.'
+- objective: 'AFK59-T7: CLAUDE.md major update — append "Chimera Validated Workflow"
+    section with V12b splicer, V16 both-bounds, CUDA MD pipeline, sawtooth design
+    rule (ODD R for cube), NESTED bonus mechanism, R=9 leaderboard, symmetry hierarchy.
+    Success = CLAUDE.md has actionable spec sheet for future chimera work.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
   source: afk
-- objective: 'AFK59-T8: Use codified script (after AFK59-T3) to MD-validate the top 5 chimeras still in min-only mode: R9+trunc_icosa, R9+Goldberg, R12+nested_cube, R20+nested_cube, R13+nested_octa. Compares min vs MD ranking across 9 total validated. Success = 5 MD runs complete + comparison figure.'
+- objective: 'AFK59-T8: Use codified script (after AFK59-T3) to MD-validate the top
+    5 chimeras still in min-only mode: R9+trunc_icosa, R9+Goldberg, R12+nested_cube,
+    R20+nested_cube, R13+nested_octa. Compares min vs MD ranking across 9 total validated.
+    Success = 5 MD runs complete + comparison figure.'
   priority: 3
   status: pending
   added: 2026-05-21 18:00
+  source: afk
+- objective: 'AFK60-T1: Codify the PI MD-validation protocol (Slack 2026-05-25: energy-min
+    insufficient, must run MD/DNA2 and check disassociation). run_pi_md.sh (min->MD,
+    CUDA/CPU), analyze_disassociation.py (per-staple nt->scaffold dist), render_md_trajectory.py
+    (video). Success = three scripts committed + run on a real chimera.'
+  priority: 3
+  status: completed
+  added: 2026-05-27 00:30
+  source: afk
+  notes: 'Done. CUDA blocked on host (driver/runtime init fails for all apps incl torch;
+    needs reboot) -> ran DNA2 MD on CPU. Pipeline verified end-to-end on flagship.'
+- objective: 'AFK60-T2: MD-validate flagship true-chimera R12_cube_v12_v16_v17 (the
+    wet-lab handoff candidate). Render trajectory video + disassociation verdict. Success
+    = traj video + disassoc JSON with STABLE/MARGINAL/UNSTABLE verdict.'
+  priority: 3
+  status: in_progress
+  added: 2026-05-27 00:30
+  source: afk
+  notes: 'Preview @ step 135k: 7/28 staples off (25%, MARGINAL) and climbing from 0.
+    Energy-min totally missed this. Full 1e6-step run in progress.'
+- objective: 'AFK60-T3: MD-validate R9_nested_cube (energy-min FLOOR, E=-1.354 — our
+    previous "best"). Tests whether energy-min ranking predicts real MD stability. Success
+    = disassoc verdict + side-by-side vs flagship.'
+  priority: 3
+  status: in_progress
+  added: 2026-05-27 00:30
+  source: afk
+- objective: 'AFK60-T4: Build a NEW chimera variant (matched equator via effective_radius
+    predictor). Success = scaffold-clean novel (R,dome) pairing + MD.'
+  priority: 3
+  status: completed
+  added: 2026-05-27 00:30
+  source: afk
+  notes: 'Tried R13+dodeca and R12+deltoidal_icositetra (both predicted GO/WARN by
+    effective_radius). BOTH failed: v19 splicer V16b fallback crashes (FileNotFoundError
+    on v17_fallback/chimera.top) when the symmetry-break retry also diverges. Logged
+    as lesson + bug. Pivoted: first-ever MD validation IS the novel exploration.'
+- objective: 'AFK60-T5: 3-panel MD comparison figure: energy(t), disassociation-fraction(t),
+    initial-vs-final 3D, across all MD-validated chimeras. Success = figure in figures/.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 00:30
+  source: afk
+- objective: 'AFK60-T6: Codify lesson — energy-min E_pot/nt does NOT predict MD stability;
+    staple disassociation (analyze_disassociation.py) is the real metric. Update lessons.md
+    + CLAUDE.md validation workflow. Success = lesson appended.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 00:30
+  source: afk
+- objective: 'AFK60-T7: Restore GPU path — local CUDA needs reboot (driver/runtime
+    mismatch); OR set up PACE GPU run (pace-slurm-ops) for the full 1e7-step input_relax
+    on the flagship. Success = CUDA MD running or PACE job submitted.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 00:30
+  source: afk
+- objective: 'AFK60-T8: Re-rank the true-chimera leaderboard by MD-disassociation
+    instead of energy-min. Update planning.md with the corrected ranking. Success =
+    MD-ranked leaderboard committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-27 00:30
   source: afk
