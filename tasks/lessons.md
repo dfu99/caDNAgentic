@@ -1314,11 +1314,16 @@ and enneagonal (15.4, the artifact) reach higher. R13+dodeca had |dR_eff|=7.3 nm
 -> WARN -> diverged. Always run effective_radius.py on BOTH parts first and pick
 |dR_eff| < ~2 nm.
 
-BUG found: splice_chimera_v19.py's V16b symmetry-break fallback crashes with
-FileNotFoundError on `<out>/v17_fallback/chimera.top` when the fallback's own
-oxDNA min also diverges (it never produced the file). It should detect the
-divergence and report cleanly instead of crashing. (experiments/chimera_v0/
-splice_chimera_v19.py line ~146.)
+BUG [FIXED 2026-05-27]: splice_chimera_v19.py's V16b symmetry-break fallback
+crashed with FileNotFoundError on `<out>/v17_fallback/chimera.top` when V18
+rejected at the V14 pre-flight (it left an EMPTY v16/ dir, so the weak
+`v16_dir.exists()` check passed and the fallback ran on nothing). Fixed with
+three guards: (1) short-circuit on V18 "REJECT"/"ABORTING" -> exit 2 (the 0.1 nm
+symmetry-break cannot fix a radius mismatch, so the fallback is pointless);
+(2) require a NON-EMPTY v16/; (3) guard the final chimera.{top,oxdna} copy.
+KEY: the V16b fallback only rescues *symmetric matched-R* divergence; it must
+NOT be attempted after a geometric-mismatch reject. Confirmed on hemi(R16.65)+
+J34(R4.76): dR_eff 11.89 nm -> clean reject (was a crash).
 
 Date: 2026-05-27.
 
@@ -1336,5 +1341,34 @@ Do NOT do sudo driver surgery unattended. Fallback: run DNA2 MD on CPU
 (run_pi_md.sh ... cpu). ~5.3 ms/step for 3110 nt, ~10 ms for 7730 nt on this
 box (20 cores, oxDNA CPU is single-threaded so run several in parallel). For the
 full PI 1e7-step input_relax, use CUDA after a reboot, or PACE.
+
+Date: 2026-05-27.
+
+## Lesson #200 — RunPod is the GPU escape hatch for oxDNA CUDA MD (local CUDA down)
+
+When local CUDA is broken (lesson #199: cudaGetDeviceCount FAILED, needs reboot)
+and the full PI 1e7-step input_relax on CPU is ~15 h (5.3 ms/step x 1e7 for
+3110 nt), run on a RunPod GPU pod instead. PI directed this (Slack 2026-05-27).
+
+Codified workflow (experiments/chimera_v0/):
+  - run_md_runpod.sh <design_dir> [steps] [box] [min]  — local launcher
+  - run_md_runpod_remote.sh                             — protocol that runs on pod
+Connection is via env (ephemeral pod): RUNPOD_HOST/PORT/KEY. Pod active
+2026-05-27: 213.173.102.150:22683, key ~/.ssh/runpod_key.
+
+Pod setup gotchas:
+  - RTX 2000 Ada (sm_89), CUDA 12.4 toolkit present but nvcc NOT in PATH
+    (/usr/local/cuda-12.4/bin); cmake + rsync NOT installed (apt-get install).
+  - Build oxDNA @ pinned 78818e7b with -DCUDA=1 -DCMAKE_CUDA_ARCHITECTURES=89
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5. Build target 'oxDNA' only. The two
+    files MD_CUDAMixedBackend.cu + FFS_MD_CUDAMixedBackend.cu dominate build
+    time (ptxas for sm_89) — whole build ~8-12 min even on 48 cores.
+  - /workspace is a networked FS that REJECTS chown: `rsync -a` (push) fails
+    with "chown ... Operation not permitted". Use scp (no attr preserve) to
+    PUSH; rsync -a is fine to PULL back to local. Build under /workspace (20G /
+    overlay is too small).
+  - Analysis (analyze_disassociation.py / render_md_trajectory.py) is pure
+    Python (numpy/scipy/matplotlib) — runs locally on the pulled-back md_pi/.
+  - /usr/bin/time is absent on the pod — don't wrap make with it.
 
 Date: 2026-05-27.

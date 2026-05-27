@@ -110,12 +110,23 @@ def main():
         print("[V19] V18 succeeded — no fallback needed.")
         return 0
 
-    # V18 failed — try V16b fallback
+    # V18 rejected at V14 pre-flight (geometric mismatch)? The V16b fallback only
+    # adds a ~0.1 nm RMS symmetry-break offset — it CANNOT rescue a radius/size
+    # mismatch, so attempting it is pointless (and used to crash below). Report
+    # the reject cleanly. (lesson #197/#199 territory; bug fixed 2026-05-27.)
+    if "REJECT" in r.stdout or "ABORTING" in r.stdout:
+        print("[V19] V18 REJECTED at V14 pre-flight (geometric mismatch). "
+              "V16b symmetry-break cannot fix a size mismatch — no chimera built. "
+              "Re-run with --force only if you intend to override the pre-flight.")
+        return 2
+
+    # V18 built a structure but it diverged — try V16b fallback
     print("\n[V19] V18 failed. Applying V16b symmetry-break fallback...")
     v16_dir = out_root / "v16"
-    if not v16_dir.exists():
-        print("[V19] No v16/ dir found — V18 failed early. Cannot fallback.")
-        return r.returncode
+    if not v16_dir.exists() or not any(v16_dir.iterdir()):
+        print("[V19] No usable v16/ structure — V18 failed before producing one. "
+              "Cannot run the symmetry-break fallback.")
+        return r.returncode or 1
 
     v16b_dir = out_root / "v16b"
     r2 = subprocess.run(["python", str(EXP_DIR / "v16b_symmetry_break.py"),
@@ -140,12 +151,18 @@ def main():
             shutil.rmtree(v17_final)
         shutil.move(str(v17b), str(v17_final))
 
-    # oxDNA on fallback path
+    # oxDNA on fallback path — guard against a diverged fallback that never
+    # produced a structure (was an unhandled FileNotFoundError; fixed 2026-05-27).
+    fb_top, fb_conf = v17_final / "chimera.top", v17_final / "chimera.oxdna"
+    if not (fb_top.exists() and fb_conf.exists()):
+        print(f"[V19] FALLBACK produced no structure ({fb_top} missing) — the "
+              "symmetry-break + V17 stage diverged. No chimera built.")
+        return 1
     oxdna_fb = out_root / "oxdna_fallback"
     oxdna_fb.mkdir(exist_ok=True)
-    shutil.copy(v17_final / "chimera.top", oxdna_fb / "init.top")
-    shutil.copy(v17_final / "chimera.oxdna", oxdna_fb / "init.conf")
-    rc, e = run_oxdna(oxdna_fb)
+    shutil.copy(fb_top, oxdna_fb / "init.top")
+    shutil.copy(fb_conf, oxdna_fb / "init.conf")
+    _, e = run_oxdna(oxdna_fb)
     if e is None or abs(e) > 10:
         print(f"[V19] FALLBACK FAILED too. Last energy: {e}")
         return 1

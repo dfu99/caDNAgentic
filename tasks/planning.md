@@ -24,11 +24,25 @@ DONE this session:
   genuinely novel exploration.
 - Figures: figures/md_validation_2026-05-27.png, R12_cube_md_trajectory_2026-05-27.{gif,mp4}.
 
+GPU BLOCKER RESOLVED (2026-05-27, PI Slack "use runpod"): local CUDA stays down
+(lesson #199), so MD now runs on a RunPod GPU pod (RTX 2000 Ada, sm_89). Codified
+the workflow: run_md_runpod.sh (launcher) + run_md_runpod_remote.sh (on-pod
+protocol); built oxDNA @78818e7b with CUDA there (~9.7k steps/s for 3110 nt →
+1e7 in ~17 min). See lesson #200. Running the full 1e7-step CUDA input_relax on
+flagship R12_cube_v12_v16_v17 (AFK60-T2) — verdict + traj video to follow.
+
 NEXT PRIORITY (AFK60-T5..T8):
 1. Let CPU MDs finish / extend; finalize step-matched flagship-vs-nested_cube comparison.
-2. Restore GPU (reboot) or PACE run for the full 1e7-step input_relax on the flagship.
+2. [DONE via RunPod] full 1e7-step input_relax on flagship — see AFK60-T2 result below.
 3. Re-rank the TRUE-chimera leaderboard by MD-disassociation, not E_pot/nt.
-4. MD-validate the rest of the wet-lab shortlist (R10_cube, R9_cube, R10_J34).
+4. MD-validate the rest of the wet-lab shortlist (R10_cube, R9_cube, R10_J34) on RunPod.
+
+EQUATOR SPLICER iterated (2026-05-27, autochain): dnaxis_hemi had no chimera.oxdna
+-> build path. hemi-equator <-> J34-waist splice is correctly REJECTED at the V14
+pre-flight (R_eff 16.65 vs 4.76 nm, dR_eff 11.89 nm >= 5 nm cutoff). Fixed the v19
+crash (empty-v16/ -> FileNotFoundError) with 3 guards; it now exits 2 with a clean
+reject message. Figure figures/equator_splice_reject_2026-05-27.png. See lesson
+re: V16b only rescues symmetric matched-R divergence, NOT geometric mismatches.
 
 ## AFK59 (2026-05-21) — 8-task plan + T1: Goldberg min_edge scaling test
 

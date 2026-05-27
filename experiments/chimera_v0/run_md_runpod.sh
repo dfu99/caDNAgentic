@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# run_md_runpod.sh — local launcher for the PI oxDNA MD-validation on RunPod.
+#
+# WHY: the local CUDA driver/runtime is mismatched (oxDNA aborts with
+# "cudaGetDeviceCount FAILED"), so the PI's CUDA MD-on-DNA2 protocol cannot run
+# locally -- only a slow CPU fallback. RunPod gives a working CUDA GPU.
+#
+# WHAT: pushes the remote protocol + a chimera design to the pod, runs
+# CPU-min -> CUDA-MD-relax (DNA2), and pulls the md_pi/ results back so the
+# local analyzers (analyze_disassociation.py, render_md_trajectory.py) can run.
+#
+# Pod connection is ephemeral -- RunPod reassigns host/port when a pod restarts.
+# Override via env vars; defaults are the pod active 2026-05-27.
+#
+# Usage: run_md_runpod.sh <design_dir> [relax_steps] [box] [min_steps]
+#   e.g. run_md_runpod.sh experiments/chimera_v0/iterations/chimera_R12_cube_v12_v16_v17
+set -euo pipefail
+RUNPOD_HOST="${RUNPOD_HOST:-213.173.102.150}"
+RUNPOD_PORT="${RUNPOD_PORT:-22683}"
+RUNPOD_KEY="${RUNPOD_KEY:-$HOME/.ssh/runpod_key}"
+SSH_E="ssh -o ConnectTimeout=15 -o ServerAliveInterval=30 -p $RUNPOD_PORT -i $RUNPOD_KEY"
+SSH="$SSH_E root@$RUNPOD_HOST"
+SCP="scp -P $RUNPOD_PORT -i $RUNPOD_KEY"
+REMOTE="root@$RUNPOD_HOST"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+DIR="${1:?usage: run_md_runpod.sh <design_dir> [relax_steps] [box] [min_steps]}"
+STEPS="${2:-1e7}"; BOX="${3:-80}"; MIN="${4:-1e4}"
+DIR="$(cd "$DIR" && pwd)"
+NAME="$(basename "$DIR")"
+CONF="$DIR/chimera.oxdna"; [ -f "$CONF" ] || CONF="$DIR/chimera.conf"
+[ -f "$DIR/chimera.top" ] && [ -f "$CONF" ] || { echo "ERROR: need chimera.top + chimera.oxdna/conf in $DIR"; exit 2; }
+
+RDIR="/workspace/runs/$NAME"
+echo "=== [1/4] push protocol + design -> $REMOTE:$RDIR ==="
+$SSH "mkdir -p $RDIR"
+# NOTE: RunPod /workspace is a networked FS that rejects chown -> scp (no attr
+# preservation), not 'rsync -a' which fails with "chown ... not permitted".
+$SCP "$HERE/run_md_runpod_remote.sh" "$REMOTE:/workspace/run_md.sh"
+$SSH "chmod +x /workspace/run_md.sh"
+$SCP "$DIR/chimera.top" "$CONF" "$REMOTE:$RDIR/"
+
+echo "=== [2/4] run PI MD protocol on RunPod GPU (steps=$STEPS box=$BOX) ==="
+$SSH "nvidia-smi --query-gpu=name --format=csv,noheader; bash /workspace/run_md.sh $RDIR $STEPS $BOX $MIN"
+
+echo "=== [3/4] pull md_pi/ results back -> $DIR/md_pi ==="
+# pull TO local (local FS allows chown, so rsync -a is fine here); trailing
+# slash on source copies contents; --delete clears any stale local md_pi files.
+mkdir -p "$DIR/md_pi"
+rsync -az --delete -e "$SSH_E" "$REMOTE:$RDIR/md_pi/" "$DIR/md_pi/"
+
+echo "=== [4/4] done. analyze locally: ==="
+echo "  python experiments/chimera_v0/analyze_disassociation.py --dir $DIR/md_pi --json $DIR/md_pi/disassoc.json"
+echo "  python experiments/chimera_v0/render_md_trajectory.py --dir $DIR/md_pi --out <fig_prefix>"
