@@ -6,14 +6,20 @@ AFK62 (8/8) complete; afk-policy.yaml is deleted from the working tree (AFK appe
 cancelled by the overseer) so the autochain will not self-refill — winding down.
 Awaiting PI direction on the Slack question. When work resumes, top priority is:
 
-1. **MD-test the dodeca variant** (hemi_R13 + dodeca_dome, already built, energy-min
-   -1.006/nt — better than cube): does a smoother 12-face dome shed fewer staples?
+1. **Confirm the dome+dome STABLE hit at full 1e7.** The hourly cron — now able to
+   see domes (T7 fix) — found `cube_dome + octa_dome` STABLE (10% shed) at its 3e6
+   screening, vs hemi+dome 67% UNSTABLE at 1e7. If it holds at 1e7, that's the FIRST
+   stable equator-splice chimera and reframes the conclusion: the problem is the
+   CURVED-hemisphere ↔ FACETED-dome junction, not equator splicing per se.
+   `bash experiments/chimera_v0/run_md_runpod.sh iterations/cron_chimera_cube_dome__chimera_octa_dome 1e7`
+2. **MD-test the dodeca variant** (hemi_R13 + dodeca_dome, built, energy-min -1.006/nt
+   — better than cube): does a smoother 12-face dome shed fewer staples than cube?
    `bash experiments/chimera_v0/run_md_runpod.sh iterations/chimera_hemiR13_dodeca_dome_equator 1e7`
-2. **Prototype a seam-reinforced splice** (extra crossovers / longer staples spanning
+3. **Prototype a seam-reinforced splice** (extra crossovers / longer staples spanning
    the equator) — the seam is the disassociation hotspot but shedding is widespread,
-   so this is the real test of whether equator splicing can be made MD-stable.
-3. If both fail → equator splicing is a dead end for stable closed shells; pivot to a
-   different hemisphere↔dome join (nested / interlocking / shared-helix).
+   so this is the real test of whether a hemi+dome equator splice can be made MD-stable.
+4. If all fail → curved↔faceted equator splicing is a dead end for stable closed
+   shells; pivot to a different hemisphere↔dome join (nested / interlocking / shared-helix).
 
 ### Recently Completed (AFK62, 2026-05-27)
 - T1 hemi↔dome compat matrix (R13+dome perfect 0.00 nm match)
