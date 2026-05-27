@@ -1396,3 +1396,31 @@ Takeaway: when a cron-driven pipeline can `md_failed` silently, always persist
 the full child-process log to disk; a one-line tail is not diagnosable.
 
 Date: 2026-05-27.
+
+## Lesson #202 — the splicer must run from the repo root (cwd bug) + asymmetric splices DO work
+
+splice_chimera_v14_predict.py dispatched to V12b with a hardcoded RELATIVE path
+"experiments/chimera_v0/splice_chimera_v12_auto.py". It only resolved when cwd ==
+repo root; from any other cwd python failed with
+".../experiments/chimera_v0/experiments/chimera_v0/splice_chimera_v12_auto.py:
+No such file" and V18 reported a generic "failed" with no chimera built. The
+hourly cron worked only because explore_runpod_cron.sh does `cd "$REPO"` first.
+FIXED 2026-05-27: dispatch via `Path(__file__).parent / "splice_chimera_v12_auto.py"`
+so it is cwd-independent.
+
+This bug masqueraded as a SCIENCE result: two new hemisphere pairs (R13+R15,
+R14+R15) appeared to "fail to splice", which I almost wrote up as "adjacent-radius
+hemispheres have mismatched equator rings". WRONG — from the repo root both build
+fine. Always rule out the harness (cwd, paths, env) before concluding a geometric/
+chemical impossibility.
+
+NEW FINDING (enabled once the cwd bug was out of the way): ASYMMETRIC equator
+splices work. R13+R15 (R_eff 10.0 vs 11.9 nm, dR 1.88) builds: 3993 nt, single
+closed M13 scaffold, STABLE -1.040/nt, bbox 26x26x18 nm with a LOPSIDED z-range
+(-7.4 .. +10.7) = an oblate/egg shell (shallow small half + deeper large half).
+Matched R14+R15 (dR 0.92) also builds: 4497 nt, -0.982/nt. Notably the asymmetric
+one has LOWER (better) energy-min than the matched one. So dual-hemisphere equator
+splicing is NOT restricted to equal radii — mismatched radii within the routability
+window (~2 nm) give novel non-spherical closed shells.
+
+Date: 2026-05-27.

@@ -95,9 +95,11 @@ def main():
                 return 2
             print(f"[V14 pre-flight] --force given, proceeding anyway.")
 
-    # Dispatch to V12b
+    # Dispatch to V12b (resolve relative to THIS file, not cwd — the old
+    # "experiments/chimera_v0/splice_chimera_v12_auto.py" only worked when run
+    # from the repo root and silently failed-to-build from any other cwd).
     cmd = [
-        "python", "experiments/chimera_v0/splice_chimera_v12_auto.py",
+        "python", str(Path(__file__).parent / "splice_chimera_v12_auto.py"),
         "--hemi-conf", args.hemi_conf,
         "--hemi-top",  args.hemi_top,
         "--upper-oxdna", args.upper_oxdna,

@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## AFK61b (2026-05-27) — TWO new equator-splice variants + asymmetric splicing works
+
+Directive: "try a NEW chimera variant nobody has explored." Built two, from the
+densified ladder:
+- R14+R15 (matched, dR 0.92 nm): 4497 nt, 58 strands, single CLOSED M13 scaffold,
+  STABLE -0.982/nt, ~26x26x20 nm shell. M13-REALIZABLE (fits one M13, unlike the
+  R22 shell that needed M13+p8064). MD on RunPod in flight.
+- R13+R15 (ASYMMETRIC, dR 1.88 nm): 3993 nt, 52 strands, single CLOSED M13
+  scaffold, STABLE -1.040/nt, bbox 26x26x18 with a LOPSIDED z (-7.4..+10.7) =
+  oblate/egg shell. Genuinely novel "different splice strategy" (mismatched radii).
+
+KEY: asymmetric (different-R) equator splices DO build — first time confirmed.
+Almost mis-reported as "asymmetric unsupported"; the real cause of the first two
+failed builds was a cwd bug in splice_chimera_v14_predict.py (hardcoded relative
+path to v12_auto; only resolves from repo root). FIXED (Path(__file__)-relative)
++ lesson #202. Figures: figures/chimera_R14_R15_validation_2026-05-27.png,
+figures/chimera_R13_R15_asym_validation_2026-05-27.png.
+
 ## AFK61 (2026-05-27) — UNSTUCK the autonomous explorer (oxDNA max_io abort)
 
 Slack (PI): "How are oxDNA trajectories and progress in continued structural
