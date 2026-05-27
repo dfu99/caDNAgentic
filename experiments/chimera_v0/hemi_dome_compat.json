@@ -1,0 +1,165 @@
+{
+  "hemi_R_eff_nm": {
+    "dnaxis_hemi_R9": 7.214,
+    "dnaxis_hemi_R10": 8.147,
+    "dnaxis_hemi_R11": 8.147,
+    "dnaxis_hemi_R12": 9.104,
+    "dnaxis_hemi_R13": 10.037,
+    "dnaxis_hemi_R14": 10.995,
+    "dnaxis_hemi_R15": 11.919,
+    "dnaxis_hemi_R16": 12.871,
+    "dnaxis_hemi_R18": 14.775,
+    "dnaxis_hemi": 16.653,
+    "dnaxis_hemi_R20": 16.653,
+    "dnaxis_hemi_R22": 17.598,
+    "dnaxis_hemi_R25": 20.433
+  },
+  "dome_R_eff_nm": {
+    "chimera_cube_dome": 10.037,
+    "chimera_octa_dome": 10.037,
+    "chimera_dodeca_dome": 10.037
+  },
+  "best": {
+    "hemi": "dnaxis_hemi_R13",
+    "dome": "chimera_cube_dome",
+    "dR_eff_nm": 0.0
+  },
+  "routable_pairs": [
+    {
+      "hemi": "dnaxis_hemi_R13",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 0.0
+    },
+    {
+      "hemi": "dnaxis_hemi_R13",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 0.0
+    },
+    {
+      "hemi": "dnaxis_hemi_R13",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 0.0
+    },
+    {
+      "hemi": "dnaxis_hemi_R12",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 0.933
+    },
+    {
+      "hemi": "dnaxis_hemi_R12",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 0.933
+    },
+    {
+      "hemi": "dnaxis_hemi_R12",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 0.933
+    },
+    {
+      "hemi": "dnaxis_hemi_R14",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 0.958
+    },
+    {
+      "hemi": "dnaxis_hemi_R14",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 0.958
+    },
+    {
+      "hemi": "dnaxis_hemi_R14",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 0.958
+    },
+    {
+      "hemi": "dnaxis_hemi_R15",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 1.882
+    },
+    {
+      "hemi": "dnaxis_hemi_R15",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 1.882
+    },
+    {
+      "hemi": "dnaxis_hemi_R15",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 1.882
+    },
+    {
+      "hemi": "dnaxis_hemi_R10",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 1.89
+    },
+    {
+      "hemi": "dnaxis_hemi_R10",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 1.89
+    },
+    {
+      "hemi": "dnaxis_hemi_R10",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 1.89
+    },
+    {
+      "hemi": "dnaxis_hemi_R11",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 1.89
+    },
+    {
+      "hemi": "dnaxis_hemi_R11",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 1.89
+    },
+    {
+      "hemi": "dnaxis_hemi_R11",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 1.89
+    },
+    {
+      "hemi": "dnaxis_hemi_R9",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 2.823
+    },
+    {
+      "hemi": "dnaxis_hemi_R9",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 2.823
+    },
+    {
+      "hemi": "dnaxis_hemi_R9",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 2.823
+    },
+    {
+      "hemi": "dnaxis_hemi_R16",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 2.834
+    },
+    {
+      "hemi": "dnaxis_hemi_R16",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 2.834
+    },
+    {
+      "hemi": "dnaxis_hemi_R16",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 2.834
+    },
+    {
+      "hemi": "dnaxis_hemi_R18",
+      "dome": "chimera_cube_dome",
+      "dR_eff_nm": 4.738
+    },
+    {
+      "hemi": "dnaxis_hemi_R18",
+      "dome": "chimera_octa_dome",
+      "dR_eff_nm": 4.738
+    },
+    {
+      "hemi": "dnaxis_hemi_R18",
+      "dome": "chimera_dodeca_dome",
+      "dR_eff_nm": 4.738
+    }
+  ],
+  "v14_window_nm": 5.0
+}

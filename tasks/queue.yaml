@@ -14,10 +14,16 @@ queue:
     name the single best hemi+dome pair to splice. Success = figures/hemi_dome_compat_matrix_2026-05-27.png
     + printed table committed; best pair identified (expect dnaxis_hemi_R13 + a dome).'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:50
   started: 2026-05-27 14:50
+  completed: 2026-05-27 15:02
   source: afk
+  notes: 'DONE. 13 hemis + 3 domes measured. All 3 domes share R_eff_inner=10.04 nm
+    (same v14_freq2_R20 equator base ring => dome polyhedron is a free variable).
+    BEST = dnaxis_hemi_R13 + chimera_cube_dome, dR_eff=0.000 nm (R13 also 10.04).
+    27/39 pairs routable (<5nm), 18/39 tight (<2nm); routable band R9-R18. Figure
+    figures/hemi_dome_compat_matrix_2026-05-27.png + sidecar hemi_dome_compat.json.'
 - objective: 'AFK62-T2: Build the best-matched hemisphere+DOME equator splice (the
     CORE AFK goal). Run splice_chimera_v19.py with the T1 hemisphere as --hemi-conf/--hemi-top
     (lower) and the matched dome chimera.{oxdna,top} as --upper (upper) into iterations/chimera_hemiR13_<dome>_equator/.
@@ -25,8 +31,9 @@ queue:
     structure. Success = chimera.{top,oxdna} built, verify_chimera.py reports one closed
     scaffold, figures/hemi_dome_splice_asbuilt_2026-05-27.png committed.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-27 14:50
+  started: 2026-05-27 15:02
   source: afk
 - objective: 'AFK62-T3: MD-validate the hemi+dome splice on the RunPod GPU (PI protocol:
     CPU-min -> CUDA DNA2 MD). Use run_md_runpod.sh on the T2 dir (pod is alive, RTX
