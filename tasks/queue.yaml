@@ -6802,23 +6802,49 @@ queue:
     15-60 minutes of work, have clear success criteria, and be suitable for unattended
     chaining. After writing the plan, start working on the first task immediately.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-07 02:17
   source: afk
   started: 2026-05-27 14:13
+  completed: 2026-05-27 14:26
+  commits: 17
+  notes: Recovered completion from AFK COMPLETE commit after stale session.
 - objective: 'Continue chimera work: pick up where we left off. Read tasks/planning.md
     and tasks/lessons.md, then make tangible progress on the next priority. Commit
     + push + render a visualization.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-07 02:47
   source: manual
+  started: 2026-05-27 14:26
+  completed: 2026-05-27 14:26
+  notes: 'AFK61 — explorer unstuck (2026-05-27)
+
+
+    Answered the PI Slack question (oxDNA trajectories + exploration progress) and,
+
+    in the process, found the autonomous RunPod explorer had been dead ~2 days.
+
+
+    Root cause: every exploration MD aborted on oxDNA''s default max_io (1 GB I/O
+
+    cap) — never set in the generated inputs. Both R_eff-matched hemisphere pairs
+
+    logged md_failed; the hourly loop sat in `exhausted`. A 1-line stdout tail in
+
+    the cron hid the abort.
+
+
+    Fixed + committed + pushed (96ee59b):
+
+    - run_md'
 - objective: 'Iterate on the equator splicer: if chimera.oxdna already exists, validate
     it (count nt, scaffolds, bbox, render). If not, build it from splice_candidates.txt.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-07 02:47
   source: manual
+  started: 2026-05-27 14:26
 - objective: Try a NEW chimera variant nobody has explored yet (different dome, different
     hemisphere R, different splice strategy). Document, render, commit.
   priority: 3
@@ -22738,28 +22764,28 @@ queue:
     9h). Fixed in AFK61-T1.'
 - objective: 'AFK61-T1: Fix the explorer MD pipeline that aborted on oxDNA max_io
     (1 GB default I/O cap) for ~2 days. Add max_io=100. to run_md_runpod_remote.sh
-    input_min+input_relax; make explore_runpod_cron.py persist the full launcher
-    log + last 20 lines; widen match window 2.0->3.0 nm; clear stuck state. Success
-    = code committed + a verification MD on hemi+hemi_R22 reaches relax_last.conf
-    with no max_io abort in md_runpod.log.'
+    input_min+input_relax; make explore_runpod_cron.py persist the full launcher log
+    + last 20 lines; widen match window 2.0->3.0 nm; clear stuck state. Success =
+    code committed + a verification MD on hemi+hemi_R22 reaches relax_last.conf with
+    no max_io abort in md_runpod.log.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:25
   source: afk
-  notes: 'Code fixes + status figure done this session; verification MD launched on
-    RunPod (RTX 2000 Ada), 1e6 steps, running in background.'
+  notes: Recovered completion from AFK COMPLETE commit after stale session.
+  completed: 2026-05-27 14:26
 - objective: 'AFK61-T2: Densify the hemisphere R_eff ladder so the explorer has more
     matched pairs. Generate the missing hemisphere.oxdna confs for the dnaxis_hemi_R*
-    dirs that have .top but no .oxdna (R9-R16, R20). Success = >=4 new
-    hemisphere.oxdna files; explore_runpod_cron.py --pick-only lists >=9 components.'
+    dirs that have .top but no .oxdna (R9-R16, R20). Success = >=4 new hemisphere.oxdna
+    files; explore_runpod_cron.py --pick-only lists >=9 components.'
   priority: 3
   status: pending
   added: 2026-05-27 14:25
   source: afk
-- objective: 'AFK61-T3: Drive the hourly explorer sweep across all newly-matched
-    pairs (now 5 at dR<=3.0 nm) until exhausted, committing each verdict to
-    cron_explore_RESULTS.md. Success = >=3 pairs MD-validated (STABLE/MARGINAL/UNSTABLE)
-    with trajectory figures committed.'
+- objective: 'AFK61-T3: Drive the hourly explorer sweep across all newly-matched pairs
+    (now 5 at dR<=3.0 nm) until exhausted, committing each verdict to cron_explore_RESULTS.md.
+    Success = >=3 pairs MD-validated (STABLE/MARGINAL/UNSTABLE) with trajectory figures
+    committed.'
   priority: 3
   status: pending
   added: 2026-05-27 14:25
@@ -22767,8 +22793,8 @@ queue:
 - objective: 'AFK61-T4: Build + MD-validate a genuine hemisphere+DOME equator splice
     (the core AFK goal, not hemi+hemi). Pick a dome component (cube_dome/octa_dome/
     dodeca_dome) whose R_eff matches a hemisphere, splice with splice_chimera_v19.py,
-    MD-validate on RunPod. Success = chimera.{top,oxdna} built + disassoc verdict +
-    trajectory figure.'
+    MD-validate on RunPod. Success = chimera.{top,oxdna} built + disassoc verdict
+    + trajectory figure.'
   priority: 3
   status: pending
   added: 2026-05-27 14:25

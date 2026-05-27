@@ -20,8 +20,24 @@ FIXES (this session, committed):
   its own 5 nm V14 pre-flight; let MD judge marginal-radius splices — measure,
   don't pre-reject). Turns 2 stuck hemi pairs into 5 untried pairs.
 - Cleared cron_explore_state.json so the fixed pipeline retries.
-- Verification MD (hemi+hemi_R22, 1e6 steps) launched on RunPod to confirm the
-  fix end-to-end (no max_io abort). Figure: figures/explore_status_2026-05-27.png.
+
+VERIFIED (2026-05-27, RunPod RTX 2000 Ada): verification MD on the hemi+hemi_R22
+equator splice ran clean end-to-end — CPU-min -> CUDA DNA2 relax (1e6 steps) ->
+relax_last.conf, NO max_io abort. The fix holds; the hourly sweep is unblocked.
+
+EQUATOR SPLICE VALIDATED (the AFK-goal structure): two ~17 nm DNAxiS hemispheres
+joined rim-to-rim into a closed shell. verify_chimera.py: 9467 nt, 126 strands,
+single CLOSED scaffold loop (id 60, 4809 nt), bbox 37x37x29 nm, 286 seam clashes
+pre-relaxation (M13+p8064 scaffold). MD verdict: MARGINAL — 37/125 staples (30%)
+shed @1e6 DNA2 MD, worst offenders = the SEAM staples at the equator (strands
+48/43/44/49), exactly where the pre-MD clashes sit. Same tier as flagship R12_cube
+(25%). Figures: figures/equator_splice_validation_2026-05-27.png (as-built) +
+figures/equator_splice_R22_md_2026-05-27{.mp4,_initial_vs_final.png} (trajectory).
+
+LADDER DENSIFIED 5 -> 14 components: discover_components now falls back to the
+DNAxiS hemisphere.conf when hemisphere.oxdna is absent (the .oxdna is a byte copy),
+so R9-R16,R20 join R15/R18/R22/R25/hemi + J34. Many sub-1 nm matched pairs now;
+the cron has real work each hour instead of 2 pairs. Figure: explore_status_2026-05-27.png.
 
 CORRECTION to AFK60-T2: the "full 1e7-step CUDA via RunPod" flagship claim was
 optimistic. The committed verdict (R12_cube = MARGINAL, 7/28 = 25% staples shed)

@@ -92,6 +92,11 @@ def discover_components():
     comps = {}
     for d in sorted(ITER.glob("dnaxis_hemi*")):
         top, conf = d / "hemisphere.top", d / "hemisphere.oxdna"
+        # DNAxiS writes hemisphere.conf; the .oxdna is a byte-identical copy.
+        # Fall back to .conf so every built hemisphere is discoverable without a
+        # manual copy step (this is what densified the ladder 5 -> 13 components).
+        if not conf.exists():
+            conf = d / "hemisphere.conf"
         if top.exists() and conf.exists():
             comps[d.name] = (top, conf)
     # J34 pentagonal orthobirotunda cap
