@@ -88,7 +88,13 @@ def pod_alive():
 
 
 def discover_components():
-    """name -> (top_path, conf_path) for every usable component."""
+    """name -> (top_path, conf_path) for every usable component.
+
+    Hemispheres are bases (spliced as --hemi/lower); domes + J34 are caps
+    (spliced as --upper). is_base() encodes that so the pair builder always
+    puts the curved hemisphere on the bottom and the polyhedral cap on top
+    (the hemi+DOME goal), instead of letting the alphabetical sort decide.
+    """
     comps = {}
     for d in sorted(ITER.glob("dnaxis_hemi*")):
         top, conf = d / "hemisphere.top", d / "hemisphere.oxdna"
@@ -99,6 +105,13 @@ def discover_components():
             conf = d / "hemisphere.conf"
         if top.exists() and conf.exists():
             comps[d.name] = (top, conf)
+    # DOME caps (cube/octa/dodeca, all sharing the v14_freq2_R20 equator ring,
+    # R_eff ~10.04 nm). These were NEVER swept before — discover_components only
+    # knew hemis + J34, so the hemi+DOME splice (the AFK goal) never ran in cron.
+    for d in sorted(ITER.glob("chimera_*_dome")):
+        top, conf = d / "chimera.top", d / "chimera.oxdna"
+        if top.exists() and conf.exists():
+            comps[d.name] = (top, conf)
     # J34 pentagonal orthobirotunda cap
     for top in sorted(ITER.glob("j34_singleXO/*.cndo.top")):
         conf = top.with_suffix(".oxdna")
@@ -106,6 +119,21 @@ def discover_components():
             comps["j34_orthobirotunda"] = (top, conf)
             break
     return comps
+
+
+def is_base(name):
+    """True for hemispheres (curved bases); False for dome/J34 caps (uppers)."""
+    return name.startswith("dnaxis_hemi")
+
+
+def order_pair(a, b):
+    """Return (lower, upper) so a hemisphere base is the lower (--hemi) and a
+    cap (dome/J34) is the upper. Hemi+hemi and cap+cap keep alphabetical order."""
+    if is_base(a) and not is_base(b):
+        return a, b
+    if is_base(b) and not is_base(a):
+        return b, a
+    return a, b
 
 
 def reff(top, conf):
@@ -156,11 +184,14 @@ def main():
         if ra is None or rb is None:
             continue
         dr = abs(ra - rb)
-        key = f"{a}__{b}"
+        key = f"{a}__{b}"          # alphabetical -> stable dedup key
         if key in st["tried"]:
             continue
         if dr <= DR_THRESH:
-            candidates.append((dr, a, b, ra, rb, key))
+            # base on the bottom (--hemi), cap on top (--upper)
+            lower, upper = order_pair(a, b)
+            r_lo, r_up = radii[lower], radii[upper]
+            candidates.append((dr, lower, upper, r_lo, r_up, key))
     candidates.sort()
 
     if not candidates:

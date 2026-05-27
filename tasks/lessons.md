@@ -1424,3 +1424,37 @@ splicing is NOT restricted to equal radii — mismatched radii within the routab
 window (~2 nm) give novel non-spherical closed shells.
 
 Date: 2026-05-27.
+
+## Lesson #203 — the explorer was blind to DOME caps; and hemi+DOME equator splices are MD-UNSTABLE
+
+TWO findings from building the literal AFK goal (hemisphere + DOME equator splice).
+
+(1) HARNESS BLINDNESS: explore_runpod_cron.discover_components() globbed only
+`dnaxis_hemi*/hemisphere.*` + `j34_singleXO/*.cndo.top`. The dome caps live at
+`chimera_{cube,octa,dodeca}_dome/chimera.{top,oxdna}` — a DIFFERENT filename — so
+the hourly sweep NEVER tried a single hemi+dome pair, for weeks. The "explore the
+chimera space" cron was silently exploring only hemi+hemi/J34. Always audit what a
+discovery glob actually matches against the dirs on disk before trusting that an
+autonomous loop covers the stated goal. FIXED: added a `chimera_*_dome` glob +
+`is_base()`/`order_pair()` so a hemisphere is always the --hemi base (bottom) and a
+dome/J34 the --upper cap (top), instead of the alphabetical sort deciding (which
+put "chimera_cube_dome" before "dnaxis_hemi_R13" and would have used the dome as
+the base). --pick-only now lists 17 components incl. 3 domes at R_eff 10.037 nm.
+
+GEOMETRY NOTE: all 3 domes (cube/octa/dodeca) share R_eff_inner = 10.037 nm — they
+were all built on the same v14_freq2_R20 equator base ring — so the dome polyhedron
+is a FREE variable at the splice (identical equator); they differ only in size/
+faceting above it (cube 6050 nt/z->34nm, octa 6138, dodeca 8604 nt/z->56nm).
+dnaxis_hemi_R13 is also 10.04 nm => a perfect 0.00 nm equator match.
+
+(2) SCIENCE: the hemi_R13 + cube_dome equator splice (5705 nt, single closed M13
+scaffold, oxDNA-min STABLE -0.875/nt) is MD-UNSTABLE — full 1e7 CUDA DNA2 sheds
+24/36 staples (67%), WORSE than the flagship cube (64%). Energy stayed deep
+(-1.02/nt) throughout = no warning (lesson #197 again). The seam is the hotspot
+(5/6 seam-spanning staples shed, 33% of pre-MD clashes within 3 nm of the seam) but
+shedding is WIDESPREAD (24/36), so a seam-only reinforcement is necessary-not-
+sufficient. Takeaway: equator-splice chimeras (hemi+hemi 30%, hemi+dome 67%) are
+seam-fragile under MD; energy-min selects them but MD rejects them. The dodeca
+variant has better energy-min (-1.006) and is the next reinforcement to MD-test.
+
+Date: 2026-05-27.

@@ -109,10 +109,15 @@ queue:
     Success = --pick-only shows >=3 dome components; lesson committed; cron still
     imports cleanly.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:50
   source: afk
   started: 2026-05-27 15:22
+  completed: 2026-05-27 15:24
+  notes: 'DONE. explore_runpod_cron.discover_components() now globs chimera_*_dome
+    (was blind to them -> hemi+DOME never auto-explored). Added is_base()/order_pair()
+    so hemi=base(--hemi), dome=cap(--upper). --pick-only lists 17 comps incl 3 domes
+    @R_eff 10.037nm. Cron imports clean. Lesson #203 committed.'
 - objective: 'AFK62-T8: Synthesize the hemisphere+dome+equator-splice campaign + wet-lab
     handoff. Compose a one-figure summary (matrix -> built variants -> MD verdicts
     -> seam), append a new objective (O43+) to objectives.yaml, update planning.md
@@ -120,9 +125,10 @@ queue:
     result exists. Success = figures/hemi_dome_campaign_summary_2026-05-27.png + objectives.yaml
     entry + planning.md updated.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-27 14:50
   source: afk
+  started: 2026-05-27 15:24
 - objective: So what does the oxdna trajectory of R12_cube_v12_v16_v17 look like?
   priority: 3
   status: pending
