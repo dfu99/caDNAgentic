@@ -1,11 +1,4 @@
 max_chain: 10
-# AFK62 (2026-05-27) — Hemisphere + DOME + equator splice (the literal AFK goal).
-# Prior queue (449 done + 2001 stale/superseded pending, 22875 lines) archived to
-# tasks/archive/queue_2026-05-27_pre-AFK62.yaml. The hemi+hemi splice is already
-# validated (MARGINAL, 30% shed); hemi+DOME has NEVER been built — the explorer
-# cron's discover_components() only globs hemispheres + J34, not the dome dirs.
-# Domes (cube/octa/dodeca) all have R_eff_inner = 10.04 nm; dnaxis_hemi_R13 is
-# R_eff ~10.0 nm (lesson #202) -> dR ~0.04 nm, a near-perfect equator match.
 queue:
 - objective: 'AFK62-T1: Build the hemisphere<->dome R_eff compatibility matrix. Compute
     effective_radius for all dnaxis_hemi_R* hemispheres + the 3 domes (chimera_cube_dome,
@@ -19,17 +12,17 @@ queue:
   started: 2026-05-27 14:50
   completed: 2026-05-27 15:02
   source: afk
-  notes: 'DONE. 13 hemis + 3 domes measured. All 3 domes share R_eff_inner=10.04 nm
+  notes: DONE. 13 hemis + 3 domes measured. All 3 domes share R_eff_inner=10.04 nm
     (same v14_freq2_R20 equator base ring => dome polyhedron is a free variable).
     BEST = dnaxis_hemi_R13 + chimera_cube_dome, dR_eff=0.000 nm (R13 also 10.04).
     27/39 pairs routable (<5nm), 18/39 tight (<2nm); routable band R9-R18. Figure
-    figures/hemi_dome_compat_matrix_2026-05-27.png + sidecar hemi_dome_compat.json.'
+    figures/hemi_dome_compat_matrix_2026-05-27.png + sidecar hemi_dome_compat.json.
 - objective: 'AFK62-T2: Build the best-matched hemisphere+DOME equator splice (the
     CORE AFK goal). Run splice_chimera_v19.py with the T1 hemisphere as --hemi-conf/--hemi-top
     (lower) and the matched dome chimera.{oxdna,top} as --upper (upper) into iterations/chimera_hemiR13_<dome>_equator/.
     Verify with verify_chimera.py (single CLOSED scaffold loop) and render the as-built
-    structure. Success = chimera.{top,oxdna} built, verify_chimera.py reports one closed
-    scaffold, figures/hemi_dome_splice_asbuilt_2026-05-27.png committed.'
+    structure. Success = chimera.{top,oxdna} built, verify_chimera.py reports one
+    closed scaffold, figures/hemi_dome_splice_asbuilt_2026-05-27.png committed.'
   priority: 3
   status: completed
   added: 2026-05-27 14:50
@@ -50,44 +43,65 @@ queue:
     CPU screening (<=5e5 steps) for a preliminary signal. Success = md_pi/disassoc.json
     verdict + figures/hemi_dome_splice_md_2026-05-27.{mp4,_initial_vs_final.png} committed.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:50
   started: 2026-05-27 15:18
   source: afk
+  completed: 2026-05-27 15:21
+  notes: 'DONE. Full 1e7-step CUDA MD (DNA2, RunPod RTX 2000 Ada) on hemi_R13+cube_dome.
+    VERDICT: UNSTABLE — 24/36 staples (67%) disassociate (0% at t=0), worst drifting
+    31 nm off-scaffold; energy stayed deep (-1.02/nt) throughout = no warning (lesson
+    #197 holds). md_pi/disassoc.json + figures/hemi_dome_splice_md_2026-05-27.{mp4,gif,_initial_vs_final.png}.
+    312MB traj dropped after analysis.'
 - objective: 'AFK62-T4: Build a SECOND hemi+dome variant for cross-polyhedron comparison.
     Use a different dome polyhedron than T2 (cube vs octa vs dodeca) at the same matched
     hemisphere, OR an asymmetric-radius hemi+dome pairing from the T1 matrix. Verify
     single closed scaffold. Success = second chimera.{top,oxdna} built + verify_chimera.py
-    passes + figures/hemi_dome_variant2_2026-05-27.png comparing the two as-built geometries.'
+    passes + figures/hemi_dome_variant2_2026-05-27.png comparing the two as-built
+    geometries.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-27 14:50
   source: afk
+  started: 2026-05-27 15:10
+  completed: 2026-05-27 15:21
+  notes: 'DONE. 2nd variant hemi_R13+dodeca_dome (cross-polyhedron, same 10.04nm equator):
+    8259 nt, 54 strands, single CLOSED scaffold (5748 nt), oxDNA-min E=-1.006/nt (BETTER
+    than cube''s -0.875; smoother 12-face dome). Taller shell (z to 55.6 nm). figures/hemi_dome_variant2_2026-05-27.png
+    compares both.'
 - objective: 'AFK62-T5: Characterize + reinforce the equator SEAM of the hemi+dome
-    chimera. The hemi+hemi splice shed 30% at the seam; identify the seam staples (bridging
-    hemisphere<->dome at the equator), count pre-relaxation seam clashes, render a
-    seam-clash heatmap, and attempt a reinforcement pass (v17 / longer seam staples).
-    Success = figures/hemi_dome_seam_2026-05-27.png + documented seam staple count
-    & clash count (+ a reinforced variant if it builds).'
+    chimera. The hemi+hemi splice shed 30% at the seam; identify the seam staples
+    (bridging hemisphere<->dome at the equator), count pre-relaxation seam clashes,
+    render a seam-clash heatmap, and attempt a reinforcement pass (v17 / longer seam
+    staples). Success = figures/hemi_dome_seam_2026-05-27.png + documented seam staple
+    count & clash count (+ a reinforced variant if it builds).'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-27 14:50
   source: afk
-- objective: 'AFK62-T6: MD-rank leaderboard including the hemi+dome entries. Scan every
-    iterations/*/md_pi/disassoc.json + cron_explore_state.json, tabulate frac-shed
-    + verdict, render a sorted horizontal bar chart with the new hemi+dome splice highlighted.
-    Success = figures/md_ranked_leaderboard_2026-05-27.png + table committed with >=3
-    entries including >=1 hemi+dome.'
+  started: 2026-05-27 15:14
+  completed: 2026-05-27 15:21
+  notes: 'DONE. Seam: 6 seam-spanning staples; 260 pre-MD clashes, 33% within 3nm
+    of seam. MD cross-ref: 5/6 seam staples shed (83%) BUT 24/36 total shed => failure
+    is seam-concentrated yet WIDESPREAD, so seam-only reinforcement is necessary-not-sufficient;
+    the dodeca variant (better energy-min) is the candidate reinforcement to MD-test
+    next. figures/hemi_dome_seam_2026-05-27.png + hemi_dome_seam.json + seam_analysis.py.'
+- objective: 'AFK62-T6: MD-rank leaderboard including the hemi+dome entries. Scan
+    every iterations/*/md_pi/disassoc.json + cron_explore_state.json, tabulate frac-shed
+    + verdict, render a sorted horizontal bar chart with the new hemi+dome splice
+    highlighted. Success = figures/md_ranked_leaderboard_2026-05-27.png + table committed
+    with >=3 entries including >=1 hemi+dome.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-27 14:50
   source: afk
+  started: 2026-05-27 15:21
 - objective: 'AFK62-T7: Wire domes into the autonomous explorer so future hourly sweeps
     cover hemi+dome (not just hemi+hemi/J34). Extend explore_runpod_cron.py discover_components()
     to register chimera_cube_dome/octa_dome/dodeca_dome as upper components; verify
     explore_runpod_cron.py --pick-only lists them with R_eff~10.04, and append a lesson.
-    Success = --pick-only shows >=3 dome components; lesson committed; cron still imports
-    cleanly.'
+    Success = --pick-only shows >=3 dome components; lesson committed; cron still
+    imports cleanly.'
   priority: 3
   status: pending
   added: 2026-05-27 14:50
@@ -102,3 +116,9 @@ queue:
   status: pending
   added: 2026-05-27 14:50
   source: afk
+- objective: So what does the oxdna trajectory of R12_cube_v12_v16_v17 look like?
+  priority: 3
+  status: pending
+  added: 2026-05-27 15:10
+  source: slack
+  channel_id: C0ARPB7LP1N

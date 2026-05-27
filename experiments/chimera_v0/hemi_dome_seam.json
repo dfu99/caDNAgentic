@@ -1,0 +1,20 @@
+{
+  "scaffold_id": 24,
+  "n_staples": 36,
+  "seam_spanning": 6,
+  "hemi_only": 17,
+  "dome_only": 13,
+  "n_clashes": 260,
+  "clashes_near_seam": 85,
+  "frac_clashes_near_seam": 0.327,
+  "seam_z": 0.0,
+  "thresh_nm": 0.5,
+  "seam_staple_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}
