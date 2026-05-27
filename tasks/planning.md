@@ -1,5 +1,30 @@
 # Planning -- caDNAgentic
 
+## NEXT PRIORITY (set 2026-05-27 checkpoint)
+
+AFK62 (8/8) complete; afk-policy.yaml is deleted from the working tree (AFK appears
+cancelled by the overseer) so the autochain will not self-refill — winding down.
+Awaiting PI direction on the Slack question. When work resumes, top priority is:
+
+1. **MD-test the dodeca variant** (hemi_R13 + dodeca_dome, already built, energy-min
+   -1.006/nt — better than cube): does a smoother 12-face dome shed fewer staples?
+   `bash experiments/chimera_v0/run_md_runpod.sh iterations/chimera_hemiR13_dodeca_dome_equator 1e7`
+2. **Prototype a seam-reinforced splice** (extra crossovers / longer staples spanning
+   the equator) — the seam is the disassociation hotspot but shedding is widespread,
+   so this is the real test of whether equator splicing can be made MD-stable.
+3. If both fail → equator splicing is a dead end for stable closed shells; pivot to a
+   different hemisphere↔dome join (nested / interlocking / shared-helix).
+
+### Recently Completed (AFK62, 2026-05-27)
+- T1 hemi↔dome compat matrix (R13+dome perfect 0.00 nm match)
+- T2 built hemi_R13+cube_dome equator splice (closed M13 scaffold, STABLE energy-min)
+- T3 MD-validated → UNSTABLE 67% shed (full 1e7 CUDA, trajectory video)
+- T4 dodeca-dome variant built (better energy-min, MD-test pending)
+- T5 seam analysis (5/6 seam staples shed; widespread)
+- T6 MD-disassociation leaderboard (4 designs)
+- T7 wired domes into explore_runpod_cron (was blind to them); lesson #203
+- T8 campaign summary figure + objective O43
+
 ## AFK62 (2026-05-27) — HEMISPHERE + DOME equator splice (the literal AFK goal) built + MD-validated
 
 Directive: "Hemisphere + dome + equator splice is the goal." This had NEVER been

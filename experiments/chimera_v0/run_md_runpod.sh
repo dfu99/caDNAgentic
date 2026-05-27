@@ -15,6 +15,15 @@
 # Usage: run_md_runpod.sh <design_dir> [relax_steps] [box] [min_steps]
 #   e.g. run_md_runpod.sh experiments/chimera_v0/iterations/chimera_R12_cube_v12_v16_v17
 set -euo pipefail
+# Resolve the pod from the Mission Control registry (mc runpod register ...),
+# so this survives RunPod reassigning host/port. Env vars override; literal
+# defaults are the last resort.
+REG="${RUNPOD_REGISTRY:-/home/dan/Documents/code/development/status/runpod-active.json}"
+if [ -f "$REG" ]; then
+  RUNPOD_HOST="${RUNPOD_HOST:-$(python3 -c "import json;print(json.load(open('$REG'))['host'].split('@')[-1])" 2>/dev/null)}"
+  RUNPOD_PORT="${RUNPOD_PORT:-$(python3 -c "import json;print(json.load(open('$REG'))['port'])" 2>/dev/null)}"
+  RUNPOD_KEY="${RUNPOD_KEY:-$(python3 -c "import json;print(json.load(open('$REG'))['key'])" 2>/dev/null)}"
+fi
 RUNPOD_HOST="${RUNPOD_HOST:-213.173.102.150}"
 RUNPOD_PORT="${RUNPOD_PORT:-22683}"
 RUNPOD_KEY="${RUNPOD_KEY:-$HOME/.ssh/runpod_key}"
