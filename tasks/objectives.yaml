@@ -994,3 +994,44 @@ objectives:
       scaffold-clean, genuinely chimeric. V14 --require-chimera durably
       enforces lesson #130 at build time.
     connects_to: O41
+
+  - id: O41
+    date: 2026-05-27
+    statement: First real MD validation — flagship chimera sheds 25% of staples; energy-min is not a stability proxy.
+    methodology: |
+      Acted on PI's Slack correction (2026-05-25): oxDNA energy-MIN cannot
+      reveal instability because it has no thermal kinetics; must run full
+      DNA2 MD and check whether staples disassociate. Codified the protocol
+      (run_pi_md.sh: CPU min -> MD relax, enlarged+recentered box;
+      analyze_disassociation.py: per-staple median nt->scaffold distance;
+      render_md_trajectory.py: trajectory video). Local CUDA was down
+      (driver/runtime init fails for all apps incl torch; nvidia-smi works
+      -> needs reboot), so ran DNA2 MD on CPU (20 cores, parallel). Validated
+      the flagship TRUE-chimera R12_cube_v12_v16_v17 (the wet-lab handoff
+      candidate) and R9_nested_cube (the energy-min "floor").
+    metrics:
+      flagship_nt: 3110
+      flagship_staples: 28
+      flagship_disassoc_initial_pct: 0
+      flagship_disassoc_pct_at_step_205k: 25
+      flagship_worst_staple_drift_nm: 5.8
+      flagship_energy_plateau_simU: -1.04
+      nested_cube_nt: 7730
+      nested_cube_disassoc_pct: 0
+      nested_cube_energy_plateau_simU: -1.24
+      md_model: DNA2_300K
+      cpu_ms_per_step_3110nt: 14
+      prior_cuda_run_steps: 50000
+      this_run_steps: 205000
+    figures:
+      - figures/md_validation_2026-05-27.png
+      - figures/R12_cube_md_trajectory_2026-05-27.gif
+    conclusions: |
+      Energy-min E_pot/nt does NOT predict MD stability. The flagship — our
+      top energy-min wet-lab pick — begins fully hybridized and sheds ~25%
+      of its staples (drifting 4-6 nm off-scaffold) within ~200k steps of
+      DNA2 MD at 300K, while min gave no warning. R9_nested_cube (lower
+      energy) stayed intact over the steps run. The entire energy-min
+      leaderboard must be re-validated by MD disassociation (lesson #197).
+      Delivers the trajectory video the PI asked for.
+    connects_to: O42

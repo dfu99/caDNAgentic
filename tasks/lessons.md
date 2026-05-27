@@ -1268,3 +1268,73 @@ Genus-1 topology requires fundamentally different splice strategy
 
 Date: 2026-05-21.
 
+
+## Lesson #197 — energy-min E_pot/nt does NOT predict MD stability (PI, Slack 2026-05-25)
+
+CRITICAL — overturns the energy-min leaderboard as a stability proxy.
+
+PI: "oxdna min is not enough... you have to run all the way through MD on CUDA
+on the DNA2 model. Structures that don't work will typically have many strands
+that disassociate from the structure, but that won't happen in min." And:
+"Please, send me an actual trajectory video."
+
+The whole chimera library was ranked by E_pot/nt from a short oxDNA MIN. Min is
+overdamped gradient descent from the as-placed conf — it CANNOT show staples
+falling off (no thermal motion, no kinetics). A design can have an excellent
+min energy and still shed staples the moment real MD/thermal dynamics start.
+
+EVIDENCE (2026-05-27, first real MD validation in this project): the flagship
+TRUE-chimera R12_cube_v12_v16_v17 — our top energy-min wet-lab handoff candidate
+— starts fully hybridized (0/28 staples off) and sheds ~25% of staples (7/28,
+drifting 4-6 nm off the scaffold) within the first ~180k steps of DNA2 MD at
+300 K. Energy-min gave NO hint of this. Meanwhile R9_nested_cube (energy-min
+"floor") stayed visibly intact over the steps run so far.
+
+RULE: stability = run the PI protocol (input_min -> input_relax, DNA2, ideally
+CUDA) and measure STAPLE DISASSOCIATION on the relaxed conf, NOT E_pot/nt.
+  - run_pi_md.sh <dir> [steps] [box] [min_steps] [cuda|cpu]
+  - analyze_disassociation.py --dir <md_pi>  -> STABLE(<=10% off)/MARGINAL/UNSTABLE
+  - render_md_trajectory.py --dir <md_pi> --out <prefix>  -> the trajectory video
+Box is enlarged + re-centered (default 80 u) so a detached staple can drift
+away instead of re-touching through the periodic image (false "stable").
+
+Date: 2026-05-27.
+
+## Lesson #198 — pyDAEDALUS domes have SMALL equators; use effective_radius to match
+
+Two new-variant builds failed because I assumed "bigger I_h dome wants a bigger
+hemisphere R". WRONG. pyDAEDALUS domes are emitted at a fixed small edge scale
+("_44_"), so their equatorial inner-ring radii are small and roughly constant
+(cube 7.1, dodeca 2.8, octa 3.2, trunc_octa 2.6, deltoidal_icositetra 8.5 nm).
+Hemisphere inner-ring grows ~linearly with R (R9=7.2, R12=9.1, R13=10.0, ...,
+R25=20.4 nm). A good splice needs hemi_inner ~= dome_inner.
+
+So most domes match SMALL hemispheres (R9-R12); only deltoidal_icositetra (8.5)
+and enneagonal (15.4, the artifact) reach higher. R13+dodeca had |dR_eff|=7.3 nm
+-> WARN -> diverged. Always run effective_radius.py on BOTH parts first and pick
+|dR_eff| < ~2 nm.
+
+BUG found: splice_chimera_v19.py's V16b symmetry-break fallback crashes with
+FileNotFoundError on `<out>/v17_fallback/chimera.top` when the fallback's own
+oxDNA min also diverges (it never produced the file). It should detect the
+divergence and report cleanly instead of crashing. (experiments/chimera_v0/
+splice_chimera_v19.py line ~146.)
+
+Date: 2026-05-27.
+
+## Lesson #199 — local CUDA can break for ALL apps while nvidia-smi still works
+
+Symptom: oxDNA CUDA backend exits with "cudaGetDeviceCount FAILED, CUDA Driver
+and Runtime version may be mismatched" even though `nvidia-smi` shows the GPU.
+Confirmed NOT oxDNA-specific: torch (cu128) also reports cuda.is_available()
+== False. Kernel module version == nvidia-smi driver version (595.58.03), so
+it is not a stale-module mismatch you can see in versions; it is the post-update
+state where the userspace/driver compute stack needs a reboot (or rmmod+modprobe,
+needs sudo). nvidia-smi keeps working because it only queries the driver.
+
+Do NOT do sudo driver surgery unattended. Fallback: run DNA2 MD on CPU
+(run_pi_md.sh ... cpu). ~5.3 ms/step for 3110 nt, ~10 ms for 7730 nt on this
+box (20 cores, oxDNA CPU is single-threaded so run several in parallel). For the
+full PI 1e7-step input_relax, use CUDA after a reboot, or PACE.
+
+Date: 2026-05-27.

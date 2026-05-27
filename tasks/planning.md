@@ -1,5 +1,35 @@
 # Planning -- caDNAgentic
 
+## AFK60 (2026-05-27) — MD-VALIDATION REFRAME: energy-min is NOT stability (PI)
+
+PI Slack (2026-05-25): "oxdna min is not enough... run all the way through MD on
+CUDA on DNA2. Structures that don't work will have many strands disassociate...
+send me an actual trajectory video." This INVALIDATES the energy-min leaderboard
+as a stability proxy. New top priority: MD-validate by staple disassociation.
+
+DONE this session:
+- Codified the PI protocol: run_pi_md.sh (min→MD, CUDA default / CPU fallback,
+  enlarged+recentered box), analyze_disassociation.py (per-staple nt→scaffold
+  dist → STABLE/MARGINAL/UNSTABLE), render_md_trajectory.py (the video).
+- CUDA is DOWN on this host (driver/runtime init fails for ALL apps incl torch;
+  nvidia-smi works → needs reboot). Ran DNA2 MD on CPU instead (lesson #199).
+- ⚡ FLAGSHIP RESULT: R12_cube_v12_v16_v17 (our top energy-min wet-lab pick)
+  sheds 25% of staples (7/28, 4-6 nm off-scaffold) within ~200k steps of DNA2
+  MD @300K, from 0% at t=0. Energy-min gave NO warning. → MARGINAL/UNSTABLE.
+- R9_nested_cube (energy-min floor) stayed intact (0% off) over steps run.
+- Lessons #197 (energy-min ≠ MD stability), #198 (dome equators are small; use
+  effective_radius; v19 V16b fallback bug), #199 (local CUDA needs reboot).
+- New-variant builds R13+dodeca and R12+deltoidal_icositetra FAILED (v19 fallback
+  crash + equator divergence) — documented; first-ever MD validation is the
+  genuinely novel exploration.
+- Figures: figures/md_validation_2026-05-27.png, R12_cube_md_trajectory_2026-05-27.{gif,mp4}.
+
+NEXT PRIORITY (AFK60-T5..T8):
+1. Let CPU MDs finish / extend; finalize step-matched flagship-vs-nested_cube comparison.
+2. Restore GPU (reboot) or PACE run for the full 1e7-step input_relax on the flagship.
+3. Re-rank the TRUE-chimera leaderboard by MD-disassociation, not E_pot/nt.
+4. MD-validate the rest of the wet-lab shortlist (R10_cube, R9_cube, R10_J34).
+
 ## AFK59 (2026-05-21) — 8-task plan + T1: Goldberg min_edge scaling test
 
 AFK59 plan T1-T8 added to queue (M13-Goldberg, MD validations, codify pipeline,
