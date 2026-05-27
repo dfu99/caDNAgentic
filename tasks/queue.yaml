@@ -31,10 +31,18 @@ queue:
     structure. Success = chimera.{top,oxdna} built, verify_chimera.py reports one closed
     scaffold, figures/hemi_dome_splice_asbuilt_2026-05-27.png committed.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:50
   started: 2026-05-27 15:02
+  completed: 2026-05-27 15:18
   source: afk
+  notes: 'DONE. hemi_R13 + cube_dome splice built via v19 (no fallback): 5705 nt,
+    37 strands, splice pair distance 0.733 nm, oxDNA-min E=-0.875/nt = STABLE physical
+    dsDNA. verify_chimera.py: SINGLE CLOSED scaffold loop (id24, 4164 nt, circular)
+    + M13-realizable (4164<7249). 260 pre-relaxation seam collisions <0.5nm (expected;
+    hemi+hemi had 286 -> T5 analyzes, T3 MD-validates). bbox x35.6 z41.2 nm (curved
+    hemisphere bowl z<0 + faceted cube dome z 0..33). Built at iterations/chimera_hemiR13_cube_dome_equator/v17/.
+    Figure figures/hemi_dome_splice_asbuilt_2026-05-27.png + render_asbuilt_chimera.py.'
 - objective: 'AFK62-T3: MD-validate the hemi+dome splice on the RunPod GPU (PI protocol:
     CPU-min -> CUDA DNA2 MD). Use run_md_runpod.sh on the T2 dir (pod is alive, RTX
     2000 Ada). Score staple disassociation (analyze_disassociation.py) + render the
@@ -42,8 +50,9 @@ queue:
     CPU screening (<=5e5 steps) for a preliminary signal. Success = md_pi/disassoc.json
     verdict + figures/hemi_dome_splice_md_2026-05-27.{mp4,_initial_vs_final.png} committed.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-27 14:50
+  started: 2026-05-27 15:18
   source: afk
 - objective: 'AFK62-T4: Build a SECOND hemi+dome variant for cross-polyhedron comparison.
     Use a different dome polyhedron than T2 (cube vs octa vs dodeca) at the same matched
