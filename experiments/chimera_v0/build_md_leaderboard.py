@@ -103,7 +103,12 @@ def main():
                [VERDICT_COLOR["STABLE"], VERDICT_COLOR["MARGINAL"], VERDICT_COLOR["UNSTABLE"]]]
     ax.legend(handles, ["STABLE", "MARGINAL", "UNSTABLE"], fontsize=8, loc="lower right")
     ax.set_xlim(0, max(fracs) * 1.25 + 5)
-    fig.tight_layout()
+    # honesty caveat: step counts differ; short runs under-report disassociation
+    fig.text(0.5, 0.005,
+             "⚠ step counts differ (shown per bar). Only the two 1e7-step runs are directly comparable; "
+             "shorter runs UNDER-report shedding (a 7e4-step 'STABLE' is preliminary, not a clean bill).",
+             ha="center", fontsize=7.5, style="italic", color="#555555")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, dpi=150)
     print(f"\nfigure -> {args.out}")

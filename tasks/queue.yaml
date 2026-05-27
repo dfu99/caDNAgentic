@@ -92,10 +92,16 @@ queue:
     highlighted. Success = figures/md_ranked_leaderboard_2026-05-27.png + table committed
     with >=3 entries including >=1 hemi+dome.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:50
   source: afk
   started: 2026-05-27 15:21
+  completed: 2026-05-27 15:22
+  notes: 'DONE. 4 designs MD-ranked by staples-shed: nested_cube 0% (7e4st, prelim),
+    hemi+hemi_R22 30% MARGINAL (1e6), R12_cube 64% UNSTABLE (1e7), hemiR13+cube_dome
+    67% UNSTABLE (1e7). Dedup keeps the most-steps run per design (flagship''s 1e7
+    64%, not stale 25%). Caveat annotated: only the two 1e7 runs are directly comparable.
+    figures/md_ranked_leaderboard_2026-05-27.png.'
 - objective: 'AFK62-T7: Wire domes into the autonomous explorer so future hourly sweeps
     cover hemi+dome (not just hemi+hemi/J34). Extend explore_runpod_cron.py discover_components()
     to register chimera_cube_dome/octa_dome/dodeca_dome as upper components; verify
@@ -103,9 +109,10 @@ queue:
     Success = --pick-only shows >=3 dome components; lesson committed; cron still
     imports cleanly.'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-27 14:50
   source: afk
+  started: 2026-05-27 15:22
 - objective: 'AFK62-T8: Synthesize the hemisphere+dome+equator-splice campaign + wet-lab
     handoff. Compose a one-figure summary (matrix -> built variants -> MD verdicts
     -> seam), append a new objective (O43+) to objectives.yaml, update planning.md
