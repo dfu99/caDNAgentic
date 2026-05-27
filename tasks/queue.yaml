@@ -125,13 +125,19 @@ queue:
     result exists. Success = figures/hemi_dome_campaign_summary_2026-05-27.png + objectives.yaml
     entry + planning.md updated.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-27 14:50
   source: afk
   started: 2026-05-27 15:24
+  completed: 2026-05-27 15:27
+  notes: 'DONE. Campaign summary figure (2x3 montage: matrix->asbuilt->variants->MD->seam->leaderboard)
+    + objective O43 + planning.md AFK62 section + Slack report staged. figures/hemi_dome_campaign_summary_2026-05-27.png.'
 - objective: So what does the oxdna trajectory of R12_cube_v12_v16_v17 look like?
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-27 15:10
   source: slack
   channel_id: C0ARPB7LP1N
+  completed: 2026-05-27 15:27
+  notes: 'Answered via Slack: R12_cube full 1e7 CUDA MD = 64% staples shed, UNSTABLE;
+    sent trajectory video + initial-vs-final.'

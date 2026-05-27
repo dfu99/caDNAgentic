@@ -1,5 +1,39 @@
 # Planning -- caDNAgentic
 
+## AFK62 (2026-05-27) — HEMISPHERE + DOME equator splice (the literal AFK goal) built + MD-validated
+
+Directive: "Hemisphere + dome + equator splice is the goal." This had NEVER been
+built — the hourly explorer's discover_components() globbed only hemispheres + J34,
+never the dome dirs (lesson #203). Ran the full 8-task arc (queue triaged 2001->8
+pending first; archived to tasks/archive/queue_2026-05-27_pre-AFK62.yaml):
+
+- T1 compat matrix: 13 hemis x 3 domes. All 3 domes share R_eff 10.04 nm (same
+  v14_freq2_R20 equator ring => dome polyhedron is a FREE variable). BEST =
+  dnaxis_hemi_R13 + any dome, dR_eff 0.00 nm. 27/39 pairs routable.
+- T2 BUILT the core chimera: hemi_R13 + cube_dome via v19 (no fallback). 5705 nt,
+  37 strands, single CLOSED M13 scaffold (4164 nt), oxDNA-min STABLE -0.875/nt.
+  First genuine DNAxiS-curved-hemisphere + wireframe-dome cross-tool structure.
+- T3 MD-VALIDATED (full 1e7 CUDA DNA2, RunPod RTX 2000 Ada): VERDICT **UNSTABLE** —
+  24/36 staples (67%) shed, worst drifting 31 nm; energy stayed deep (-1.02/nt) the
+  whole run = no warning. WORSE than the flagship cube (64%).
+- T4 2nd variant hemi_R13 + dodeca_dome: 8259 nt, closed scaffold, oxDNA-min -1.006/nt
+  (BETTER than cube; smoother 12-face dome, taller shell z->56nm). Not yet MD-tested.
+- T5 seam: 6 seam-spanning staples; 33% of 260 pre-MD clashes within 3nm of seam;
+  5/6 seam staples shed in MD. Seam is the hotspot BUT shedding is widespread =>
+  seam-only reinforcement is necessary-not-sufficient.
+- T6 MD leaderboard (4 designs, dedup by most-steps): nested_cube 0% (7e4 prelim) <
+  hemi+hemi 30% MARGINAL < R12_cube 64% < hemi+dome 67% UNSTABLE.
+- T7 wired domes into explore_runpod_cron (is_base/order_pair: hemi=base, dome=cap);
+  --pick-only now lists 17 comps incl 3 domes. Lesson #203.
+- T8 campaign summary figure + objective O43.
+
+KEY TAKEAWAY: equator-splice chimeras (hemi+hemi 30%, hemi+dome 67%) BUILD cleanly
+and look great at energy-min but are SEAM-FRAGILE under MD. Energy-min selects them;
+MD rejects them. NEXT: MD-test the dodeca variant; prototype a seam-reinforced splice
+(extra crossovers / longer staples across the equator) before any wet-lab handoff.
+Figures: figures/hemi_dome_campaign_summary_2026-05-27.png (+ matrix, asbuilt, md,
+seam, leaderboard, variant2).
+
 ## AFK61b (2026-05-27) — TWO new equator-splice variants + asymmetric splicing works
 
 Directive: "try a NEW chimera variant nobody has explored." Built two, from the

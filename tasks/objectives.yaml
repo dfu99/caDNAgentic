@@ -1035,3 +1035,92 @@ objectives:
       leaderboard must be re-validated by MD disassociation (lesson #197).
       Delivers the trajectory video the PI asked for.
     connects_to: O42
+  - id: O42
+    date: 2026-05-27
+    statement: Full 1e7-step CUDA MD on RunPod confirms the flagship is UNSTABLE — 64% of staples disassociate.
+    methodology: |
+      Acted on PI's Slack directive "use runpod" (local CUDA still down). Built
+      oxDNA (CUDA, sm_89) at pinned 78818e7b on a RunPod RTX 2000 Ada and ran
+      the FULL PI protocol — CPU min -> CUDA MD on DNA2, 1e7 steps — on the
+      flagship TRUE-chimera R12_cube_v12_v16_v17. Codified the workflow as
+      run_md_runpod.sh + run_md_runpod_remote.sh (reads the pod from the mc
+      runpod registry). Pulled the trajectory back, scored staple
+      disassociation (analyze_disassociation.py) and rendered the video.
+    metrics:
+      nt: 3110
+      staples: 28
+      disassoc_initial_pct: 0
+      disassoc_final_pct: 64
+      disassoc_final_count: "18/28"
+      worst_staple_drift_nm: 25.8
+      energy_start_simU: -1.08
+      energy_end_simU: -1.11
+      steps: 10000000
+      gpu: RTX_2000_Ada_sm89
+      runtime_min: 17
+      cpu_equiv_hours: 15
+      verdict: UNSTABLE
+    figures:
+      - figures/R12_cube_runpod_md_2026-05-27.mp4
+      - figures/R12_cube_runpod_md_2026-05-27_initial_vs_final.png
+    conclusions: |
+      The full-length CUDA run reveals the flagship is far worse than the short
+      CPU run implied: 64% of staples disassociate (vs 25% at 1e6 CPU steps),
+      worst drifting ~26 nm off the scaffold. Critically, potential energy
+      stayed flat/deep (-1.08 -> -1.11 /nt) the entire time — energy is not a
+      stability proxy even within MD. Our top energy-min wet-lab pick should NOT
+      go to the wet lab as-is. RunPod gives the GPU path (17 min vs ~15 h CPU);
+      exploration of the design space is now automated via an hourly RunPod cron
+      (explore_runpod_cron.py). Re-rank the shortlist by MD disassociation next.
+    connects_to: O43
+
+  - id: O43
+    date: 2026-05-27
+    statement: First hemisphere+DOME equator-splice chimera built and MD-validated — UNSTABLE (67% shed); the explorer was blind to domes.
+    methodology: |
+      Built the literal AFK goal — a genuine DNAxiS-curved-hemisphere + polyhedral-
+      wireframe-dome chimera joined rim-to-rim at the equator. (1) Computed
+      effective equator-ring radii for 13 hemispheres + 3 dome caps -> all 3 domes
+      (cube/octa/dodeca) share R_eff 10.04 nm and dnaxis_hemi_R13 matches at 0.00 nm.
+      (2) Spliced hemi_R13 + cube_dome with splice_chimera_v19 (no fallback) ->
+      single closed M13 scaffold. (3) MD-validated with the full PI protocol
+      (CPU-min -> CUDA DNA2 1e7 steps, RunPod RTX 2000 Ada) and scored staple
+      disassociation. (4) Built a 2nd cross-polyhedron variant (dodeca dome).
+      (5) Seam analysis cross-referenced shed staples vs seam-spanning staples.
+      (6) MD-ranked leaderboard. (7) Root-caused why the autonomous explorer never
+      built this: discover_components() globbed only hemis + J34, never the dome dirs.
+    metrics:
+      hemi_dome_nt: 5705
+      hemi_dome_scaffold_nt: 4164
+      hemi_dome_strands: 37
+      splice_pair_distance_nm: 0.733
+      energy_min_per_nt: -0.875
+      md_steps: 10000000
+      disassoc_initial_pct: 0
+      disassoc_final_pct: 67
+      disassoc_final_count: "24/36"
+      worst_staple_drift_nm: 31
+      seam_spanning_staples: 6
+      seam_staples_shed: "5/6"
+      clashes_within_3nm_of_seam_pct: 33
+      dodeca_variant_nt: 8259
+      dodeca_variant_energy_min: -1.006
+      verdict: UNSTABLE
+      gpu: RTX_2000_Ada_sm89
+    figures:
+      - figures/hemi_dome_campaign_summary_2026-05-27.png
+      - figures/hemi_dome_splice_md_2026-05-27.mp4
+      - figures/hemi_dome_compat_matrix_2026-05-27.png
+      - figures/md_ranked_leaderboard_2026-05-27.png
+    conclusions: |
+      The hemisphere+dome equator splice BUILDS cleanly (single closed M13 scaffold,
+      STABLE energy-min -0.875/nt) but is MD-UNSTABLE: full 1e7 CUDA MD sheds 67% of
+      staples (24/36), even worse than the flagship cube (64%), with energy staying
+      deep the whole run (no warning — lesson #197 again). The equator seam is the
+      hotspot (5/6 seam staples shed, 33% of pre-MD clashes there) but shedding is
+      widespread, so seam-only reinforcement is necessary-not-sufficient. Equator
+      splices as a class are seam-fragile (hemi+hemi 30%, hemi+dome 67%). Also fixed
+      the autonomous explorer, which had silently never tried a hemi+dome pair
+      because its discovery glob missed the dome dirs (lesson #203). Next: MD-test
+      the dodeca variant (better energy-min) and prototype a seam-reinforced splice.
+    connects_to: O44
