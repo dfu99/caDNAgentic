@@ -30,8 +30,10 @@ joined rim-to-rim into a closed shell. verify_chimera.py: 9467 nt, 126 strands,
 single CLOSED scaffold loop (id 60, 4809 nt), bbox 37x37x29 nm, 286 seam clashes
 pre-relaxation (M13+p8064 scaffold). MD verdict: MARGINAL — 37/125 staples (30%)
 shed @1e6 DNA2 MD, worst offenders = the SEAM staples at the equator (strands
-48/43/44/49), exactly where the pre-MD clashes sit. Same tier as flagship R12_cube
-(25%). Figures: figures/equator_splice_validation_2026-05-27.png (as-built) +
+48/43/44/49), exactly where the pre-MD clashes sit. CAVEAT: only 1e6 steps —
+comparable to where the flagship sat at a short run (25%), and the flagship then
+worsened to 64% at full 1e7. So this 30%/MARGINAL is an UPPER bound on stability;
+a full 1e7 equator-splice run is needed before trusting it (queued). Figures: figures/equator_splice_validation_2026-05-27.png (as-built) +
 figures/equator_splice_R22_md_2026-05-27{.mp4,_initial_vs_final.png} (trajectory).
 
 LADDER DENSIFIED 5 -> 14 components: discover_components now falls back to the
@@ -39,12 +41,13 @@ DNAxiS hemisphere.conf when hemisphere.oxdna is absent (the .oxdna is a byte cop
 so R9-R16,R20 join R15/R18/R22/R25/hemi + J34. Many sub-1 nm matched pairs now;
 the cron has real work each hour instead of 2 pairs. Figure: explore_status_2026-05-27.png.
 
-CORRECTION to AFK60-T2: the "full 1e7-step CUDA via RunPod" flagship claim was
-optimistic. The committed verdict (R12_cube = MARGINAL, 7/28 = 25% staples shed)
-comes from a LOCAL CPU input_relax that reached only ~t=280k (md_pi has
-input_relax_cpu + relax_cpu.log; the CUDA relax.log shows the local
-cudaGetDeviceCount failure). The 25%-shed verdict stands; the step count does
-not. A clean 1e7 CUDA run on RunPod is still owed (queued).
+FLAGSHIP VERDICT CLARIFIED: the authoritative flagship result is objective O42 —
+the FULL 1e7-step CUDA MD on RunPod → 18/28 = 64% staples shed → UNSTABLE
+(figures/R12_cube_runpod_md_2026-05-27.{mp4,_initial_vs_final.png}). The 25%
+(7/28) value still sitting in chimera_R12_cube_v12_v16_v17/md_pi/disassoc.json is
+a STALE earlier ~t=280k CPU short run — do NOT cite it as the verdict. Lesson
+within the lesson: short runs under-report disassociation (25% @1e6-ish CPU ->
+64% @1e7 CUDA), so screening MD must run long enough before a STABLE/MARGINAL call.
 
 AFK61 PLAN (queue.yaml): T1 fix+verify [in progress] · T2 densify hemisphere
 ladder (gen missing .oxdna confs) · T3 drive sweep over 5 matched pairs · T4
