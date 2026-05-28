@@ -212,16 +212,25 @@ queue:
     dodeca, simplified). Also include cron''s 4 results. Success = updated figures/md_ranked_leaderboard_2026-05-28.png
     + table.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-28 00:02
   source: afk
+  completed: 2026-05-28 01:11
+  notes: 'DONE. Updated leaderboard with 14 designs (3 from my AFK63 1e7, 11 from
+    cron screening). Class pattern crystal clear: dome+dome 12-21% MARGINAL; hemi+hemi
+    30-43% MARGINAL/UNSTABLE; hemi+dome (curved↔faceted) 45-68% UNSTABLE. figures/md_ranked_leaderboard_2026-05-28.png.'
 - objective: 'AFK63-T7: Append lesson #204 on what staple/scaffold property predicts
     MD shedding (from T2 diagnosis + T4 simplification result). This is the actual
     insight the PI asked for. Success = lesson committed.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-28 00:02
   source: afk
+  completed: 2026-05-28 01:11
+  notes: 'DONE. Lesson #204 — curved↔faceted junction is the failure mode. Three sub-findings:
+    (1) geometric class determines stability across 14 MD runs, (2) shed-staple predictor
+    AUC: near-seam 0.86 / short 0.77 / single-domain anti-correlated, (3) subtractive
+    simplification rejected (68% vs 67%).'
 - objective: 'AFK63-T8: Synthesize the iteration: one-figure summary of cube/dodeca/dome+dome/simplified
     MD verdicts, append objective O44, update planning.md, stage a Slack report. Success
     = figures/iter2_summary_2026-05-28.png + O44 + planning updated.'

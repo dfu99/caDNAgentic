@@ -1458,3 +1458,44 @@ seam-fragile under MD; energy-min selects them but MD rejects them. The dodeca
 variant has better energy-min (-1.006) and is the next reinforcement to MD-test.
 
 Date: 2026-05-27.
+
+## Lesson #204 — the failure mode of hemi+dome is the CURVED↔FACETED JUNCTION, not equator splicing
+
+PI directive 2026-05-28 ("keep iterating with oxDNA; simplify if staple/scaffold is the
+problem") drove this iteration. Three findings, one conclusion:
+
+(1) GEOMETRIC CLASS DETERMINES STABILITY, not equator splicing per se. Full-1e7
+CUDA-DNA2 MD verdicts across the explored space:
+  - dome+dome equator splices (faceted+faceted) — MARGINAL 12-21%:
+      cube+octa  12% (1e7, T1)    cube+dodeca 12% (3e6)    dodeca+octa 21% (3e6)
+  - hemi+hemi equator splices (curved+curved) — MARGINAL-UNSTABLE 30-43%:
+      R22+R22 30% (1e6, short)    R14+R15 37%    R10+R11 40%    +R20 43%
+  - hemi+dome equator splices (CURVED+FACETED) — UNSTABLE 45-67%:
+      R13+dodeca 45%   R13+cube 53-67%   R13+octa 60%   stripped(R13+cube) 68%
+The CURVED + FACETED junction is the failure mode — a hemisphere's continuous helix
+spiral cannot smoothly hand off to a polyhedron's discrete edges. Two polyhedra (any
+combination) splice cleanly. Two hemispheres (any radii) splice marginally. Cross-class
+splices systematically fail.
+
+(2) PER-STAPLE DIAGNOSTIC (hemi+dome cube, n=36 staples, 24 shed): the shed staples are
+SHORT (mean length 37.5 nt vs held 53.3), SINGLE-DOMAIN (1 vs 2 scaffold-bound runs),
+and NEAR-SEAM (mean dist 5.0 nm vs 22.6). Strongest predictors (AUC on shed):
+  near-seam 0.86   shorter-staples 0.77   more-domains-shed 0.14 (anti-correlated!).
+The auto-splicer puts many short single-domain staples at the curved↔faceted junction
+because the geometry won't accept long multi-domain spans; these have no second
+anchor to resist thermal motion.
+
+(3) SUBTRACTIVE SIMPLIFICATION FAILS as a rescue. Deleting the 5 worst seam-spanning
+shed staples and re-running MD gave 68% UNSTABLE — essentially unchanged from the
+67% un-simplified. The instability isn't localized to those staples; the entire
+junction region is structurally mismatched, so removing staples just leaves more bare
+scaffold without changing the failure mode. Useful PI hint test: it's NOT staple
+placement alone; the underlying geometric mismatch propagates.
+
+WHAT TO DO NEXT: for stable closed shells you need EITHER (a) same-class equator
+splices (dome+dome, can mix polyhedra; or hemi+hemi within ~2 nm radius match), OR
+(b) a non-equator join for cross-class (nested / interlocking / shared-helix; not
+rim-to-rim splicing). Energy-min keeps misleading us into picking cross-class equator
+splices — re-rank wet-lab shortlist by MD-disassociation, prefer dome+dome candidates.
+
+Date: 2026-05-28.
