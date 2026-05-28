@@ -204,10 +204,15 @@ queue:
     Does the 12-face dome shed less than the 6-face cube? Success = disassoc.json
     + trajectory + a 3-way MD comparison figure (cube vs dodeca vs simplified).'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-28 00:02
   source: afk
   started: 2026-05-28 01:09
+  completed: 2026-05-28 01:39
+  notes: 'DONE. Dodeca variant 1e7 CUDA MD: UNSTABLE 47% (25/53). BETTER than cube''s
+    67% (12-face dome helps), but still UNSTABLE — the curved↔faceted junction defeats
+    even the smoother dome. figures/hemi_dome_dodeca_md_2026-05-28.{mp4,gif,png} +
+    4-way comparison.'
 - objective: 'AFK63-T6: Update the MD leaderboard with all new 1e7 verdicts (dome+dome,
     dodeca, simplified). Also include cron''s 4 results. Success = updated figures/md_ranked_leaderboard_2026-05-28.png
     + table.'
@@ -235,6 +240,9 @@ queue:
     MD verdicts, append objective O44, update planning.md, stage a Slack report. Success
     = figures/iter2_summary_2026-05-28.png + O44 + planning updated.'
   priority: 3
-  status: pending
+  status: completed
   added: 2026-05-28 00:02
   source: afk
+  completed: 2026-05-28 01:39
+  notes: DONE. 4-way MD comparison figure (cube/dodeca/stripped/dome+dome) + objective
+    O44 + planning.md AFK63 section + Slack report staged. figures/afk63_4way_comparison_2026-05-28.png.

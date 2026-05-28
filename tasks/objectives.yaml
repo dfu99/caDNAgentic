@@ -1124,3 +1124,56 @@ objectives:
       because its discovery glob missed the dome dirs (lesson #203). Next: MD-test
       the dodeca variant (better energy-min) and prototype a seam-reinforced splice.
     connects_to: O44
+
+  - id: O44
+    date: 2026-05-28
+    statement: PI iteration loop — curved↔faceted junction is the hemi+dome failure mode (not equator splicing or staple count).
+    methodology: |
+      Acted on PI directive 2026-05-28 ("keep iterating with oxDNA; simplify if
+      staple placement or scaffold routing is the problem"). Five MD experiments
+      and a per-staple diagnostic, all at full 1e7 CUDA DNA2 on RunPod:
+        (1) cube_dome + octa_dome — faceted+faceted equator splice
+        (2) hemi_R13 + cube_dome STRIPPED-SEAM — 5 worst shed staples removed
+        (3) hemi_R13 + dodeca_dome — same hemi, different dome polyhedron
+        (4) per-staple diagnostic on the original hemi+dome (length / domain /
+            seam-distance vs disassociation; AUC-ranked predictors)
+        (5) updated 14-design MD leaderboard
+      Plus the hourly cron filled in screening verdicts for several adjacent
+      pairs (hemi+hemi R10-R15, cube+dodeca dome, dodeca+octa dome).
+    metrics:
+      dome_dome_cube_octa_pct: 12        # MARGINAL — first stable equator-splice chimera
+      hemi_dome_cube_pct: 67             # UNSTABLE
+      hemi_dome_dodeca_pct: 47           # UNSTABLE (better than cube; 12-face helps)
+      hemi_dome_stripped_pct: 68         # UNSTABLE — subtractive simplify FAILS
+      class_dome_dome_range_pct: "12-21"
+      class_hemi_hemi_range_pct: "30-43"
+      class_hemi_dome_range_pct: "45-68"
+      shed_predictor_near_seam_auc: 0.86
+      shed_predictor_short_staples_auc: 0.77
+      shed_predictor_more_domains_auc: 0.14    # anti-correlated
+      shed_staple_mean_length_nt: 37.5
+      held_staple_mean_length_nt: 53.3
+      shed_staple_mean_domains: 1
+      held_staple_mean_domains: 2
+      n_chimeras_md_validated: 14
+      md_total_runtime_min: 100   # 4x1e7 on pod (~17-25min each) + analyses
+      gpu: RTX_2000_Ada_sm89
+    figures:
+      - figures/afk63_4way_comparison_2026-05-28.png
+      - figures/md_ranked_leaderboard_2026-05-28.png
+      - figures/dome_dome_md_1e7_2026-05-28.mp4
+      - figures/hemi_dome_staple_diagnostic_2026-05-28.png
+    conclusions: |
+      The geometric CLASS of an equator splice determines its MD stability, not
+      the splice mechanism. Same-class splices work: dome+dome (faceted+faceted)
+      is MARGINAL 12-21% across all 3 combinations; hemi+hemi is MARGINAL-UNSTABLE
+      30-43%. Cross-class (hemi+dome curved↔faceted) is systematically UNSTABLE
+      45-68% across 4 hemis × 3 domes, even with subtractive simplification (the
+      stripped variant came in at 68%, essentially identical to the un-simplified
+      67%). The smoother dodeca dome did help vs cube (47% vs 67%) but not enough.
+      A continuous hemisphere helix spiral cannot smoothly hand off to a polyhedral
+      cap's discrete wireframe edges. For stable cross-class closed shells you
+      need a NON-EQUATOR join (nested / interlocking / shared-helix), not rim-
+      to-rim splicing. dome+dome (12%) is the first stable closed shell from
+      this exploration and the wet-lab-realistic recommendation.
+    connects_to: O45

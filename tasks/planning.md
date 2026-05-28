@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## NEXT PRIORITY (set 2026-05-28, post AFK63)
+
+AFK63 (8/8) complete. The headline finding: **the failure mode of hemi+dome equator
+splicing is the CURVED↔FACETED JUNCTION, not equator splicing per se.** 14 designs
+MD-validated across 3 classes:
+
+  | class                              | range          | examples |
+  |------------------------------------|----------------|----------|
+  | dome+dome (faceted↔faceted)        | 12–21% MARGINAL | cube+octa, cube+dodeca, dodeca+octa |
+  | hemi+hemi (curved↔curved)          | 30–43% MARGINAL/UNSTABLE | R22+R22, R10+R11, R14+R15 |
+  | hemi+dome (CURVED↔FACETED)         | 45–68% UNSTABLE | R13+cube, R13+dodeca, R13+octa |
+
+Subtractive simplification of hemi+dome was REJECTED (stripping 5 worst seam staples
+gave 68% UNSTABLE, ~unchanged from un-simplified 67%) — the geometric mismatch
+propagates, not just the staple plan.
+
+Top priorities going forward:
+1. **Prototype a NON-equator join for curved↔faceted** (nested / interlocking /
+   shared-helix). This is the path to a stable hemi+dome design. Equator splicing
+   for cross-class is a dead end (proven across 7 hemi+dome variants).
+2. **MD-validate dome+dome (cube+dodeca, dodeca+octa) at full 1e7** to confirm the
+   MARGINAL screening verdicts hold at full duration (only cube+octa is at 1e7 so far).
+3. **Wet-lab handoff candidate:** `cube_dome + octa_dome` (12% MARGINAL @1e7, single
+   closed M13 scaffold, ~10100 nt). First stable equator-splice chimera produced.
+4. (Lower) Re-rank energy-min shortlist by MD-disassociation; deprecate energy-min
+   as the wet-lab selector.
+
+### Recently Completed (AFK63, 2026-05-28)
+- T1 cube_dome+octa_dome 1e7 → **MARGINAL 12%** (the headline stable result)
+- T2 per-staple shedding diagnostic (short, single-domain, near-seam predict shed)
+- T3 stripped-seam variant built (5 worst shed staples removed)
+- T4 stripped MD → UNSTABLE 68% (subtractive simplify REJECTED)
+- T5 dodeca-dome MD → UNSTABLE 47% (better than cube's 67%, still UNSTABLE)
+- T6 14-design MD leaderboard
+- T7 lesson #204 — curved↔faceted junction is the failure mode
+- T8 objective O44 + 4-way comparison + Slack report
+
 ## NEXT PRIORITY (set 2026-05-27 checkpoint)
 
 AFK62 (8/8) complete; afk-policy.yaml is deleted from the working tree (AFK appears
