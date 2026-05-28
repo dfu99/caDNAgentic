@@ -39,6 +39,14 @@
       "dR_eff_nm": 0.0,
       "md_steps": "3e6",
       "t": "2026-05-27T23:44:05+00:00"
+    },
+    "chimera_cube_dome__chimera_dodeca_dome": {
+      "outcome": "validated",
+      "verdict": "MARGINAL",
+      "frac": 0.124,
+      "dR_eff_nm": 0.0,
+      "md_steps": "3e6",
+      "t": "2026-05-28T00:47:37+00:00"
     }
   }
 }
