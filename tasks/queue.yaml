@@ -190,17 +190,24 @@ queue:
     1e7 CUDA DNA2). Success = disassoc.json verdict + trajectory figure; compare frac-shed
     vs the un-simplified 67%.'
   priority: 3
-  status: in_progress
+  status: completed
   added: 2026-05-28 00:02
   source: afk
   started: 2026-05-28 00:44
+  completed: 2026-05-28 01:09
+  notes: 'DONE. Stripped-seam variant 1e7 CUDA MD: UNSTABLE 68% (21/31 shed) — essentially
+    identical to un-simplified 67%. SUBTRACTIVE SIMPLIFICATION HYPOTHESIS REJECTED:
+    removing the 5 worst seam-spanning staples did not rescue stability. The failure
+    is widespread, not localized to those 5. Strengthens the curved↔faceted-junction
+    conclusion from T1.'
 - objective: 'AFK63-T5: MD-test the dodeca variant at 1e7 (was queued, never run).
     Does the 12-face dome shed less than the 6-face cube? Success = disassoc.json
     + trajectory + a 3-way MD comparison figure (cube vs dodeca vs simplified).'
   priority: 3
-  status: pending
+  status: in_progress
   added: 2026-05-28 00:02
   source: afk
+  started: 2026-05-28 01:09
 - objective: 'AFK63-T6: Update the MD leaderboard with all new 1e7 verdicts (dome+dome,
     dodeca, simplified). Also include cron''s 4 results. Success = updated figures/md_ranked_leaderboard_2026-05-28.png
     + table.'
