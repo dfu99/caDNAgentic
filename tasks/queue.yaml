@@ -141,3 +141,84 @@ queue:
   completed: 2026-05-27 15:27
   notes: 'Answered via Slack: R12_cube full 1e7 CUDA MD = 64% staples shed, UNSTABLE;
     sent trajectory video + initial-vs-final.'
+- objective: 'AFK63-T1: Confirm cube_dome+octa_dome STABLE at full 1e7 CUDA MD (PI
+    directive: keep iterating + use oxDNA). Cron screening was 9.5% shed STABLE at
+    3e6; need 1e7 confirmation. Launcher running in background. Success = md_pi/disassoc.json
+    at 1e7 + figures/dome_dome_md_1e7_2026-05-28.{mp4,png}.'
+  priority: 3
+  status: completed
+  added: 2026-05-28 00:02
+  started: 2026-05-28 00:02
+  source: afk
+  completed: 2026-05-28 00:44
+  notes: 'DONE. dome+dome (cube+octa) FULL 1e7 CUDA DNA2 MD: VERDICT MARGINAL (12%
+    shed, 10/84). Vs hemi+dome 67% and flagship cube 64% — 6x more stable. Energy
+    ended at -1.255/nt (very deep). STRONGLY supports hypothesis: curved->faceted
+    junction is the failure mode, not equator splicing. figures/dome_dome_md_1e7_2026-05-28.{mp4,gif,png};
+    md_pi/disassoc_1e7.json.'
+- objective: 'AFK63-T2: Diagnose WHAT shed in hemi+dome — per-staple length, domain
+    count, scaffold-transition count, and z-position. Per PI hint, if shed staples
+    are SHORT / OVER-CROSSOVER''D / at scaffold kinks, the staple PLAN is the bug.
+    Render a staple-property scatter (length vs shed) + scaffold-kink overlay. Success
+    = figures/hemi_dome_staple_diagnostic_2026-05-28.png + documented finding (which
+    property best predicts shedding).'
+  priority: 3
+  status: completed
+  added: 2026-05-28 00:02
+  source: afk
+  completed: 2026-05-28 00:44
+  notes: 'DONE. Diagnostic on hemi+dome shed staples: SHORT (mean 37.5nt) SINGLE-DOMAIN
+    (1 vs held''s 2) NEAR-SEAM (4.97nm vs held''s 22.6nm) staples shed. AUC near-seam=0.86,
+    length=0.77 (strong predictors); domain count anti-correlated (more domains ->
+    hold). figures/hemi_dome_staple_diagnostic_2026-05-28.{png,json}.'
+- objective: 'AFK63-T3: SIMPLIFY the staple/scaffold plan at the equator based on
+    T2 diagnosis. Concrete options: (a) replace seam staples with longer (>=42bp)
+    two-domain spans; (b) reduce seam crossovers; (c) reroute scaffold to avoid sharp
+    turns at the seam. Build a variant and verify single closed scaffold. Success
+    = iterations/chimera_hemiR13_cube_dome_simplified/v17/chimera.{top,oxdna} + verify
+    pass + as-built figure.'
+  priority: 3
+  status: completed
+  added: 2026-05-28 00:02
+  source: afk
+  completed: 2026-05-28 00:44
+  notes: 'DONE. Built stripped-seam variant: deleted 5 shed seam-spanning staples
+    (1,3,4,5,6); kept strand 2 (only seam staple that held). 5510 nt, 32 strands,
+    single CLOSED scaffold (4164 nt, M13-realizable). Collisions 260 -> 211 (49 pre-MD
+    clashes removed). delete_strands.py + figures/hemi_dome_stripped_asbuilt_2026-05-28.png.'
+- objective: 'AFK63-T4: MD-validate the simplified hemi+dome variant on RunPod (full
+    1e7 CUDA DNA2). Success = disassoc.json verdict + trajectory figure; compare frac-shed
+    vs the un-simplified 67%.'
+  priority: 3
+  status: in_progress
+  added: 2026-05-28 00:02
+  source: afk
+  started: 2026-05-28 00:44
+- objective: 'AFK63-T5: MD-test the dodeca variant at 1e7 (was queued, never run).
+    Does the 12-face dome shed less than the 6-face cube? Success = disassoc.json
+    + trajectory + a 3-way MD comparison figure (cube vs dodeca vs simplified).'
+  priority: 3
+  status: pending
+  added: 2026-05-28 00:02
+  source: afk
+- objective: 'AFK63-T6: Update the MD leaderboard with all new 1e7 verdicts (dome+dome,
+    dodeca, simplified). Also include cron''s 4 results. Success = updated figures/md_ranked_leaderboard_2026-05-28.png
+    + table.'
+  priority: 3
+  status: pending
+  added: 2026-05-28 00:02
+  source: afk
+- objective: 'AFK63-T7: Append lesson #204 on what staple/scaffold property predicts
+    MD shedding (from T2 diagnosis + T4 simplification result). This is the actual
+    insight the PI asked for. Success = lesson committed.'
+  priority: 3
+  status: pending
+  added: 2026-05-28 00:02
+  source: afk
+- objective: 'AFK63-T8: Synthesize the iteration: one-figure summary of cube/dodeca/dome+dome/simplified
+    MD verdicts, append objective O44, update planning.md, stage a Slack report. Success
+    = figures/iter2_summary_2026-05-28.png + O44 + planning updated.'
+  priority: 3
+  status: pending
+  added: 2026-05-28 00:02
+  source: afk
