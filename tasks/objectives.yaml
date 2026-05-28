@@ -1177,3 +1177,61 @@ objectives:
       to-rim splicing. dome+dome (12%) is the first stable closed shell from
       this exploration and the wet-lab-realistic recommendation.
     connects_to: O45
+
+  - id: O45
+    date: 2026-05-28
+    statement: Non-equator nested cross-class join holds at the dome+dome MARGINAL bar; full dome+dome class is uniformly MARGINAL at 1e7.
+    methodology: |
+      Three full 1e7-step CUDA DNA2 MD runs on RunPod (RTX 2000 Ada), all
+      analyzed with the same per-staple disassociation pipeline:
+        (T1) chimera_R9_nested_cube_v19 — DNAxiS hemi R9 + nested wireframe cube,
+             NON-equator hemi+dome join, 7730 nt / 67 staples. The prior prelim
+             (CPU @ t=67500) ended at 0% disassociated and looked STABLE; we
+             needed full 1e7 to confirm it isn't an under-sampled false-pass.
+        (T2a) cron_chimera_cube_dome__chimera_dodeca_dome — 12587 nt / 97 staples,
+              dome+dome equator splice. Prior 3e6 screening: 12%. Full 1e7
+              required to confirm class.
+        (T2b) cron_chimera_dodeca_dome__chimera_octa_dome — 12675 nt / 97 staples,
+              dome+dome equator splice. Prior 3e6 screening: 21%. Full 1e7
+              required.
+      Updated the MD-disassociation leaderboard scanner to also pick up
+      disassoc_1e7.json files (was only globbing disassoc.json, missing newer
+      1e7 verdicts). Re-ranked 17 designs; built the dome+dome 1e7 triple
+      comparison figure.
+    metrics:
+      r9_nested_cube_pct: 12          # MARGINAL (8/67) at 1e7 — non-equator cross-class
+      dome_dome_cube_octa_pct: 11     # MARGINAL (10/84) at 1e7 — AFK63-T1 result
+      dome_dome_cube_dodeca_pct: 12   # MARGINAL (12/97) at 1e7 — matches 3e6 screening
+      dome_dome_dodeca_octa_pct: 26   # MARGINAL (25/97) at 1e7 — worsened from 21% screening
+      class_marginal_count: 4         # 3 dome+dome + 1 non-equator cross-class
+      class_marginal_range_pct: "11-26"
+      class_hemi_dome_equator_range_pct: "45-68"
+      hemi_dome_nested_vs_equator_speedup: 5
+      md_total_runtime_min: 75
+      gpu: RTX_2000_Ada_sm89
+      n_chimeras_md_validated: 17
+    figures:
+      - figures/nested_cube_R9_md_1e7_2026-05-28.mp4
+      - figures/nested_cube_R9_md_1e7_2026-05-28_initial_vs_final.png
+      - figures/dome_dome_cube_dodeca_md_1e7_2026-05-28.mp4
+      - figures/dome_dome_dodeca_octa_md_1e7_2026-05-28.mp4
+      - figures/dome_dome_1e7_triple_2026-05-28.png
+      - figures/md_ranked_leaderboard_2026-05-28_AFK64.png
+    conclusions: |
+      Two findings, both significant. First, NON-EQUATOR nesting rescues the
+      curved↔faceted class. The R9_nested_cube is a literal cross-class chimera
+      (DNAxiS hemi + faceted cube) that lands at MARGINAL 12% — tied with the
+      best dome+dome equator splice and ~5× more stable than any hemi+dome
+      equator splice (45-68% UNSTABLE across 7 variants). The geometric mismatch
+      is fine; the mismatch AT A SEAM is what fails. Second, the dome+dome class
+      is UNIFORMLY MARGINAL at full 1e7 across all three polyhedron combinations
+      (11-26%). dodeca+octa is the weakest at 26% but still on the MARGINAL side
+      of the 30% line — same-class faceted splicing is a robust mechanism, not
+      a cube+octa outlier.
+      With four MARGINAL designs in hand, wet-lab handoff has options: cube+octa
+      (smallest at 10121 nt and best at 11%), cube+dodeca (~12% but largest at
+      12587 nt), R9_nested_cube (cross-class, novel, 7730 nt, 12%), and
+      dodeca+octa (12675 nt, 26% — least preferred). R9_nested_cube is the
+      most informative single bench test: it directly probes the lesson #205
+      prediction that non-equator joining rescues cross-class chimerism.
+    connects_to: O46

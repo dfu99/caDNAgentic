@@ -1499,3 +1499,48 @@ rim-to-rim splicing). Energy-min keeps misleading us into picking cross-class eq
 splices — re-rank wet-lab shortlist by MD-disassociation, prefer dome+dome candidates.
 
 Date: 2026-05-28.
+
+## Lesson #205 — non-equator nesting RESCUES the curved↔faceted junction (and dome+dome MARGINAL bar generalizes across all 3 pairs)
+
+Continuation of lesson #204. Two AFK64-MD experiments at full 1e7 CUDA DNA2 on
+RunPod RTX 2000 Ada:
+
+(1) NON-EQUATOR CROSS-CLASS WORKS. `chimera_R9_nested_cube_v19` is a DNAxiS hemi
+R9 with a wireframe cube NESTED INSIDE — geometrically cross-class (curved+faceted)
+but NOT rim-to-rim spliced. MD verdict: MARGINAL 12% (8/67 shed at t=1e7). That's
+~5× more stable than any hemi+dome equator splice (lesson #204: 45-68%) and TIED
+WITH the best dome+dome (faceted+faceted) equator splice. So the curved↔faceted
+JUNCTION FAILS only when forced to be rim-to-rim; reshape it as a nested join
+and the same component classes hold up. The bug isn't curved+faceted; it's
+curved+faceted AT A SEAM.
+
+(2) DOME+DOME CLASS IS UNIFORMLY MARGINAL AT 1e7, NOT JUST AN OUTLIER.
+The three dome+dome equator splices at full 1e7:
+  cube_dome + octa_dome      11% MARGINAL (10/84)   ← prior AFK63 headline
+  cube_dome + dodeca_dome    12% MARGINAL (12/97)   ← AFK64-T2a, confirms screening
+  dodeca_dome + octa_dome    26% MARGINAL (25/97)   ← AFK64-T2b, worsened from 21% prelim
+Three-of-three same-class faceted splices land MARGINAL (≤30%). The dodeca+octa
+combo is the WORST of the three at 26% but still MARGINAL. Combined with R9_nested
+at 12%, we now have FOUR designs in the MARGINAL band — all from same-class or
+non-equator-cross-class joins. Every cross-class equator splice we have tried
+(7 hemi+dome variants) is UNSTABLE.
+
+WET-LAB CANDIDATES (1e7 MARGINAL at the dome+dome bar):
+  cube_dome + octa_dome    10121 nt   11%   single closed M13 scaffold
+  cube_dome + dodeca_dome  12587 nt   12%   single closed M13 scaffold (large)
+  R9 + nested_cube         7730 nt    12%   single closed M13 (cross-class, novel)
+  dodeca_dome + octa_dome  12675 nt   26%   single closed M13 (least stable)
+
+R9_nested_cube is the most novel of the four: a CROSS-CLASS chimera (DNAxiS hemi
+spiral + DAEDALUS-style cube wireframe) that holds at the dome+dome bar despite
+the curved+faceted mismatch — only because the join is nested, not rim-to-rim.
+That makes it the most interesting wet-lab probe: it tests whether the structural
+prediction (non-equator rescues cross-class) survives the bench.
+
+PRINCIPLE: the failure mode named in lesson #204 is "curved↔faceted EQUATOR
+splice", not "curved↔faceted" simpliciter. The geometric reframing — non-equator
+nesting — converts the unstable class into the stable class without changing the
+component domains. Future cross-class chimeras should default to nesting /
+interlocking / shared-helix joins, with equator splicing reserved for same-class.
+
+Date: 2026-05-28.

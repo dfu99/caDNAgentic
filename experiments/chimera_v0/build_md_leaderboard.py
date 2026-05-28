@@ -31,7 +31,7 @@ VERDICT_COLOR = {"STABLE": "#2ca02c", "MARGINAL": "#ff7f0e",
 def scan():
     """design_name -> best (most-steps) disassoc record."""
     best = {}
-    for dj in ITER.rglob("disassoc.json"):
+    for dj in [*ITER.rglob("disassoc.json"), *ITER.rglob("disassoc_*.json")]:
         try:
             d = json.loads(dj.read_text())
         except Exception:

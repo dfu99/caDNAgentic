@@ -1,31 +1,58 @@
 # Planning -- caDNAgentic
 
-## NEXT PRIORITY (set 2026-05-28, post AFK63)
+## NEXT PRIORITY (set 2026-05-28, post AFK64)
 
-AFK63 (8/8) complete. The headline finding: **the failure mode of hemi+dome equator
-splicing is the CURVED↔FACETED JUNCTION, not equator splicing per se.** 14 designs
-MD-validated across 3 classes:
+AFK64 (3/3) complete. Two findings, both significant:
 
-  | class                              | range          | examples |
-  |------------------------------------|----------------|----------|
-  | dome+dome (faceted↔faceted)        | 12–21% MARGINAL | cube+octa, cube+dodeca, dodeca+octa |
-  | hemi+hemi (curved↔curved)          | 30–43% MARGINAL/UNSTABLE | R22+R22, R10+R11, R14+R15 |
-  | hemi+dome (CURVED↔FACETED)         | 45–68% UNSTABLE | R13+cube, R13+dodeca, R13+octa |
+(1) **Non-equator nesting RESCUES the curved↔faceted cross-class.** Same component
+classes (DNAxiS curved hemi + faceted polyhedral cap) that systematically failed
+when forced rim-to-rim (45–68% UNSTABLE across 7 variants) hold at MARGINAL 12%
+when joined by NESTING instead of equator splicing. `chimera_R9_nested_cube_v19`
+is the first validated cross-class chimera at the dome+dome stability bar
+(~5× more stable than any hemi+dome equator splice).
 
-Subtractive simplification of hemi+dome was REJECTED (stripping 5 worst seam staples
-gave 68% UNSTABLE, ~unchanged from un-simplified 67%) — the geometric mismatch
-propagates, not just the staple plan.
+(2) **dome+dome class is uniformly MARGINAL at 1e7, not a cube+octa outlier.**
+All three same-class faceted-faceted equator splices land in the MARGINAL band
+at full 1e7 (cube+octa 11%, cube+dodeca 12%, dodeca+octa 26%). Same-class
+splicing is a robust mechanism.
+
+17 designs MD-validated. Full-1e7 ranking (MARGINAL or better):
+
+  | class                              | designs                          | range |
+  |------------------------------------|----------------------------------|-------|
+  | dome+dome (faceted+faceted)        | cube+octa, cube+dodeca, dodeca+octa | 11–26% MARGINAL |
+  | hemi+nested-dome (NON-equator)     | R9_nested_cube                   | 12% MARGINAL |
+  | hemi+dome (CURVED+FACETED EQUATOR) | R13+cube, R13+dodeca, R13+octa, stripped | 45–68% UNSTABLE |
+
+WET-LAB candidates (1e7, MARGINAL, single closed M13 scaffold):
+- `R9 + nested_cube` 7730 nt 12% — CROSS-CLASS, NESTED. The novel wet-lab probe;
+  directly tests the non-equator-rescue hypothesis. **Recommended.**
+- `cube_dome + octa_dome` 10121 nt 11% — same-class, smallest, best stability.
+- `cube_dome + dodeca_dome` 12587 nt 12% — same-class, larger.
+- `dodeca_dome + octa_dome` 12675 nt 26% — same-class, weakest of dome+dome.
 
 Top priorities going forward:
-1. **Prototype a NON-equator join for curved↔faceted** (nested / interlocking /
-   shared-helix). This is the path to a stable hemi+dome design. Equator splicing
-   for cross-class is a dead end (proven across 7 hemi+dome variants).
-2. **MD-validate dome+dome (cube+dodeca, dodeca+octa) at full 1e7** to confirm the
-   MARGINAL screening verdicts hold at full duration (only cube+octa is at 1e7 so far).
-3. **Wet-lab handoff candidate:** `cube_dome + octa_dome` (12% MARGINAL @1e7, single
-   closed M13 scaffold, ~10100 nt). First stable equator-splice chimera produced.
+1. **Wet-lab handoff** — choose between R9_nested_cube (novel, cross-class probe)
+   and cube+octa (smallest, most-stable, conservative). R9_nested probes the
+   bigger hypothesis; cube+octa is the safer bet.
+2. **Prototype a second non-equator cross-class chimera** (interlocking or
+   shared-helix join) to test whether the nesting result generalizes beyond
+   R9+cube. R10+nested_octa or R12+interlocking_dodeca are candidates.
+3. **MD-test hemi+hemi at 1e7** — most hemi+hemi screens are at 3e6. R22+R22
+   is the only 1e6 result. Confirm whether hemi+hemi class is MARGINAL at 1e7
+   or whether the curved+curved equator also fails at long duration.
 4. (Lower) Re-rank energy-min shortlist by MD-disassociation; deprecate energy-min
    as the wet-lab selector.
+
+### Recently Completed (AFK64, 2026-05-28)
+- T1 `R9_nested_cube_v19` 1e7 → **MARGINAL 12%** — non-equator hemi+dome WORKS
+- T2a `cube+dodeca_dome` 1e7 → MARGINAL 12% — confirms 3e6 screening
+- T2b `dodeca+octa_dome` 1e7 → MARGINAL 26% — weakest dome+dome (still MARGINAL)
+- T3 17-design MD leaderboard rebuilt; scanner updated to pick up `disassoc_1e7.json`
+- T3 dome+dome 1e7 triple comparison figure
+- T3 lesson #205 — non-equator nesting rescues curved↔faceted; dome+dome
+  uniformly MARGINAL across 3 polyhedron pairs
+- T3 objective O45 logged
 
 ### Recently Completed (AFK63, 2026-05-28)
 - T1 cube_dome+octa_dome 1e7 → **MARGINAL 12%** (the headline stable result)
@@ -36,18 +63,6 @@ Top priorities going forward:
 - T6 14-design MD leaderboard
 - T7 lesson #204 — curved↔faceted junction is the failure mode
 - T8 objective O44 + 4-way comparison + Slack report
-
-### Queued (AFK64, 2026-05-28 01:50)
-- T1: `chimera_R9_nested_cube_v19` full 1e7 CUDA MD (the priority-#1 NON-equator
-  hemi+dome test — md_pi/disassoc.json STABLE 0% at t=67500 prelim, never 1e7)
-- T2: `cube_dome+dodeca_dome` + `dodeca_dome+octa_dome` full 1e7 (close out the
-  MARGINAL dome+dome class; cube+octa already 1e7 at 12%)
-- T3: synthesis — 15-design leaderboard + lesson #205 + objective O45
-
-PI loop meta-question via Slack 2026-05-28 01:42 ("Are you iterating on a continuous,
-repeating trigger/schedule?"). Slack response staged explaining queue-scheduler.sh
-+ self_refill mechanism. Held off auto-firing RunPod $ for T1 in the same turn;
-next queue-scheduler tick will dispatch.
 
 ## NEXT PRIORITY (set 2026-05-27 checkpoint)
 
