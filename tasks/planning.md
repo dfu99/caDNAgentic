@@ -37,6 +37,18 @@ Top priorities going forward:
 - T7 lesson #204 — curved↔faceted junction is the failure mode
 - T8 objective O44 + 4-way comparison + Slack report
 
+### Queued (AFK64, 2026-05-28 01:50)
+- T1: `chimera_R9_nested_cube_v19` full 1e7 CUDA MD (the priority-#1 NON-equator
+  hemi+dome test — md_pi/disassoc.json STABLE 0% at t=67500 prelim, never 1e7)
+- T2: `cube_dome+dodeca_dome` + `dodeca_dome+octa_dome` full 1e7 (close out the
+  MARGINAL dome+dome class; cube+octa already 1e7 at 12%)
+- T3: synthesis — 15-design leaderboard + lesson #205 + objective O45
+
+PI loop meta-question via Slack 2026-05-28 01:42 ("Are you iterating on a continuous,
+repeating trigger/schedule?"). Slack response staged explaining queue-scheduler.sh
++ self_refill mechanism. Held off auto-firing RunPod $ for T1 in the same turn;
+next queue-scheduler tick will dispatch.
+
 ## NEXT PRIORITY (set 2026-05-27 checkpoint)
 
 AFK62 (8/8) complete; afk-policy.yaml is deleted from the working tree (AFK appears
