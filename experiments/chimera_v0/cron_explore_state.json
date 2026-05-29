@@ -227,6 +227,14 @@
       "dR_eff_nm": 1.88,
       "md_steps": "3e6",
       "t": "2026-05-29T00:39:31+00:00"
+    },
+    "chimera_octa_dome__dnaxis_hemi_R15": {
+      "outcome": "validated",
+      "verdict": "UNSTABLE",
+      "frac": 0.551,
+      "dR_eff_nm": 1.88,
+      "md_steps": "3e6",
+      "t": "2026-05-29T01:39:43+00:00"
     }
   }
 }
