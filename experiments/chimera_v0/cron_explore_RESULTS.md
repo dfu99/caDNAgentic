@@ -34,6 +34,7 @@ Autonomous hourly sweep: R_eff-matched (hemi x cap) splices, MD-validated on Run
 | dnaxis_hemi_R11__dnaxis_hemi_R9 | 0.93 | validated | UNSTABLE | 0.571 |
 | dnaxis_hemi_R12__dnaxis_hemi_R13 | 0.93 | validated | UNSTABLE | 0.375 |
 | dnaxis_hemi_R12__dnaxis_hemi_R14 | 1.89 | validated | MARGINAL | 0.267 |
+| dnaxis_hemi_R12__dnaxis_hemi_R15 | 2.81 | rejected | - | - |
 | dnaxis_hemi_R12__dnaxis_hemi_R9 | 1.89 | rejected | - | - |
 | dnaxis_hemi_R13__dnaxis_hemi_R14 | 0.96 | validated | UNSTABLE | 0.375 |
 | dnaxis_hemi_R13__dnaxis_hemi_R15 | 1.88 | validated | UNSTABLE | 0.431 |
@@ -42,6 +43,7 @@ Autonomous hourly sweep: R_eff-matched (hemi x cap) splices, MD-validated on Run
 | dnaxis_hemi_R15__dnaxis_hemi_R16 | 0.95 | validated | UNSTABLE | 0.354 |
 | dnaxis_hemi_R16__dnaxis_hemi_R18 | 1.9 | validated | UNSTABLE | 0.388 |
 | dnaxis_hemi_R18__dnaxis_hemi_R20 | 1.88 | validated | UNSTABLE | 0.379 |
+| dnaxis_hemi_R18__dnaxis_hemi_R22 | 2.82 | validated | UNSTABLE | 0.372 |
 | dnaxis_hemi_R20__dnaxis_hemi_R22 | 0.94 | validated | UNSTABLE | 0.362 |
 | dnaxis_hemi_R9__j34_orthobirotunda | 2.45 | validated | MARGINAL | 0.127 |
 | dnaxis_hemi__dnaxis_hemi_R18 | 1.88 | validated | UNSTABLE | 0.505 |
