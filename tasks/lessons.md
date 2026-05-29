@@ -1544,3 +1544,39 @@ component domains. Future cross-class chimeras should default to nesting /
 interlocking / shared-helix joins, with equator splicing reserved for same-class.
 
 Date: 2026-05-28.
+
+## Lesson #206 — % staples disassociated is denominator-dependent; use shed-NT fraction for autobreak-style interventions; autobreak hp does NOT rescue chimera MARGINAL shedding
+
+PI Slack 2026-05-29: "try autobreak, sweep hyperparameters". Built chimera_autobreak.py
+that reuses cadnano's staplegraph.minimumPath Dijkstra core directly on .top + .conf
+(v19 chimeras bypass cadnano JSON; this lets autobreak operate on the post-splice
+chimera). Ran the two endpoints of the PI's "breaks at crossover allowed" knob on
+R9_nested_cube at full 1e7 CUDA DNA2 MD.
+
+(1) AUTOBREAK HP DOES NOT FIX THE GEOMETRIC MISMATCH. By shed-NT mass at 1e7:
+  R9_nested baseline (no autobreak)            309 nt / 2889 = 10.7%
+  + autobreak ml=0 t=42 (breaks at xover OK)   309 nt / 2889 = 10.7% (NEUTRAL)
+  + autobreak ml=5 t=42 (5 bases from xover)   350 nt / 2889 = 12.1% (WORSE)
+ml=0 is structurally neutral (same physics). ml=5 forces small unpaired leg regions
+around each crossover that become new failure sites — autobreak's defensive setting
+actively hurts. The MARGINAL shedding is governed by the underlying scaffold/dome
+topology, not by staple-break placement; no autobreak hp will rescue this.
+
+(2) THE % STAPLES METRIC IS NOT TOPOLOGY-INVARIANT. autobreak doubled the staple
+count (67 → 116) but didn't change which nucleotides shed. By % staples the
+verdict mechanically crossed MARGINAL→STABLE:
+  baseline:    8/67  = 11.9% MARGINAL
+  ml=0 t=42:  10/116 = 8.6%  STABLE  (denominator artifact)
+  ml=5 t=42:  11/116 = 9.5%  STABLE  (denominator artifact)
+By shed-NT fraction the truth is preserved (baseline 10.7%, ml=0 10.7%, ml=5 12.1%).
+Going forward: when comparing across interventions that alter the staple-graph
+topology (autobreak, splicing, simplification), report shed-NT fraction as the
+primary verdict, not % staples disassociated. The existing 18-design leaderboard
+is fine because designs there have comparable staple counts and breaking
+heuristics; but mixing autobreak variants into that table without converting
+to shed-NT fraction would be misleading.
+
+(3) METHODOLOGICAL DEFAULT: analyze_disassociation.py should ALSO report
+shed-NT and shed-NT fraction in the JSON, alongside n_off/n_st. Easy add.
+
+Date: 2026-05-29.

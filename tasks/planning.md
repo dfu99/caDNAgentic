@@ -1,5 +1,42 @@
 # Planning -- caDNAgentic
 
+## NEXT PRIORITY (set 2026-05-29, post AFK64-AB)
+
+AFK64-AB (PI Slack-driven autobreak hp sweep) complete. Two findings:
+
+(1) **autobreak hp does NOT rescue the R9_nested_cube MARGINAL shedding.** By
+shed-NT mass at full 1e7: baseline 309 nt (10.7%), ml=0 t=42 309 nt (10.7%, neutral),
+ml=5 t=42 350 nt (12.1%, *worse*). Forcing legs around crossovers (ml=5) creates
+new small-unpaired-region failure sites. Allowing breaks at crossovers (ml=0) is
+harmless but not helpful. Lesson #206: the chimera's geometric mismatch propagates
+through the bulk, not the near-staple choice. Stop optimizing staple-break placement.
+
+(2) **% staples disassociated is DENOMINATOR-INFLATED under autobreak** (67 → 116
+staples mechanically crosses MARGINAL → STABLE without changing physics). The shed-NT
+fraction metric is the topology-invariant alternative.
+
+Top priorities now:
+1. **Wet-lab handoff** — recommendation unchanged from AFK64:
+   - `R9 + nested_cube` 7730 nt 12% MARGINAL — *the novel cross-class probe* (recommended)
+   - `cube_dome + octa_dome` 10121 nt 11% MARGINAL — *the safest same-class control*
+2. **Redo the 18-design leaderboard in shed-NT fraction** (one-liner — extend
+   analyze_disassociation.py to also output shed-NT and re-rank). Worth doing
+   before any future writeup — the current ranking is fine within class but
+   suspect across staple-density-altering interventions.
+3. **Test if R10/R11/R13/R14/R15 nested_{cube,octa}** also fall into the MARGINAL
+   band (lesson #205 generalization sweep). 8 candidates × 25 min on RunPod = 3.5 h.
+4. **Prototype a second non-equator join mechanism** (interlocking or shared-helix)
+   to test whether the lesson #205 result is specific to nesting or holds for
+   any non-equator topology.
+
+### Recently Completed (AFK64-AB, 2026-05-29)
+- Built `chimera_autobreak.py` — Dijkstra autobreak on .top/.conf (bypasses cadnano)
+- 6 hp variants of R9_nested_cube generated
+- 1e7 CUDA MD on the two "breaks at xover" endpoints: ml=0 (neutral) and ml=5 (worse)
+- 3-way comparison figure with both % staples and shed-NT mass metrics
+- Lesson #206 (metric denominator-dependence + autobreak rejected for chimera rescue)
+- Objective O46
+
 ## NEXT PRIORITY (set 2026-05-28, post AFK64)
 
 AFK64 (3/3) complete. Two findings, both significant:

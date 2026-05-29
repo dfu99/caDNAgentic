@@ -1235,3 +1235,47 @@ objectives:
       most informative single bench test: it directly probes the lesson #205
       prediction that non-equator joining rescues cross-class chimerism.
     connects_to: O46
+
+  - id: O46
+    date: 2026-05-29
+    statement: Autobreak hp REJECTED as a fix for R9_nested_cube MARGINAL shedding; staple-break placement is not the lever.
+    methodology: |
+      PI Slack 2026-05-29 directed "try autobreak, sweep hyperparameters (distance
+      from crossovers; whether breaks at crossovers are allowed)". The cadnano
+      autobreak plugin only works on cadnano JSON; v19 chimeras bypass cadnano.
+      Built chimera_autobreak.py (commit 34fca3e) — reuses staplegraph.minimumPath
+      Dijkstra core directly on chimera.top + chimera.oxdna. Detects crossovers
+      spatially (consecutive-nt distance > 1.0 nm). Generated 6 hp variants of
+      R9_nested_cube; fired 1e7 CUDA DNA2 MD on the two endpoints of the
+      "breaks at crossover allowed" knob (ml=0 vs ml=5, both with tgt=42).
+    metrics:
+      ml0_t42_pct_staples: 8.6        # STABLE by % metric
+      ml0_t42_pct_nt_shed: 10.7       # identical to baseline 10.7%
+      ml0_t42_shed_nt: 309            # same nucleotides as baseline
+      ml5_t42_pct_staples: 9.5        # STABLE by % metric
+      ml5_t42_pct_nt_shed: 12.1       # 13% WORSE than baseline
+      ml5_t42_shed_nt: 350            # +41 nt vs baseline
+      baseline_pct_staples: 11.9
+      baseline_pct_nt_shed: 10.7
+      baseline_shed_nt: 309
+      n_variants_built: 6
+      n_md_runs: 2
+      md_runtime_min: 50
+      gpu: RTX_2000_Ada_sm89
+    figures:
+      - figures/afk64_autobreak_endpoints_2026-05-29.png
+      - figures/R9_nested_ab_ml0_t42_md_1e7_2026-05-29.mp4
+      - figures/R9_nested_ab_ml5_t42_md_1e7_2026-05-29.mp4
+    conclusions: |
+      Two-endpoint hp test resolves to: ml=0 (breaks at xover allowed) is
+      STRUCTURALLY NEUTRAL — same shed-NT mass (309 nt, 10.7%) as the no-autobreak
+      baseline. ml=5 (must stay 5 bases from xover) is STRUCTURALLY WORSE — shed-NT
+      mass climbs to 350 (12.1%) because the leg geometry creates new
+      small-unpaired-region failure sites at each crossover. autobreak hp does
+      NOT rescue the R9_nested_cube MARGINAL shedding; the failure mode is
+      governed by the underlying scaffold/dome topology mismatch, not staple-break
+      placement. Methodology byproduct: the % staples disassociated verdict is
+      DENOMINATOR-DEPENDENT under autobreak (67 staples → 116 mechanically drops
+      12% to 9%) — comparing across staple-count-altering interventions needs
+      the shed-NT fraction metric instead.
+    connects_to: O47
