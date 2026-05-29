@@ -16,13 +16,16 @@ All three same-class faceted-faceted equator splices land in the MARGINAL band
 at full 1e7 (cube+octa 11%, cube+dodeca 12%, dodeca+octa 26%). Same-class
 splicing is a robust mechanism.
 
-17 designs MD-validated. Full-1e7 ranking (MARGINAL or better):
+18 designs MD-validated. Full-1e7 ranking (MARGINAL or better):
 
   | class                              | designs                          | range |
   |------------------------------------|----------------------------------|-------|
   | dome+dome (faceted+faceted)        | cube+octa, cube+dodeca, dodeca+octa | 11–26% MARGINAL |
-  | hemi+nested-dome (NON-equator)     | R9_nested_cube                   | 12% MARGINAL |
+  | hemi+nested-dome (NON-equator)     | R9_nested_cube, R12_nested_cube  | 12–22% MARGINAL |
   | hemi+dome (CURVED+FACETED EQUATOR) | R13+cube, R13+dodeca, R13+octa, stripped | 45–68% UNSTABLE |
+
+(R12_nested_cube_v19_v16_v17 1e7 added 2026-05-29 in response to PI Slack on pod
+idleness — generalizes lesson #205 to a second hemi radius.)
 
 WET-LAB candidates (1e7, MARGINAL, single closed M13 scaffold):
 - `R9 + nested_cube` 7730 nt 12% — CROSS-CLASS, NESTED. The novel wet-lab probe;
