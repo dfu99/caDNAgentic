@@ -275,6 +275,14 @@
       "dR_eff_nm": 1.89,
       "md_steps": "3e6",
       "t": "2026-05-29T06:38:11+00:00"
+    },
+    "chimera_cube_dome__dnaxis_hemi_R11": {
+      "outcome": "validated",
+      "verdict": "UNSTABLE",
+      "frac": 0.615,
+      "dR_eff_nm": 1.89,
+      "md_steps": "3e6",
+      "t": "2026-05-29T07:37:58+00:00"
     }
   }
 }
