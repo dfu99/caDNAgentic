@@ -40,6 +40,7 @@ Autonomous hourly sweep: R_eff-matched (hemi x cap) splices, MD-validated on Run
 | dnaxis_hemi_R14__dnaxis_hemi_R15 | 0.92 | validated | UNSTABLE | 0.368 |
 | dnaxis_hemi_R14__dnaxis_hemi_R16 | 1.88 | validated | UNSTABLE | 0.419 |
 | dnaxis_hemi_R15__dnaxis_hemi_R16 | 0.95 | validated | UNSTABLE | 0.354 |
+| dnaxis_hemi_R16__dnaxis_hemi_R18 | 1.9 | validated | UNSTABLE | 0.388 |
 | dnaxis_hemi_R18__dnaxis_hemi_R20 | 1.88 | validated | UNSTABLE | 0.379 |
 | dnaxis_hemi_R20__dnaxis_hemi_R22 | 0.94 | validated | UNSTABLE | 0.362 |
 | dnaxis_hemi__dnaxis_hemi_R18 | 1.88 | validated | UNSTABLE | 0.505 |
