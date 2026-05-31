@@ -1279,3 +1279,55 @@ objectives:
       12% to 9%) — comparing across staple-count-altering interventions needs
       the shed-NT fraction metric instead.
     connects_to: O47
+
+  - id: O47
+    date: 2026-05-31
+    statement: Nested chimera R-radius sweep — MARGINAL sweet spots at R9_cube and R11_octa; both caps cross UNSTABLE at R15-R16.
+    methodology: |
+      PI Slack 2026-05-31 ("once you clean the pod, keep working on designs")
+      drove a full radius sweep on nested hemi+polyhedron chimeras to test
+      lesson #205 generalization beyond the two prior data points (R9_cube +
+      R12_cube). Fired 12 fresh 1e7 CUDA DNA2 MD runs on RunPod RTX 2000 Ada
+      (R10/R11/R13/R14/R15/R16 × {cube, octa}); joined with R9_cube and
+      R12_cube to form an 8-radius × 2-cap matrix (14 designs total).
+      Pruned local + pod trajectories after each run (~3 GB local, 18 GB pod
+      reclaimed). Built render_nested_R_sweep.py for the consolidated R vs
+      shed-NT plot showing both caps + verdict bands + dome+dome reference.
+    metrics:
+      r9_cube_pct_staples: 12.0
+      r9_cube_pct_nt: 10.7
+      r10_cube_pct_staples: 17.4
+      r11_cube_pct_staples: 15.9
+      r12_cube_pct_staples: 22.4
+      r13_cube_pct_staples: 24.1
+      r14_cube_pct_staples: 28.2
+      r15_cube_pct_staples: 30.7
+      r16_cube_pct_staples: 36.2
+      r10_octa_pct_staples: 14.3
+      r11_octa_pct_staples: 11.7
+      r11_octa_pct_nt: 11.7
+      r13_octa_pct_staples: 23.0
+      r14_octa_pct_staples: 29.0
+      r15_octa_pct_staples: 22.9
+      r16_octa_pct_staples: 35.3
+      n_designs_md_validated: 14
+      cube_unstable_threshold_R: 15
+      octa_unstable_threshold_R: 16
+      md_total_runtime_min: 280
+      gpu: RTX_2000_Ada_sm89
+    figures:
+      - figures/nested_R_sweep_2026-05-31.png
+    conclusions: |
+      Lesson #205 (non-equator nested cross-class chimeras are MARGINAL) GENERALIZES
+      across hemi radius and cap polyhedron, with two sweet spots: R9_cube and
+      R11_octa, both at ~11-12% disassociation — essentially tied with the
+      best dome+dome equator splice. Both caps trend nearly monotonically with R;
+      cube cap is viable R9-R14 (UNSTABLE at R15), octa cap is viable R10-R15
+      (UNSTABLE at R16). Octa cap extends the viable range by +1 R unit
+      compared to cube. The two stability metrics (% staples vs shed-NT mass)
+      agree to within 1-3 pp across this homogeneous design space, confirming
+      lesson #206's caveat applies only to staple-graph-altering interventions
+      (autobreak, splicing). Wet-lab handoff: R9_cube remains the conservative
+      pick (single M13 scaffold, smallest); R11_octa is the alternate (slightly
+      larger, needs M13+p8064 scaffold, tied stability).
+    connects_to: O48

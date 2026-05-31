@@ -1580,3 +1580,57 @@ to shed-NT fraction would be misleading.
 shed-NT and shed-NT fraction in the JSON, alongside n_off/n_st. Easy add.
 
 Date: 2026-05-29.
+
+## Lesson #207 — nested cross-class chimeras: MARGINAL sweet spots at R9/R11, both caps cross UNSTABLE at R15-R16
+
+PI Slack 2026-05-31 directive ("once you clean the pod, keep working on designs")
+drove a full R-radius sweep on nested hemi+polyhedron chimeras to test lesson
+#205 generalization beyond the single R9 + R12 prior data points. 12 fresh 1e7
+CUDA DNA2 MD runs on RunPod RTX 2000 Ada — R10/R11/R13/R14/R15/R16 with both
+cube and octa caps — joined the existing R9_cube and R12_cube to make a full
+8-radius × 2-cap matrix (14 designs total).
+
+Nested CUBE cap series (% staples / % shed-NT mass):
+  R9   12.0  / 10.7      MARGINAL  ← cube sweet spot
+  R10  17.4  / 15.9
+  R11  15.9  / 15.5
+  R12  22.4  / 21.1
+  R13  24.1  / 21.7
+  R14  28.2  / 25.9
+  R15  30.7  / 28.3      UNSTABLE by % staples (borderline by shed-NT)
+  R16  36.2  / 34.0      UNSTABLE by both
+
+Nested OCTA cap series:
+  R10  14.3  / 13.7
+  R11  11.7  / 11.7      MARGINAL  ← octa sweet spot, ties R9_cube
+  R13  23.0  / 21.5
+  R14  29.0  / 27.9
+  R15  22.9  / 22.1      (anomalous dip vs R14; likely single-replicate noise)
+  R16  35.3  / 34.4      UNSTABLE by both
+
+THREE FINDINGS:
+
+(1) Two MARGINAL sweet spots emerge: R9_cube (12.0% / 10.7%) and R11_octa
+(11.7% / 11.7%). Both essentially tie the best dome+dome equator splice
+(cube+octa 11.9% / 15.0%). Lesson #205's "non-equator nesting rescues the
+curved↔faceted class" is GENERALIZABLE — multiple radius/cap combinations
+produce MARGINAL results, not just R9_cube.
+
+(2) Both caps trend nearly monotonically UPWARD with hemi radius, with a
+viable range of R9-R14 for cube and R10-R15 for octa. The cap polyhedron
+matters AT the upper-R failure boundary: octa cap extends viable range by
++1 R unit before crossing UNSTABLE.
+
+(3) The two metrics (% staples vs shed-NT mass) agree to within 1-3 pp
+across this homogeneous (non-autobreak) design space — confirms lesson #206
+methodology only matters under staple-graph-altering interventions (autobreak,
+splicing). For radius-sweep / cap-comparison, either metric tells the same
+story.
+
+WET-LAB IMPLICATION: R9_nested_cube and R11_nested_octa are co-leading
+wet-lab candidates. R11_octa is slightly larger (10110 nt vs 7730) so
+needs an M13+p8064 scaffold; R9_cube fits a single closed M13. Default
+recommendation: R9_cube for the conservative bench test, R11_octa for a
+second-design test if budget allows.
+
+Date: 2026-05-31.

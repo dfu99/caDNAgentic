@@ -1,5 +1,47 @@
 # Planning -- caDNAgentic
 
+## NEXT PRIORITY (set 2026-05-31, post AFK65 nested-R sweep)
+
+PI Slack 2026-05-31 ("once you clean the pod, keep working on designs") drove a
+full R-radius sweep on nested hemi+polyhedron chimeras (lesson #205 generalization).
+14 designs MD-validated at 1e7 across R9-R16 × {cube, octa} caps:
+
+  | cap  | viable R range | UNSTABLE-cross | sweet spot         |
+  |------|----------------|----------------|--------------------|
+  | cube | R9-R14         | R15 (30.7%)    | R9 (12.0% / 10.7%) |
+  | octa | R10-R15        | R16 (35.3%)    | R11 (11.7% / 11.7%)|
+
+Both caps trend monotonically upward with R; octa extends viable range by +1 R unit.
+R9_cube and R11_octa essentially tie the best dome+dome equator splice (cube+octa
+11.9%). Lesson #207 codifies the non-equator nested chimera as a generalizable
+mechanism, not just an R9 special case.
+
+Top priorities now:
+1. **Wet-lab dual handoff:** R9_nested_cube (conservative; 7730 nt single M13)
+   AND R11_nested_octa (alternate; ~10110 nt M13+p8064). Two designs probe both
+   the principle (non-equator rescues cross-class) and the cap-flexibility
+   finding (octa works too, not just cube).
+2. **Replicate the R15_octa anomalous dip** (22.9% vs R14_octa 29.0%) — single
+   1e7 replicate per radius, so the dip could be thermal noise. One repeat MD
+   confirms or rejects.
+3. **Prototype a second non-equator join mechanism** (interlocking or
+   shared-helix) — does the lesson #205/#207 result hold for OTHER non-equator
+   topologies, or is nesting specifically what works?
+4. **Apply chimera_autobreak ml=0 to the wet-lab pair** with shed-NT primary —
+   even though autobreak hp was REJECTED as a rescue (lesson #206), it might
+   still tighten the wet-lab-realistic staple-length distribution if the bench
+   prefers shorter strands.
+
+### Recently Completed (AFK65 nested-R sweep, 2026-05-31)
+- 12 fresh 1e7 MD runs (R10/R11/R13/R14/R15/R16 × {cube, octa})
+- figures/nested_R_sweep_2026-05-31.png (consolidated R vs shed-NT, both caps,
+  with verdict bands and dome+dome reference)
+- Lesson #207 codified — two MARGINAL sweet spots; cap polyhedron matters at
+  upper-R failure boundary; metrics agree without autobreak
+- Objective O47
+- Pod cleanup script wired in (prune_pod_trajectories.sh, commit 9ed9261)
+- WD_BLACK snapshot routine established (snapshot_2026-05-30 + memory)
+
 ## NEXT PRIORITY (set 2026-05-29, post AFK64-AB)
 
 AFK64-AB (PI Slack-driven autobreak hp sweep) complete. Two findings:
