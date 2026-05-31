@@ -1634,3 +1634,49 @@ recommendation: R9_cube for the conservative bench test, R11_octa for a
 second-design test if budget allows.
 
 Date: 2026-05-31.
+
+## Lesson #208 — MagicDNA (Pfeifer/Castro/Arya 2023) technique catalog: edge-gradient vertex law, modular assembly, transition-plane heterogeneous cross-sections
+
+PI sent the MagicDNA paper + SI via Slack 2026-05-31 ("I've sent you files").
+Filed to `references/Versatile CAD of free-form DNA nanostructures and assemblies
+(MagicDNA, Pfeifer-Castro-Arya 2023, SciAdv eadi0697) - {main,SI}.pdf`; full digest
+in `references/MagicDNA_adi0697_digest.md`. DOI 10.1126/sciadv.adi0697. It is the
+closest published tool to caDNAgentic's chimera scope (free-form multi-bundle DNA
+origami, heterogeneous cross-sections, oxDNA-in-the-loop, hierarchical assembly).
+Four transferable results:
+
+(1) EDGE-GRADIENT → BEND-ANGLE LAW (the headline, adopt directly). A gradient in
+base-pairs-per-cross-section-layer at a joint bends a bundle by a CLOSED-FORM,
+oxDNA-validated angle (Fig. S1b/S2):
+    alpha = 2 * atan( (dZ2/dN_x) * 0.34 / spacing )
+dZ2/dN_x = Δbp per layer (integer knob); 0.34 nm = rise/bp; spacing = effective
+inter-helix spacing. oxDNA across 12HB/SQ2×4/6HB/SQ4×2 (honeycomb AND square)
+tracks the spacing ≈ 3.2 nm continuum curve — the geometric 2.0/2.5 nm spacings
+OVER-predict. Gradient 0→27 spans 0°→~145°. Read-offs (s=3.2): 60°→g≈5, 90°→g≈9,
+120°→g≈16, 135°→g≈23. Figure: `figures/magicdna_edge_gradient_law_2026-05-31.png`.
+APPLY TO CHIMERA: the faceted-cap vertex geometry we find by empirical R-sweep
+(R9–R16; lessons #205/#207) has a predictor here. Pre-compute the per-edge
+bp-gradient for a target turn angle; the R-sweep becomes VERIFICATION, not search.
+
+(2) TRANSITION-PLANE HETEROGENEOUS CROSS-SECTIONS (Fig. S47 "i"/"j"). One
+structure mixes a triangular 7HB bundle with 2×2 and 4×4 square bundles, joined at
+explicit transition planes where the profile changes. This is the same-tool analog
+of chimeric routing — the published precedent for joining dissimilar cross-sections,
+directly relevant to the curved↔faceted junction (UNSTABLE at an equator splice,
+lesson #204; rescued by nesting, #205/#207).
+
+(3) MODULAR SIMULATE-THEN-INTEGRATE (SI "Design iterations"). Design + oxDNA each
+sub-component individually; integrate only once each meets target geometry; budget
+1–2 extra integration iterations. Vertex angles are NOT iterated — the edge-gradient
+algorithm is robust. This is exactly the chimera nested-component method, now with
+external corroboration.
+
+(4) WET-LAB YIELD CONTEXT. 14 h anneal (65→30 °C); folding yields 81–93% by gel
+across all 7 named free-form structures (Table S1). Our oxDNA shed-NT MARGINAL band
+(~12%) is a pre-screen proxy — these yields suggest the bar may be conservative and
+worth a bench cross-check. Hierarchical assembly via sticky-end overhangs (Nozzle
+α/β/γ/δ multimerize at 10–20 mM Mg, Figs. S9–S18).
+
+Date: 2026-05-31.
+
+Date: 2026-05-31.
