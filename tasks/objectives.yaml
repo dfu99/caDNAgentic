@@ -1331,3 +1331,34 @@ objectives:
       pick (single M13 scaffold, smallest); R11_octa is the alternate (slightly
       larger, needs M13+p8064 scaffold, tied stability).
     connects_to: O48
+
+  - id: O48
+    date: 2026-06-01
+    statement: Digested MagicDNA (Pfeifer 2023) — lifted edge-gradient vertex-angle law to pre-compute chimera faceted-cap geometry.
+    methodology: |
+      PI sent the MagicDNA paper + 73-pp SI via Slack. Read both, filed to
+      references/ with a digest, and extracted the transferable science: the
+      closed-form, oxDNA-validated edge-gradient -> vertex bend-angle law, plus
+      transition-plane heterogeneous cross-sections and modular simulate-then-
+      integrate. Built a synthesis figure plotting alpha(gradient) for three
+      effective spacings, annotated with the bp-gradient needed per target turn
+      angle; codified Lesson #208 + a reference memory.
+    metrics:
+      bend_law: "alpha = 2*atan(g*0.34/spacing)"
+      effective_spacing_nm: 3.2
+      gradient_for_90deg_turn: 9.4
+      gradient_for_120deg_turn: 16.3
+      magicdna_folding_yield_pct: "81-93"
+      lesson: 208
+      figure_px: "1600x1024"
+    figures:
+      - figures/magicdna_edge_gradient_law_2026-05-31.png
+    conclusions: |
+      MagicDNA is the closest published tool to the chimera scope and supplies a
+      predictive vertex-angle law. We can pre-compute the per-edge bp-gradient for
+      a target faceted-cap turn angle instead of discovering it by empirical
+      R-sweep — turning the sweep from search into verification. Transition-plane
+      heterogeneous cross-sections are the published analog of chimeric routing
+      (the curved<->faceted join). To be applied to the polyhedron-zoo screen
+      survivors (O49).
+    connects_to: O49

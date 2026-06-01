@@ -1,5 +1,33 @@
 # Planning -- caDNAgentic
 
+## NEXT PRIORITY (set 2026-06-01, PI Slack: "fully utilize RunPod on novel chimeras")
+
+PI Slack 2026-06-01 ("keep experimenting and fully utilizing oxDNA and MD on RunPod
+to evaluate design hypotheses in creating our novel chimeric structures"). Pod was
+idle. Found **46 final-stage (_v19_v16_v17) chimera designs** built 2026-05-20 but
+never MD-validated — a **polyhedral-cap zoo** nested with the DNAxiS hemi, far beyond
+the cube/octa of lessons #205/#207: Johnson solids (J11–J45), Archimedean/Catalan
+(snub cube, icosidodecahedron, truncated/triakis/rhombic families), bi-pyramids, a
+small stellated dodecahedron; 2.2k–17.6k nt.
+
+**IN PROGRESS (launched 2026-06-01T07:06Z):** `run_md_runpod_batch.sh 3e6` — a
+resumable, smallest-first MD screen over all 46 with auto-sized box and auto-verdict.
+Log: `experiments/chimera_v0/batch_screen.log`; results JSONL:
+`experiments/chimera_v0/batch_screen_results.jsonl`. ~9 h GPU. First design J12
+(triangular bipyramid, 2219 nt) running.
+
+Hypothesis: which cap families (beyond cube/octa) form stable nested chimeras at the
+MARGINAL ~12% bar? Generalizes lesson #207 across the polyhedron zoo.
+
+On completion (= next session's O49):
+1. Build the cap-family leaderboard (verdict vs nt vs cap class) + figure.
+2. Re-run **1e7 confirmation** on STABLE/MARGINAL survivors (3e6 is a triage screen).
+3. Codify a lesson on which polyhedron families nest stably.
+4. Cross-check survivors against the MagicDNA edge-gradient prediction (lesson #208, O48).
+
+Carry-forward priorities (from the 2026-05-31 block below): wet-lab dual handoff
+(R9_nested_cube + R11_nested_octa) and the R15_octa anomalous-dip replicate.
+
 ## NEXT PRIORITY (set 2026-05-31, post AFK65 nested-R sweep)
 
 PI Slack 2026-05-31 ("once you clean the pod, keep working on designs") drove a
