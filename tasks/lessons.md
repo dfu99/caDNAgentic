@@ -1766,3 +1766,69 @@ IF IT RECURS ANYWAY: check for non-md_pi junk on the pod, or runs from tools tha
 bypass run_md_runpod.sh; consider raising the RunPod volume size.
 
 Date: 2026-06-01.
+
+## Lesson #211
+
+PI Slack 2026-06-01 ("You don't have to save every trajectory file - those get
+really big. Just keep videos and verdicts. If we see a trajectory we like, we'll
+reproduce it."). This is the LOCAL-repo analogue of lesson #210 (which fixed the
+REMOTE RunPod volume). The local repo had grown to 26 GB: 18 GB of leftover
+`md_pi/traj_relax.dat` (90 files, up to 696 MB each) + 1.8 GB of committed
+`oxdna/traj.dat`. The cron's inline prune (explore_runpod_cron.py) only fires on a
+fully-successful run, so batch/RunPod-synced runs left their trajectories behind.
+
+WHY DROPPING IS SAFE: every MD input pins a fixed seed (e.g. `seed = 19382`), so a
+trajectory is *deterministically reproducible* from init.conf + init.top + input.
+The raw .dat carries no information those small files can't regenerate exactly. Keep
+the verdict (disassoc.json), the video (figures/, gitignored), the final/last conf,
+energy logs, and the inputs — drop the bulk traj.
+
+CODIFIED (not just memory, per the autonomy rule):
+  1. `prune_trajectories.py` — naming-agnostic (`*traj*.dat` in any dir), drops a
+     trajectory ONLY when the dir is FINISHED (`*final*.conf`/`*last*.conf` exists)
+     AND REPRODUCIBLE (`*.top` + `*input*` present). Dry-run by default; `--execute`
+     to delete. Freed 19.8 GB (26G -> 6.3G); the 4 skipped files were 0-byte crashed
+     runs, correctly preserved.
+  2. `.gitignore` now has `traj*.dat` + `*_traj.dat` so trajectories can never be
+     committed again (110 `oxdna/traj.dat` had been committed -> 1.1 GB .git bloat;
+     `git rm --cached` stops future tracking, but HISTORY still holds them — a
+     git-filter-repo rewrite would reclaim the 1.1 GB but needs force-push to origin,
+     so it requires PI consent; NOT done unprompted).
+
+GOTCHA: do not blanket-`rm` traj*.dat — guard on finished+reproducible so an
+in-flight or crashed (un-analyzed) run is never silently gutted.
+
+Date: 2026-06-01.
+
+## Lesson #212
+
+PI asked (2026-06-01) to render PRETTIER trajectory videos headlessly with
+VMD/oxView/ChimeraX instead of the matplotlib point-cloud (render_md_trajectory.py).
+Built `render_traj_chimerax.py`. ChimeraX wins: prettiest, fully headless, reliable.
+
+RECIPE (render_traj_chimerax.py):
+  oxDNA traj --`oat oxDNA_PDB top conf 35`--> per-frame PDB (one frame each; oat does
+  NOT emit multi-MODEL) --> concat into one multi-MODEL PDB (wrap each in MODEL/ENDMDL)
+  --> ChimeraX `--offscreen --nogui` cartoon + `nucleotides ladder` + `color bychain`
+  + soft lighting + silhouettes, save one PNG per frame (coordset playback for a traj,
+  360 turntable for a single conf) --> system ffmpeg `-c:v mpeg4` -> mp4 + palette gif.
+
+GOTCHAS (all cost a render):
+  * ChimeraX's BUNDLED ffmpeg lacks libx264 -> `movie encode out.mp4` dies with
+    "Unknown encoder 'libx264'". ChimeraX only offers h264(broken)/avi(msmpeg4v2).
+    FIX: don't use `movie encode` at all — dump PNG frames (`save`) and encode with
+    the SYSTEM ffmpeg using `mpeg4` (libopenh264 is "often broken" per the conda
+    note; mpeg4 + gif are native and always present).
+  * Offscreen ChimeraX uses SOFTWARE GL (no GPU). `lighting shadows true` +
+    `supersample 2` at 800px on a large nested structure -> OOM (exit 137, SIGKILL).
+    Defaults are now supersample=1, shadows off, size=720; bump only on small shapes.
+  * oat holds whole multi-MODEL PDB in memory for coordset playback -> memory scales
+    with frames x atoms; keep --max-frames modest (default 80) for big structures.
+  * The legacy `$oxDNA/legacy/UTILS/traj2chimera.py` / `traj2vis.py` the PI linked are
+    PYTHON 2 (`print >>`) — don't run under py3; the maintained `oat` (oxDNA_analysis_
+    tools, `oat oxDNA_PDB`) replaces them. VMD headless also works (`vmd -dispdev text`,
+    Tachyon renderer present) and is the fallback, but ChimeraX is the chosen path.
+  * Wired into explore_runpod_cron.py: chimerax render first, matplotlib fallback if
+    the mp4 doesn't appear (so the cron never loses its video).
+
+Date: 2026-06-01.

@@ -32,7 +32,19 @@ GPU-mem ceiling). Pruned 18 GB -> 920 MB; PERMANENTLY FIXED by patching
 (tetrakis_hexa running, push confirmed past the disk error). Results:
 `confirm_1e7_results.jsonl`. ~6–8 h GPU. A tracked waiter will report on completion.
 
-On completion (next session, O50):
+**DONE — LOCAL trajectory disk policy + headless renderer (2026-06-01, PI Slack
+"don't save every trajectory; render prettier videos", O50, lessons #211/#212):**
+Local repo had grown to **26 GB** (18 GB leftover `md_pi/traj_relax.dat` + 1.8 GB
+committed `oxdna/traj.dat`). (1) `prune_trajectories.py` — drops `*traj*.dat` only
+when a dir is finished+reproducible (seed-pinned ⇒ regenerable); freed **19.8 GB
+(→6.3 GB)**; 4 crashed 0-byte runs preserved. (2) `.gitignore` now blocks `traj*.dat`
+(110 had been committed → 1.1 GB `.git` bloat; history rewrite to reclaim it needs
+force-push → **PI consent**, flagged not done). (3) `render_traj_chimerax.py` —
+oat→PDB→ChimeraX `--offscreen`→ffmpeg(mpeg4) mp4+gif; wired into cron with matplotlib
+fallback. VMD+Tachyon also confirmed headless; ChimeraX chosen.
+Figures: `trajectory_prune_policy.png`, `chimerax_render_sample.png`.
+
+On completion (next session, O51):
 1. Update the leaderboard with 1e7 frac for the 11 novel caps; confirm which hold ≤~12%.
 2. Cross-check the survivors' cap vertex angles against the MagicDNA edge-gradient
    prediction (lesson #208) — does the face-count/sphericity pattern follow the law?

@@ -5,6 +5,12 @@ renders/
 logs/
 experiments/*/sweep_results/
 
+# oxDNA trajectories — large and deterministically reproducible (fixed seed in
+# input). PI policy 2026-06-01: keep videos + verdicts, reproduce on demand.
+# Prune leftovers with experiments/chimera_v0/prune_trajectories.py
+traj*.dat
+*_traj.dat
+
 # User-sent files (Slack inbox)
 inbox/
 

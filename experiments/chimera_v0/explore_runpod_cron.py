@@ -278,10 +278,19 @@ def main():
             pass
     date = datetime.now().strftime("%Y-%m-%d")
     fig_prefix = FIG_DIR / f"cron_{lower}__{upper}_{date}"
-    subprocess.run(["python", str(EXP / "render_md_trajectory.py"),
-                    "--dir", str(md_dir), "--out", str(fig_prefix),
-                    "--title", f"{lower} + {upper} (dR_eff {dr:.1f}nm) -> {verdict}"],
+    # Pretty render via ChimeraX (oat -> PDB -> offscreen frames -> ffmpeg).
+    # Falls back to the matplotlib point-cloud renderer if oat/chimerax/ffmpeg
+    # are unavailable or the render fails, so the cron never loses its video.
+    subprocess.run(["python", str(EXP / "render_traj_chimerax.py"),
+                    "--top", str(md_dir / "init.top"),
+                    "--traj", str(md_dir / "traj_relax.dat"),
+                    "--out", str(fig_prefix)],
                    capture_output=True, text=True)
+    if not (Path(str(fig_prefix) + ".mp4")).exists():
+        subprocess.run(["python", str(EXP / "render_md_trajectory.py"),
+                        "--dir", str(md_dir), "--out", str(fig_prefix),
+                        "--title", f"{lower} + {upper} (dR_eff {dr:.1f}nm) -> {verdict}"],
+                       capture_output=True, text=True)
 
     st["tried"][key] = {"outcome": "validated", "verdict": verdict, "frac": frac,
                         "dR_eff_nm": round(dr, 2), "md_steps": MD_STEPS,
