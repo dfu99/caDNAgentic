@@ -10,20 +10,26 @@ the cube/octa of lessons #205/#207: Johnson solids (J11–J45), Archimedean/Cata
 (snub cube, icosidodecahedron, truncated/triakis/rhombic families), bi-pyramids, a
 small stellated dodecahedron; 2.2k–17.6k nt.
 
-**IN PROGRESS (launched 2026-06-01T07:06Z):** `run_md_runpod_batch.sh 3e6` — a
-resumable, smallest-first MD screen over all 46 with auto-sized box and auto-verdict.
-Log: `experiments/chimera_v0/batch_screen.log`; results JSONL:
-`experiments/chimera_v0/batch_screen_results.jsonl`. ~9 h GPU. First design J12
-(triangular bipyramid, 2219 nt) running.
+**DONE — 3e6 screen (O49, lesson #209):** `run_md_runpod_batch.sh` screened 41 caps
+(07:06→15:02Z). Verdict: 0 STABLE, 33 MARGINAL, 8 UNSTABLE; 5 (>13.4k nt) GPU-mem-
+failed. The nested mechanism GENERALIZES — several novel caps rival the cube/octa
+~12% bar (tetrakis hexahedron 11.8%, J43 12.8%, J34 orthobirotunda 13.7%). The 8
+UNSTABLE are the smallest/sharpest/fewest-faced (bipyramids, trunc/triakis tetra,
+cuboctahedron) → face-count/sphericity stability pattern. 3e6 reproduces #207 1e7 to
+within 1–4 pp → validated triage. Figure: `figures/polyhedron_zoo_screen_2026-06-01.png`;
+data: `batch_screen_results.jsonl`.
 
-Hypothesis: which cap families (beyond cube/octa) form stable nested chimeras at the
-MARGINAL ~12% bar? Generalizes lesson #207 across the polyhedron zoo.
+**IN PROGRESS — 1e7 confirmation (launched 2026-06-01T15:08Z):**
+`run_md_runpod_confirm.sh 1e7` over the top 11 novel caps (<12.5k nt), smallest-first
+(tetrakis_hexa running). Results: `confirm_1e7_results.jsonl`. ~6–8 h GPU. A tracked
+waiter will report on completion.
 
-On completion (= next session's O49):
-1. Build the cap-family leaderboard (verdict vs nt vs cap class) + figure.
-2. Re-run **1e7 confirmation** on STABLE/MARGINAL survivors (3e6 is a triage screen).
-3. Codify a lesson on which polyhedron families nest stably.
-4. Cross-check survivors against the MagicDNA edge-gradient prediction (lesson #208, O48).
+On completion (next session, O50):
+1. Update the leaderboard with 1e7 frac for the 11 novel caps; confirm which hold ≤~12%.
+2. Cross-check the survivors' cap vertex angles against the MagicDNA edge-gradient
+   prediction (lesson #208) — does the face-count/sphericity pattern follow the law?
+3. Pick 1–2 novel caps (e.g. tetrakis hexahedron) as additional wet-lab candidates.
+4. Retry the 5 GPU-mem-failed caps with a tighter box / lower CUDA precision, or defer.
 
 Carry-forward priorities (from the 2026-05-31 block below): wet-lab dual handoff
 (R9_nested_cube + R11_nested_octa) and the R15_octa anomalous-dip replicate.

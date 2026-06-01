@@ -1362,3 +1362,41 @@ objectives:
       (the curved<->faceted join). To be applied to the polyhedron-zoo screen
       survivors (O49).
     connects_to: O49
+
+  - id: O49
+    date: 2026-06-01
+    statement: Screened 41 polyhedral-cap nested chimeras on RunPod — nested mechanism generalizes; sharp few-faced caps fail, near-spherical caps hold.
+    methodology: |
+      PI Slack 2026-06-01 ("fully utilize RunPod evaluating novel chimera
+      hypotheses"). Pod was idle. Built run_md_runpod_batch.sh (resumable,
+      smallest-first, auto-sized box) and screened 46 untested final-stage
+      polyhedral-cap nested chimeras (Johnson/Archimedean/Catalan solids,
+      bipyramids, stellated forms) built 2026-05-20, at 3e6 DNA2 each, with
+      auto disassociation verdict. 41 returned; 5 (>13.4k nt) GPU-mem-failed.
+      Built render_polyhedron_zoo_screen.py for the ranked cap-family leaderboard.
+    metrics:
+      caps_screened: 41
+      stable: 0
+      marginal: 33
+      unstable: 8
+      gpu_mem_failed: 5
+      best_novel_cap: tetrakis_hexahedron
+      best_novel_frac_pct: 11.8
+      cube_octa_reference_frac_pct: 11.7
+      screen_vs_1e7_agreement_pp: "1-4"
+      gpu_mem_ceiling_nt: 13400
+      screen_steps: 3e6
+      gpu: RTX_2000_Ada_sm89
+    figures:
+      - figures/polyhedron_zoo_screen_2026-06-01.png
+    conclusions: |
+      The non-equator nested cross-class chimera mechanism (lessons #205/#207)
+      GENERALIZES across the polyhedron zoo: 33/41 caps are MARGINAL, and several
+      novel caps (tetrakis hexahedron 11.8%, J43 12.8%, J34 orthobirotunda 13.7%)
+      rival the cube/octa ~12% bar. The 8 UNSTABLE caps are the smallest, sharpest,
+      fewest-faced (bipyramids, truncated/triakis tetra, cuboctahedron) — a
+      face-count/sphericity stability pattern that dovetails with the MagicDNA
+      edge-gradient law (O48): sharp vertices demand large gradients and fold
+      worst. The 3e6 screen reproduces 1e7 (#207) within 1-4 pp -> reliable triage.
+      1e7 confirmation of the top 11 novel caps is in progress.
+    connects_to: O50

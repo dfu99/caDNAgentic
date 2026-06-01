@@ -1679,4 +1679,56 @@ worth a bench cross-check. Hierarchical assembly via sticky-end overhangs (Nozzl
 
 Date: 2026-05-31.
 
-Date: 2026-05-31.
+## Lesson #209 — polyhedral-cap zoo screen: nested chimera generalizes to 33/41 caps; sharp few-faced caps fail, many-faced near-spherical caps hold; 3e6 screen ≈ 1e7
+
+PI Slack 2026-06-01 ("keep experimenting and fully utilizing oxDNA and MD on RunPod
+to evaluate design hypotheses in creating our novel chimeric structures"). The pod
+was idle; a zoo of 46 polyhedral-cap nested chimeras (built 2026-05-20, never
+validated) was screened with `run_md_runpod_batch.sh` (3e6 DNA2, smallest-first,
+auto-sized box). 41 returned verdicts; 5 (>13.4k nt) GPU-mem-failed (see below).
+Figure: `figures/polyhedron_zoo_screen_2026-06-01.png`; data:
+`experiments/chimera_v0/batch_screen_results.jsonl`.
+
+(1) THE NESTED MECHANISM GENERALIZES FAR BEYOND CUBE/OCTA. Of 41 caps: 0 STABLE,
+33 MARGINAL (≤30%), 8 UNSTABLE. Lesson #205/#207's "non-equator nesting rescues the
+curved↔faceted class" is NOT a cube/octa special case — most polyhedral caps nested
+inside the DNAxiS hemi land MARGINAL. Several NOVEL caps rival the ~12% cube/octa bar:
+  tetrakis hexahedron        11.8%   ← best new cap
+  J43                        12.8%
+  J34 orthobirotunda         13.7%
+  deltoidal icositetra       14.1%
+  pentagonal-ortho J32       14.3%
+  pentagonal icositetra      14.3%
+  truncated dodecahedron     14.8%
+(known refs: R10_nested_octa 11.7%, R11_nested_octa 13.0% — screen values.)
+
+(2) 3e6 SCREEN ≈ 1e7 LEADERBOARD. The 3e6 screen reproduces the lesson #207 full-1e7
+disassociation values for ALL 13 known nested cube/octa designs to within 1–4 pp
+(e.g. R10_nested_cube 17.4% vs 17.4%; R16_nested_octa 36.3% vs 34.4%). So 3e6 is a
+trustworthy triage at ~1/3 the GPU cost — use it to rank, reserve 1e7 for confirming
+the handful of survivors. (Codifies the screen depth the cron explorer used informally.)
+
+(3) FACE-COUNT / SPHERICITY PATTERN. The 8 UNSTABLE caps are the SMALLEST, SHARPEST,
+fewest-faced: triangular bipyramid J12 (47.6%!), pentagonal bipyramid J13 (39.3%),
+gyroelongated square bipyramid J17 (38.2%), truncated tetrahedron (36.0%),
+cuboctahedron (31.4%), triakis tetrahedron (30.6%), plus the known R16 nested
+cube/octa upper-R failures. The MARGINAL winners are many-faced, near-spherical
+(24-faced Catalan solids — tetrakis hexahedron, deltoidal/pentagonal icositetra —
+snub cube, truncated dodeca/icosa). HYPOTHESIS: a smoother (more-faceted, more
+spherical) cap better matches the curved DNAxiS hemi at the nested junction; sharp
+bipyramidal apexes mismatch worst. This DOVETAILS WITH lesson #208 (MagicDNA): sharp
+vertices demand large edge-gradients and are hardest to fold cleanly. (Caveat:
+face-count and nt co-vary in this set — the smallest caps are also the sharpest;
+1e7 confirmation + a size-controlled comparison would disentangle them.)
+
+(4) GPU-MEM CEILING ≈ 13.4k nt on the RTX 2000 Ada (16 GB). truncated dodecahedron
+(13338 nt) is the largest that ran; trunc_icosa (13382) and the four 16–17.6k-nt caps
+(triakis icosa, small stellated dodeca, rhombic hexecontahedron, "ball") failed —
+disk was NOT the cause (506 TB free on the pod). Likely CUDA OOM at init for the large
+box+particle count. Retry needs a tighter box, lower CUDA precision, or a bigger GPU.
+
+FOLLOW-UP IN PROGRESS: `run_md_runpod_confirm.sh` 1e7 over the top 11 novel caps
+(<12.5k nt) -> `confirm_1e7_results.jsonl`. Cross-check survivors against the MagicDNA
+edge-gradient prediction (lesson #208).
+
+Date: 2026-06-01.
