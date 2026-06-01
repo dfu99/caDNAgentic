@@ -19,10 +19,18 @@ cuboctahedron) → face-count/sphericity stability pattern. 3e6 reproduces #207 
 within 1–4 pp → validated triage. Figure: `figures/polyhedron_zoo_screen_2026-06-01.png`;
 data: `batch_screen_results.jsonl`.
 
-**IN PROGRESS — 1e7 confirmation (launched 2026-06-01T15:08Z):**
-`run_md_runpod_confirm.sh 1e7` over the top 11 novel caps (<12.5k nt), smallest-first
-(tetrakis_hexa running). Results: `confirm_1e7_results.jsonl`. ~6–8 h GPU. A tracked
-waiter will report on completion.
+**DATA HYGIENE FIX (2026-06-01, PI Slack "storage full again", lesson #210):** the
+RunPod /workspace volume hit its ~20 GB quota (18 GB of accumulated trajectories),
+silently failing the screen's 5 largest caps AND the first 1e7 attempt ("scp: close
+remote: Failure"). NOTE: `df` showed 506 TB free (MFS) — only a `dd` write-test
+revealed "Disk quota exceeded". Corrected lesson #209 item 4 (it was DISK, not a
+GPU-mem ceiling). Pruned 18 GB -> 920 MB; PERMANENTLY FIXED by patching
+`run_md_runpod.sh` to drop the remote trajectory after each pull.
+
+**IN PROGRESS — 1e7 confirmation (relaunched 2026-06-01T15:14Z, post-fix):**
+`run_md_runpod_confirm.sh 1e7` over the top 11 novel caps, smallest-first
+(tetrakis_hexa running, push confirmed past the disk error). Results:
+`confirm_1e7_results.jsonl`. ~6–8 h GPU. A tracked waiter will report on completion.
 
 On completion (next session, O50):
 1. Update the leaderboard with 1e7 frac for the 11 novel caps; confirm which hold ≤~12%.

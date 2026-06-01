@@ -58,6 +58,13 @@ echo "=== [3/4] pull md_pi/ results back -> $DIR/md_pi ==="
 mkdir -p "$DIR/md_pi"
 rsync -az --delete -e "$SSH_E" "$REMOTE:$RDIR/md_pi/" "$DIR/md_pi/"
 
+# Free the pod /workspace volume after the pull: the trajectory is now safely
+# local, but the remote copy (~400 MB) accumulates across runs and exceeds the
+# volume quota, silently failing later runs with "scp: close remote: Failure"
+# (recurring fill diagnosed by PI 2026-06-01). Drop the big trajectories on the
+# pod; keep the tiny relax_last.conf + logs + energy as a lightweight record.
+$SSH "rm -f '$RDIR/md_pi/traj_relax.dat' '$RDIR/md_pi/traj_min.dat'" 2>/dev/null || true
+
 echo "=== [4/4] done. analyze locally: ==="
 echo "  python experiments/chimera_v0/analyze_disassociation.py --dir $DIR/md_pi --json $DIR/md_pi/disassoc.json"
 echo "  python experiments/chimera_v0/render_md_trajectory.py --dir $DIR/md_pi --out <fig_prefix>"

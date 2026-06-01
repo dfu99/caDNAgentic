@@ -1721,14 +1721,48 @@ vertices demand large edge-gradients and are hardest to fold cleanly. (Caveat:
 face-count and nt co-vary in this set — the smallest caps are also the sharpest;
 1e7 confirmation + a size-controlled comparison would disentangle them.)
 
-(4) GPU-MEM CEILING ≈ 13.4k nt on the RTX 2000 Ada (16 GB). truncated dodecahedron
-(13338 nt) is the largest that ran; trunc_icosa (13382) and the four 16–17.6k-nt caps
-(triakis icosa, small stellated dodeca, rhombic hexecontahedron, "ball") failed —
-disk was NOT the cause (506 TB free on the pod). Likely CUDA OOM at init for the large
-box+particle count. Retry needs a tighter box, lower CUDA precision, or a bigger GPU.
+(4) THE 5 LARGE-CAP FAILURES WERE DISK-QUOTA, NOT A GPU-MEM CEILING (corrected
+2026-06-01). I first mis-attributed them to CUDA OOM because the failures correlated
+with size. Root cause (PI Slack "storage full again" + diagnosis): the RunPod
+/workspace volume has a ~20 GB QUOTA separate from the underlying MFS — `df` showed
+506 TB free and MISLED the first diagnosis, but `dd` to /workspace returned "Disk
+quota exceeded". The screen ran smallest-first, so trajectories accumulated as it
+progressed; by the 5 largest caps the quota was exhausted and oxDNA/scp could not
+write ("scp: close remote: Failure"). After pruning (freed 18 GB) all sizes run —
+there is NO 13.4k-nt GPU ceiling. METHOD NOTE: verify a writable-space test
+(`dd` to the target volume), not just `df`, before blaming compute. See lesson #210.
 
 FOLLOW-UP IN PROGRESS: `run_md_runpod_confirm.sh` 1e7 over the top 11 novel caps
-(<12.5k nt) -> `confirm_1e7_results.jsonl`. Cross-check survivors against the MagicDNA
-edge-gradient prediction (lesson #208).
+-> `confirm_1e7_results.jsonl`. Cross-check survivors against the MagicDNA
+edge-gradient prediction (lesson #208). The 5 large screen caps will be retried at
+3e6 now that disk is free (run_md_runpod_batch.sh is resumable -> retries just them).
+
+Date: 2026-06-01.
+
+## Lesson #210 — RunPod /workspace has a ~20 GB volume quota that silently blocks runs; the MD launcher now auto-drops remote trajectories after each pull
+
+PI Slack 2026-06-01 ("Runpod storage is full again and probably blocking further
+saving") — the SECOND occurrence (first was 2026-05-31, lesson behind
+prune_pod_trajectories.sh). Each oxDNA MD writes a ~400 MB traj_relax.dat; the
+launcher pulled it locally but LEFT the remote copy, so /workspace/runs accumulated
+(108 dirs, 18 GB of trajectories) until the volume quota was exhausted.
+
+KEY GOTCHA: `df -h /workspace` reports the underlying networked MFS
+(mfs#euro.runpod.net, 2.3 PB, 506 TB free) — NOT the per-volume quota. The quota
+only surfaces via a write test: `dd if=/dev/zero of=/workspace/.t bs=1M count=50`
+-> "Disk quota exceeded", or scp -> "close remote: Failure". When a pod run fails
+to write, do a dd write-test FIRST; don't trust df, and don't blame CUDA/GPU-mem
+(this mis-diagnosis cost me — see lesson #209 item 4).
+
+PERMANENT FIX (codified, not just memory — per the autonomy rule): `run_md_runpod.sh`
+now deletes the remote `traj_relax.dat`/`traj_min.dat` immediately after the local
+rsync pull (step 3). The trajectory is safely local; the pod keeps only the tiny
+relax_last.conf + logs + energy. This caps the pod footprint at ~one trajectory at a
+time, so the batch/confirm/cron runners (which all call run_md_runpod.sh) can no
+longer fill the volume. `prune_pod_trajectories.sh --age-hours 0` remains the manual
+recovery for any pre-existing accumulation (freed 18 GB -> 920 MB this time).
+
+IF IT RECURS ANYWAY: check for non-md_pi junk on the pod, or runs from tools that
+bypass run_md_runpod.sh; consider raising the RunPod volume size.
 
 Date: 2026-06-01.
