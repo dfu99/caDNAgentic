@@ -13,19 +13,37 @@ a generative shape grammar — diversity is the goal, MD fitness is expensive �
 geometric surrogate. Genotype families: (1) curved surface-of-revolution profile r(z);
 (2) Conway mesh operators; (3) chimeric module graph.
 
+**REFRAME (PI Slack 2026-06-02): "You don't have to only make chimeras either. You can
+try anything, as long as it's stable."** The objective is STABILITY (MD staple-retention),
+not chimerism. Chimera was a *technique* bet; it's now a parallel track, not the main
+line. Main line = sweep the single-tool SoR shape space for the stable region.
+
 **NEXT STEPS (in order):**
-1. *Make the idle pod productive on non-hemisphere shapes NOW.* The explore loop only
-   scores hemi+cap **pairs**; add a standalone-structure MD path so a lone capsule/
-   ellipsoid/cone is scored. Quickest: stage `hemisphere.{top,oxdna}`→`chimera.*` and
-   run `run_md_runpod.sh` directly. First non-hemisphere MD verdicts.
+1. ✅ *First non-hemisphere MD verdicts are IN — and BOTH STABLE* (lesson #217). The O52
+   SoR shapes `dnaxis_ellipsoid_prolate_R12` (0/32 shed) and `dnaxis_capsule_R12` (0/46
+   shed) ran the 3e6 PI protocol → **0% staples shed across the whole trajectory**, vs
+   the best chimera's 9.6%. Confirms the seam — not the curve — was the chimera killer.
+   Videos delivered: `figures/standalone_dnaxis_{ellipsoid_prolate,capsule}_R12_2026-06-02.mp4`.
+   REMAINING GATE: validated out-of-band; the explore loop still globs `dnaxis_hemi*` +
+   assumes **pairs**. Wire `discover_components()` to enumerate + score standalone SoR
+   shapes so the pod sweeps them autonomously (each self-delivers its video, lesson #216).
 2. Generate a diverse curved-shape batch (capsule/ellipsoid/cone/superquadric × a few
    sizes) via the generalized `emit_hemisphere_dnaxis.py --shape …` (done: engine +
-   2 proofs). Pre-filter with the offline ring maxjump proxy to dodge routing KeyErrors.
+   2 proofs, now 2/2 STABLE). Pre-filter with the offline ring maxjump proxy to dodge
+   routing KeyErrors. Quantify shape DRIFT (Rg/RMSD/sphericity-over-time), not just
+   staple retention — the 2 proofs breathe visibly while shedding 0%.
 3. Geometric-descriptor extractor (sphericity/genus/aspect/R_eff) → surrogate features
    + MAP-Elites archive (JSON grid).
 4. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
+- **O55 — FIRST stable non-chimera structures** (lesson #217): single DNAxiS SoR shapes
+  `dnaxis_ellipsoid_prolate_R12` + `dnaxis_capsule_R12` MD-validated → **both STABLE, 0%
+  staples shed** (vs best chimera 9.6%). Trajectory videos rendered + delivered. Validates
+  the pivot: stability comes from removing the curved↔faceted seam.
+- **O54 — explore loop now DELIVERS its trajectory video** (lesson #216): `slack-bot.py`
+  `upload:` prefix + `notify_slack(fig=…)` upload the `.mp4` with the verdict as caption.
+  Render ≠ deliver. Verified live.
 - **O51 — explore loop made observable** (lesson #214): per-pair Slack heartbeat via
   `slack-notify.sh` + push on exhausted/pod_down; ChimeraX render reserved for keepers
   (UNSTABLE→fast matplotlib) for GPU duty cycle. `figures/iteration_cadence_2026-06-02.png`.

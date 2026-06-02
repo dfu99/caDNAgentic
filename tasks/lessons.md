@@ -1956,3 +1956,35 @@ hygiene), so the `.mp4`/`.gif`/`.png` are the ONLY surviving record — they can
 re-rendered later. Deliver them at validation time or lose them.
 
 Date: 2026-06-02.
+
+## Lesson #217 — first NON-chimera MD verdicts: single DNAxiS surface-of-revolution shapes are 0%-shed STABLE (the seam was the whole problem)
+
+The O52 pivot's first two standalone shapes — `dnaxis_ellipsoid_prolate_R12` (1155 nt
+scaffold, 32 staples) and `dnaxis_capsule_R12` (1806 nt, 46 staples), both emitted by the
+generalized surface-of-revolution emitter (commit c35f129) — were MD-validated (3e6
+steps, PI relax protocol). Both came back **STABLE at 0/N staples shed**, frac 0.0 across
+the ENTIRE trajectory (200 series points, t=15k→3e6). Verdict via the SAME staple-
+retention metric (thresh 2.5 nm) that called the hemisphere chimeras UNSTABLE.
+
+This is the apples-to-apples punchline to Lesson #204/#215: the chimera failure mode is
+the CURVED↔FACETED JUNCTION, not the curved shape itself. Remove the seam (a single
+un-spliced DNAxiS closed surface) and shedding goes to ZERO — better than the best
+chimera ever recorded (J43 at 9.6%). Same tool, same metric, same MD protocol:
+  • hemisphere chimeras: 64/79 UNSTABLE, 31–57% shed, best 9.6%
+  • single DNAxiS SoR shapes: 0% shed (so far 2/2 STABLE)
+
+CAVEAT (don't oversell): 0% *staple shedding* ≠ rigid. The initial-vs-final panels show
+visible thermal breathing — the ring stack loosens/wobbles while every staple stays
+bound. "STABLE" here means assembly is retained, not that the shape is stiff. Next
+quantify shape drift (Rg / RMSD / sphericity-over-time), not just staple retention.
+
+IMPLICATION: "stability" as the eval bar (PI 2026-06-02: "you can try anything, as long
+as it's stable") makes the single-tool SoR family the high-EV search space, not chimeras.
+The chimera was a *technique* hypothesis; stability is the *objective*. Sweep the SoR
+parameter space (profile r(z) × size) for the stable region; chimeras remain a parallel
+track only where a splice buys something a single shape can't (see [[project-chimera-direction]]).
+GATE still open: the cron `discover_components()` globs `dnaxis_hemi*` + assumes pairs, so
+these standalone shapes were validated out-of-band — wire the loop to enumerate SoR shapes
+so the pod sweeps them autonomously (planning.md NEXT STEP).
+
+Date: 2026-06-02.

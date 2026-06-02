@@ -1523,4 +1523,56 @@ objectives:
       1/79 STABLE. The space is now fully enumerated and largely a dead end, which
       empirically justifies the PI's steer to non-hemisphere shapes (O52). Next GPU
       time should go to the new shape families, not more hemisphere radii.
+    connects_to: O55
+
+  - id: O54
+    date: 2026-06-02
+    statement: Made the autonomous explore loop DELIVER its rendered trajectory video, not just a text verdict.
+    methodology: |
+      PI feedback: "When you try something, you need to send me the rendered
+      trajectory video too." The loop already rendered an .mp4 per validated pair
+      but only posted text. Added an additive `upload:PATH|caption` path to
+      development/bin/slack-bot.py post_to_project() (files_upload_v2), and changed
+      explore_runpod_cron.py notify_slack(msg, fig=...) to upload the .mp4 with the
+      verdict as its caption. Verified live end-to-end against the most recent pair.
+    metrics:
+      verdict_posts_before: "text only (video left on disk)"
+      verdict_posts_after: "video + caption in one files_upload_v2 call"
+      live_test: "exit 0, Uploaded ... to #cadnagentic"
+      upload_timeout_s: 120
+    figures:
+      - figures/cron_dnaxis_hemictrl_R12__chimera_octa_dome_2026-06-02_initial_vs_final.png
+    conclusions: |
+      Render != deliver. The deliverable of "trying something" is the evidence, not
+      the verdict string (generalizes lesson #214). Every validated pair now
+      self-delivers its trajectory video. Lesson #216.
+    connects_to: O55
+
+  - id: O55
+    date: 2026-06-02
+    statement: First stable NON-chimera structures — single DNAxiS surface-of-revolution shapes hold at 0% staple shedding.
+    methodology: |
+      PI steer: "You can try anything, as long as it's stable." Took the two O52
+      surface-of-revolution shapes from the generalized emitter (commit c35f129) —
+      a prolate ellipsoid and a capsule, both single un-spliced DNAxiS structures —
+      and MD-validated each on the 3e6-step PI relax protocol, scoring staple
+      disassociation with the same metric (thresh 2.5 nm) used for the chimeras.
+      Rendered trajectory videos + initial-vs-final panels.
+    metrics:
+      shapes_validated: 2
+      dnaxis_ellipsoid_prolate_R12: "STABLE, 0/32 staples shed, 1155 nt scaffold"
+      dnaxis_capsule_R12: "STABLE, 0/46 staples shed, 1806 nt scaffold"
+      frac_off_full_trajectory: 0.0
+      best_chimera_for_contrast: "J43, 9.6% shed (1/79 chimeras STABLE)"
+      caveat: "0% shedding != rigid; both shapes breathe thermally (Rg/RMSD not yet quantified)"
+    figures:
+      - figures/standalone_dnaxis_ellipsoid_prolate_R12_2026-06-02_initial_vs_final.png
+      - figures/standalone_dnaxis_capsule_R12_2026-06-02_initial_vs_final.png
+    conclusions: |
+      The chimera failure mode was the curved-faceted SEAM, not the curved shape
+      (lessons #204/#215). Remove the seam → 0% shedding, better than any chimera.
+      With stability as the objective, the single-tool SoR shape family is the
+      high-EV search line; chimeras become a parallel track. Lesson #217. Next:
+      sweep the SoR parameter space (MAP-Elites) + wire the loop to enumerate
+      standalone shapes autonomously; quantify shape drift, not just staple retention.
     connects_to: null
