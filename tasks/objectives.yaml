@@ -1435,4 +1435,38 @@ objectives:
       (defaults dialled down). Legacy $oxDNA UTILS converters are py2 — use oat.
       git HISTORY still holds 1.1 GB of old committed traj; a filter-repo rewrite
       would reclaim it but needs force-push → PI consent (flagged, not done).
+    connects_to: O51
+
+  - id: O51
+    date: 2026-06-02
+    statement: Made the autonomous explore loop observable — per-pair Slack heartbeat + render-skip + queue refill after PI reported "no updates in 3 h, RunPod idle".
+    methodology: |
+      PI Slack 2026-06-02 02:56. Diagnosis: the drain loop WAS iterating (19 pairs
+      MD-validated in 3.5 h, ~11 min/pair, GPU 65%) but posted nothing to Slack, so
+      it looked dead — a pure observability gap (lesson #214). Three fixes, all
+      committed: (1) notify_slack() in explore_runpod_cron.py posts one compact line
+      per validated pair via development/bin/slack-notify.sh (direct slack_sdk post,
+      not `mc send` which would spawn a recursive agent turn), plus push on
+      exhausted/pod_down; (2) reserve the 3-5 min ChimeraX render for MARGINAL/STABLE
+      keepers, UNSTABLE gets the ~15 s matplotlib render → higher GPU duty cycle;
+      (3) the candidate queue had also drained to 2 untried pairs, so generated
+      DNAxiS hemi R21/R24 (emitter now renames prova.*→hemisphere.*) → 14 pairs
+      queued. Verified end-to-end: pair R13+R18 validated UNSTABLE under the new code
+      and its heartbeat fired on the proven channel.
+    metrics:
+      pairs_validated_last_3_5h: 19
+      mean_min_per_pair: 11.2
+      pod_gpu_util_pct_observed: 65
+      queue_untried_pairs_before: 2
+      queue_untried_pairs_after: 14
+      new_hemisphere_radii: [R21, R24]
+      radii_that_failed_routing: [R19, R23]
+    figures:
+      - figures/iteration_cadence_2026-06-02.png
+    conclusions: |
+      An unattended worker that does the work but never broadcasts its pulse on the
+      human's channel reads as broken regardless of throughput — visibility is a
+      first-class feature of any autonomous loop, not an afterthought. Heartbeats are
+      now live; the cadence timeline shows the loop was never actually idle. Queue
+      refill bought ~2.5 h; the new exhausted-alert closes the sustainability loop.
     connects_to: null
