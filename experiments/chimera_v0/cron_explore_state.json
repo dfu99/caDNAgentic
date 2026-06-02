@@ -670,6 +670,14 @@
       "dR_eff_nm": 2.83,
       "md_steps": "3e6",
       "t": "2026-06-02T09:35:09+00:00"
+    },
+    "dnaxis_hemi_R21__dnaxis_hemi_R25": {
+      "outcome": "validated",
+      "verdict": "UNSTABLE",
+      "frac": 0.327,
+      "dR_eff_nm": 3.78,
+      "md_steps": "3e6",
+      "t": "2026-06-02T09:52:01+00:00"
     }
   }
 }
