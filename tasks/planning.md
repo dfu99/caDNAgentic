@@ -1,5 +1,24 @@
 # Planning -- caDNAgentic
 
+## LATEST (2026-06-02, PI Slack 02:56: "what is wrong with your iteration frequency? no updates in 3 h, RunPod idle")
+
+**DONE — visibility was the real defect (lesson #214):** the drain loop *was*
+iterating fine — **19 pairs MD-validated in 3.5 h (~11 min/pair), GPU 65%** — but the
+cron posted **nothing to Slack**, so it looked dead. Three fixes (live + committed):
+(1) `notify_slack()` posts a one-line heartbeat per validated pair via
+`development/bin/slack-notify.sh` (direct post, not `mc send`), plus push alerts on
+`exhausted`/`pod_down`; (2) ChimeraX pretty-render reserved for MARGINAL/STABLE keepers,
+UNSTABLE gets the ~15 s matplotlib render → higher GPU duty cycle; (3) queue had ALSO
+drained to **2 untried pairs** → generated DNAxiS hemi **R21, R24** (emitter now renames
+`prova.*`→`hemisphere.*`) → **14 pairs queued**. Confirmed: pair `R13+R18` running under
+the new code, validates ~07:12Z (first live heartbeat). Figure:
+`figures/iteration_cadence_2026-06-02.png`.
+
+**STILL OPEN:** R19/R23 fail DNAxiS routing (ring-adjacency `KeyError`) — not all integer
+radii build; the radius grid has holes. To keep the pod fed past ~2.5 h, generate more
+buildable radii + standalone caps (the #213/#214 sustainability lever). The `exhausted`
+Slack alert now tells us when.
+
 ## NEXT PRIORITY (set 2026-06-01, PI Slack: "fully utilize RunPod on novel chimeras")
 
 PI Slack 2026-06-01 ("keep experimenting and fully utilizing oxDNA and MD on RunPod
