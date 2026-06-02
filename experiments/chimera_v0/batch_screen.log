@@ -1,0 +1,682 @@
+=== BATCH START 2026-06-01T07:06:18Z  steps=3e6 ===
+queued 46 designs (smallest-first)
+
+### [07:06:18] chimera_R10_J12_v19_v16_v17  (2219 nt, box=80, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+2219 nt, 22 strands; scaffold=#14 (1296 nt), 21 staples
+INITIAL : 0/21 staples off (0.0%)
+FINAL   : 10/21 staples off (47.6%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   5: median  9.94 nm, max 11.25 nm  [OFF]
+    strand  13: median  9.27 nm, max 11.21 nm  [OFF]
+    strand   1: median  8.39 nm, max 10.52 nm  [OFF]
+    strand   2: median  8.38 nm, max  9.88 nm  [OFF]
+    strand   9: median  5.49 nm, max  7.18 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 21
+VERDICT : UNSTABLE (48% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J12_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.476
+
+### [07:11:31] chimera_R10_pent_bipyr_J13_v19_v16_v17  (3085 nt, box=80, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+3085 nt, 29 strands; scaffold=#14 (1824 nt), 28 staples
+INITIAL : 0/28 staples off (0.0%)
+FINAL   : 11/28 staples off (39.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  13: median 17.53 nm, max 19.71 nm  [OFF]
+    strand  12: median  9.94 nm, max 11.10 nm  [OFF]
+    strand   4: median  9.00 nm, max 10.55 nm  [OFF]
+    strand   3: median  6.52 nm, max  7.61 nm  [OFF]
+    strand   7: median  5.37 nm, max  8.27 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 28
+VERDICT : UNSTABLE (39% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_pent_bipyr_J13_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.393
+
+### [07:17:41] chimera_R10_trunc_tetra_v19_v16_v17  (3268 nt, box=83, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+3268 nt, 26 strands; scaffold=#14 (2088 nt), 25 staples
+INITIAL : 0/25 staples off (0.0%)
+FINAL   : 9/25 staples off (36.0%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   4: median  8.43 nm, max  9.98 nm  [OFF]
+    strand   8: median  8.17 nm, max  9.39 nm  [OFF]
+    strand  13: median  7.89 nm, max 11.57 nm  [OFF]
+    strand  12: median  7.59 nm, max 11.71 nm  [OFF]
+    strand   7: median  5.49 nm, max  7.86 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 9 / 25
+VERDICT : UNSTABLE (36% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_trunc_tetra_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.36
+
+### [07:23:59] chimera_R10_triakis_tetra_v19_v16_v17  (4127 nt, box=80, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+4127 nt, 37 strands; scaffold=#14 (2484 nt), 36 staples
+INITIAL : 0/36 staples off (0.0%)
+FINAL   : 11/36 staples off (30.6%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   9: median 25.53 nm, max 27.89 nm  [OFF]
+    strand   7: median 13.12 nm, max 15.25 nm  [OFF]
+    strand  11: median 12.77 nm, max 17.98 nm  [OFF]
+    strand  12: median 12.74 nm, max 14.99 nm  [OFF]
+    strand  10: median 10.20 nm, max 11.53 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 36
+VERDICT : UNSTABLE (31% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_triakis_tetra_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.306
+
+### [07:31:04] chimera_R10_cuboct_v19_v16_v17  (4208 nt, box=82, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+4208 nt, 36 strands; scaffold=#14 (2616 nt), 35 staples
+INITIAL : 0/35 staples off (0.0%)
+FINAL   : 11/35 staples off (31.4%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   9: median 10.42 nm, max 11.73 nm  [OFF]
+    strand   1: median  9.99 nm, max 14.74 nm  [OFF]
+    strand   6: median  9.34 nm, max 13.45 nm  [OFF]
+    strand  10: median  7.87 nm, max 12.13 nm  [OFF]
+    strand   8: median  6.87 nm, max  8.22 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 35
+VERDICT : UNSTABLE (31% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_cuboct_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.314
+
+### [07:38:11] chimera_R10_J17_v19_v16_v17  (4215 nt, box=87, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+4215 nt, 35 strands; scaffold=#14 (2616 nt), 34 staples
+INITIAL : 0/34 staples off (0.0%)
+FINAL   : 13/34 staples off (38.2%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  13: median 13.05 nm, max 16.51 nm  [OFF]
+    strand  11: median 10.37 nm, max 11.59 nm  [OFF]
+    strand   1: median 10.13 nm, max 14.08 nm  [OFF]
+    strand   4: median  9.08 nm, max 13.06 nm  [OFF]
+    strand   5: median  8.69 nm, max 10.96 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 13 / 34
+VERDICT : UNSTABLE (38% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J17_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.382
+
+### [07:45:13] chimera_R10_rhombic_dodec_v19_v16_v17  (4384 nt, box=81, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+4384 nt, 38 strands; scaffold=#14 (2616 nt), 37 staples
+INITIAL : 0/37 staples off (0.0%)
+FINAL   : 9/37 staples off (24.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   5: median 10.46 nm, max 12.49 nm  [OFF]
+    strand  13: median  7.75 nm, max 11.17 nm  [OFF]
+    strand   2: median  6.30 nm, max  7.07 nm  [OFF]
+    strand   8: median  5.09 nm, max  9.54 nm  [OFF]
+    strand   4: median  4.49 nm, max  6.34 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 9 / 37
+VERDICT : MARGINAL (24% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_rhombic_dodec_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.243
+
+### [07:52:47] chimera_R10_J11_v19_v16_v17  (4536 nt, box=82, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+4536 nt, 39 strands; scaffold=#14 (2704 nt), 38 staples
+INITIAL : 0/38 staples off (0.0%)
+FINAL   : 10/38 staples off (26.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   5: median  8.73 nm, max  9.70 nm  [OFF]
+    strand   8: median  8.21 nm, max 11.50 nm  [OFF]
+    strand   2: median  7.20 nm, max  8.44 nm  [OFF]
+    strand   7: median  6.55 nm, max  8.91 nm  [OFF]
+    strand   3: median  5.93 nm, max  9.27 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 38
+VERDICT : MARGINAL (26% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J11_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.263
+
+### [08:00:37] chimera_R10_sq_gyrobicup_J29_v19_v16_v17  (5446 nt, box=87, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+5446 nt, 47 strands; scaffold=#14 (3320 nt), 46 staples
+INITIAL : 0/46 staples off (0.0%)
+FINAL   : 12/46 staples off (26.1%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   7: median 10.51 nm, max 13.82 nm  [OFF]
+    strand   5: median  8.55 nm, max 10.69 nm  [OFF]
+    strand  13: median  7.58 nm, max 10.63 nm  [OFF]
+    strand   8: median  6.64 nm, max  8.66 nm  [OFF]
+    strand  12: median  6.11 nm, max  8.07 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 46
+VERDICT : MARGINAL (26% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_sq_gyrobicup_J29_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.261
+
+### [08:09:13] chimera_R10_trunc_cube_v19_v16_v17  (5940 nt, box=103, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+5940 nt, 44 strands; scaffold=#14 (3672 nt), 43 staples
+INITIAL : 0/43 staples off (0.0%)
+FINAL   : 10/43 staples off (23.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   4: median 21.62 nm, max 24.26 nm  [OFF]
+    strand  13: median 12.49 nm, max 14.18 nm  [OFF]
+    strand  10: median  8.11 nm, max 10.78 nm  [OFF]
+    strand   7: median  6.77 nm, max  8.69 nm  [OFF]
+    strand  11: median  6.46 nm, max  7.92 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 43
+VERDICT : MARGINAL (23% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_trunc_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.233
+
+### [08:18:43] chimera_R10_tetrakis_hexa_v19_v16_v17  (6336 nt, box=88, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+6336 nt, 52 strands; scaffold=#14 (3936 nt), 51 staples
+INITIAL : 0/51 staples off (0.0%)
+FINAL   : 6/51 staples off (11.8%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  13: median 25.73 nm, max 27.60 nm  [OFF]
+    strand   7: median  8.52 nm, max  9.52 nm  [OFF]
+    strand   5: median  6.04 nm, max  8.22 nm  [OFF]
+    strand   8: median  5.54 nm, max  8.74 nm  [OFF]
+    strand   4: median  5.26 nm, max  6.19 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 6 / 51
+VERDICT : MARGINAL (12% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_tetrakis_hexa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.118
+
+### [08:28:11] chimera_R10_hept_bipyr_v19_v16_v17  (7085 nt, box=112, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+7085 nt, 65 strands; scaffold=#14 (4508 nt), 64 staples
+INITIAL : 0/64 staples off (0.0%)
+FINAL   : 11/64 staples off (17.2%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   3: median  9.03 nm, max 11.05 nm  [OFF]
+    strand  12: median  7.23 nm, max 10.70 nm  [OFF]
+    strand  10: median  4.75 nm, max  6.62 nm  [OFF]
+    strand   2: median  4.48 nm, max  6.52 nm  [OFF]
+    strand   8: median  3.81 nm, max  6.65 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 64
+VERDICT : MARGINAL (17% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_hept_bipyr_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.172
+
+### [08:38:36] chimera_R10_triakis_octa_v19_v16_v17  (7106 nt, box=90, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+7106 nt, 58 strands; scaffold=#14 (4464 nt), 57 staples
+INITIAL : 0/57 staples off (0.0%)
+FINAL   : 11/57 staples off (19.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   4: median 14.67 nm, max 17.22 nm  [OFF]
+    strand  10: median  9.50 nm, max 11.54 nm  [OFF]
+    strand   1: median  7.00 nm, max 10.07 nm  [OFF]
+    strand   7: median  6.12 nm, max  8.01 nm  [OFF]
+    strand  11: median  5.95 nm, max  6.99 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 57
+VERDICT : MARGINAL (19% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_triakis_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.193
+
+### [08:48:54] chimera_R12_hept_bipyr_v19_v16_v17  (7631 nt, box=112, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+7631 nt, 72 strands; scaffold=#21 (4781 nt), 71 staples
+INITIAL : 0/71 staples off (0.0%)
+FINAL   : 14/71 staples off (19.7%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  18: median 13.03 nm, max 15.01 nm  [OFF]
+    strand   6: median 12.97 nm, max 14.33 nm  [OFF]
+    strand  20: median 10.02 nm, max 14.74 nm  [OFF]
+    strand  12: median  8.28 nm, max  9.10 nm  [OFF]
+    strand  16: median  8.18 nm, max 10.52 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 14 / 71
+VERDICT : MARGINAL (20% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R12_hept_bipyr_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.197
+
+### [08:59:51] chimera_R10_nested_cube_v19_v16_v17  (7856 nt, box=91, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+7856 nt, 70 strands; scaffold=#14 (4904 nt), 69 staples
+INITIAL : 0/69 staples off (0.0%)
+FINAL   : 12/69 staples off (17.4%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  11: median 11.83 nm, max 14.00 nm  [OFF]
+    strand  10: median 10.69 nm, max 15.84 nm  [OFF]
+    strand   9: median  9.30 nm, max 11.96 nm  [OFF]
+    strand  13: median  8.33 nm, max 10.00 nm  [OFF]
+    strand  12: median  5.70 nm, max  7.64 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 69
+VERDICT : MARGINAL (17% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.174
+
+### [09:10:39] chimera_R10_pent_ortho_J32_v19_v16_v17  (7858 nt, box=100, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+7858 nt, 64 strands; scaffold=#14 (4904 nt), 63 staples
+INITIAL : 0/63 staples off (0.0%)
+FINAL   : 9/63 staples off (14.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   7: median 13.45 nm, max 14.55 nm  [OFF]
+    strand  13: median  9.57 nm, max 10.55 nm  [OFF]
+    strand   8: median  8.94 nm, max 12.61 nm  [OFF]
+    strand   2: median  8.23 nm, max  9.17 nm  [OFF]
+    strand   6: median  8.03 nm, max  9.41 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 9 / 63
+VERDICT : MARGINAL (14% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_pent_ortho_J32_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.143
+
+### [09:22:03] chimera_R11_nested_cube_v19_v16_v17  (7940 nt, box=91, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+7940 nt, 70 strands; scaffold=#14 (4946 nt), 69 staples
+INITIAL : 0/69 staples off (0.0%)
+FINAL   : 12/69 staples off (17.4%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  12: median 12.66 nm, max 14.26 nm  [OFF]
+    strand  13: median  8.10 nm, max 11.61 nm  [OFF]
+    strand   3: median  6.95 nm, max  8.13 nm  [OFF]
+    strand  11: median  6.86 nm, max  8.35 nm  [OFF]
+    strand   8: median  5.09 nm, max  6.95 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 69
+VERDICT : MARGINAL (17% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R11_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.174
+
+### [09:32:56] chimera_R12_nested_cube_v19_v16_v17  (8402 nt, box=93, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+8402 nt, 77 strands; scaffold=#21 (5177 nt), 76 staples
+INITIAL : 0/76 staples off (0.0%)
+FINAL   : 12/76 staples off (15.8%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  14: median 10.07 nm, max 14.53 nm  [OFF]
+    strand   5: median  7.39 nm, max  9.43 nm  [OFF]
+    strand  12: median  6.26 nm, max  7.83 nm  [OFF]
+    strand   8: median  5.57 nm, max  7.99 nm  [OFF]
+    strand  16: median  4.70 nm, max  5.64 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 76
+VERDICT : MARGINAL (16% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R12_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.158
+
+### [09:44:17] chimera_R10_deltoidal_icositetra_v19_v16_v17  (8420 nt, box=103, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+8420 nt, 72 strands; scaffold=#14 (5256 nt), 71 staples
+INITIAL : 0/71 staples off (0.0%)
+FINAL   : 10/71 staples off (14.1%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  10: median  8.04 nm, max 10.14 nm  [OFF]
+    strand   3: median  7.84 nm, max  8.84 nm  [OFF]
+    strand  12: median  5.83 nm, max  9.35 nm  [OFF]
+    strand   8: median  5.62 nm, max  7.76 nm  [OFF]
+    strand   4: median  4.86 nm, max 10.24 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 71
+VERDICT : MARGINAL (14% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_deltoidal_icositetra_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.141
+
+### [09:55:48] chimera_R13_nested_cube_v19_v16_v17  (8570 nt, box=93, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+8570 nt, 80 strands; scaffold=#24 (5261 nt), 79 staples
+INITIAL : 0/79 staples off (0.0%)
+FINAL   : 20/79 staples off (25.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  21: median 16.51 nm, max 19.03 nm  [OFF]
+    strand  20: median 11.48 nm, max 14.66 nm  [OFF]
+    strand  13: median 10.64 nm, max 13.10 nm  [OFF]
+    strand  17: median  9.75 nm, max 12.04 nm  [OFF]
+    strand  10: median  6.25 nm, max  9.09 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 20 / 79
+VERDICT : MARGINAL (25% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R13_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.253
+
+### [10:07:20] chimera_R10_nested_octa_v19_v16_v17  (8660 nt, box=110, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+8660 nt, 78 strands; scaffold=#14 (5520 nt), 77 staples
+INITIAL : 0/77 staples off (0.0%)
+FINAL   : 9/77 staples off (11.7%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   2: median 14.98 nm, max 20.43 nm  [OFF]
+    strand  11: median 14.74 nm, max 16.14 nm  [OFF]
+    strand  13: median 11.02 nm, max 12.92 nm  [OFF]
+    strand   4: median 10.70 nm, max 11.89 nm  [OFF]
+    strand   7: median  9.99 nm, max 11.12 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 9 / 77
+VERDICT : MARGINAL (12% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.117
+
+### [10:19:29] chimera_R11_nested_octa_v19_v16_v17  (8744 nt, box=110, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+8744 nt, 78 strands; scaffold=#14 (5562 nt), 77 staples
+INITIAL : 0/77 staples off (0.0%)
+FINAL   : 10/77 staples off (13.0%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  11: median 12.19 nm, max 13.84 nm  [OFF]
+    strand  13: median 11.15 nm, max 14.42 nm  [OFF]
+    strand   3: median  7.91 nm, max 10.79 nm  [OFF]
+    strand   5: median  4.96 nm, max  8.94 nm  [OFF]
+    strand  12: median  3.63 nm, max  7.18 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 77
+VERDICT : MARGINAL (13% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R11_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.13
+
+### [10:31:32] chimera_R10_J45_v19_v16_v17  (8751 nt, box=96, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+8751 nt, 67 strands; scaffold=#14 (5432 nt), 66 staples
+INITIAL : 0/66 staples off (0.0%)
+FINAL   : 10/66 staples off (15.2%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  11: median 14.21 nm, max 16.94 nm  [OFF]
+    strand  13: median 11.66 nm, max 13.04 nm  [OFF]
+    strand  10: median  9.48 nm, max 11.25 nm  [OFF]
+    strand   9: median  5.95 nm, max  8.10 nm  [OFF]
+    strand   5: median  4.42 nm, max  7.06 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 66
+VERDICT : MARGINAL (15% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J45_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.152
+
+### [10:43:42] chimera_R14_nested_cube_v19_v16_v17  (9074 nt, box=96, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9074 nt, 86 strands; scaffold=#30 (5513 nt), 85 staples
+INITIAL : 0/85 staples off (0.0%)
+FINAL   : 23/85 staples off (27.1%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  29: median 19.49 nm, max 22.03 nm  [OFF]
+    strand  23: median 14.50 nm, max 16.38 nm  [OFF]
+    strand  18: median 14.14 nm, max 16.29 nm  [OFF]
+    strand  12: median 13.62 nm, max 14.91 nm  [OFF]
+    strand  20: median 10.56 nm, max 13.54 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 23 / 85
+VERDICT : MARGINAL (27% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R14_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.271
+
+### [10:55:42] chimera_R12_nested_octa_v19_v16_v17  (9206 nt, box=113, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9206 nt, 85 strands; scaffold=#21 (5793 nt), 84 staples
+INITIAL : 0/84 staples off (0.0%)
+FINAL   : 15/84 staples off (17.9%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  17: median 18.87 nm, max 23.10 nm  [OFF]
+    strand  14: median 16.11 nm, max 16.93 nm  [OFF]
+    strand  13: median 12.99 nm, max 13.87 nm  [OFF]
+    strand  20: median 11.71 nm, max 13.37 nm  [OFF]
+    strand   8: median  7.47 nm, max  8.50 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 15 / 84
+VERDICT : MARGINAL (18% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R12_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.179
+
+### [11:08:10] chimera_R10_snub_cube_v19_v16_v17  (9211 nt, box=97, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9211 nt, 68 strands; scaffold=#14 (5784 nt), 67 staples
+INITIAL : 0/67 staples off (0.0%)
+FINAL   : 11/67 staples off (16.4%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   5: median 15.98 nm, max 17.94 nm  [OFF]
+    strand  12: median 10.44 nm, max 11.46 nm  [OFF]
+    strand   3: median  6.97 nm, max 10.62 nm  [OFF]
+    strand   9: median  5.57 nm, max  6.63 nm  [OFF]
+    strand   7: median  5.55 nm, max  9.06 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 67
+VERDICT : MARGINAL (16% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_snub_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.164
+
+### [11:20:56] chimera_R10_J34_orthobirotunda_v19_v16_v17  (9228 nt, box=100, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9228 nt, 74 strands; scaffold=#14 (5784 nt), 73 staples
+INITIAL : 0/73 staples off (0.0%)
+FINAL   : 10/73 staples off (13.7%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  12: median 17.67 nm, max 20.10 nm  [OFF]
+    strand  11: median 11.99 nm, max 13.97 nm  [OFF]
+    strand   8: median  8.76 nm, max 10.62 nm  [OFF]
+    strand  13: median  7.79 nm, max 11.28 nm  [OFF]
+    strand   5: median  7.37 nm, max  9.67 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 10 / 73
+VERDICT : MARGINAL (14% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J34_orthobirotunda_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.137
+
+### [11:33:57] chimera_R10_J39_v19_v16_v17  (9228 nt, box=106, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9228 nt, 74 strands; scaffold=#14 (5784 nt), 73 staples
+INITIAL : 0/73 staples off (0.0%)
+FINAL   : 11/73 staples off (15.1%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   8: median 17.55 nm, max 18.59 nm  [OFF]
+    strand   4: median  9.39 nm, max 10.56 nm  [OFF]
+    strand   5: median  7.44 nm, max  8.95 nm  [OFF]
+    strand  12: median  7.01 nm, max  9.60 nm  [OFF]
+    strand   3: median  6.29 nm, max  7.74 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 73
+VERDICT : MARGINAL (15% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J39_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.151
+
+### [11:46:23] chimera_R15_nested_cube_v19_v16_v17  (9284 nt, box=96, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9284 nt, 89 strands; scaffold=#33 (5618 nt), 88 staples
+INITIAL : 0/88 staples off (0.0%)
+FINAL   : 26/88 staples off (29.5%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  28: median 11.15 nm, max 14.42 nm  [OFF]
+    strand  24: median  9.20 nm, max 13.92 nm  [OFF]
+    strand  29: median  8.56 nm, max 10.65 nm  [OFF]
+    strand   9: median  7.35 nm, max  8.96 nm  [OFF]
+    strand   1: median  6.93 nm, max  8.22 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 26 / 88
+VERDICT : MARGINAL (30% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R15_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.295
+
+### [11:58:33] chimera_R10_icosidodec_v19_v16_v17  (9316 nt, box=102, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9316 nt, 76 strands; scaffold=#14 (5784 nt), 75 staples
+INITIAL : 0/75 staples off (0.0%)
+FINAL   : 12/75 staples off (16.0%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  11: median 11.92 nm, max 13.02 nm  [OFF]
+    strand  13: median  9.12 nm, max 11.29 nm  [OFF]
+    strand   4: median  8.29 nm, max 10.02 nm  [OFF]
+    strand   2: median  6.59 nm, max  9.34 nm  [OFF]
+    strand  10: median  6.21 nm, max  8.04 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 75
+VERDICT : MARGINAL (16% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_icosidodec_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.16
+
+### [12:11:42] chimera_R10_rhombtriac_v19_v16_v17  (9363 nt, box=103, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9363 nt, 68 strands; scaffold=#14 (5784 nt), 67 staples
+INITIAL : 0/67 staples off (0.0%)
+FINAL   : 13/67 staples off (19.4%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  13: median  9.08 nm, max 10.14 nm  [OFF]
+    strand  10: median  6.94 nm, max  8.82 nm  [OFF]
+    strand  11: median  5.65 nm, max  6.56 nm  [OFF]
+    strand   9: median  5.59 nm, max  6.80 nm  [OFF]
+    strand  12: median  5.21 nm, max  7.35 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 13 / 67
+VERDICT : MARGINAL (19% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_rhombtriac_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.194
+
+### [12:24:23] chimera_R13_nested_octa_v19_v16_v17  (9374 nt, box=113, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9374 nt, 88 strands; scaffold=#24 (5877 nt), 87 staples
+INITIAL : 0/87 staples off (0.0%)
+FINAL   : 20/87 staples off (23.0%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  16: median 15.04 nm, max 16.60 nm  [OFF]
+    strand  13: median 13.72 nm, max 16.37 nm  [OFF]
+    strand   2: median 12.52 nm, max 17.81 nm  [OFF]
+    strand  23: median 10.73 nm, max 12.49 nm  [OFF]
+    strand   3: median 10.10 nm, max 12.01 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 20 / 87
+VERDICT : MARGINAL (23% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R13_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.23
+
+### [12:37:11] chimera_R12_snub_cube_v19_v16_v17  (9757 nt, box=100, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9757 nt, 75 strands; scaffold=#21 (6057 nt), 74 staples
+INITIAL : 0/74 staples off (0.0%)
+FINAL   : 14/74 staples off (18.9%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  15: median 10.50 nm, max 14.71 nm  [OFF]
+    strand  19: median 10.06 nm, max 13.44 nm  [OFF]
+    strand   6: median  8.76 nm, max 10.17 nm  [OFF]
+    strand  14: median  8.66 nm, max 10.47 nm  [OFF]
+    strand   9: median  5.39 nm, max  7.45 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 14 / 74
+VERDICT : MARGINAL (19% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R12_snub_cube_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.189
+
+### [12:50:37] chimera_R16_nested_cube_v19_v16_v17  (9830 nt, box=99, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9830 nt, 95 strands; scaffold=#39 (5891 nt), 94 staples
+INITIAL : 0/94 staples off (0.0%)
+FINAL   : 34/94 staples off (36.2%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  14: median 13.36 nm, max 15.41 nm  [OFF]
+    strand  27: median 10.94 nm, max 12.49 nm  [OFF]
+    strand  15: median  8.72 nm, max  9.62 nm  [OFF]
+    strand  24: median  8.48 nm, max 11.69 nm  [OFF]
+    strand  17: median  7.90 nm, max  9.94 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 34 / 94
+VERDICT : UNSTABLE (36% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R16_nested_cube_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.362
+
+### [13:03:14] chimera_R14_nested_octa_v19_v16_v17  (9878 nt, box=116, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+9878 nt, 94 strands; scaffold=#30 (6129 nt), 93 staples
+INITIAL : 0/93 staples off (0.0%)
+FINAL   : 24/93 staples off (25.8%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  20: median 20.36 nm, max 21.31 nm  [OFF]
+    strand  13: median 17.48 nm, max 19.79 nm  [OFF]
+    strand  23: median 10.46 nm, max 14.32 nm  [OFF]
+    strand   6: median 10.25 nm, max 13.33 nm  [OFF]
+    strand  16: median 10.02 nm, max 10.91 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 24 / 93
+VERDICT : MARGINAL (26% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R14_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.258
+
+### [13:16:21] chimera_R15_nested_octa_v19_v16_v17  (10088 nt, box=116, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+10088 nt, 97 strands; scaffold=#33 (6234 nt), 96 staples
+INITIAL : 0/96 staples off (0.0%)
+FINAL   : 24/96 staples off (25.0%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  19: median 12.95 nm, max 14.04 nm  [OFF]
+    strand  24: median 11.82 nm, max 14.34 nm  [OFF]
+    strand   8: median 10.21 nm, max 12.62 nm  [OFF]
+    strand  14: median  8.76 nm, max 11.78 nm  [OFF]
+    strand   2: median  8.72 nm, max 10.17 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 24 / 96
+VERDICT : MARGINAL (25% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R15_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.25
+
+### [13:29:39] chimera_R16_nested_octa_v19_v16_v17  (10634 nt, box=118, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+10634 nt, 103 strands; scaffold=#39 (6507 nt), 102 staples
+INITIAL : 0/102 staples off (0.0%)
+FINAL   : 37/102 staples off (36.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  37: median 16.56 nm, max 19.42 nm  [OFF]
+    strand  13: median 16.14 nm, max 18.60 nm  [OFF]
+    strand  30: median 10.71 nm, max 12.50 nm  [OFF]
+    strand  15: median 10.12 nm, max 13.88 nm  [OFF]
+    strand  23: median  8.15 nm, max 10.18 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 37 / 102
+VERDICT : UNSTABLE (36% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R16_nested_octa_v19_v16_v17/md_pi/disassoc.json
+    -> UNSTABLE  frac=0.363
+
+### [13:43:25] chimera_R10_pent_icositetra_v19_v16_v17  (10676 nt, box=119, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+10676 nt, 78 strands; scaffold=#14 (6840 nt), 77 staples
+INITIAL : 0/77 staples off (0.0%)
+FINAL   : 11/77 staples off (14.3%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   2: median 12.47 nm, max 13.19 nm  [OFF]
+    strand   3: median  9.49 nm, max 12.45 nm  [OFF]
+    strand  11: median  8.85 nm, max 10.80 nm  [OFF]
+    strand   7: median  8.20 nm, max  8.95 nm  [OFF]
+    strand  10: median  7.69 nm, max  9.39 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 77
+VERDICT : MARGINAL (14% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_pent_icositetra_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.143
+
+### [13:57:13] chimera_R10_trunccuboct_v19_v16_v17  (10872 nt, box=121, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+10872 nt, 74 strands; scaffold=#14 (6840 nt), 73 staples
+INITIAL : 0/73 staples off (0.0%)
+FINAL   : 12/73 staples off (16.4%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  11: median 15.09 nm, max 16.36 nm  [OFF]
+    strand   6: median  8.98 nm, max 14.37 nm  [OFF]
+    strand  10: median  8.98 nm, max 11.40 nm  [OFF]
+    strand   5: median  8.94 nm, max 10.51 nm  [OFF]
+    strand   8: median  7.88 nm, max 12.13 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 73
+VERDICT : MARGINAL (16% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_trunccuboct_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.164
+
+### [14:11:37] chimera_R10_J43_v19_v16_v17  (12022 nt, box=112, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+12022 nt, 95 strands; scaffold=#14 (7544 nt), 94 staples
+INITIAL : 0/94 staples off (0.0%)
+FINAL   : 12/94 staples off (12.8%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand   8: median 14.83 nm, max 15.60 nm  [OFF]
+    strand   7: median 14.21 nm, max 16.02 nm  [OFF]
+    strand   4: median  9.22 nm, max 11.60 nm  [OFF]
+    strand  13: median  7.61 nm, max  8.63 nm  [OFF]
+    strand  11: median  7.10 nm, max  9.35 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 12 / 94
+VERDICT : MARGINAL (13% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_J43_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.128
+
+### [14:27:41] chimera_R10_trunc_dodec_v19_v16_v17  (13338 nt, box=139, steps=3e6)
+=== disassociation analysis (thresh 2.5 nm) ===
+13338 nt, 89 strands; scaffold=#14 (8424 nt), 88 staples
+INITIAL : 0/88 staples off (0.0%)
+FINAL   : 13/88 staples off (14.8%) at t=3000000
+  worst staples (median nt->scaffold dist):
+    strand  11: median 10.94 nm, max 12.02 nm  [OFF]
+    strand   1: median 10.24 nm, max 14.58 nm  [OFF]
+    strand  12: median  8.43 nm, max 10.11 nm  [OFF]
+    strand  13: median  7.40 nm, max 12.08 nm  [OFF]
+    strand   5: median  6.93 nm, max  8.19 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 13 / 88
+VERDICT : MARGINAL (15% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_trunc_dodec_v19_v16_v17/md_pi/disassoc.json
+    -> MARGINAL  frac=0.148
+
+### [14:45:32] chimera_R10_trunc_icosa_v19_v16_v17  (13382 nt, box=128, steps=3e6)
+usage: analyze_disassociation.py [-h] [--dir DIR] [--top TOP] [--conf0 CONF0]
+                                 [--conf CONF] [--traj TRAJ] [--thresh THRESH]
+                                 [--json JSON]
+analyze_disassociation.py: error: no frames in /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_trunc_icosa_v19_v16_v17/md_pi/relax_last.conf
+=== disassociation analysis (thresh 2.5 nm) ===
+13382 nt, 90 strands; scaffold=#14 (8424 nt), 89 staples
+INITIAL : 0/89 staples off (0.0%)
+    -> FAILED  frac=None
+
+### [15:02:09] chimera_R10_triakis_icosa_v19_v16_v17  (16286 nt, box=118, steps=3e6)
+    -> FAILED  frac=None
+
+### [15:02:14] chimera_R10_small_stell_dodeca_v19_v16_v17  (17232 nt, box=142, steps=3e6)
+    -> FAILED  frac=None
+
+### [15:02:19] chimera_R10_rhomb_hexecont_v19_v16_v17  (17448 nt, box=134, steps=3e6)
+    -> FAILED  frac=None
+
+### [15:02:24] chimera_R10_ball_v19_v16_v17  (17607 nt, box=125, steps=3e6)
+    -> FAILED  frac=None
+
+=== BATCH DONE 2026-06-01T15:02:29Z ===

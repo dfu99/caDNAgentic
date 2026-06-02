@@ -1,0 +1,26 @@
+# CPU DNA2 MD relaxation — CUDA unavailable (driver/runtime init fails for all
+# apps incl. torch; nvidia-smi works but cudaGetDeviceCount fails -> needs reboot).
+# Same DNA2 physics as the PI's input_relax, run on CPU. Starts from min_last.conf.
+backend = CPU
+interaction_type = DNA2
+sim_type = MD
+T = 300K
+salt_concentration = 0.5
+max_backbone_force = 5
+max_backbone_force_far = 1
+dt = 0.003
+verlet_skin = 0.5
+thermostat = john
+diff_coeff = 0.5
+newtonian_steps = 103
+steps = 1000000
+refresh_vel = 1
+print_conf_interval = 5000
+conf_file = min_last.conf
+topology = init.top
+lastconf_file = relax_last.conf
+trajectory_file = traj_relax.dat
+energy_file = energy_relax.dat
+restart_step_counter = 1
+print_energy_every = 5000
+time_scale = linear

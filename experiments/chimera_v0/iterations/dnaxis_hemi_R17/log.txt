@@ -1,0 +1,7 @@
+2026-05-21 17:01:16.531892
+Output options: stdout(True) log (True) debug(False) developer(False)
+[INFO]:app.routing.sym_origami:Creating ORIGAMI (filename = hemisphere ; option = s )
+[INFO]:app.routing.marking:Protected list initialized.
+[INFO]:app.routing.scxover:Adding scaffold crossovers to routing and removing colliding staple crossovers.
+[INFO]:app.routing.scxover:Checking if the structure requires multiple scaffolds.
+[INFO]:app.routing.scxover:This origami seems to require only one scaffold.Segmentation skipped.

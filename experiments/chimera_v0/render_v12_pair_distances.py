@@ -11,7 +11,6 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from collections import Counter
 
 OXDNA_NM = 0.8518
 HERE = Path(__file__).resolve().parent
@@ -35,7 +34,7 @@ POLY_COLOR = {"tetra": "red", "octa": "tab:blue", "cube": "purple",
 
 
 def main():
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
+    _, axes = plt.subplots(1, 2, figsize=(13, 5.5))
 
     ax = axes[0]
     for name, pd, mb, poly, _ in DATA:

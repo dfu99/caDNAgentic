@@ -391,6 +391,41 @@
       "dR_eff_nm": 2.83,
       "md_steps": "3e6",
       "t": "2026-05-29T21:41:48+00:00"
+    },
+    "chimera_cube_dome__dnaxis_hemi_R16": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.83,
+      "t": "2026-05-29T22:30:26+00:00"
+    },
+    "chimera_octa_dome__dnaxis_hemi_R16": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.83,
+      "t": "2026-05-29T23:30:29+00:00"
+    },
+    "dnaxis_hemi_R13__dnaxis_hemi_R16": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.83,
+      "t": "2026-05-30T00:30:22+00:00"
+    },
+    "dnaxis_hemi_R22__dnaxis_hemi_R25": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.83,
+      "t": "2026-05-30T01:30:48+00:00"
+    },
+    "dnaxis_hemi_R10__dnaxis_hemi_R14": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.85,
+      "t": "2026-05-30T02:30:19+00:00"
+    },
+    "dnaxis_hemi_R11__dnaxis_hemi_R14": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.85,
+      "t": "2026-05-30T03:30:19+00:00"
+    },
+    "dnaxis_hemi_R15__dnaxis_hemi_R18": {
+      "outcome": "md_failed",
+      "dR_eff_nm": 2.86,
+      "t": "2026-05-30T04:30:27+00:00"
     }
   }
 }

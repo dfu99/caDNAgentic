@@ -21,11 +21,15 @@ source ~/anaconda3/etc/profile.d/conda.sh 2>/dev/null || \
   source ~/miniconda3/etc/profile.d/conda.sh 2>/dev/null || true
 conda activate cn24-agentic 2>/dev/null || true
 
-# Widen the R_eff-match window past the ~2 nm routability guideline: the splicer
-# still enforces its own 5 nm V14 pre-flight, and MD is the real arbiter of
-# whether a marginal-radius splice holds (measure, don't pre-reject). This turns
-# 2 hemi-pairs into 5, keeping the hourly sweep productive instead of exhausted.
-export EXPLORE_DR_THRESH="${EXPLORE_DR_THRESH:-3.0}"
+# Widen the R_eff-match window to the splicer's own 5 nm V14 pre-flight limit: MD
+# is the real arbiter of whether a marginal-radius splice holds (measure, don't
+# pre-reject), and the splicer cheaply rejects anything geometrically unviable
+# before MD. At 3.0 nm the queue was EXHAUSTED (0 untried pairs / 17 components);
+# 5.0 nm unlocks 22 untried pairs — enough to keep the pod saturated for hours.
+export EXPLORE_DR_THRESH="${EXPLORE_DR_THRESH:-5.0}"
+# Wall-clock budget for one invocation's drain loop (minutes). The loop processes
+# pairs back-to-back until the queue drains, the pod drops, or this elapses.
+EXPLORE_MAX_MINUTES="${EXPLORE_MAX_MINUTES:-600}"
 
 echo "===== explore_runpod_cron $(date '+%Y-%m-%d %H:%M:%S') ====="
 # single-instance guard: skip if a previous run is still going
@@ -37,5 +41,23 @@ fi
 echo $$ > "$LOCK"
 trap 'rm -f "$LOCK"' EXIT
 
-python "$REPO/experiments/chimera_v0/explore_runpod_cron.py"
-echo "===== done $(date '+%H:%M:%S') ====="
+# Drain loop: keep the pod busy by processing pairs back-to-back instead of one
+# per hour. The python exits 0 after handling a pair (loop again), 3 when the
+# candidate queue is drained, 4 on pod-down / hard error. A wall-clock budget
+# bounds the invocation so a wedged run can't hold the lock forever.
+DEADLINE=$(( $(date +%s) + 60 * EXPLORE_MAX_MINUTES ))
+n=0
+while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+  python "$REPO/experiments/chimera_v0/explore_runpod_cron.py"
+  rc=$?
+  if [ "$rc" -eq 0 ]; then
+    n=$((n + 1)); continue
+  fi
+  case "$rc" in
+    3) echo "queue drained after $n pairs — stopping until next cron fire" ;;
+    4) echo "pod down / hard error after $n pairs — stopping" ;;
+    *) echo "python rc=$rc after $n pairs — stopping" ;;
+  esac
+  break
+done
+echo "===== done: $n pair(s) this invocation, $(date '+%H:%M:%S') ====="

@@ -1,0 +1,3 @@
+2026-05-20 00:49:39.385299
+Output options: stdout(True) log (True) debug(False) developer(False)
+[INFO]:app.routing.sym_origami:Creating ORIGAMI (filename = hemisphere ; option = s )

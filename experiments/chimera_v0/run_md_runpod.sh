@@ -15,6 +15,19 @@
 # Usage: run_md_runpod.sh <design_dir> [relax_steps] [box] [min_steps]
 #   e.g. run_md_runpod.sh experiments/chimera_v0/iterations/chimera_R12_cube_v12_v16_v17
 set -euo pipefail
+
+# Serialize GPU access on the single RunPod node: only one MD job at a time, so
+# the explore-cron drain loop never collides with a manual confirm/batch run.
+# Wait up to 30 min for the lock, else bail (the caller treats it as a failed
+# pair and moves on) rather than blocking forever.
+_RUNPOD_LOCKDIR=/home/dan/Documents/code/caDNAgentic/logs
+mkdir -p "$_RUNPOD_LOCKDIR"
+exec 9>"$_RUNPOD_LOCKDIR/.runpod_md.lock"
+if ! flock -w 1800 9; then
+  echo "run_md_runpod: pod busy (another MD holds the lock) — skipping" >&2
+  exit 75
+fi
+
 # Resolve the pod from the Mission Control registry (mc runpod register ...),
 # so this survives RunPod reassigning host/port. Env vars override; literal
 # defaults are the last resort.

@@ -163,13 +163,13 @@ def find_built_chimera(out_dir):
 def main():
     if effective_radius is None:
         log_line({"event": "abort", "reason": f"effective_radius import failed: {_import_err}"})
-        return 0
+        return 4  # hard error -> stop the wrapper loop
 
     st = load_state()
     comps = discover_components()
     if len(comps) < 2:
         log_line({"event": "abort", "reason": f"only {len(comps)} components found"})
-        return 0
+        return 3  # no work possible -> stop the wrapper loop
 
     # R_eff per component (cache in state)
     radii = {}
@@ -202,7 +202,7 @@ def main():
                   "n_matched_pairs_total": n_match,
                   "n_tried": len(st["tried"]),
                   "note": "no untried R_eff-matched pair left; widen EXPLORE_DR_THRESH or add components"})
-        return 0
+        return 3  # candidate queue drained -> stop the wrapper loop until next cron fire
 
     dr, lower, upper, r_lo, r_up, key = candidates[0]
     log_line({"event": "select", "lower": lower, "upper": upper,
@@ -245,7 +245,7 @@ def main():
         save_state(st)
         log_line({"event": "pod_down", "pair": key, "info": info,
                   "note": "built OK; deferring MD until pod is reachable (mc runpod register)"})
-        return 0
+        return 4  # pod unreachable -> stop the wrapper loop (no point trying more pairs)
 
     md = subprocess.run(["bash", str(EXP / "run_md_runpod.sh"), str(out_dir), MD_STEPS],
                         capture_output=True, text=True, timeout=3000)
@@ -352,4 +352,4 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as e:
         log_line({"event": "exception", "error": repr(e)})
-        sys.exit(0)
+        sys.exit(4)  # stop the wrapper loop rather than infinitely re-pick a throwing pair

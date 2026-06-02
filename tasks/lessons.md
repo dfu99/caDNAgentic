@@ -1832,3 +1832,37 @@ GOTCHAS (all cost a render):
     the mp4 doesn't appear (so the cron never loses its video).
 
 Date: 2026-06-01.
+
+## Lesson #213
+
+PI Slack 2026-06-01 ("you're not making full utilization of RunPod or running rapid
+enough iterations; set up a cron job to keep yourself more active"). Investigation
+found the REAL bottleneck was NOT cadence — it was an EXHAUSTED candidate queue. The
+explore cron (`30 * * * *`, one pair per fire) had tried all 57 R_eff-matched pairs of
+its 17 components at `EXPLORE_DR_THRESH=3.0`; the log showed hourly `"event":
+"exhausted"` for ~5 h straight while the pod sat idle. Faster cadence alone fixes
+nothing when there is no work to do — diagnose work-availability BEFORE blaming speed.
+
+THREE-PART FIX (codified):
+  1. Refill the queue: `EXPLORE_DR_THRESH` 3.0 -> 5.0 (the splicer's own V14 pre-flight
+     limit; MD is the real arbiter, "measure don't reject"). 0 -> 22 untried pairs.
+  2. Drain loop: explore_runpod_cron.py now exit-codes 0=did-a-pair, 3=queue-drained,
+     4=pod-down/hard-error; explore_runpod_cron.sh loops `while rc==0` within an
+     `EXPLORE_MAX_MINUTES` (default 600) wall-clock budget. So one invocation processes
+     pairs BACK-TO-BACK instead of one/hour — the pod stays saturated. Crontab tightened
+     to `*/15`; the existing pid lock makes overlapping fires no-ops, so */15 just
+     restarts the loop quickly after it drains or dies.
+  3. Pod lock: run_md_runpod.sh had NO mutex, so a drain loop could collide with a
+     manual confirm/batch run on the single GPU. Added an `flock -w 1800` on
+     `logs/.runpod_md.lock` (exit 75 if it can't acquire) so all pod users serialize.
+
+GOTCHA: the top-level `except` in the cron MUST exit non-zero (4), not 0 — otherwise a
+pair that throws is never marked tried, and a `while rc==0` loop re-picks it forever
+(infinite GPU burn). Stop the loop on unexpected exceptions; the next */15 fire retries.
+
+SUSTAINABILITY: 22 pairs ~= 5-7 h of pod time. To never run dry, the next lever is
+GENERATING more components (more DNAxiS hemi radii + more standalone cap shapes), not
+widening DR further (>5 nm mostly rejects at the splicer pre-flight). Tracked as the
+follow-up to O50/O51.
+
+Date: 2026-06-01.

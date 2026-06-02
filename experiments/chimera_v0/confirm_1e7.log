@@ -1,0 +1,20 @@
+=== CONFIRM START 2026-06-01T15:14:46Z  steps=1e7 ===
+queued 11 confirmation runs (smallest-first)
+
+### [15:14:46] chimera_R10_tetrakis_hexa_v19_v16_v17  (6336 nt, box=88, steps=1e7)
+=== disassociation analysis (thresh 2.5 nm) ===
+6336 nt, 52 strands; scaffold=#14 (3936 nt), 51 staples
+INITIAL : 0/51 staples off (0.0%)
+FINAL   : 11/51 staples off (21.6%) at t=10000000
+  worst staples (median nt->scaffold dist):
+    strand   4: median 24.15 nm, max 27.26 nm  [OFF]
+    strand   8: median 21.89 nm, max 24.56 nm  [OFF]
+    strand  13: median 15.75 nm, max 19.50 nm  [OFF]
+    strand   2: median 12.90 nm, max 13.91 nm  [OFF]
+    strand   1: median 11.12 nm, max 16.65 nm  [OFF]
+TRAJ    : 200 frames, off went 0 -> 11 / 51
+VERDICT : MARGINAL (22% of staples disassociated)
+wrote /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/chimera_R10_tetrakis_hexa_v19_v16_v17/md_pi/disassoc_1e7.json
+    -> MARGINAL  frac=0.216
+
+### [15:36:05] chimera_R10_pent_ortho_J32_v19_v16_v17  (7858 nt, box=100, steps=1e7)

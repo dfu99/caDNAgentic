@@ -1,0 +1,9 @@
+2026-05-13 00:44:06.738642
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+Created hemisphere with 3 rings, scaffold = 504 bp
+RingModule [[0.  0.  2.6]] [168, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0. 0. 0.]] [189, 0.0, True] [(0, 0) NA]
+RingModule [[0. 0. 0.]] [189, 0.0, True] [(0, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [168, 2.6, False] [(1, 0) NA]
+RingModule [[0.  0.  5.2]] [147, 5.2, True] [(2, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [168, 2.6, False] [(1, 0) NA]
+RingModule [[0.  0.  2.6]] [168, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0.  0.  5.2]] [147, 5.2, True] [(2, 0) NA]

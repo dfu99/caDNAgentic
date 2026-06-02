@@ -325,3 +325,30 @@ queue:
   started: 2026-05-28 02:17
   completed: 2026-05-28 02:20
   notes: Recovered completion from AFK COMPLETE commit after stale session.
+- objective: Keep experimenting and fully utilizing oxDNA and MD on RunPod to evaluate
+    design hypotheses in creating our novel chimeric structures
+  priority: 3
+  status: completed
+  added: 2026-06-01 03:02
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-06-01 03:02
+  completed: 2026-06-01 03:08
+  notes: Recovered completion from staged Slack response after stale session.
+- objective: 'Data hygiene: Seems like the Runpod storage is full again and probably
+    blocking further saving'
+  priority: 3
+  status: completed
+  added: 2026-06-01 11:11
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-06-01 11:12
+  completed: 2026-06-01 11:21
+  commits: 1
+  notes: "RunPod storage unblocked + root-caused + permanently fixed.\n- Diagnosed:\
+    \ /workspace volume ~20GB QUOTA exhausted (18GB accumulated trajectories).\n \
+    \ df misled (showed 506TB MFS free); dd write-test revealed \"Disk quota exceeded\"\
+    .\n- Pruned 18GB -> 920MB (prune_pod_trajectories.sh --age-hours 0).\n- PERMANENT\
+    \ FIX: run_md_runpod.sh now drops the remote trajectory after each pull,\n  so\
+    \ the batch/confirm/cron runners can't refill the volume. Lesson #210.\n- Corrected\
+    \ lesson #209 item 4: the 5 large-cap "

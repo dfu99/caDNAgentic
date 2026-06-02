@@ -44,7 +44,6 @@ def main():
     bonds = [r[2] for r in R9_RESULTS]
     pairs = [r[1] for r in R9_RESULTS]
     colors = [r[4] for r in R9_RESULTS]
-    nts = [r[3] for r in R9_RESULTS]
     x = range(len(uppers))
     ax.bar([i - 0.2 for i in x], bonds, 0.4, color=colors, edgecolor="black",
            label="R9 V12b max bond")
