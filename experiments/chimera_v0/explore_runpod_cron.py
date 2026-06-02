@@ -327,7 +327,8 @@ def main():
     notify_slack(
         f"{emoji} chimera-explore: *{lower} + {upper}* → {verdict} ({fpct}, dR {dr:.1f}nm) · "
         f"{len(tally)} validated total ({n_stable} stable / {n_marg} marginal) · "
-        f"~{max(len(candidates) - 1, 0)} queued")
+        f"~{max(len(candidates) - 1, 0)} queued",
+        fig=str(fig_prefix) + ".mp4")
 
     # disk hygiene: the verdict + last conf + video are the artifacts; the raw
     # trajectories are large (~170 MB) and reproducible — drop them.
@@ -355,13 +356,19 @@ def update_results_md(st):
         + "\n".join(rows) + "\n")
 
 
-def notify_slack(msg):
-    """Post a one-line heartbeat to Slack directly (no agent turn). Best-effort:
-    never raises, short timeout, so a Slack hiccup can't stall the explore loop."""
+def notify_slack(msg, fig=None):
+    """Post a heartbeat to Slack directly (no agent turn). If a rendered trajectory
+    video `fig` is given, UPLOAD it with `msg` as the caption so every tried pair
+    arrives with its video attached — PI 2026-06-02: "When you try something, you
+    need to send me the rendered trajectory video too." Best-effort: never raises,
+    so a Slack hiccup (or a missing render) can't stall the explore loop."""
     try:
-        if SLACK_NOTIFY.exists():
-            subprocess.run(["bash", str(SLACK_NOTIFY), "caDNAgentic", msg],
-                           capture_output=True, text=True, timeout=30)
+        if not SLACK_NOTIFY.exists():
+            return
+        payload = f"upload:{fig}|{msg}" if (fig and Path(fig).exists()) else msg
+        # video upload (~5 MB) needs more headroom than a text post
+        subprocess.run(["bash", str(SLACK_NOTIFY), "caDNAgentic", payload],
+                       capture_output=True, text=True, timeout=120)
     except Exception:
         pass
 

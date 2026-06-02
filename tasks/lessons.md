@@ -1925,3 +1925,34 @@ families can be auto-evaluated. Until then the pod has no hemisphere work either
 exhausted) → it sits idle. Build the standalone-eval path first.
 
 Date: 2026-06-02.
+
+## Lesson #216 — "when you try something, SEND the rendered trajectory video" — render ≠ deliver
+
+PI 2026-06-02: *"When you try something, you need to send me the rendered trajectory
+video too."* The explore loop was already RENDERING a video per validated pair
+(`render_md_trajectory.py` → `figures/cron_<lower>__<upper>_<date>.mp4` + a `.gif` and
+an `_initial_vs_final.png`) and logging its path — but **never delivering it**. The
+Slack heartbeat (`notify_slack`) posted a text-only line; the video sat on disk unseen.
+Rendering an artifact and reporting a result are NOT the same as the PI seeing the
+artifact. A verdict line ("UNSTABLE, 57% off") is unfalsifiable to the reader without
+the picture; the video is the evidence.
+
+FIX (codified, not just remembered):
+- `development/bin/slack-bot.py` `post_to_project()` gained an additive `upload:` prefix:
+  `upload:/abs/path|caption` → `files_upload_v2(file=..., initial_comment=caption)`.
+  Backward-compatible (the legacy `screenshot:` path and plain text are untouched);
+  falls back to posting the caption as text if the file is missing, so a render hiccup
+  can't silence the heartbeat.
+- `explore_runpod_cron.py` `notify_slack(msg, fig=...)` now uploads the `.mp4` with the
+  heartbeat as its caption — one post carrying both verdict line AND video. Timeout
+  raised 30→120 s for the ~5 MB upload. Call site passes `fig=str(fig_prefix)+".mp4"`.
+- Verified LIVE end-to-end (`slack-notify.sh caDNAgentic "upload:<mp4>|<cap>"` →
+  "Uploaded ... to #cadnagentic", exit 0). Every future validated pair self-delivers.
+
+This generalizes Lesson #214 (a silent loop reads as broken): a loop that reports
+text-only reads as *unverified*. The deliverable of "trying something" is the evidence,
+not the verdict string. NOTE: the raw `traj_relax.dat` is deleted post-run (disk
+hygiene), so the `.mp4`/`.gif`/`.png` are the ONLY surviving record — they cannot be
+re-rendered later. Deliver them at validation time or lose them.
+
+Date: 2026-06-02.
