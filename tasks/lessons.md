@@ -1901,3 +1901,27 @@ or the `mc` env). The base-env import works even though a `print(slack_sdk.__ver
 probe can error — verify the channel by actually POSTING a test line, not by importing.
 
 Date: 2026-06-02.
+
+## Lesson #215 — the R_eff-matched hemisphere splice motif is largely a dead end (1/79 STABLE); use the exhaustion as a pivot signal
+
+After the autonomous loop enumerated the WHOLE R_eff-matched (hemisphere/cap and
+hemi+hemi) splice space — **79 MD-validated splices across 19 components, 0 untried
+pairs left** — the verdict tally is **1 STABLE / 13 MARGINAL / 64 UNSTABLE**. The only
+STABLE is the J43 cap at 9.6% shed. Tight pairs (dR 0–2 nm: the R21/R24 refill) did NOT
+help — they all came back 31–39% UNSTABLE. So R_eff-matching is necessary-but-not-
+sufficient: the seam holds or fails for reasons beyond radius match (cap face-count /
+sphericity / curvature continuity — see the O49 face-count pattern).
+
+STRATEGIC TAKEAWAY: when an autonomous search exhausts a parameterized motif at a low
+hit-rate, that exhaustion IS the result — don't keep widening the same knob (more
+hemisphere radii kept producing UNSTABLE). Pivot the representation. Here: to
+non-hemisphere shapes via the generalized surface-of-revolution emitter + MAP-Elites
+(O52, tasks/research.md). Figure: `figures/chimera_exploration_scorecard.png`.
+
+GOTCHA: `discover_components()` globs `dnaxis_hemi*` only, and the splicer assumes a
+PAIR. New standalone shapes (`dnaxis_capsule_*`, `dnaxis_ellipsoid_*`) are NOT picked up
+and have no single-structure MD path yet — that wiring is the gate before the new shape
+families can be auto-evaluated. Until then the pod has no hemisphere work either (queue
+exhausted) → it sits idle. Build the standalone-eval path first.
+
+Date: 2026-06-02.

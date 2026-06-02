@@ -1,25 +1,43 @@
 # Planning -- caDNAgentic
 
-## LATEST (2026-06-02, PI Slack 02:56: "what is wrong with your iteration frequency? no updates in 3 h, RunPod idle")
+## TOP PRIORITY (set 2026-06-02, PI Slack: "try structures other than chimeric hemispheres; what algorithm codifies shape mutation?")
 
-**DONE — visibility was the real defect (lesson #214):** the drain loop *was*
-iterating fine — **19 pairs MD-validated in 3.5 h (~11 min/pair), GPU 65%** — but the
-cron posted **nothing to Slack**, so it looked dead. Three fixes (live + committed):
-(1) `notify_slack()` posts a one-line heartbeat per validated pair via
-`development/bin/slack-notify.sh` (direct post, not `mc send`), plus push alerts on
-`exhausted`/`pod_down`; (2) ChimeraX pretty-render reserved for MARGINAL/STABLE keepers,
-UNSTABLE gets the ~15 s matplotlib render → higher GPU duty cycle; (3) queue had ALSO
-drained to **2 untried pairs** → generated DNAxiS hemi **R21, R24** (emitter now renames
-`prova.*`→`hemisphere.*`) → **14 pairs queued**. Confirmed: pair `R13+R18` running under
-the new code, validates ~07:12Z (first live heartbeat). Figure:
-`figures/iteration_cadence_2026-06-02.png`.
+**PIVOT — the chimeric-hemisphere space is EXHAUSTED and largely a dead end.** The
+autonomous loop has now MD-validated **79 R_eff-matched splices across 19 components;
+only 1 is STABLE** (J43 cap, 9.6%) — 13 MARGINAL, 64 UNSTABLE, 0 untried pairs left
+(O53, `figures/chimera_exploration_scorecard.png`). The pod is idle. This empirically
+justifies the PI's steer: stop feeding the hemisphere grid, move to other shapes.
 
-**STILL OPEN:** R19/R23 fail DNAxiS routing (ring-adjacency `KeyError`) — not all integer
-radii build; the radius grid has holes. To keep the pod fed past ~2.5 h, generate more
-buildable radii + standalone caps (the #213/#214 sustainability lever). The `exhausted`
-Slack alert now tells us when.
+**ALGORITHM (decided, O52, `tasks/research.md`):** MAP-Elites (quality-diversity) over
+a generative shape grammar — diversity is the goal, MD fitness is expensive → QD +
+geometric surrogate. Genotype families: (1) curved surface-of-revolution profile r(z);
+(2) Conway mesh operators; (3) chimeric module graph.
 
-## NEXT PRIORITY (set 2026-06-01, PI Slack: "fully utilize RunPod on novel chimeras")
+**NEXT STEPS (in order):**
+1. *Make the idle pod productive on non-hemisphere shapes NOW.* The explore loop only
+   scores hemi+cap **pairs**; add a standalone-structure MD path so a lone capsule/
+   ellipsoid/cone is scored. Quickest: stage `hemisphere.{top,oxdna}`→`chimera.*` and
+   run `run_md_runpod.sh` directly. First non-hemisphere MD verdicts.
+2. Generate a diverse curved-shape batch (capsule/ellipsoid/cone/superquadric × a few
+   sizes) via the generalized `emit_hemisphere_dnaxis.py --shape …` (done: engine +
+   2 proofs). Pre-filter with the offline ring maxjump proxy to dodge routing KeyErrors.
+3. Geometric-descriptor extractor (sphericity/genus/aspect/R_eff) → surrogate features
+   + MAP-Elites archive (JSON grid).
+4. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
+
+### Recently Completed (2026-06-02)
+- **O51 — explore loop made observable** (lesson #214): per-pair Slack heartbeat via
+  `slack-notify.sh` + push on exhausted/pod_down; ChimeraX render reserved for keepers
+  (UNSTABLE→fast matplotlib) for GPU duty cycle. `figures/iteration_cadence_2026-06-02.png`.
+- **R21/R24 refill ran to completion** — 7 new hemi pairs, ALL UNSTABLE (31–39%);
+  reinforced the exhaustion finding. Emitter now renames `prova.*`→`hemisphere.*`.
+- **O52 — surface-of-revolution shape engine** + MAP-Elites plan; built+routed capsule
+  & prolate ellipsoid. `figures/shape_mutation_algorithm.png`.
+- **O53 — hemisphere splice space mapped to exhaustion** (1/79 STABLE).
+
+---
+
+## SUPERSEDED — prior priority (set 2026-06-01, "fully utilize RunPod on novel chimeras"; now exhausted, see O53)
 
 PI Slack 2026-06-01 ("keep experimenting and fully utilizing oxDNA and MD on RunPod
 to evaluate design hypotheses in creating our novel chimeric structures"). Pod was

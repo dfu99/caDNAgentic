@@ -1469,4 +1469,58 @@ objectives:
       first-class feature of any autonomous loop, not an afterthought. Heartbeats are
       now live; the cadence timeline shows the loop was never actually idle. Queue
       refill bought ~2.5 h; the new exhausted-alert closes the sustainability loop.
+    connects_to: O52
+
+  - id: O52
+    date: 2026-06-02
+    statement: Generalized the DNAxiS emitter into a surface-of-revolution shape engine; codified MAP-Elites shape-mutation plan.
+    methodology: |
+      PI Slack: "try structures other than chimeric hemispheres; what algorithm
+      codifies shape mutation?" Recognized build_hemisphere_rings was a sphere-profile
+      special case of a ring-stack discretizer where the radius profile r(z) is the
+      shape genotype. Generalized emit_hemisphere_dnaxis.py with a profile registry
+      {hemisphere, ellipsoid, paraboloid, cone, capsule, superquadric} + --shape/
+      --aspect/--exponent knobs; hemisphere path byte-identical (cron-safe). Built+
+      routed 2 non-hemispheres. Wrote tasks/research.md recommending MAP-Elites
+      (quality-diversity) over a 3-family grammar (curved profiles / Conway mesh
+      operators / chimeric module graph) with a geometric surrogate gating MD fitness.
+    metrics:
+      new_shape_families: 6
+      non_hemispheres_built_and_routed: 2
+      capsule_R12_nt: 3612
+      ellipsoid_prolate_R12_nt: 2310
+      routing_time_sec: 9
+      hemisphere_backward_compat: byte-identical
+    figures:
+      - figures/shape_mutation_algorithm.png
+    conclusions: |
+      "Codify shape mutation" = make r(z) (or the mesh / module-graph) the genotype
+      with typed operators; QD is the right search because diversity is the explicit
+      goal and MD fitness is expensive. The hemisphere is now one point in a continuous
+      shape space we can mutate.
+    connects_to: O53
+
+  - id: O53
+    date: 2026-06-02
+    statement: Mapped the chimeric-hemisphere splice space to exhaustion — only 1 of 79 MD-validated splices is STABLE.
+    methodology: |
+      The autonomous explore loop (lessons #213/#214) ran every R_eff-matched
+      (hemisphere/cap) pair within the 5 nm seam limit across 19 components,
+      MD-validating each on RunPod and scoring staple disassociation. Tallied all
+      verdicts from cron_explore_state.json and plotted shedding-% vs R_eff mismatch.
+    metrics:
+      components: 19
+      splices_md_validated: 79
+      stable: 1
+      marginal: 13
+      unstable: 64
+      untried_matched_pairs_remaining: 0
+      only_stable_result: "J43 cap, 9.6% shed"
+    figures:
+      - figures/chimera_exploration_scorecard.png
+    conclusions: |
+      The R_eff-matched hemisphere+cap (and hemi+hemi) splice motif rarely holds —
+      1/79 STABLE. The space is now fully enumerated and largely a dead end, which
+      empirically justifies the PI's steer to non-hemisphere shapes (O52). Next GPU
+      time should go to the new shape families, not more hemisphere radii.
     connects_to: null
