@@ -27,10 +27,27 @@ revealed "Disk quota exceeded". Corrected lesson #209 item 4 (it was DISK, not a
 GPU-mem ceiling). Pruned 18 GB -> 920 MB; PERMANENTLY FIXED by patching
 `run_md_runpod.sh` to drop the remote trajectory after each pull.
 
-**IN PROGRESS — 1e7 confirmation (relaunched 2026-06-01T15:14Z, post-fix):**
-`run_md_runpod_confirm.sh 1e7` over the top 11 novel caps, smallest-first
-(tetrakis_hexa running, push confirmed past the disk error). Results:
-`confirm_1e7_results.jsonl`. ~6–8 h GPU. A tracked waiter will report on completion.
+**DONE — 1e7 confirmation (finished 2026-06-01T20:16Z):** `confirm_1e7_results.jsonl`.
+Notable: **J43 cap STABLE at 9.6%** shedding — a new stable novel cap alongside
+cube/octa. (Full leaderboard cross-check vs the MagicDNA edge-gradient law still TODO.)
+
+**DONE — RunPod saturation: drain-loop cron (2026-06-01, PI Slack "not full
+utilization / rapid enough iterations; set up a cron", lesson #213):** Root cause was
+an **exhausted queue**, NOT cadence — the hourly cron had tried all 57 R_eff-matched
+pairs of its 17 components and logged `exhausted` hourly for ~5 h while the GPU sat
+idle. Fix (live): (1) `EXPLORE_DR_THRESH` 3→5 nm → **0→22 untried pairs**; (2)
+explore_runpod_cron.{py,sh} now a **drain loop** (exit-code 0/3/4 → process pairs
+back-to-back within `EXPLORE_MAX_MINUTES=600`), crontab `30 * * * *`→`*/15`; (3)
+`flock` pod lock in run_md_runpod.sh. Launched now: pair 1/22 building, MD on GPU.
+
+**NEXT LEVER — generate more building blocks (keep the pod fed past tonight):** 22
+pairs ≈ 5–7 h. Widening DR further just hits the splicer's 5 nm reject wall, so the
+real fuel is **new components**: (a) fill the DNAxiS hemisphere radius grid (R17, R19,
+R21, R23, R24…), (b) build more standalone cap shapes (dome/Johnson caps as pairable
+`upper` components, not just full nested chimeras). Each new component combinatorially
+adds R_eff-matched pairs. Wire a generator so `discover_components()` never runs dry.
+
+**IN PROGRESS (superseded above):** the 1e7 confirm + the original hourly cron.
 
 **DONE — LOCAL trajectory disk policy + headless renderer (2026-06-01, PI Slack
 "don't save every trajectory; render prettier videos", O50, lessons #211/#212):**
