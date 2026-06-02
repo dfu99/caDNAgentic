@@ -1988,3 +1988,36 @@ these standalone shapes were validated out-of-band — wire the loop to enumerat
 so the pod sweeps them autonomously (planning.md NEXT STEP).
 
 Date: 2026-06-02.
+
+## Lesson #218 — pretty trajectory renders DO work via ChimeraX, but the cron was silently falling back to matplotlib; + a standalone-SoR sweep keeps the pod fed
+
+PI 2026-06-02: "render prettier trajectory videos using established software like vmd,
+oxdna-viewer, or chimerax. And explore liberally to keep the runpod active."
+
+RENDER. `render_traj_chimerax.py` (oat oxDNA_PDB → multi-MODEL PDB → ChimeraX cartoon,
+nucleotide-ladder, per-strand colour, silhouettes, offscreen software GL) produces a
+genuinely beautiful render — verified on dnaxis_ellipsoid_prolate_R12. BUT it was only
+invoked for keepers (STABLE/MARGINAL), and even then it likely OOM-stalled: loading 60
+full-atom models at once thrashes offscreen software GL to ~8 GB RSS and barely renders
+in 9 min. So the cron almost certainly fell back to the matplotlib point-cloud for
+EVERYTHING (that's the ugly render the PI was reacting to). FIXES:
+  • cron render policy now ALWAYS ChimeraX (all verdicts, chimeras + non-chimeras), with
+    matplotlib only as a fallback when ChimeraX yields 0 frames.
+  • `--max-frames 30` is the reliable sweet spot (60 thrashes; 30 loads ~4 GB, renders in
+    a few min). Both cron and the SoR sweep use 30.
+  • Tools confirmed on the box: `chimerax` /usr/bin, `vmd` /usr/local/bin, `oat` (oxDNA_PDB).
+    No oxView (browser-only; not headless-friendly). ChimeraX is the headless path.
+
+EXPLORE. The chimera-pair loop EXHAUSTED its R_eff-matched space (104/104 pairs) and the
+pod sat at 0% util. New `explore_sor_standalone.py` keeps it fed with the high-EV work
+(single-tool SoR shapes, lesson #217): a 10-shape grid (capsule/prolate-ellipsoid/sphere
+proven-routable first; cone/paraboloid/superquadric exploratory), each emit → stage →
+run_md_runpod.sh (3e6) → analyze → ChimeraX render → upload video → commit. Idempotent
+(state file), one shape at a time (shares run_md_runpod.sh's GPU flock). Launched; pod
+went 0%→53% util on shape 1 (capsule_R10).
+GOTCHA: oblate ellipsoids (aspect<1) KeyError in dnaxis routing (radius changes too fast
+between adjacent rings) — exactly the maxjump-proxy pre-filter planning.md flagged. The
+sweep treats a failed emit as a local skip (no pod waste) and moves on, so a mixed grid
+is fine; just front-load proven-routable families so the pod gets work immediately.
+
+Date: 2026-06-02.

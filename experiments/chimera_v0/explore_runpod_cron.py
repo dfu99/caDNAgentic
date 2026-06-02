@@ -290,21 +290,21 @@ def main():
     date = datetime.now().strftime("%Y-%m-%d")
     fig_prefix = FIG_DIR / f"cron_{lower}__{upper}_{date}"
     title = f"{lower} + {upper} (dR_eff {dr:.1f}nm) -> {verdict}"
-    # Render policy (GPU duty cycle): the pretty ChimeraX render costs ~3-5 min
-    # of LOCAL CPU per pair, during which the single pod GPU sits IDLE waiting for
-    # the next MD. Spend that only on keepers (MARGINAL/STABLE) — the trajectories
-    # worth a second look. UNSTABLE blobs (the majority) get the fast matplotlib
-    # point-cloud (~15 s) so we still keep a record but the GPU restarts far sooner.
-    # Reproducibility files (init.top/conf + input) are kept, so any skipped pretty
-    # render can be regenerated on demand.
-    pretty = False
-    if verdict in ("STABLE", "MARGINAL"):
-        subprocess.run(["python", str(EXP / "render_traj_chimerax.py"),
-                        "--top", str(md_dir / "init.top"),
-                        "--traj", str(md_dir / "traj_relax.dat"),
-                        "--out", str(fig_prefix)],
-                       capture_output=True, text=True)
-        pretty = (Path(str(fig_prefix) + ".mp4")).exists()
+    # Render policy: PRETTY ChimeraX render for EVERY verdict — chimeras and
+    # non-chimeras, UNSTABLE included (PI 2026-06-02: "render prettier trajectory
+    # videos using established software like vmd, oxdna-viewer, or chimerax"). The
+    # old GPU-duty-cycle worry (the ~3-5 min local ChimeraX render stalls the next
+    # pod MD) is moot now that the standalone-SoR sweep keeps the pod fed in
+    # parallel. Fall back to the fast matplotlib point-cloud only if ChimeraX fails
+    # (offscreen software GL can OOM on the largest structures).
+    # 30 frames is the reliable sweet spot: 60 models loaded at once thrashes
+    # offscreen software GL to ~8 GB and stalls; 30 renders cleanly in a few min.
+    subprocess.run(["python", str(EXP / "render_traj_chimerax.py"),
+                    "--top", str(md_dir / "init.top"),
+                    "--traj", str(md_dir / "traj_relax.dat"),
+                    "--out", str(fig_prefix), "--max-frames", "30"],
+                   capture_output=True, text=True)
+    pretty = (Path(str(fig_prefix) + ".mp4")).exists()
     if not pretty:
         subprocess.run(["python", str(EXP / "render_md_trajectory.py"),
                         "--dir", str(md_dir), "--out", str(fig_prefix),
