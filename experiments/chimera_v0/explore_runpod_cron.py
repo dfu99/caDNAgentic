@@ -38,6 +38,10 @@ RESULTS_MD = EXP / "cron_explore_RESULTS.md"
 FIG_DIR = REPO / "figures"
 REGISTRY = Path(os.environ.get(
     "RUNPOD_REGISTRY", "/home/dan/Documents/code/development/status/runpod-active.json"))
+# Direct Slack post (no agent turn / no recursion) so the PI can SEE the loop
+# iterate in real time. Before this the cron was 100% silent to Slack — the #1
+# reason the PI saw "no updates in 3 hours" while git was committing every ~11 min.
+SLACK_NOTIFY = Path("/home/dan/Documents/code/development/bin/slack-notify.sh")
 
 DR_THRESH = float(os.environ.get("EXPLORE_DR_THRESH", "2.0"))   # nm
 MD_STEPS = os.environ.get("EXPLORE_MD_STEPS", "3e6")            # screening length
@@ -202,6 +206,10 @@ def main():
                   "n_matched_pairs_total": n_match,
                   "n_tried": len(st["tried"]),
                   "note": "no untried R_eff-matched pair left; widen EXPLORE_DR_THRESH or add components"})
+        notify_slack(
+            f"⚠️ chimera-explore queue *drained*: {len(comps)} components, all "
+            f"{n_match} R_eff-matched pairs tried. Pod will idle until new components "
+            f"are generated (filling the hemisphere radius grid).")
         return 3  # candidate queue drained -> stop the wrapper loop until next cron fire
 
     dr, lower, upper, r_lo, r_up, key = candidates[0]
@@ -245,6 +253,9 @@ def main():
         save_state(st)
         log_line({"event": "pod_down", "pair": key, "info": info,
                   "note": "built OK; deferring MD until pod is reachable (mc runpod register)"})
+        notify_slack(
+            f"🔌 chimera-explore: RunPod *unreachable* ({info}). Built {key} but MD "
+            f"is paused — re-register the pod (`mc runpod register ...`) to resume.")
         return 4  # pod unreachable -> stop the wrapper loop (no point trying more pairs)
 
     md = subprocess.run(["bash", str(EXP / "run_md_runpod.sh"), str(out_dir), MD_STEPS],
@@ -278,18 +289,26 @@ def main():
             pass
     date = datetime.now().strftime("%Y-%m-%d")
     fig_prefix = FIG_DIR / f"cron_{lower}__{upper}_{date}"
-    # Pretty render via ChimeraX (oat -> PDB -> offscreen frames -> ffmpeg).
-    # Falls back to the matplotlib point-cloud renderer if oat/chimerax/ffmpeg
-    # are unavailable or the render fails, so the cron never loses its video.
-    subprocess.run(["python", str(EXP / "render_traj_chimerax.py"),
-                    "--top", str(md_dir / "init.top"),
-                    "--traj", str(md_dir / "traj_relax.dat"),
-                    "--out", str(fig_prefix)],
-                   capture_output=True, text=True)
-    if not (Path(str(fig_prefix) + ".mp4")).exists():
+    title = f"{lower} + {upper} (dR_eff {dr:.1f}nm) -> {verdict}"
+    # Render policy (GPU duty cycle): the pretty ChimeraX render costs ~3-5 min
+    # of LOCAL CPU per pair, during which the single pod GPU sits IDLE waiting for
+    # the next MD. Spend that only on keepers (MARGINAL/STABLE) — the trajectories
+    # worth a second look. UNSTABLE blobs (the majority) get the fast matplotlib
+    # point-cloud (~15 s) so we still keep a record but the GPU restarts far sooner.
+    # Reproducibility files (init.top/conf + input) are kept, so any skipped pretty
+    # render can be regenerated on demand.
+    pretty = False
+    if verdict in ("STABLE", "MARGINAL"):
+        subprocess.run(["python", str(EXP / "render_traj_chimerax.py"),
+                        "--top", str(md_dir / "init.top"),
+                        "--traj", str(md_dir / "traj_relax.dat"),
+                        "--out", str(fig_prefix)],
+                       capture_output=True, text=True)
+        pretty = (Path(str(fig_prefix) + ".mp4")).exists()
+    if not pretty:
         subprocess.run(["python", str(EXP / "render_md_trajectory.py"),
                         "--dir", str(md_dir), "--out", str(fig_prefix),
-                        "--title", f"{lower} + {upper} (dR_eff {dr:.1f}nm) -> {verdict}"],
+                        "--title", title],
                        capture_output=True, text=True)
 
     st["tried"][key] = {"outcome": "validated", "verdict": verdict, "frac": frac,
@@ -298,6 +317,17 @@ def main():
     save_state(st)
     log_line({"event": "validated", "pair": key, "verdict": verdict, "frac": frac,
               "dR_eff_nm": round(dr, 2), "figure": str(fig_prefix) + ".mp4"})
+
+    # Slack heartbeat — one compact line per pair so the loop's pulse is visible.
+    tally = [v for v in st["tried"].values() if v.get("outcome") == "validated"]
+    n_stable = sum(1 for v in tally if v.get("verdict") == "STABLE")
+    n_marg = sum(1 for v in tally if v.get("verdict") == "MARGINAL")
+    emoji = {"STABLE": "✅", "MARGINAL": "🟡", "UNSTABLE": "❌"}.get(verdict, "•")
+    fpct = f"{100*frac:.0f}% off" if isinstance(frac, (int, float)) else "?"
+    notify_slack(
+        f"{emoji} chimera-explore: *{lower} + {upper}* → {verdict} ({fpct}, dR {dr:.1f}nm) · "
+        f"{len(tally)} validated total ({n_stable} stable / {n_marg} marginal) · "
+        f"~{max(len(candidates) - 1, 0)} queued")
 
     # disk hygiene: the verdict + last conf + video are the artifacts; the raw
     # trajectories are large (~170 MB) and reproducible — drop them.
@@ -323,6 +353,17 @@ def update_results_md(st):
         "| pair | dR_eff (nm) | build | verdict | staples off (frac) |\n"
         "|------|-------------|-------|---------|--------------------|\n"
         + "\n".join(rows) + "\n")
+
+
+def notify_slack(msg):
+    """Post a one-line heartbeat to Slack directly (no agent turn). Best-effort:
+    never raises, short timeout, so a Slack hiccup can't stall the explore loop."""
+    try:
+        if SLACK_NOTIFY.exists():
+            subprocess.run(["bash", str(SLACK_NOTIFY), "caDNAgentic", msg],
+                           capture_output=True, text=True, timeout=30)
+    except Exception:
+        pass
 
 
 def git_commit(lower, upper, verdict, frac):
