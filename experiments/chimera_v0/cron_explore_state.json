@@ -434,6 +434,14 @@
       "dR_eff_nm": 3.38,
       "md_steps": "3e6",
       "t": "2026-06-02T03:42:11+00:00"
+    },
+    "dnaxis_hemi_R11__j34_orthobirotunda": {
+      "outcome": "validated",
+      "verdict": "MARGINAL",
+      "frac": 0.151,
+      "dR_eff_nm": 3.38,
+      "md_steps": "3e6",
+      "t": "2026-06-02T03:54:28+00:00"
     }
   }
 }
