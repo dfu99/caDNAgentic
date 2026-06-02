@@ -1866,3 +1866,38 @@ widening DR further (>5 nm mostly rejects at the splicer pre-flight). Tracked as
 follow-up to O50/O51.
 
 Date: 2026-06-01.
+
+## Lesson #214 — A silent autonomous loop reads as "broken/idle" no matter how fast it runs; push a heartbeat
+
+PI Slack 2026-06-02, 02:56 ("what is wrong with your iteration frequency? no updates in
+3 hours and RunPod appears idle"). The loop was FINE: 19 pairs MD-validated in the prior
+3.5 h (~11 min/pair), GPU at 65%, committing to git every ~11 min. The defect was purely
+OBSERVABILITY — the cron posted NOTHING to Slack, so from the PI's only vantage point
+(the channel) it looked dead. *Doing the work is not enough; an unattended worker must
+broadcast its pulse on the channel the human actually watches.* git commits are not a
+human-facing signal.
+
+THREE FIXES (codified in explore_runpod_cron.py + .sh):
+  1. Heartbeat: `notify_slack()` posts one compact line per validated pair via
+     `development/bin/slack-notify.sh <project> <msg>` — a DIRECT Slack post (slack_sdk),
+     NOT `mc send` (which injects a prompt and spawns a whole agent turn -> recursion /
+     flood). Best-effort: wrapped in try/except + 30 s timeout so a Slack hiccup can
+     never stall the explore loop. Also push on the stall events that actually cause
+     idleness: `exhausted` (queue drained) and `pod_down`.
+  2. GPU duty cycle: the pretty ChimeraX render is ~3-5 min of LOCAL CPU per pair during
+     which the single pod GPU sits idle waiting for the next MD. Reserve it for keepers
+     (MARGINAL/STABLE); UNSTABLE (the majority) gets the ~15 s matplotlib render. The pod
+     restarts MD far sooner. Reproducibility files are kept, so a skipped pretty render
+     is regenerable on demand (consistent with the keep-videos-and-verdicts policy #211).
+  3. Queue had ALSO genuinely drained to 2 untried pairs (the #213 sustainability risk,
+     realized). Generated DNAxiS hemi R21/R24 -> 14 pairs queued. NOTE: DNAxiS `save()`
+     writes the default project name `prova.*`; emit_hemisphere_dnaxis.py now renames to
+     `hemisphere.{top,conf,oxdna}` so new radii are discoverable with no manual mv. Some
+     radii (R19, R23) fail routing with a ring-adjacency `KeyError` in crossover.py — not
+     all integer radii are buildable; check the output before assuming success.
+
+GOTCHA: `slack-notify.sh` resolves a python that can `import slack_sdk` (anaconda3 base
+or the `mc` env). The base-env import works even though a `print(slack_sdk.__version__)`
+probe can error — verify the channel by actually POSTING a test line, not by importing.
+
+Date: 2026-06-02.
