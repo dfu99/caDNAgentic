@@ -702,6 +702,20 @@
       "dR_eff_nm": 4.73,
       "md_steps": "3e6",
       "t": "2026-06-02T10:31:14+00:00"
+    },
+    "dnaxis_hemi_R12__dnaxis_hemictrl_R12": {
+      "outcome": "rejected",
+      "dR_eff_nm": 0.0,
+      "rc": 2,
+      "t": "2026-06-02T21:45:02+00:00"
+    },
+    "dnaxis_hemi_R13__dnaxis_hemictrl_R12": {
+      "outcome": "validated",
+      "verdict": "UNSTABLE",
+      "frac": 0.525,
+      "dR_eff_nm": 0.93,
+      "md_steps": "3e6",
+      "t": "2026-06-02T21:52:35+00:00"
     }
   }
 }
