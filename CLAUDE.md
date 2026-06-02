@@ -140,3 +140,4 @@ and reproduction instructions.
 |------|----------------|
 | `tasks/planning.md` | Starting any session, checking priorities |
 | `tasks/lessons.md` | Before modifying tools or pipelines, before working with any subsystem |
+| `tasks/research.md` | Designing shape exploration / search & mutation algorithms / new structure families |

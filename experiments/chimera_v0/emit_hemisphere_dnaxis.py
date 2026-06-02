@@ -33,16 +33,90 @@ def build_hemisphere_rings(radius_nm: float, interhelical: float, axial_rise: fl
     we leave the apex open since the chimera will splice the equator (z=0)
     to the J34 dome and the apex doesn't matter for verification.
     """
+    return build_surface_rings(sphere_profile(radius_nm), radius_nm, interhelical,
+                               axial_rise, min_ring_radius=min_ring_radius)
+
+
+# ---------------------------------------------------------------------------
+# Surface-of-revolution shape engine.
+#
+# Every shape here is a stack of coaxial DNA rings at heights z with radius
+# r(z). The hemisphere is just r(z)=sqrt(R^2-z^2). Generalizing that ONE
+# function turns the emitter into a shape GENERATOR whose genotype is the
+# radius profile + its parameters -- this is the substrate for algorithmic
+# shape mutation (perturb the params; switch the profile family). The whole
+# routing pipeline downstream is profile-agnostic (it only consumes rings).
+# ---------------------------------------------------------------------------
+
+def sphere_profile(R):
+    """Hemisphere / sphere cap. r(z)=sqrt(R^2-z^2)."""
+    return lambda z: math.sqrt(max(R * R - z * z, 0.0))
+
+
+def ellipsoid_profile(R, aspect):
+    """Oblate (aspect<1, squashed dome) / prolate (aspect>1, tall dome).
+    Equatorial radius R; polar semi-axis c=aspect*R. r(z)=R*sqrt(1-(z/c)^2)."""
+    c = aspect * R
+    return lambda z: R * math.sqrt(max(1.0 - (z / c) ** 2, 0.0))
+
+
+def paraboloid_profile(R, height):
+    """Rounded bullet/nose. r(z)=R*sqrt(1-z/H)."""
+    return lambda z: R * math.sqrt(max(1.0 - z / height, 0.0))
+
+
+def cone_profile(R, height):
+    """Funnel / straight taper. r(z)=R*(1-z/H)."""
+    return lambda z: R * max(1.0 - z / height, 0.0)
+
+
+def capsule_profile(R, cyl_height):
+    """Tube of radius R for z<cyl_height, then a hemispherical cap."""
+    return lambda z: R if z <= cyl_height else math.sqrt(max(R * R - (z - cyl_height) ** 2, 0.0))
+
+
+def superquadric_profile(R, height, n):
+    """Superellipsoid-of-revolution: r(z)=R*(1-(z/H)^n)^(1/n).
+    n=2 -> ellipse, n->inf -> flat-topped cylinder, n<1 -> pinched/concave."""
+    return lambda z: R * max(1.0 - (z / height) ** n, 0.0) ** (1.0 / n)
+
+
+def make_profile(shape, R, aspect, exponent):
+    """Genotype -> radius profile r(z) and z_max. `shape` selects the family;
+    aspect/exponent are its continuous mutation knobs."""
+    if shape in ("hemisphere", "sphere"):
+        return sphere_profile(R), R
+    if shape == "ellipsoid":
+        return ellipsoid_profile(R, aspect), aspect * R
+    if shape == "paraboloid":
+        return paraboloid_profile(R, aspect * R), aspect * R
+    if shape == "cone":
+        return cone_profile(R, aspect * R), aspect * R
+    if shape == "capsule":
+        # cyl section = aspect*R tall, then an R-radius hemispherical cap
+        return capsule_profile(R, aspect * R), aspect * R + R
+    if shape == "superquadric":
+        return superquadric_profile(R, aspect * R, exponent), aspect * R
+    raise ValueError(f"unknown shape '{shape}'")
+
+
+def build_surface_rings(r_of_z, z_max, interhelical, axial_rise, min_ring_radius=12.0):
+    """Discretize a surface of revolution r(z) into DNAxiS rings.
+
+    Stacks rings from z=0 (equator/splice plane) upward by `interhelical`,
+    truncating where the ring radius drops below `min_ring_radius` (beyond that
+    the inter-ring jump exceeds the crossover bond length and auto_connections
+    drops the link -- the same apex-truncation the hemisphere uses).
+    """
     rings = []
     z = 0.0
     dirbit = True
-    while z < radius_nm - interhelical * 0.5:
-        r = math.sqrt(radius_nm * radius_nm - z * z)
+    while z < z_max - interhelical * 0.5:
+        r = r_of_z(z)
         if r < min_ring_radius:
             break
         bp = int(round(2 * math.pi * r / axial_rise))
-        # round to multiple of XOVER_FACTOR (e.g. 21) for better routing alignment
-        bp = (bp // 21) * 21
+        bp = (bp // 21) * 21      # multiple of XOVER_FACTOR for routing alignment
         if bp < 42:
             break
         rings.append([bp, round(z, 6), dirbit])
@@ -53,7 +127,16 @@ def build_hemisphere_rings(radius_nm: float, interhelical: float, axial_rise: fl
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--radius", type=float, default=20.0)
+    ap.add_argument("--radius", type=float, default=20.0, help="equatorial radius R (nm)")
+    ap.add_argument("--shape", type=str, default="hemisphere",
+                    choices=["hemisphere", "sphere", "ellipsoid", "paraboloid",
+                             "cone", "capsule", "superquadric"],
+                    help="surface-of-revolution family (the shape genotype)")
+    ap.add_argument("--aspect", type=float, default=1.0,
+                    help="axial knob: ellipsoid c/R, or section-height/R for "
+                         "paraboloid/cone/capsule/superquadric")
+    ap.add_argument("--exponent", type=float, default=2.0,
+                    help="superquadric exponent n (2=ellipse, large=flat-top, <1=concave)")
     ap.add_argument("--out", type=str, required=True, help="output dir")
     ap.add_argument("--scaf", type=str, default="p8064", help="scaffold (m13mp18 / p8064)")
     ap.add_argument("--min-r", type=float, default=None,
@@ -77,10 +160,12 @@ def main():
     # Import config first (needs config.ini in CWD)
     from app import config
 
-    # Build hemisphere ring data (bp, height, dirbit)
+    # Build ring data (bp, height, dirbit) from the chosen surface-of-revolution.
     min_r = args.min_r if args.min_r is not None else max(8.0, args.radius * 0.5)
-    rings = build_hemisphere_rings(args.radius, config.INTERHELICAL, config.AXIAL_RISE,
-                                    min_ring_radius=min_r)
+    r_of_z, z_max = make_profile(args.shape, args.radius, args.aspect, args.exponent)
+    rings = build_surface_rings(r_of_z, z_max, config.INTERHELICAL, config.AXIAL_RISE,
+                                min_ring_radius=min_r)
+    print(f"shape={args.shape} R={args.radius} aspect={args.aspect} exponent={args.exponent}")
     total_bp = sum(r[0] for r in rings)
     print(f"Built {len(rings)} rings, total scaffold bp = {total_bp}")
     for r in rings:
