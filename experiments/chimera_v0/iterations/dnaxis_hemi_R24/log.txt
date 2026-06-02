@@ -1,0 +1,21 @@
+2026-06-02 03:03:30.189654
+Output options: stdout(True) log (True) debug(False) developer(False)
+[INFO]:app.routing.sym_origami:Creating ORIGAMI (filename = hemisphere ; option = s )
+[INFO]:app.routing.marking:Protected list initialized.
+[INFO]:app.routing.scxover:Adding scaffold crossovers to routing and removing colliding staple crossovers.
+[INFO]:app.routing.scxover:Checking if the structure requires multiple scaffolds.
+[INFO]:app.routing.scxover:This origami seems to require only one scaffold.Segmentation skipped.
+[INFO]:app.routing.stxover:Proposed initial placement of staple crossovers.
+[INFO]:app.routing.nicking:Running nicking algorithm.
+[INFO]:app.routing.nicking:Nicking staple into short strands.
+[INFO]:app.routing.nicking:Running merger algorithm to combine short strands.
+[INFO]:app.routing.scnicking:Looking for 1 scaffold strand nick locations.
+[INFO]:app.routing.sequence:Applying 1 scaffold sequences. Run apply_scaf_seq to apply different scaffold.
+[INFO]:app.routing.sequence:Applying p8064 base pair sequence of length 8064 to scaffold strand starting at 25 of length 3150.
+[INFO]:app.routing.sequence:Successfully applied 3150 base pairs.
+[INFO]:app.routing.sym_origami:Saving outputs.
+[INFO]:app.routing.export:Strand sequences exported to CSV format.
+[INFO]:app.routing.export:Functionalized strand sequences export to CSV format.
+[INFO]:app.routing.export:Input rings exporting to CSV format.
+[INFO]:app.routing.export:Connections exported to CSV format.
+[INFO]:app.routing.export:Pathway exported to CSV format.

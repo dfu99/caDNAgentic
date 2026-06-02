@@ -172,6 +172,20 @@ def main():
 
     print("Saving outputs...")
     dnaorigami.save()
+    # DNAxiS save() writes with its default project name "prova"; the chimera
+    # splicer and explore_runpod_cron.discover_components() expect
+    # hemisphere.{top,conf,oxdna}. Rename so every emitted hemisphere is
+    # discoverable with no manual step (this is why earlier radii needed a
+    # hand mv prova.* hemisphere.*).
+    import glob as _glob
+    import shutil as _sh
+    for _src in _glob.glob(os.path.join(out_abs, "prova.*")):
+        _ext = os.path.splitext(_src)[1]
+        _sh.move(_src, os.path.join(out_abs, "hemisphere" + _ext))
+    _hc = os.path.join(out_abs, "hemisphere.conf")
+    _ho = os.path.join(out_abs, "hemisphere.oxdna")
+    if os.path.exists(_hc) and not os.path.exists(_ho):
+        _sh.copy(_hc, _ho)  # byte-identical .oxdna copy discover_components prefers
     print(f"Done. Outputs in {out_abs}")
 
 
