@@ -558,6 +558,14 @@
       "dR_eff_nm": 4.73,
       "md_steps": "3e6",
       "t": "2026-06-02T06:16:22+00:00"
+    },
+    "dnaxis_hemi_R15__dnaxis_hemi_R20": {
+      "outcome": "validated",
+      "verdict": "MARGINAL",
+      "frac": 0.284,
+      "dR_eff_nm": 4.73,
+      "md_steps": "3e6",
+      "t": "2026-06-02T06:27:48+00:00"
     }
   }
 }
