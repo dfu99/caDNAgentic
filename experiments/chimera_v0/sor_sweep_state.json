@@ -75,6 +75,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "paraboloid_R18_a1p5": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }

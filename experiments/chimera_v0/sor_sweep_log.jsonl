@@ -29,3 +29,4 @@
 {"event": "validated", "label": "ellipsoid_prolate_R12_a3", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R12_a3_2026-06-02.mp4", "t": "2026-06-03T02:59:11+00:00"}
 {"event": "validated", "label": "ellipsoid_prolate_R20_a1p5", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R20_a1p5_2026-06-02.mp4", "t": "2026-06-03T03:23:00+00:00"}
 {"event": "validated", "label": "cone_R16_a2", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_cone_R16_a2_2026-06-02.mp4", "t": "2026-06-03T03:35:55+00:00"}
+{"event": "validated", "label": "paraboloid_R18_a1p5", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_paraboloid_R18_a1p5_2026-06-02.mp4", "t": "2026-06-03T03:52:27+00:00"}
