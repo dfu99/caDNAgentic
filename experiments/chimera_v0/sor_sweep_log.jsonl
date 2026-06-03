@@ -15,3 +15,4 @@
 {"event": "start", "n_todo": 9, "labels": ["ellipsoid_prolate_R14_a1p6", "capsule_R14_a1p3", "ellipsoid_prolate_R10_a2", "sphere_R12", "ellipsoid_prolate_R12_a1p4", "capsule_R16_a1p5", "cone_R12_a1p5", "paraboloid_R12_a1p5", "superquadric_R12_n4"], "t": "2026-06-03T01:24:53+00:00"}
 {"event": "validated", "label": "ellipsoid_prolate_R14_a1p6", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R14_a1p6_2026-06-02.mp4", "t": "2026-06-03T01:32:41+00:00"}
 {"event": "validated", "label": "capsule_R14_a1p3", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_capsule_R14_a1p3_2026-06-02.mp4", "t": "2026-06-03T01:44:24+00:00"}
+{"event": "validated", "label": "ellipsoid_prolate_R10_a2", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R10_a2_2026-06-02.mp4", "t": "2026-06-03T01:47:56+00:00"}

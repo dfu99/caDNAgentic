@@ -16,7 +16,9 @@
       "frac": 0.0
     },
     "ellipsoid_prolate_R10_a2": {
-      "status": "md_fail"
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     },
     "sphere_R12": {
       "status": "md_fail"
