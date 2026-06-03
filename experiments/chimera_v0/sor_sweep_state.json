@@ -1,0 +1,36 @@
+{
+  "done": {
+    "capsule_R10": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
+    },
+    "ellipsoid_prolate_R14_a1p6": {
+      "status": "md_fail"
+    },
+    "capsule_R14_a1p3": {
+      "status": "md_fail"
+    },
+    "ellipsoid_prolate_R10_a2": {
+      "status": "md_fail"
+    },
+    "sphere_R12": {
+      "status": "md_fail"
+    },
+    "ellipsoid_prolate_R12_a1p4": {
+      "status": "md_fail"
+    },
+    "capsule_R16_a1p5": {
+      "status": "md_fail"
+    },
+    "cone_R12_a1p5": {
+      "status": "md_fail"
+    },
+    "paraboloid_R12_a1p5": {
+      "status": "md_fail"
+    },
+    "superquadric_R12_n4": {
+      "status": "md_fail"
+    }
+  }
+}
