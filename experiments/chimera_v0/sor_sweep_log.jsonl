@@ -17,3 +17,4 @@
 {"event": "validated", "label": "capsule_R14_a1p3", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_capsule_R14_a1p3_2026-06-02.mp4", "t": "2026-06-03T01:44:24+00:00"}
 {"event": "validated", "label": "ellipsoid_prolate_R10_a2", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R10_a2_2026-06-02.mp4", "t": "2026-06-03T01:47:56+00:00"}
 {"event": "validated", "label": "sphere_R12", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_sphere_R12_2026-06-02.mp4", "t": "2026-06-03T01:51:12+00:00"}
+{"event": "validated", "label": "ellipsoid_prolate_R12_a1p4", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R12_a1p4_2026-06-02.mp4", "t": "2026-06-03T01:55:19+00:00"}
