@@ -27,16 +27,26 @@ line. Main line = sweep the single-tool SoR shape space for the stable region.
    REMAINING GATE: validated out-of-band; the explore loop still globs `dnaxis_hemi*` +
    assumes **pairs**. Wire `discover_components()` to enumerate + score standalone SoR
    shapes so the pod sweeps them autonomously (each self-delivers its video, lesson #216).
-2. Generate a diverse curved-shape batch (capsule/ellipsoid/cone/superquadric × a few
-   sizes) via the generalized `emit_hemisphere_dnaxis.py --shape …` (done: engine +
-   2 proofs, now 2/2 STABLE). Pre-filter with the offline ring maxjump proxy to dodge
-   routing KeyErrors. Quantify shape DRIFT (Rg/RMSD/sphericity-over-time), not just
-   staple retention — the 2 proofs breathe visibly while shedding 0%.
-3. Geometric-descriptor extractor (sphericity/genus/aspect/R_eff) → surrogate features
-   + MAP-Elites archive (JSON grid).
+2. ✅ *Diverse SoR batch swept — 10/10 STABLE at 0% shed* (O56, lesson #218/#219;
+   `explore_sor_standalone.py`, `figures/sor_scorecard_2026-06-02.png`). sphere +
+   prolate ellipsoids ×3 + capsules ×3 + cone + paraboloid + superquadric, all MD-stable,
+   all ChimeraX-rendered + delivered. (Oblate aspect<1 KeyErrors in routing → skipped.)
+3. **NOW THE TOP PRIORITY — the staple-retention metric has SATURATED** (10/10 at 0%):
+   it can no longer rank shapes. Build a shape-FIDELITY metric: Rg / RMSD-from-design /
+   sphericity-drift over the trajectory. "Stays assembled" != "holds its designed shape";
+   the renders show visible breathing. This is the discriminator that makes the search
+   meaningful (and the MAP-Elites fitness). Implement on the 10 saved trajectories first.
+4. Geometric-descriptor extractor (sphericity/genus/aspect/R_eff) → surrogate features
+   + MAP-Elites archive (JSON grid), using the fidelity metric (#3) as fitness.
 4. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
+- **O56 — SoR sweep: 10/10 single-tool shapes MD-STABLE at 0% shed** (lessons #218/#219):
+  sphere/ellipsoid/capsule/cone/paraboloid/superquadric via `explore_sor_standalone.py`,
+  all ChimeraX-rendered + delivered. `figures/sor_scorecard_2026-06-02.png`. Survived a
+  PI pod restart (volume increase → new port 16665, container missing rsync) by hardening
+  `run_md_runpod.sh` (auto-install rsync) + a `--salvage` mode (pulled intact /workspace
+  trajectories, 0 GPU re-run). KEY: metric saturated → next is shape-fidelity (Rg/RMSD).
 - **O55 — FIRST stable non-chimera structures** (lesson #217): single DNAxiS SoR shapes
   `dnaxis_ellipsoid_prolate_R12` + `dnaxis_capsule_R12` MD-validated → **both STABLE, 0%
   staples shed** (vs best chimera 9.6%). Trajectory videos rendered + delivered. Validates
