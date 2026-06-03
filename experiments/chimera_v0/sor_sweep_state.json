@@ -36,7 +36,9 @@
       "frac": 0.0
     },
     "cone_R12_a1p5": {
-      "status": "md_fail"
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     },
     "paraboloid_R12_a1p5": {
       "status": "md_fail"
