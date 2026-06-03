@@ -49,6 +49,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "sphere_R18": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }

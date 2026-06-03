@@ -22,3 +22,5 @@
 {"event": "validated", "label": "cone_R12_a1p5", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_cone_R12_a1p5_2026-06-02.mp4", "t": "2026-06-03T02:14:53+00:00"}
 {"event": "validated", "label": "paraboloid_R12_a1p5", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_paraboloid_R12_a1p5_2026-06-02.mp4", "t": "2026-06-03T02:18:29+00:00"}
 {"event": "validated", "label": "superquadric_R12_n4", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_superquadric_R12_n4_2026-06-02.mp4", "t": "2026-06-03T02:23:34+00:00"}
+{"event": "start", "n_todo": 8, "labels": ["sphere_R18", "sphere_R22", "capsule_R20_a1p5", "ellipsoid_prolate_R12_a3", "ellipsoid_prolate_R20_a1p5", "cone_R16_a2", "paraboloid_R18_a1p5", "superquadric_R12_n8"], "t": "2026-06-03T02:28:14+00:00"}
+{"event": "validated", "label": "sphere_R18", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_sphere_R18_2026-06-02.mp4", "t": "2026-06-03T02:42:38+00:00"}
