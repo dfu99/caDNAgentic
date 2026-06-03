@@ -46,7 +46,9 @@
       "frac": 0.0
     },
     "superquadric_R12_n4": {
-      "status": "md_fail"
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
