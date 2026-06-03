@@ -1597,6 +1597,8 @@ objectives:
       chimera_baseline_for_contrast: "1/79 STABLE, best 9.6% shed"
       pretty_videos: "10 ChimeraX trajectory renders delivered"
       gpu_rerun_after_restart: 0
+      boundary_probe: "8 more (large R / extreme aspect): 6 STABLE 0% shed, 2 routing-fail (R20/R22 dnaxis KeyError)"
+      combined_tally: "16/16 routable SoR shapes STABLE; limit is ROUTING (~R20), not stability"
     figures:
       - figures/sor_scorecard_2026-06-02.png
     conclusions: |

@@ -2047,3 +2047,29 @@ GENERAL: after ANY pod restart, before trusting the loop — (a) re-point the re
 (b) verify oxDNA + rsync on the pod, (c) check /workspace results actually pull back.
 
 Date: 2026-06-02.
+
+## Lesson #220 — for single-tool SoR shapes the limit is ROUTING, not MD-stability; the staple-retention metric is saturated, switch to shape fidelity
+
+Boundary probe (large R / extreme aspect, to find where single shapes start to shed):
+sphere_R18, ellipsoid_prolate_R12_a3 (very tall), ellipsoid_prolate_R20, cone_R16,
+paraboloid_R18, superquadric_R12_n8 → ALL STABLE, 0% shed. sphere_R22 and capsule_R20
+→ did not even EMIT: dnaxis routing KeyError ("RingModule ... not found in scaffolds
+adjacency list") — adjacent rings fall out of each other's crossover adjacency once the
+radius/ring-spacing grows past ~R18-20.
+
+COMBINED SoR TALLY: 16/16 routable shapes STABLE at 0% shed (R10-R20, 6 families,
+aspects 1-3). TWO conclusions:
+1. MD-stability is essentially FREE for any single-tool DNAxiS shape the router can lay
+   down — the staple-retention metric (the one that killed chimeras at 31-57%) is fully
+   SATURATED here (16/16 = 0%) and carries no signal. Stop ranking SoR shapes by it.
+2. The real frontier is (a) ROUTABILITY — what can dnaxis even emit? (the wall is ~R20,
+   a routing/adjacency limit, fixable in the emitter, not a physics limit); and (b) shape
+   FIDELITY among the routable-and-stable set — Rg/RMSD-from-design/sphericity drift over
+   the trajectory ("stays assembled" != "holds its designed shape"; the renders breathe).
+
+IMPLICATION: don't burn GPU running more single shapes — they'll be 0% shed (uninformative)
+or hit the routing wall. The high-EV next work is LOCAL: build the fidelity metric on the
+16 saved trajectories, then drive a metric-fitness MAP-Elites search (that's when the pod
+earns its keep again). Chimeras remain the other axis where the seam can shed.
+
+Date: 2026-06-03.
