@@ -2021,3 +2021,29 @@ sweep treats a failed emit as a local skip (no pod waste) and moves on, so a mix
 is fine; just front-load proven-routable families so the pod gets work immediately.
 
 Date: 2026-06-02.
+
+## Lesson #219 — a RunPod restart gives a FRESH container (new SSH port + missing tools); pull-back silently fails on missing rsync
+
+PI restarted the pod with a bigger container volume (to kill the disk-quota failures
+of #210). Two things broke, both silent:
+1. NEW SSH PORT. RunPod reassigns host/port on restart (22683 → 16665). The registry
+   `development/status/runpod-active.json` is the source of truth run_md_runpod.sh reads
+   — UPDATE its `port` after any restart (and the script's literal fallback default).
+   The PI's new ssh line (`ssh root@HOST -p 16665 -i ~/.ssh/runpod_key`) is the tell.
+2. MISSING rsync. The fresh container shipped WITHOUT rsync. run_md_runpod.sh pushes via
+   scp (fine) but PULLS via `rsync -az` → "rsync: command not found" on the remote →
+   pull fails, but the MD had already run. Result: the pod ran all 10 SoR MDs (~1 hr GPU,
+   GPU genuinely at 55%) and produced trajectories, but ZERO came back — 10× md_fail.
+   "Pod busy" ≠ "pod productive". Always confirm results land locally, not just GPU util.
+
+FIXES (codified):
+- run_md_runpod.sh now ensures rsync on the pod (apt-get install if missing) before the
+  pull — idempotent, so future restarts self-heal.
+- explore_sor_standalone.py got a `--salvage` mode: the trajectories persist on
+  /workspace (now 470 TB, no quota), so pull the existing md_pi instead of re-running MD.
+  Recovered all 10 runs with zero GPU re-run (capsule_R10 → STABLE 0/32 shed, etc.).
+
+GENERAL: after ANY pod restart, before trusting the loop — (a) re-point the registry port,
+(b) verify oxDNA + rsync on the pod, (c) check /workspace results actually pull back.
+
+Date: 2026-06-02.
