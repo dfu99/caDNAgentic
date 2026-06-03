@@ -91,42 +91,67 @@ def run(cmd, timeout=None, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **kw)
 
 
-def do_shape(spec, st):
+def pull_md_pi(label, md_dir):
+    """Salvage path: rsync md_pi/ for sor_<label> back from the pod (the MD already
+    ran there; only the original pull failed — e.g. a fresh post-restart container
+    lacking rsync). Reads the pod from the same registry run_md_runpod.sh uses."""
+    reg = "/home/dan/Documents/code/development/status/runpod-active.json"
+    try:
+        r = json.loads(Path(reg).read_text())
+        host, port, key = r["host"].split("@")[-1], str(r["port"]), r["key"]
+    except Exception:
+        return False
+    md_dir.mkdir(parents=True, exist_ok=True)
+    ssh_e = f"ssh -o ConnectTimeout=15 -o StrictHostKeyChecking=no -p {port} -i {key}"
+    run(["rsync", "-az", "-e", ssh_e,
+         f"root@{host}:/workspace/runs/sor_{label}/md_pi/", f"{md_dir}/"], timeout=900)
+    return (md_dir / "traj_relax.dat").exists() or (md_dir / "relax_last.conf").exists()
+
+
+def do_shape(spec, st, salvage=False):
     label = spec["label"]
     out_dir = ITER / f"sor_{label}"
     out_dir.mkdir(parents=True, exist_ok=True)
     date = datetime.now().strftime("%Y-%m-%d")
     fig_prefix = FIG / f"sor_{label}_{date}"
 
-    # --- emit ---
-    cmd = ["python", str(EXP / "emit_hemisphere_dnaxis.py"),
-           "--shape", spec["shape"], "--radius", str(spec["radius"]),
-           "--aspect", str(spec.get("aspect", 1.0)), "--out", str(out_dir)]
-    if "exponent" in spec:
-        cmd += ["--exponent", str(spec["exponent"])]
-    r = run(cmd, timeout=600)
-    htop, hconf = out_dir / "hemisphere.top", out_dir / "hemisphere.oxdna"
-    if not hconf.exists():
-        hconf = out_dir / "hemisphere.conf"
-    if r.returncode != 0 or not htop.exists() or not hconf.exists():
-        log_line({"event": "emit_fail", "label": label, "err": r.stderr[-400:]})
-        st["done"][label] = {"status": "emit_fail"}
-        save_state(st)
-        return
-
-    # --- stage hemisphere.* -> chimera.* (what run_md_runpod.sh expects) ---
-    (out_dir / "chimera.top").write_bytes(htop.read_bytes())
-    (out_dir / "chimera.oxdna").write_bytes(hconf.read_bytes())
-
-    # --- MD on the pod (holds the GPU lock; ~5 min for 3e6) ---
-    md = run(["bash", str(EXP / "run_md_runpod.sh"), str(out_dir), STEPS], timeout=3600)
     md_dir = out_dir / "md_pi"
-    if not (md_dir / "traj_relax.dat").exists() and not (md_dir / "relax_last.conf").exists():
-        log_line({"event": "md_fail", "label": label, "rc": md.returncode,
-                  "err": (md.stderr or md.stdout)[-400:]})
-        st["done"][label] = {"status": "md_fail"}
-        save_state(st)
-        return
+    if salvage:
+        # MD already ran on the pod; just pull the results back.
+        if not pull_md_pi(label, md_dir):
+            log_line({"event": "salvage_fail", "label": label})
+            st["done"][label] = {"status": "salvage_fail"}
+            save_state(st)
+            return
+    else:
+        # --- emit ---
+        cmd = ["python", str(EXP / "emit_hemisphere_dnaxis.py"),
+               "--shape", spec["shape"], "--radius", str(spec["radius"]),
+               "--aspect", str(spec.get("aspect", 1.0)), "--out", str(out_dir)]
+        if "exponent" in spec:
+            cmd += ["--exponent", str(spec["exponent"])]
+        r = run(cmd, timeout=600)
+        htop, hconf = out_dir / "hemisphere.top", out_dir / "hemisphere.oxdna"
+        if not hconf.exists():
+            hconf = out_dir / "hemisphere.conf"
+        if r.returncode != 0 or not htop.exists() or not hconf.exists():
+            log_line({"event": "emit_fail", "label": label, "err": r.stderr[-400:]})
+            st["done"][label] = {"status": "emit_fail"}
+            save_state(st)
+            return
+
+        # --- stage hemisphere.* -> chimera.* (what run_md_runpod.sh expects) ---
+        (out_dir / "chimera.top").write_bytes(htop.read_bytes())
+        (out_dir / "chimera.oxdna").write_bytes(hconf.read_bytes())
+
+        # --- MD on the pod (holds the GPU lock; ~5 min for 3e6) ---
+        md = run(["bash", str(EXP / "run_md_runpod.sh"), str(out_dir), STEPS], timeout=3600)
+        if not (md_dir / "traj_relax.dat").exists() and not (md_dir / "relax_last.conf").exists():
+            log_line({"event": "md_fail", "label": label, "rc": md.returncode,
+                      "err": (md.stderr or md.stdout)[-400:]})
+            st["done"][label] = {"status": "md_fail"}
+            save_state(st)
+            return
 
     # --- analyze ---
     dj = md_dir / "disassoc.json"
@@ -180,6 +205,8 @@ def do_shape(spec, st):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true", help="do one shape then exit")
+    ap.add_argument("--salvage", action="store_true",
+                    help="pull existing pod md_pi instead of re-running MD (post-restart recovery)")
     args = ap.parse_args()
     st = load_state()
     todo = [s for s in GRID if st["done"].get(s["label"], {}).get("status") != "done"]
@@ -189,7 +216,7 @@ def main():
         return
     log_line({"event": "start", "n_todo": len(todo), "labels": [s["label"] for s in todo]})
     for spec in todo:
-        do_shape(spec, st)
+        do_shape(spec, st, salvage=args.salvage)
         if args.once:
             break
 

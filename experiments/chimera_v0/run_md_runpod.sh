@@ -65,6 +65,12 @@ $SCP "$DIR/chimera.top" "$CONF" "$REMOTE:$RDIR/"
 echo "=== [2/4] run PI MD protocol on RunPod GPU (steps=$STEPS box=$BOX) ==="
 $SSH "nvidia-smi --query-gpu=name --format=csv,noheader; bash /workspace/run_md.sh $RDIR $STEPS $BOX $MIN"
 
+# Fresh RunPod containers (e.g. after a volume resize / pod restart) often ship
+# WITHOUT rsync, which silently breaks the pull below with "rsync: command not
+# found" on the remote -> MD runs but no results come back (PI 2026-06-02 restart
+# burned an hour of GPU this way). Install it once if missing; cheap + idempotent.
+$SSH 'command -v rsync >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq rsync; } >/dev/null 2>&1 || true'
+
 echo "=== [3/4] pull md_pi/ results back -> $DIR/md_pi ==="
 # pull TO local (local FS allows chown, so rsync -a is fine here); trailing
 # slash on source copies contents; --delete clears any stale local md_pi files.
