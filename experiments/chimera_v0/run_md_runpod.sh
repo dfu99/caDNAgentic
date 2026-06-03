@@ -38,7 +38,7 @@ if [ -f "$REG" ]; then
   RUNPOD_KEY="${RUNPOD_KEY:-$(python3 -c "import json;print(json.load(open('$REG'))['key'])" 2>/dev/null)}"
 fi
 RUNPOD_HOST="${RUNPOD_HOST:-213.173.102.150}"
-RUNPOD_PORT="${RUNPOD_PORT:-22683}"
+RUNPOD_PORT="${RUNPOD_PORT:-16665}"   # PI 2026-06-02 volume-increase restart (was 22683)
 RUNPOD_KEY="${RUNPOD_KEY:-$HOME/.ssh/runpod_key}"
 SSH_E="ssh -o ConnectTimeout=15 -o ServerAliveInterval=30 -p $RUNPOD_PORT -i $RUNPOD_KEY"
 SSH="$SSH_E root@$RUNPOD_HOST"
