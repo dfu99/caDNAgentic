@@ -80,6 +80,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "superquadric_R12_n8": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
