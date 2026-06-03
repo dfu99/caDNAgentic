@@ -56,6 +56,18 @@ GRID = [
     {"label": "cone_R12_a1p5", "shape": "cone", "radius": 12, "aspect": 1.5},
     {"label": "paraboloid_R12_a1p5", "shape": "paraboloid", "radius": 12, "aspect": 1.5},
     {"label": "superquadric_R12_n4", "shape": "superquadric", "radius": 12, "aspect": 1.2, "exponent": 4.0},
+    # --- boundary probe (the R~12 base family all saturated at 0% shed, so the
+    #     staple-retention metric can't rank them; push to where single shapes START
+    #     to fail — bigger radii sag more, extreme aspects strain the routing — to
+    #     find the stability limit AND keep the pod productive) ---
+    {"label": "sphere_R18", "shape": "sphere", "radius": 18, "aspect": 1.0},
+    {"label": "sphere_R22", "shape": "sphere", "radius": 22, "aspect": 1.0},
+    {"label": "capsule_R20_a1p5", "shape": "capsule", "radius": 20, "aspect": 1.5},
+    {"label": "ellipsoid_prolate_R12_a3", "shape": "ellipsoid", "radius": 12, "aspect": 3.0},
+    {"label": "ellipsoid_prolate_R20_a1p5", "shape": "ellipsoid", "radius": 20, "aspect": 1.5},
+    {"label": "cone_R16_a2", "shape": "cone", "radius": 16, "aspect": 2.0},
+    {"label": "paraboloid_R18_a1p5", "shape": "paraboloid", "radius": 18, "aspect": 1.5},
+    {"label": "superquadric_R12_n8", "shape": "superquadric", "radius": 12, "aspect": 1.2, "exponent": 8.0},
 ]
 
 
