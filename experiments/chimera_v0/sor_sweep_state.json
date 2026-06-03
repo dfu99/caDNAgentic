@@ -54,6 +54,17 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "sphere_R22": {
+      "status": "emit_fail"
+    },
+    "capsule_R20_a1p5": {
+      "status": "emit_fail"
+    },
+    "ellipsoid_prolate_R12_a3": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
