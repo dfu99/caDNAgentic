@@ -108,8 +108,9 @@ def mutate(g):
     cands = []
     for dr in (-4, -2, 2, 4):
         cands.append({**g, "radius": clamp(g["radius"] + dr, R_MIN, R_MAX)})
-    for da in (-0.4, -0.2, 0.2, 0.4):
-        cands.append({**g, "aspect": round(clamp(g.get("aspect", 1.0) + da, A_MIN, A_MAX), 2)})
+    if g["shape"] != "sphere":   # a sphere is aspect-invariant — perturbing aspect just duplicates sphere_R*
+        for da in (-0.4, -0.2, 0.2, 0.4):
+            cands.append({**g, "aspect": round(clamp(g.get("aspect", 1.0) + da, A_MIN, A_MAX), 2)})
     if "exponent" in g:
         for de in (-2, 2):
             cands.append({**g, "exponent": clamp(g["exponent"] + de, N_MIN, N_MAX)})

@@ -143,6 +143,22 @@
     "rmsd_max_frac": 0.5890594841108522,
     "staple_shed_frac": 0.0
   },
+  "ellipsoid_prolate_R16_a1p5": {
+    "n_nt": 4158,
+    "n_strands": 57,
+    "n_frames": 200,
+    "rg0": 13.020678420277083,
+    "rg_final": 15.228215695198548,
+    "rg_drift_frac": 0.16954087979652974,
+    "rg_max_excursion_frac": 0.18764928912713766,
+    "kappa2_0": 0.0813493600563252,
+    "kappa2_final": 0.016229663843923103,
+    "dkappa2": -0.0651196962124021,
+    "rmsd_final_nm": 4.800492891249031,
+    "rmsd_final_frac": 0.3686822403795205,
+    "rmsd_max_frac": 0.3840051060023338,
+    "staple_shed_frac": 0.0
+  },
   "ellipsoid_prolate_R20_a1p5": {
     "n_nt": 6468,
     "n_strands": 86,

@@ -1,14 +1,5 @@
 [
   {
-    "label": "ellipsoid_prolate_R16_a1p5",
-    "genotype": {
-      "shape": "ellipsoid",
-      "radius": 16.0,
-      "aspect": 1.5
-    },
-    "parent": "ellipsoid_prolate_R20_a1p5"
-  },
-  {
     "label": "ellipsoid_prolate_R18_a1p5",
     "genotype": {
       "shape": "ellipsoid",
@@ -90,21 +81,30 @@
     "parent": "sphere_R18"
   },
   {
-    "label": "sphere_R18_a1p2",
+    "label": "capsule_R12_a1p5",
     "genotype": {
-      "shape": "sphere",
-      "radius": 18.0,
-      "aspect": 1.2
+      "shape": "capsule",
+      "radius": 12.0,
+      "aspect": 1.5
     },
-    "parent": "sphere_R18"
+    "parent": "capsule_R16_a1p5"
   },
   {
-    "label": "sphere_R18_a1p4",
+    "label": "capsule_R14_a1p5",
     "genotype": {
-      "shape": "sphere",
-      "radius": 18.0,
-      "aspect": 1.4
+      "shape": "capsule",
+      "radius": 14.0,
+      "aspect": 1.5
     },
-    "parent": "sphere_R18"
+    "parent": "capsule_R16_a1p5"
+  },
+  {
+    "label": "capsule_R18_a1p5",
+    "genotype": {
+      "shape": "capsule",
+      "radius": 18.0,
+      "aspect": 1.5
+    },
+    "parent": "capsule_R16_a1p5"
   }
 ]
