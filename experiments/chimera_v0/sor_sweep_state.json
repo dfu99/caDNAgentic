@@ -130,6 +130,14 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "sphere_R19": {
+      "status": "emit_fail"
+    },
+    "capsule_R12_a1p5": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
