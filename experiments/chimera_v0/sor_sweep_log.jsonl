@@ -31,3 +31,5 @@
 {"event": "validated", "label": "cone_R16_a2", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_cone_R16_a2_2026-06-02.mp4", "t": "2026-06-03T03:35:55+00:00"}
 {"event": "validated", "label": "paraboloid_R18_a1p5", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_paraboloid_R18_a1p5_2026-06-02.mp4", "t": "2026-06-03T03:52:27+00:00"}
 {"event": "validated", "label": "superquadric_R12_n8", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_superquadric_R12_n8_2026-06-02.mp4", "t": "2026-06-03T04:03:41+00:00"}
+{"event": "validated", "label": "ellipsoid_prolate_R16_a1p5", "verdict": "STABLE", "frac": 0.0, "figure": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R16_a1p5_2026-06-05.mp4", "t": "2026-06-05T20:44:11+00:00"}
+{"event": "gen_notify_suppressed", "msg": "\u2705 SoR-explore: *ellipsoid_prolate_R16_a1p5* (single-tool, no chimera) -> STABLE (0% shed)", "fig": "/home/dan/Documents/code/caDNAgentic/figures/sor_ellipsoid_prolate_R16_a1p5_2026-06-05.mp4", "t": "2026-06-05T20:44:11+00:00"}
