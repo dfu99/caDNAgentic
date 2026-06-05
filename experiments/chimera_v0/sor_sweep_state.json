@@ -125,6 +125,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "sphere_R16": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
