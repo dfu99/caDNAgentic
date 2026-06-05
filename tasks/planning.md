@@ -41,6 +41,11 @@ line. Main line = sweep the single-tool SoR shape space for the stable region.
    extractor (sphericity/genus/aspect/R_eff) → behavior axes. SPIKE Microsoft Conductor as
    the deterministic substrate for this loop (YAML topology, human gate before GPU spend,
    Anthropic Agents SDK mutation node) — see `tasks/conductor_assessment.md` (PI 2026-06-05).
+   ✅ *Scaffold built + seeded* (`mapelites_sor.py`): 13/30 behavior cells filled from the 16
+   elites (Rg₀×κ²₀ grid), best = ellipsoid_prolate_R20_a1p5 (fitness 0.67); deterministic
+   `mutate()` proposes 12 novel genotypes/batch with NO LLM (`figures/mapelites_archive_seed.png`).
+   REMAINING: run a generation on the pod (proposals→emit→MD→shape_fidelity→re-ingest) to close
+   the loop; then optionally swap `mutate()` for an LLM "propose N diverse" node.
 5. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
