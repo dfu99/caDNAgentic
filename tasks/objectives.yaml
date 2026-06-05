@@ -1608,4 +1608,33 @@ objectives:
       has SATURATED and no longer discriminates. The next objective must introduce
       a finer metric — shape fidelity over time (Rg / RMSD / sphericity drift) — to
       rank/select shapes, since "stays assembled" != "holds its designed shape."
-    connects_to: null
+    connects_to: O57
+
+  - id: O57
+    date: 2026-06-05
+    statement: Built a shape-fidelity metric that discriminates 16 SoR shapes where staple-retention is saturated (2.4x spread).
+    methodology: |
+      PI asked whether Microsoft Conductor could codify the design loop to fix the
+      LLM orchestrator's freeze/repeat/low-variability. Built shape_fidelity.py
+      (Rg / relative shape anisotropy kappa2 / Kabsch-RMSD-from-design over the MD
+      trajectory, normalized by design Rg), reusing analyze_disassociation's reader,
+      and ran it on the 16 saved routable-SoR trajectories. Produced a 3-panel
+      landscape figure and an architecture assessment (tasks/conductor_assessment.md).
+    metrics:
+      shapes: 16
+      staple_shed_all: 0.0
+      rmsd_frac_range: "33% -> 81% of Rg0 (2.4x spread)"
+      rg_drift_range: "+14% -> +42% (all swell)"
+      dkappa2_range: "-0.14 -> +0.11"
+      most_faithful: "ellipsoid_prolate_R20_a1p5 (RMSD 33% Rg)"
+      least_faithful: "ellipsoid_prolate_R10_a2 (RMSD 81% Rg)"
+    figures:
+      - figures/sor_fidelity_landscape.png
+    conclusions: |
+      The staple-retention metric is saturated (16/16 = 0% shed); shape-fidelity
+      varies 2.4x over the same shapes, giving a gradient a search can climb. The
+      LLM-orchestrator failure modes the PI named are an ARCHITECTURE problem
+      (LLM-in-loop + flat fitness), not an orchestration-engine problem: Conductor is
+      a good substrate for a deterministic LLM-confined loop, but the science lever
+      was the fitness. This metric is the MAP-Elites fitness for the next objective.
+    connects_to: O58

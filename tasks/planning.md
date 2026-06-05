@@ -31,14 +31,17 @@ line. Main line = sweep the single-tool SoR shape space for the stable region.
    `explore_sor_standalone.py`, `figures/sor_scorecard_2026-06-02.png`). sphere +
    prolate ellipsoids ×3 + capsules ×3 + cone + paraboloid + superquadric, all MD-stable,
    all ChimeraX-rendered + delivered. (Oblate aspect<1 KeyErrors in routing → skipped.)
-3. **NOW THE TOP PRIORITY — the staple-retention metric has SATURATED** (10/10 at 0%):
-   it can no longer rank shapes. Build a shape-FIDELITY metric: Rg / RMSD-from-design /
-   sphericity-drift over the trajectory. "Stays assembled" != "holds its designed shape";
-   the renders show visible breathing. This is the discriminator that makes the search
-   meaningful (and the MAP-Elites fitness). Implement on the 10 saved trajectories first.
-4. Geometric-descriptor extractor (sphericity/genus/aspect/R_eff) → surrogate features
-   + MAP-Elites archive (JSON grid), using the fidelity metric (#3) as fitness.
-4. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
+3. ✅ *Shape-FIDELITY metric BUILT and run on all 16 saved trajectories* (O57, lesson #221,
+   `shape_fidelity.py`, `figures/sor_fidelity_landscape.png`). Rg / shape-anisotropy κ² /
+   Kabsch-RMSD-from-design over the MD, normalized by design Rg. Where staple-shed is flat
+   (16/16 = 0%), fidelity spans 2.4× (RMSD 33→81% of Rg) — the discriminating gradient.
+4. **← NEW TOP PRIORITY: MAP-Elites archive** using the fidelity metric (#3) as fitness +
+   a GENERATIVE mutation operator (replace the hardcoded `GRID`; the LLM proposes N diverse
+   genotypes as typed JSON in ONE node, the loop stays deterministic). Geometric-descriptor
+   extractor (sphericity/genus/aspect/R_eff) → behavior axes. SPIKE Microsoft Conductor as
+   the deterministic substrate for this loop (YAML topology, human gate before GPU spend,
+   Anthropic Agents SDK mutation node) — see `tasks/conductor_assessment.md` (PI 2026-06-05).
+5. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
 - **O56 — SoR sweep: 10/10 single-tool shapes MD-STABLE at 0% shed** (lessons #218/#219):

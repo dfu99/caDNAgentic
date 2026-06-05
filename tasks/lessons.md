@@ -2073,3 +2073,32 @@ or hit the routing wall. The high-EV next work is LOCAL: build the fidelity metr
 earns its keep again). Chimeras remain the other axis where the seam can shed.
 
 Date: 2026-06-03.
+
+## Lesson #221 — shape-fidelity is the discriminating fitness; the "LLM freezes/repeats" problem is an ARCHITECTURE problem (LLM-in-loop + flat fitness), not an orchestration-engine problem
+
+PI asked (2026-06-05) whether Microsoft Conductor could codify the mutate→constraint→MD→
+evaluate→iterate cycle to fix the LLM orchestrator freezing / repeating / low-variability.
+Two findings:
+
+1. `shape_fidelity.py` (built today) computes, per saved trajectory, Rg / relative shape
+   anisotropy κ² / Kabsch-RMSD-from-design over the MD, normalized by design Rg. Across the
+   SAME 16 routable SoR shapes that all shed 0% staples (saturated, lesson #220), fidelity
+   VARIES 2.4×: RMSD 33%→81% of Rg, ΔRg +14%→+42% (all SWELL, none collapse), Δκ² −0.14→+0.11.
+   Most-faithful = ellipsoid_prolate_R20_a1p5 (33%); least = ellipsoid_prolate_R10_a2 (81%) —
+   small/high-aspect deform most, big/low-aspect least. THIS is the MAP-Elites fitness.
+   `figures/sor_fidelity_landscape.png` (staple panel empty, fidelity panels span the range).
+   CAVEAT: a large ΔRg partly reflects relaxation/breathing from the tacoxDNA lattice-placed
+   start, not failure; the RELATIVE ranking across shapes is the usable signal.
+
+2. The PI's "LLM freezes / repeats / low-variability" is real but is NOT fixed by an
+   orchestration engine alone. Root causes: (a) the LLM sat INSIDE the inner loop (so it
+   stalled), and (b) the search used a hardcoded GRID + a flat fitness (so no variability was
+   POSSIBLE). The cycle is already ~80% codified (`explore_sor_standalone.py` is idempotent —
+   "just call it"). The fix is architectural: confine the LLM to ONE generative node (propose
+   N diverse genotypes as typed JSON), make the loop deterministic, give it the fidelity
+   gradient. Microsoft Conductor (YAML topology, zero-token deterministic routing, human
+   gates, Anthropic Agents SDK node, DAG dashboard) is a good SUBSTRATE for exactly that — see
+   `tasks/conductor_assessment.md` — but the science lever was the FITNESS, not the engine.
+   Don't reach for a workflow engine to fix what is a flat-fitness + LLM-in-loop bug.
+
+Date: 2026-06-05.
