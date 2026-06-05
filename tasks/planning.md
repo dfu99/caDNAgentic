@@ -44,8 +44,12 @@ line. Main line = sweep the single-tool SoR shape space for the stable region.
    ✅ *Scaffold built + seeded* (`mapelites_sor.py`): 13/30 behavior cells filled from the 16
    elites (Rg₀×κ²₀ grid), best = ellipsoid_prolate_R20_a1p5 (fitness 0.67); deterministic
    `mutate()` proposes 12 novel genotypes/batch with NO LLM (`figures/mapelites_archive_seed.png`).
-   REMAINING: run a generation on the pod (proposals→emit→MD→shape_fidelity→re-ingest) to close
-   the loop; then optionally swap `mutate()` for an LLM "propose N diverse" node.
+   ✅ *Loop CLOSED + validated* (`mapelites_run_generation.py`, commit 381a821): smoke shape
+   ellipsoid_prolate_R16_a1p5 ran emit→CUDA-MD(new pod)→ChimeraX video→re-ingest→fresh batch
+   end-to-end (STABLE, 0% shed, RMSD 37% Rg). New pod provisioned via `provision_pod.sh` (oxDNA
+   built from pin). GEN-1 (12 shapes: prolate/sphere/capsule neighbours of the top-3 elites)
+   running on the pod now. NEXT: swap `mutate()` for an LLM "propose N diverse" node (the one
+   value-add node); add an explore-empty-cells operator (current `mutate()` exploits elites).
 5. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
