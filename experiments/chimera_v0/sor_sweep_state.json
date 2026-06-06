@@ -146,6 +146,11 @@
     },
     "capsule_R18_a1p5": {
       "status": "emit_fail"
+    },
+    "ellipsoid_prolate_R9_a2p5": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
