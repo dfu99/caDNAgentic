@@ -279,6 +279,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "ellipsoid_prolate_R20_a2p7": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
