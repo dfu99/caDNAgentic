@@ -47,9 +47,14 @@ line. Main line = sweep the single-tool SoR shape space for the stable region.
    ✅ *Loop CLOSED + validated* (`mapelites_run_generation.py`, commit 381a821): smoke shape
    ellipsoid_prolate_R16_a1p5 ran emit→CUDA-MD(new pod)→ChimeraX video→re-ingest→fresh batch
    end-to-end (STABLE, 0% shed, RMSD 37% Rg). New pod provisioned via `provision_pod.sh` (oxDNA
-   built from pin). GEN-1 (12 shapes: prolate/sphere/capsule neighbours of the top-3 elites)
-   running on the pod now. NEXT: swap `mutate()` for an LLM "propose N diverse" node (the one
-   value-add node); add an explore-empty-cells operator (current `mutate()` exploits elites).
+   built from pin).
+   ✅ *GEN-1 done* (O58, lesson #222, commit a218856): 10/12 STABLE, coverage 43%→57% (after
+   fixing an archive-drop bug that masked it). Pure-exploit MONOCULTURED (gen-2 exploit-only
+   batch was 12/12 prolate) → added `explore_propose`/`mix_propose` (default `--mode mix`); the
+   explore node is exactly where an LLM "propose N diverse" step slots in. GEN-2 (mix) running.
+   NEXT: (a) GRAMMAR WIDENING — ~9/13 empty cells look UNREACHABLE by the SoR grammar; bring in
+   Conway-operator meshes / chimeric module graph to reach them (this is shape family #2/#3).
+   (b) optionally swap the surrogate explore for an LLM diverse-proposal node.
 5. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
