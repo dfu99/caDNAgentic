@@ -24,3 +24,5 @@ __pycache__/
 
 # OS
 .DS_Store
+experiments/chimera_v0/archive/**/*.mp4
+experiments/chimera_v0/archive/**/*.gif

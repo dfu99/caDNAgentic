@@ -109,7 +109,7 @@ def analyze_dir(md_dir, stride=1):
         except Exception:
             pass
 
-    return {
+    result = {
         "n_nt": n_nt, "n_strands": n_strands, "n_frames": len(series),
         "rg0": rg0, "rg_final": last["rg"],
         "rg_drift_frac": (last["rg"] - rg0) / rg0 if rg0 else 0.0,
@@ -119,6 +119,13 @@ def analyze_dir(md_dir, stride=1):
         "rmsd_max_frac": float(np.max(rmsds) / rg0) if rg0 else 0.0,
         "staple_shed_frac": shed,
     }
+    # cache per-dir so the result survives raw-trajectory PRUNING (PI: don't keep >100MB trajs).
+    # After archive_structure.py deletes traj_relax.dat, re-ingest reads this cache instead.
+    try:
+        (md_dir / "fidelity.json").write_text(json.dumps(result, indent=2))
+    except Exception:
+        pass
+    return result
 
 
 def main():
@@ -131,11 +138,20 @@ def main():
     args = ap.parse_args()
 
     root = Path(args.root)
-    dirs = sorted(d for d in root.glob(args.glob) if (d / "md_pi" / "traj_relax.dat").exists())
+    dirs = sorted(d for d in root.glob(args.glob) if (d / "md_pi").is_dir())
     results = {}
     for d in dirs:
         label = d.name.replace("sor_", "")
-        r = analyze_dir(d / "md_pi", stride=args.stride)
+        md = d / "md_pi"
+        if (md / "traj_relax.dat").exists():
+            r = analyze_dir(md, stride=args.stride)
+        elif (md / "fidelity.json").exists():   # trajectory pruned/archived -> use cached fidelity
+            try:
+                r = json.loads((md / "fidelity.json").read_text())
+            except Exception:
+                r = None
+        else:
+            r = None
         if r:
             results[label] = r
             print(f"{label:32s} Rg0={r['rg0']:5.1f}nm  ΔRg={100*r['rg_drift_frac']:+5.1f}%  "

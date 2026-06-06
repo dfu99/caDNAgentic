@@ -49,6 +49,7 @@ def main():
     st = ess.load_state()
 
     done = []
+    evaluated = []
     for p in proposals:
         spec = {"label": p["label"], **p["genotype"]}
         if spec["label"] in st["done"]:   # done OR failed/attempting -> already tried, don't redo
@@ -63,11 +64,39 @@ def main():
         res = st["done"].get(spec["label"], {})
         print(f"    -> {res.get('status')} {res.get('verdict','')} frac={res.get('frac')}", flush=True)
         done.append(spec["label"])
+        if res.get("status") == "done":
+            evaluated.append((spec["label"], res))
 
     print("\n=== re-ingest: shape_fidelity + mapelites_sor ===", flush=True)
     subprocess.run(["python", str(EXP / "shape_fidelity.py")], check=False)
     subprocess.run(["python", str(EXP / "mapelites_sor.py")], check=False)
-    print(f"generation complete: {len(done)} proposals processed", flush=True)
+
+    # archive each evaluated structure (video + input oxDNA + sequences) and PRUNE the raw
+    # trajectory (PI 2026-06-06: don't keep >100MB traj data). Fidelity is cached per-dir, so the
+    # archive entry + the MAP-Elites re-ingest both survive pruning.
+    from glob import glob as _glob
+    for lab, res in evaluated:
+        src = ess.ITER / f"sor_{lab}"
+        vids = sorted(_glob(str(ess.FIG / f"sor_{lab}_*.mp4")))
+        cmd = ["python", str(EXP / "archive_structure.py"), "--name", f"sor_{lab}", "--src", str(src),
+               "--inspiration", "DNAxiS surface-of-revolution",
+               "--verdict", str(res.get("verdict")), "--frac", str(res.get("frac") or 0.0)]
+        if vids:
+            cmd += ["--video", vids[-1]]
+        subprocess.run(cmd, check=False)
+    # sweep-prune any older sor_* raw trajectories whose fidelity is already cached
+    for tp in ess.ITER.glob("sor_*/md_pi/traj_relax.dat"):
+        if (tp.parent / "fidelity.json").exists():
+            try:
+                tp.unlink()
+            except OSError:
+                pass
+    for tp in ess.ITER.glob("sor_*/md_pi/traj_min.dat"):
+        try:
+            tp.unlink()
+        except OSError:
+            pass
+    print(f"generation complete: {len(done)} processed, {len(evaluated)} archived+pruned", flush=True)
 
 
 if __name__ == "__main__":
