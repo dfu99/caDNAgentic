@@ -1,0 +1,360 @@
+{
+  "4,0": {
+    "cell": [
+      4,
+      0
+    ],
+    "label": "mesh_dodecahedron",
+    "genotype": {
+      "gen": "mesh",
+      "ply": "04_dodecahedron.ply",
+      "turns": 4
+    },
+    "gen": "mesh",
+    "fitness": 0.8187,
+    "rg0": 19.49,
+    "kappa2_0": 0.0,
+    "rmsd_final_frac": 0.1813,
+    "verdict_shed": 0.0
+  },
+  "1,0": {
+    "cell": [
+      1,
+      0
+    ],
+    "label": "mesh_octahedron",
+    "genotype": {
+      "gen": "mesh",
+      "ply": "03_octahedron.ply",
+      "turns": 4
+    },
+    "gen": "mesh",
+    "fitness": 0.7747,
+    "rg0": 10.14,
+    "kappa2_0": 0.0,
+    "rmsd_final_frac": 0.2253,
+    "verdict_shed": 0.0
+  },
+  "6,0": {
+    "cell": [
+      6,
+      0
+    ],
+    "label": "mesh_truncated_icosahedron",
+    "genotype": {
+      "gen": "mesh",
+      "ply": "13_truncated_icosahedron.ply",
+      "turns": 4
+    },
+    "gen": "mesh",
+    "fitness": 0.864,
+    "rg0": 34.38,
+    "kappa2_0": 0.0,
+    "rmsd_final_frac": 0.136,
+    "verdict_shed": 0.0
+  },
+  "2,0": {
+    "cell": [
+      2,
+      0
+    ],
+    "label": "sor_capsule_R14_a1p5",
+    "genotype": {
+      "gen": "sor",
+      "shape": "capsule",
+      "radius": 14.0,
+      "aspect": 1.5
+    },
+    "gen": "sor",
+    "fitness": 0.5762,
+    "rg0": 13.62,
+    "kappa2_0": 0.0006,
+    "rmsd_final_frac": 0.4238,
+    "verdict_shed": 0.0
+  },
+  "3,0": {
+    "cell": [
+      3,
+      0
+    ],
+    "label": "sor_ellipsoid_prolate_R19_a2p1",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 19.0,
+      "aspect": 2.1
+    },
+    "gen": "sor",
+    "fitness": 0.664,
+    "rg0": 16.48,
+    "kappa2_0": 0.0083,
+    "rmsd_final_frac": 0.336,
+    "verdict_shed": 0.0
+  },
+  "0,4": {
+    "cell": [
+      0,
+      4
+    ],
+    "label": "sor_cone_R12_a1p5",
+    "genotype": {
+      "gen": "sor",
+      "shape": "cone",
+      "radius": 12.0,
+      "aspect": 1.5
+    },
+    "gen": "sor",
+    "fitness": 0.4869,
+    "rg0": 8.64,
+    "kappa2_0": 0.1885,
+    "rmsd_final_frac": 0.5131,
+    "verdict_shed": 0.0
+  },
+  "1,2": {
+    "cell": [
+      1,
+      2
+    ],
+    "label": "sor_cone_R16_a2",
+    "genotype": {
+      "gen": "sor",
+      "shape": "cone",
+      "radius": 16.0,
+      "aspect": 2.0
+    },
+    "gen": "sor",
+    "fitness": 0.4931,
+    "rg0": 11.5,
+    "kappa2_0": 0.082,
+    "rmsd_final_frac": 0.5069,
+    "verdict_shed": 0.0
+  },
+  "0,2": {
+    "cell": [
+      0,
+      2
+    ],
+    "label": "sor_ellipsoid_prolate_R10_a2",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 10.0,
+      "aspect": 2.0
+    },
+    "gen": "sor",
+    "fitness": 0.1884,
+    "rg0": 8.26,
+    "kappa2_0": 0.0799,
+    "rmsd_final_frac": 0.8116,
+    "verdict_shed": 0.0
+  },
+  "1,3": {
+    "cell": [
+      1,
+      3
+    ],
+    "label": "sor_sphere_R14",
+    "genotype": {
+      "gen": "sor",
+      "shape": "sphere",
+      "radius": 14.0,
+      "aspect": 1.0
+    },
+    "gen": "sor",
+    "fitness": 0.4856,
+    "rg0": 10.76,
+    "kappa2_0": 0.143,
+    "rmsd_final_frac": 0.5144,
+    "verdict_shed": 0.0
+  },
+  "1,1": {
+    "cell": [
+      1,
+      1
+    ],
+    "label": "sor_ellipsoid_prolate_R14_a1p6",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 14.0,
+      "aspect": 1.6
+    },
+    "gen": "sor",
+    "fitness": 0.4144,
+    "rg0": 11.39,
+    "kappa2_0": 0.0492,
+    "rmsd_final_frac": 0.5856,
+    "verdict_shed": 0.0
+  },
+  "2,2": {
+    "cell": [
+      2,
+      2
+    ],
+    "label": "sor_ellipsoid_prolate_R16_a1p5",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 16.0,
+      "aspect": 1.5
+    },
+    "gen": "sor",
+    "fitness": 0.6313,
+    "rg0": 13.02,
+    "kappa2_0": 0.0813,
+    "rmsd_final_frac": 0.3687,
+    "verdict_shed": 0.0
+  },
+  "2,3": {
+    "cell": [
+      2,
+      3
+    ],
+    "label": "sor_ellipsoid_prolate_R19_a1p1",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 19.0,
+      "aspect": 1.1
+    },
+    "gen": "sor",
+    "fitness": 0.6327,
+    "rg0": 14.95,
+    "kappa2_0": 0.1392,
+    "rmsd_final_frac": 0.3673,
+    "verdict_shed": 0.0
+  },
+  "2,1": {
+    "cell": [
+      2,
+      1
+    ],
+    "label": "sor_ellipsoid_prolate_R17_a1p6",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 17.0,
+      "aspect": 1.6
+    },
+    "gen": "sor",
+    "fitness": 0.5461,
+    "rg0": 13.91,
+    "kappa2_0": 0.047,
+    "rmsd_final_frac": 0.4539,
+    "verdict_shed": 0.0
+  },
+  "3,2": {
+    "cell": [
+      3,
+      2
+    ],
+    "label": "sor_ellipsoid_prolate_R20_a1p5",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 20.0,
+      "aspect": 1.5
+    },
+    "gen": "sor",
+    "fitness": 0.6655,
+    "rg0": 16.17,
+    "kappa2_0": 0.0776,
+    "rmsd_final_frac": 0.3345,
+    "verdict_shed": 0.0
+  },
+  "3,1": {
+    "cell": [
+      3,
+      1
+    ],
+    "label": "sor_ellipsoid_prolate_R20_a1p7",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 20.0,
+      "aspect": 1.7
+    },
+    "gen": "sor",
+    "fitness": 0.6404,
+    "rg0": 16.51,
+    "kappa2_0": 0.0416,
+    "rmsd_final_frac": 0.3596,
+    "verdict_shed": 0.0
+  },
+  "3,3": {
+    "cell": [
+      3,
+      3
+    ],
+    "label": "sor_ellipsoid_prolate_R20_a1p1",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 20.0,
+      "aspect": 1.1
+    },
+    "gen": "sor",
+    "fitness": 0.658,
+    "rg0": 15.46,
+    "kappa2_0": 0.1211,
+    "rmsd_final_frac": 0.342,
+    "verdict_shed": 0.0
+  },
+  "0,3": {
+    "cell": [
+      0,
+      3
+    ],
+    "label": "sor_ellipsoid_prolate_R9_a2p5",
+    "genotype": {
+      "gen": "sor",
+      "shape": "ellipsoid",
+      "radius": 9.0,
+      "aspect": 2.5
+    },
+    "gen": "sor",
+    "fitness": 0.342,
+    "rg0": 7.57,
+    "kappa2_0": 0.1133,
+    "rmsd_final_frac": 0.658,
+    "verdict_shed": 0.0
+  },
+  "1,4": {
+    "cell": [
+      1,
+      4
+    ],
+    "label": "sor_sphere_R12",
+    "genotype": {
+      "gen": "sor",
+      "shape": "sphere",
+      "radius": 12.0,
+      "aspect": 1.0
+    },
+    "gen": "sor",
+    "fitness": 0.3823,
+    "rg0": 9.19,
+    "kappa2_0": 0.1536,
+    "rmsd_final_frac": 0.6177,
+    "verdict_shed": 0.0
+  },
+  "2,4": {
+    "cell": [
+      2,
+      4
+    ],
+    "label": "sor_sphere_R18",
+    "genotype": {
+      "gen": "sor",
+      "shape": "sphere",
+      "radius": 18.0,
+      "aspect": 1.0
+    },
+    "gen": "sor",
+    "fitness": 0.6451,
+    "rg0": 14.19,
+    "kappa2_0": 0.1576,
+    "rmsd_final_frac": 0.3549,
+    "verdict_shed": 0.0
+  }
+}

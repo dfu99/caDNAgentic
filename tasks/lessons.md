@@ -2176,3 +2176,32 @@ bunny/stickman) + custom PLYs for stars/letters. queue_mesh.sh = emit->MD->verdi
 video->archive+prune. Realizes the PI's "reproduce structures inspired by these tools."
 
 Date: 2026-06-06.
+
+## Lesson #225 — the explore queue is GENERATOR-AGNOSTIC: one plugin interface, one shared downstream, one archive over all families
+
+The old queue (mapelites_sor.py / mapelites_daemon.sh) hard-wired the SoR grammar, so it "kept
+emptying out" the moment that small grammar saturated. Fix = a generator REGISTRY (`generators.py`):
+each design-generation strategy is a plugin exposing `seeds()/mutate(g)/label(g)/emit(g,dir)`. The
+keystone invariant: **emit() always stages `chimera.{top,oxdna}` (+sequences.csv)** — the format
+run_md_runpod.sh expects — so EVERYTHING downstream (MD -> disassoc -> shape_fidelity -> ChimeraX
+video -> archive_structure + prune) is shared and identical for a sphere, a dodecahedron, a torus,
+or a chimeric splice. Adding a family = adding one `emit()`. Registered: `sor` (DNAxiS SoR),
+`mesh` (54-mesh pyDAEDALUS wireframe library), `chimera` (curved-cap x polygonal-body splice; emit
+raises NotImplementedError until hardened, and the runner records emit_fail and flows on — a dormant
+arm never blocks the working breadth).
+
+The archive is family-agnostic because the behaviour descriptors (Rg0 size, kappa2_0 anisotropy) are
+MEASURED from the relaxed structure, not derived from the genotype — so a tetrahedron and an
+ellipsoid compete for the same cell in ONE MAP-Elites map. Proposer (`explore_queue.py`) blends three
+operators: **breadth** (inject untried seeds, generators-with-no-elite first — the never-empty fuel,
+60+ structures deep), **exploit** (mutate top elites via their own generator), **explore** (kNN
+surrogate -> empty cell, SoR-only). Genotype LEDGER (`explore_genotypes.json`) keeps mesh/chimera
+genotypes across re-ingest since their labels don't fully round-trip. Unified ingest reads each dir's
+cached `md_pi/fidelity.json` (survives traj pruning) keyed by full dir name (prefix-aware), plus folds
+legacy sor_fidelity.json. Runner = `explore_generation.py` (claims `attempting` before run so OOM
+never loops); daemon = `explore_daemon.sh` (supersedes mapelites_daemon.sh). RACE GOTCHA: the daemon's
+straggler-prune deletes any `traj_relax.dat` whose `fidelity.json` exists — do NOT launch the daemon
+while a local render is still reading a traj, or it gets pruned mid-render. First unified archive:
+19/42 cells, families mesh:3 + sor:16, best elite = truncated_icosahedron (fidelity 0.86).
+
+Date: 2026-06-06.

@@ -1665,4 +1665,33 @@ objectives:
       monocultures, so an explore operator (or an LLM 'propose N diverse' node) is needed for
       sustained diversity; ~9 of 13 empty cells look unreachable by the SoR grammar, motivating
       grammar widening (Conway / chimeric) as the next diversity lever.
+    connects_to: O59
+
+  - id: O59
+    date: 2026-06-06
+    statement: Rewired the explore queue to be generator-agnostic — one plugin interface spans SoR + 54-mesh wireframe + chimera in a single archive.
+    methodology: |
+      PI: "rewire the chimera-explore queue with the generalized strategies to create any
+      structure." Replaced the SoR-hard-wired loop with a generator REGISTRY (generators.py):
+      each strategy is a plugin (seeds/mutate/label/emit); emit() always stages chimera.{top,oxdna}
+      so the entire downstream (MD -> disassoc -> shape_fidelity -> ChimeraX video -> archive+prune)
+      is shared. New unified proposer (explore_queue.py) blends breadth (untried seeds, 60+ deep),
+      exploit (mutate elites via their own generator), explore (kNN surrogate, SoR-only); a genotype
+      ledger keeps mesh/chimera genotypes across re-ingest. New runner (explore_generation.py) claims
+      'attempting' before each run (OOM-safe) and dispatches emit by family; new daemon
+      (explore_daemon.sh) self-perpetuates over the deep seed pool so the queue never empties out.
+    metrics:
+      generators_registered: 3
+      breadth_pool: "60+ structures (54-mesh library + SoR families + chimera recipes)"
+      unified_archive: "19/42 cells (45%), families mesh:3 + sor:16"
+      best_elite: "mesh_truncated_icosahedron (fidelity 0.86) — unreachable by the old SoR queue"
+      behaviour_space: "Rg0 6-40nm x kappa2_0 0-0.5 (was 8-18nm x 0-0.25)"
+    figures:
+      - figures/explore_archive.png
+    conclusions: |
+      The "queue keeps emptying out" failure is fixed at the architecture level: the breadth pool
+      alone is 60+ untried structures and adding a new family is a single emit() plugin. SoR and
+      wireframe-mesh elites now compete in ONE quality-diversity map (meshes extend the size axis to
+      40nm, where SoR cannot reach), directly realizing "generalized strategies to create any
+      structure." Next: custom PLYs (stars/letters/phage), harden the chimera emit() arm.
     connects_to: null

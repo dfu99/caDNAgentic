@@ -1,6 +1,36 @@
 # Planning -- caDNAgentic
 
-## TOP PRIORITY (set 2026-06-02, PI Slack: "try structures other than chimeric hemispheres; what algorithm codifies shape mutation?")
+## TOP PRIORITY (set 2026-06-06, PI Slack: "Rewire the chimera-explore queue with the generalized strategies to create any structure.")
+
+**DONE — the explore queue is now GENERATOR-AGNOSTIC (O59, lesson #225).** The old loop
+(`mapelites_sor.py` / `mapelites_daemon.sh`) hard-wired the SoR grammar and "kept emptying out"
+the moment it saturated. Rewired into a generator REGISTRY:
+
+- `generators.py` — each strategy is a plugin: `seeds()/mutate(g)/label(g)/emit(g,dir)`. Keystone
+  invariant: **emit() always stages `chimera.{top,oxdna}`** so the whole downstream (MD → disassoc
+  → shape_fidelity → ChimeraX video → archive+prune) is SHARED. Registered: `sor` (DNAxiS SoR),
+  `mesh` (54-mesh pyDAEDALUS wireframe library), `chimera` (curved-cap × polygonal-body splice,
+  emit not yet wired → records emit_fail and flows on).
+- `explore_queue.py` — unified MAP-Elites over ALL families in one (Rg₀ size × κ²₀ anisotropy)
+  archive (measured descriptors → tetrahedron and ellipsoid compete for the same cell). Blends
+  breadth (untried seeds, 60+ deep — the never-empty fuel) + exploit (mutate elites) + explore
+  (kNN surrogate, SoR). Genotype ledger persists mesh/chimera genotypes across re-ingest.
+- `explore_generation.py` (runner, claims `attempting` before run = OOM-safe) + `explore_daemon.sh`
+  (self-perpetuating; `touch explore_daemon.stop` to halt). First unified archive: 19/42 cells,
+  mesh:3 + sor:16, best elite truncated_icosahedron (fidelity 0.86). Figure: `figures/explore_archive.png`.
+
+**NEXT (in order):**
+1. Run the generalized daemon across the breadth pool — every wireframe mesh + SoR family; each
+   structure self-delivers its trajectory video + archive entry (video + input oxDNA + sequences,
+   raw traj pruned). This is the PI's standing per-structure deliverable.
+2. Custom PLYs for the families the library lacks: stars, letters, bacteriophage capsid (icosa +
+   tail), curved→polygonal tube. Drop them in as `mesh` seeds (PERDIX 2D for flat letters/stars).
+3. Harden the `chimera` generator's `emit()` (DNAxiS cap + DAEDALUS body via splice_chimera_v19) so
+   the third arm produces structures, not emit_fail.
+
+---
+
+## (superseded 2026-06-06) TOP PRIORITY (set 2026-06-02, PI Slack: "try structures other than chimeric hemispheres; what algorithm codifies shape mutation?")
 
 **PIVOT — the chimeric-hemisphere space is EXHAUSTED and largely a dead end.** The
 autonomous loop has now MD-validated **79 R_eff-matched splices across 19 components;

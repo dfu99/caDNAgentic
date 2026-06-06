@@ -1,0 +1,374 @@
+{
+  "mesh_dodecahedron": {
+    "gen": "mesh",
+    "ply": "04_dodecahedron.ply",
+    "turns": 4
+  },
+  "mesh_octahedron": {
+    "gen": "mesh",
+    "ply": "03_octahedron.ply",
+    "turns": 4
+  },
+  "mesh_truncated_icosahedron": {
+    "gen": "mesh",
+    "ply": "13_truncated_icosahedron.ply",
+    "turns": 4
+  },
+  "sor_capsule_R10": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 10.0,
+    "aspect": 1.0
+  },
+  "sor_capsule_R12_a1p5": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 12.0,
+    "aspect": 1.5
+  },
+  "sor_capsule_R14_a1p3": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 14.0,
+    "aspect": 1.3
+  },
+  "sor_capsule_R14_a1p5": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 14.0,
+    "aspect": 1.5
+  },
+  "sor_capsule_R16_a1p5": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 16.0,
+    "aspect": 1.5
+  },
+  "sor_cone_R12_a1p5": {
+    "gen": "sor",
+    "shape": "cone",
+    "radius": 12.0,
+    "aspect": 1.5
+  },
+  "sor_cone_R16_a2": {
+    "gen": "sor",
+    "shape": "cone",
+    "radius": 16.0,
+    "aspect": 2.0
+  },
+  "sor_ellipsoid_prolate_R10_a2": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 10.0,
+    "aspect": 2.0
+  },
+  "sor_ellipsoid_prolate_R12_a1p4": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 12.0,
+    "aspect": 1.4
+  },
+  "sor_ellipsoid_prolate_R12_a3": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 12.0,
+    "aspect": 3.0
+  },
+  "sor_ellipsoid_prolate_R14_a1p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 14.0,
+    "aspect": 1.6
+  },
+  "sor_ellipsoid_prolate_R15_a1p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 15.0,
+    "aspect": 1.5
+  },
+  "sor_ellipsoid_prolate_R15_a1p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 15.0,
+    "aspect": 1.6
+  },
+  "sor_ellipsoid_prolate_R16_a1p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 16.0,
+    "aspect": 1.1
+  },
+  "sor_ellipsoid_prolate_R16_a1p3": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 16.0,
+    "aspect": 1.3
+  },
+  "sor_ellipsoid_prolate_R16_a1p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 16.0,
+    "aspect": 1.5
+  },
+  "sor_ellipsoid_prolate_R16_a1p9": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 16.0,
+    "aspect": 1.9
+  },
+  "sor_ellipsoid_prolate_R16_a2p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 16.0,
+    "aspect": 2.1
+  },
+  "sor_ellipsoid_prolate_R17_a1p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 17.0,
+    "aspect": 1.5
+  },
+  "sor_ellipsoid_prolate_R17_a1p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 17.0,
+    "aspect": 1.6
+  },
+  "sor_ellipsoid_prolate_R17_a2p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 17.0,
+    "aspect": 2.5
+  },
+  "sor_ellipsoid_prolate_R18_a1p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 18.0,
+    "aspect": 1.1
+  },
+  "sor_ellipsoid_prolate_R18_a1p3": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 18.0,
+    "aspect": 1.3
+  },
+  "sor_ellipsoid_prolate_R18_a1p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 18.0,
+    "aspect": 1.5
+  },
+  "sor_ellipsoid_prolate_R18_a1p9": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 18.0,
+    "aspect": 1.9
+  },
+  "sor_ellipsoid_prolate_R18_a2p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 18.0,
+    "aspect": 2.1
+  },
+  "sor_ellipsoid_prolate_R19_a1p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 1.1
+  },
+  "sor_ellipsoid_prolate_R19_a1p3": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 1.3
+  },
+  "sor_ellipsoid_prolate_R19_a1p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 1.5
+  },
+  "sor_ellipsoid_prolate_R19_a1p7": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 1.7
+  },
+  "sor_ellipsoid_prolate_R19_a1p9": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 1.9
+  },
+  "sor_ellipsoid_prolate_R19_a2p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 2.1
+  },
+  "sor_ellipsoid_prolate_R20": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 1.0
+  },
+  "sor_ellipsoid_prolate_R20_a1p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 1.1
+  },
+  "sor_ellipsoid_prolate_R20_a1p3": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 1.3
+  },
+  "sor_ellipsoid_prolate_R20_a1p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 1.5
+  },
+  "sor_ellipsoid_prolate_R20_a1p7": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 1.7
+  },
+  "sor_ellipsoid_prolate_R20_a1p9": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 1.9
+  },
+  "sor_ellipsoid_prolate_R20_a2p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 2.1
+  },
+  "sor_ellipsoid_prolate_R20_a2p3": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 2.3
+  },
+  "sor_ellipsoid_prolate_R20_a2p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 20.0,
+    "aspect": 2.5
+  },
+  "sor_ellipsoid_prolate_R9_a2p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 9.0,
+    "aspect": 2.5
+  },
+  "sor_paraboloid_R12_a1p5": {
+    "gen": "sor",
+    "shape": "paraboloid",
+    "radius": 12.0,
+    "aspect": 1.5
+  },
+  "sor_paraboloid_R18_a1p5": {
+    "gen": "sor",
+    "shape": "paraboloid",
+    "radius": 18.0,
+    "aspect": 1.5
+  },
+  "sor_sphere_R12": {
+    "gen": "sor",
+    "shape": "sphere",
+    "radius": 12.0,
+    "aspect": 1.0
+  },
+  "sor_sphere_R14": {
+    "gen": "sor",
+    "shape": "sphere",
+    "radius": 14.0,
+    "aspect": 1.0
+  },
+  "sor_sphere_R16": {
+    "gen": "sor",
+    "shape": "sphere",
+    "radius": 16.0,
+    "aspect": 1.0
+  },
+  "sor_sphere_R18": {
+    "gen": "sor",
+    "shape": "sphere",
+    "radius": 18.0,
+    "aspect": 1.0
+  },
+  "sor_superquadric_R12_n4": {
+    "gen": "sor",
+    "shape": "superquadric",
+    "radius": 12.0,
+    "aspect": 1.0,
+    "exponent": 4.0
+  },
+  "sor_superquadric_R12_n8": {
+    "gen": "sor",
+    "shape": "superquadric",
+    "radius": 12.0,
+    "aspect": 1.0,
+    "exponent": 8.0
+  },
+  "chimera_cap_hemi_R12_body_octprism": {
+    "gen": "chimera",
+    "recipe": "cap_hemi_R12_body_octprism",
+    "cap": "hemisphere",
+    "cap_radius": 12.0,
+    "body": "06_cuboctahedron.ply"
+  },
+  "mesh_tetrahedron": {
+    "gen": "mesh",
+    "ply": "01_tetrahedron.ply",
+    "turns": 4
+  },
+  "sor_sphere_R10": {
+    "gen": "sor",
+    "shape": "sphere",
+    "radius": 10.0,
+    "aspect": 1.0
+  },
+  "mesh_cube": {
+    "gen": "mesh",
+    "ply": "02_cube.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R10_a1p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 10.0,
+    "aspect": 1.6
+  },
+  "mesh_icosahedron": {
+    "gen": "mesh",
+    "ply": "05_icosahedron.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R10_a2p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 10.0,
+    "aspect": 2.6
+  },
+  "mesh_truncated_icosahedron_t5": {
+    "gen": "mesh",
+    "ply": "13_truncated_icosahedron.ply",
+    "turns": 5
+  },
+  "mesh_truncated_icosahedron_t3": {
+    "gen": "mesh",
+    "ply": "13_truncated_icosahedron.ply",
+    "turns": 3
+  },
+  "mesh_dodecahedron_t5": {
+    "gen": "mesh",
+    "ply": "04_dodecahedron.ply",
+    "turns": 5
+  }
+}

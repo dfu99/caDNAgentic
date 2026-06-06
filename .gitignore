@@ -26,3 +26,10 @@ __pycache__/
 .DS_Store
 experiments/chimera_v0/archive/**/*.mp4
 experiments/chimera_v0/archive/**/*.gif
+
+# generalized explore queue — high-churn runtime state (regenerated each generation)
+experiments/chimera_v0/explore_state.json
+experiments/chimera_v0/explore_proposals.json
+experiments/chimera_v0/explore_daemon.log
+experiments/chimera_v0/explore_daemon.stop
+experiments/chimera_v0/.explore_*.lock
