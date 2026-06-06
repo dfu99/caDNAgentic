@@ -151,6 +151,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "ellipsoid_prolate_R15_a1p6": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
