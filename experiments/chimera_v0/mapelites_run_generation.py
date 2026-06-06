@@ -51,11 +51,14 @@ def main():
     done = []
     for p in proposals:
         spec = {"label": p["label"], **p["genotype"]}
-        if st["done"].get(spec["label"], {}).get("status") == "done":
-            print(f"skip {spec['label']} (already done)", flush=True)
+        if spec["label"] in st["done"]:   # done OR failed/attempting -> already tried, don't redo
+            print(f"skip {spec['label']} ({st['done'][spec['label']].get('status')})", flush=True)
             done.append(spec["label"])
             continue
         print(f"=== evaluate {spec['label']}  (parent {p['parent']}) ===", flush=True)
+        # claim it BEFORE running so a hard OOM-kill leaves a marker (daemon won't retry forever)
+        st["done"][spec["label"]] = {"status": "attempting"}
+        ess.save_state(st)
         ess.do_shape(spec, st)
         res = st["done"].get(spec["label"], {})
         print(f"    -> {res.get('status')} {res.get('verdict','')} frac={res.get('frac')}", flush=True)

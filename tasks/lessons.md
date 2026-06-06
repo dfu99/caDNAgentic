@@ -2131,3 +2131,28 @@ routing wall (lesson #220). Three findings:
    grammar (Conway operators, chimeric module graph) is the lever to reach them.
 
 Date: 2026-06-05.
+
+## Lesson #223 — shape breadth lives in pyDAEDALUS (53 meshes), gated by a py2-era env; pod idling fixed with a self-perpetuating daemon
+
+PI 2026-06-05: "queue keeps emptying ... no way we've explored every shape (stars, letters, phage,
+bigger polyhedra, curved→polygonal tubes)." Two root causes + fixes:
+
+1. IDLING: the MAP-Elites loop ran ONE generation then stopped until an agent relaunched it; gen-2
+   even died on its last (largest, R20) shape without finishing re-ingest. Fix: `mapelites_daemon.sh`
+   — self-perpetuating loop (generation → re-ingest → repeat, forever; detached via nohup; single
+   instance via flock). Hardened `mapelites_run_generation` to CLAIM each shape ("attempting") before
+   running so a hard OOM-kill leaves a marker (no infinite retry), and the proposer now treats every
+   state-attempted label (incl. failed) as seen, so the daemon CONVERGES instead of re-queuing failures.
+
+2. NARROW GRAMMAR: the loop only wired the DNAxiS SoR emitter (single-valued r(z) → cannot do
+   polyhedra, stars, polygonal cross-sections, or tori). The breadth ALREADY EXISTS on disk:
+   `.repos/pyDAEDALUS/PLY_Files` has 53 meshes — every polyhedron the PI named + tori (genus 1/2) +
+   rod/helix + arbitrary shapes (bunny, stickman). Pipeline: PLY → pyDAEDALUS DX_cage_design → .cndo →
+   tacoxDNA CanDo_oxDNA.py → .oxdna/.top (tetra + icosa already routed in
+   iterations/pydaedalus_first_runs/). BLOCKER: pyDAEDALUS is Python-2-era, needs networkx==1.11; on
+   py3.11 it breaks (`networkx.algorithms.mst`; `from fractions import gcd` removed in py3.9+). NEXT
+   concrete task: a patched / py2 env to emit all 53 + custom stars/letters PLYs → add a MESH genotype
+   family to MAP-Elites. (Stars/letters = custom PLY; phage + curved→polygonal tube = chimera,
+   `splice_chimera_v19` infra exists.) `figures/mesh_library_in_reach.png` shows the library.
+
+Date: 2026-06-05.

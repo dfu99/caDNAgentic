@@ -252,6 +252,14 @@ def main():
     fidelity = json.loads(Path(args.fidelity).read_text())
     archive = build_archive(fidelity)
     labels = set(fidelity.keys())
+    # also treat shapes already attempted (incl. failed/attempting in the sweep state) as "seen",
+    # so the proposer never re-queues a genotype that emit/MD-failed -> the daemon converges.
+    state_f = EXP / "sor_sweep_state.json"
+    if state_f.exists():
+        try:
+            labels |= set(json.loads(state_f.read_text()).get("done", {}).keys())
+        except Exception:
+            pass
     if args.mode == "exploit":
         batch = propose(archive, labels, args.propose)
     elif args.mode == "explore":

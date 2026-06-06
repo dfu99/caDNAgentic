@@ -52,9 +52,16 @@ line. Main line = sweep the single-tool SoR shape space for the stable region.
    fixing an archive-drop bug that masked it). Pure-exploit MONOCULTURED (gen-2 exploit-only
    batch was 12/12 prolate) → added `explore_propose`/`mix_propose` (default `--mode mix`); the
    explore node is exactly where an LLM "propose N diverse" step slots in. GEN-2 (mix) running.
-   NEXT: (a) GRAMMAR WIDENING — ~9/13 empty cells look UNREACHABLE by the SoR grammar; bring in
-   Conway-operator meshes / chimeric module graph to reach them (this is shape family #2/#3).
-   (b) optionally swap the surrogate explore for an LLM diverse-proposal node.
+   ✅ *Idling FIXED* (lesson #223): `mapelites_daemon.sh` self-perpetuates generations forever
+   (detached, flock-guarded, OOM-safe claim-before-run) — pod no longer empties between gens.
+   *** NEW TOP PRIORITY — GRAMMAR WIDENING (the real breadth the PI wants):***
+   The search only wired the SoR emitter. `.repos/pyDAEDALUS/PLY_Files` already has 53 meshes —
+   every polyhedron + tori + rod/helix + bunny/stickman (`figures/mesh_library_in_reach.png`).
+   Pipeline PLY→pyDAEDALUS→tacoxDNA→oxdna works (tetra/icosa routed). BLOCKER: pyDAEDALUS is
+   py2-era (networkx==1.11) and breaks on py3.11. TASK: stand up a patched/py2 env, wrap it as
+   `emit_mesh_pydaedalus.py`, add a MESH genotype family to MAP-Elites. Then: stars/letters =
+   custom PLY; bacteriophage + curved→polygonal tube = chimera (`splice_chimera_v19`).
+   (Also optional: swap the surrogate explore for an LLM diverse-proposal node.)
 5. Conway-operator mesh generator → DAEDALUS routing (shape family #2).
 
 ### Recently Completed (2026-06-02)
