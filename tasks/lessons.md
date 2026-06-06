@@ -2156,3 +2156,23 @@ bigger polyhedra, curved→polygonal tubes)." Two root causes + fixes:
    `splice_chimera_v19` infra exists.) `figures/mesh_library_in_reach.png` shows the library.
 
 Date: 2026-06-05.
+
+## Lesson #224 — pyDAEDALUS wireframe-mesh emitter UNLOCKED (py2.7 conda env + headless mpl)
+
+The whole wireframe family (DAEDALUS/PERDIX/TALOS/vHelix) routes through pyDAEDALUS, which is
+Python-2 (networkx 1.11). Working recipe, after py3.11 AND conda-forge-py2.7 both failed:
+```
+conda create -y -n pydaed27 python=2.7          # DEFAULTS channel: pkgs/main has 2.7.18 (conda-forge dropped py2.7)
+~/anaconda3/envs/pydaed27/bin/pip install networkx==1.11 numpy==1.16.6 matplotlib==2.2.5 scipy==1.2.3 mpmath mock tqdm click
+```
+Two gotchas: (1) py2 source files with non-ASCII comments need `# -*- coding: utf-8 -*-`;
+(2) pyDAEDALUS draws diagnostic figures -> run with `MPLBACKEND=Agg` or it dies on `$DISPLAY`.
+
+Pipeline (TWO interpreters): PLY --(pydaed27 py2.7: ply_to_input + DX_cage_design)--> .cndo + staples
+--(cn24-agentic py3: tacoxDNA CanDo_oxDNA.py)--> .oxdna + .top. Wrapped as emit_mesh_pydaedalus.py
+(--ply --out --turns; A-form min-edge = turns*11 bp) + _pydaedalus_route.py (the py2 half). Proven:
+octahedron 2232 nt. The full 53-mesh library is now emittable (polyhedra, tori, rod/helix,
+bunny/stickman) + custom PLYs for stars/letters. queue_mesh.sh = emit->MD->verdict+fidelity->
+video->archive+prune. Realizes the PI's "reproduce structures inspired by these tools."
+
+Date: 2026-06-06.
