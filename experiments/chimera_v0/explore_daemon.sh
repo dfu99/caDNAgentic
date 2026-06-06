@@ -39,6 +39,7 @@ empty_rounds=0
 while [ ! -f "$STOP" ]; do
   echo "[$(date)] generation start ($(count_proposals) proposals queued)" >> "$LOG"
   SOR_MD_STEPS="$STEPS" python "$EXP/explore_generation.py" --steps "$STEPS" >> "$LOG" 2>&1
+  [ "$?" -eq 75 ] && { echo "[$(date)] another driver holds the generation lock — sleeping 120s" >> "$LOG"; sleep 120; continue; }
   new=$(count_proposals)
   echo "[$(date)] generation done ($new proposals queued for next round)" >> "$LOG"
   if [ "$new" -eq 0 ] 2>/dev/null; then

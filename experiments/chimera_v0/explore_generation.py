@@ -130,8 +130,10 @@ def main():
     try:
         fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
-        print("another generation is already running — exiting cleanly", flush=True)
-        sys.exit(0)
+        # EX_TEMPFAIL(75): a driver (cron/daemon/manual) is mid-generation. Distinct code so the
+        # caller YIELDS this fire instead of busy-spinning the drain loop.
+        print("another generation is already running — yielding (exit 75)", flush=True)
+        sys.exit(75)
 
     proposals = json.loads(PROPOSALS.read_text())
     if args.limit:

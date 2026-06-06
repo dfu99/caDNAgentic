@@ -62,6 +62,9 @@ while [ "$(date +%s)" -lt "$DEADLINE" ]; do
   fi
   python "$EXP/explore_generation.py"
   rc=$?
+  if [ "$rc" -eq 75 ]; then
+    echo "another driver holds the generation lock — yielding this fire"; break
+  fi
   n=$((n + 1))
   echo "generation $n done (rc=$rc, $(count_proposals) proposals queued for next round)"
 done
