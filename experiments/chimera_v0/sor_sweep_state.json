@@ -138,6 +138,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "capsule_R14_a1p5": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
