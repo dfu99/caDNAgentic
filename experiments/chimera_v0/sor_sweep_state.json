@@ -239,6 +239,11 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "ellipsoid_prolate_R18_a1p3": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
