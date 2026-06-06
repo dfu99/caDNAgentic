@@ -161,6 +161,14 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "cone_R9_a2": {
+      "status": "emit_fail"
+    },
+    "ellipsoid_prolate_R16_a1p1": {
+      "status": "done",
+      "verdict": "STABLE",
+      "frac": 0.0
     }
   }
 }
