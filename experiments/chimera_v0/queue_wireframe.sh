@@ -30,6 +30,11 @@ conda activate cn24-agentic 2>/dev/null || true
 echo "=== [$(date +%H:%M:%S)] MD relax: $LABEL ($PREFIX) ==="
 bash "$EXP/run_md_runpod.sh" "$SRC" "$STEPS" || { echo "MD_FAIL $LABEL"; exit 1; }
 
+echo "=== [$(date +%H:%M:%S)] stability verdict + shape fidelity (BEFORE pruning the traj) ==="
+python "$EXP/analyze_disassociation.py" --dir "$SRC/md_pi" --json "$SRC/md_pi/disassoc.json" 2>&1 | tail -2 || true
+python "$EXP/shape_fidelity.py" --root "$EXP/iterations" --glob "$LABEL" \
+  --json /tmp/wf_fidelity.json --plot /tmp/wf_fidelity.png 2>&1 | tail -1 || true
+
 echo "=== [$(date +%H:%M:%S)] render trajectory video ==="
 python "$EXP/render_traj_chimerax.py" --top "$SRC/md_pi/init.top" \
   --traj "$SRC/md_pi/traj_relax.dat" --out "$FIG/$LABEL" --max-frames 30 \

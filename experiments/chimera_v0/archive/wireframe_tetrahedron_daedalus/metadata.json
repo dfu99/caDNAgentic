@@ -1,0 +1,95 @@
+{
+  "name": "wireframe_tetrahedron_daedalus",
+  "verdict": "STABLE",
+  "frac": 0.0,
+  "inspiration": "PERDIX/TALOS/DAEDALUS DX-wireframe (Euler/A-trail scaffold routing); pyDAEDALUS round-trip",
+  "source_dir": "iterations/wireframe_tetrahedron_daedalus",
+  "files": [
+    "trajectory.mp4",
+    "wireframe_tetrahedron_daedalus.top",
+    "wireframe_tetrahedron_daedalus.oxdna"
+  ],
+  "disassoc": {
+    "top": "iterations/wireframe_tetrahedron_daedalus/md_pi/init.top",
+    "n_nt": 1116,
+    "n_strands": 11,
+    "scaffold_id": 1,
+    "scaffold_len": 528,
+    "n_staples": 10,
+    "thresh_nm": 2.5,
+    "initial": {
+      "disassociated": 0,
+      "of": 10,
+      "frac": 0.0
+    },
+    "final": {
+      "t": 3000000.0,
+      "disassociated": 0,
+      "of": 10,
+      "frac": 0.0,
+      "per_staple": {
+        "2": {
+          "median_nm": 0.9991726724920393,
+          "max_nm": 1.0664917887985317,
+          "n_nt": 44,
+          "disassociated": false
+        },
+        "3": {
+          "median_nm": 1.0047077179114217,
+          "max_nm": 1.3083045482425193,
+          "n_nt": 81,
+          "disassociated": false
+        },
+        "4": {
+          "median_nm": 0.9982845364510611,
+          "max_nm": 1.067084990263212,
+          "n_nt": 44,
+          "disassociated": false
+        },
+        "5": {
+          "median_nm": 0.999836711365582,
+          "max_nm": 2.1175660184477456,
+          "n_nt": 81,
+          "disassociated": false
+        },
+        "6": {
+          "median_nm": 0.9960495619959304,
+          "max_nm": 1.0367674218051417,
+          "n_nt": 44,
+          "disassociated": false
+        },
+        "7": {
+          "median_nm": 0.9871389539460206,
+          "max_nm": 1.073053196847641,
+          "n_nt": 44,
+          "disassociated": false
+        },
+        "8": {
+          "median_nm": 0.9991251598489868,
+          "max_nm": 1.0651495277981782,
+          "n_nt": 44,
+          "disassociated": false
+        },
+        "9": {
+          "median_nm": 1.0096106064170476,
+          "max_nm": 1.6269247832293439,
+          "n_nt": 81,
+          "disassociated": false
+        },
+        "10": {
+          "median_nm": 1.0058707458848062,
+          "max_nm": 1.0667448134004573,
+          "n_nt": 44,
+          "disassociated": false
+        },
+        "11": {
+          "median_nm": 1.0029423691279782,
+          "max_nm": 1.305565849710877,
+          "n_nt": 81,
+          "disassociated": false
+        }
+      }
+    },
+    "verdict": "STABLE"
+  }
+}
