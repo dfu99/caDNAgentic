@@ -143,6 +143,9 @@
       "status": "done",
       "verdict": "STABLE",
       "frac": 0.0
+    },
+    "capsule_R18_a1p5": {
+      "status": "emit_fail"
     }
   }
 }

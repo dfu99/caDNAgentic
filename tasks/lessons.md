@@ -2102,3 +2102,32 @@ Two findings:
    Don't reach for a workflow engine to fix what is a flat-fitness + LLM-in-loop bug.
 
 Date: 2026-06-05.
+
+## Lesson #222 — MAP-Elites gen-1: a build_archive bug masked coverage; pure-exploit monocultures; explore operator added
+
+Ran the first real MAP-Elites generation on the new pod (`mapelites_run_generation.py`): 12
+proposals (neighbours of the top-3 elites) → 10 STABLE 0% shed, 2 emit_fail at the ~R18-20
+routing wall (lesson #220). Three findings:
+
+1. BUG (caught before reporting to PI): `build_archive` reconstructed genotypes via
+   `genotype_from_grid()` (only the 16 GRID seeds), so all 11 NEW shapes hit
+   `genos.get(lab) is None → continue` and were silently dropped from the archive — freezing
+   coverage at 13/30 (43%) regardless of new evals. The "exploit plateaus coverage" reading was
+   an ARTIFACT. Fix: reconstruct the genotype from the LABEL (`parse_label`); cell placement
+   already used MEASURED (Rg0,κ²), so this just stops dropping shapes. TRUE coverage after gen-1:
+   17/30 (57%) — exploit DID grow it. LESSON: when a QD coverage metric looks frozen, suspect the
+   ingest/placement path before blaming the operator. Assert archive intake == #shapes evaluated.
+
+2. Once fixed, pure-exploit `propose()` (mutate highest-fitness elites first) MONOCULTURES:
+   gen-2's exploit-only batch was 12/12 ellipsoid_prolate (the dominant family). This is the PI's
+   "limited variability" failure reproduced deterministically — exploit refines the winner, it
+   does not diversify. Added `explore_propose()` (kNN surrogate genotype→predicted cell; one
+   diverse candidate per EMPTY cell) + `mix_propose()` (half/half), default `--mode mix`. This is
+   exactly the node an LLM "propose N diverse genotypes" step would occupy (conductor_assessment).
+
+3. The explore surrogate finds only ~4 reachable empty cells (of 13): most candidate genotypes
+   map into already-filled central cells, and high-anisotropy / large-size cells appear
+   UNREACHABLE by the SoR grammar — a real grammar-coverage limit, not a search bug. Widening the
+   grammar (Conway operators, chimeric module graph) is the lever to reach them.
+
+Date: 2026-06-05.

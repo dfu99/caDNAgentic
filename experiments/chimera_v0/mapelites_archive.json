@@ -15,37 +15,53 @@
     "kappa2_0": 0.0293,
     "rmsd_final_frac": 0.7139
   },
+  "2,0": {
+    "cell": [
+      2,
+      0
+    ],
+    "label": "capsule_R12_a1p5",
+    "genotype": {
+      "shape": "capsule",
+      "radius": 12.0,
+      "aspect": 1.5
+    },
+    "fitness": 0.4709,
+    "rg0": 11.54,
+    "kappa2_0": 0.0012,
+    "rmsd_final_frac": 0.5291
+  },
   "3,0": {
     "cell": [
       3,
       0
     ],
-    "label": "capsule_R14_a1p3",
+    "label": "capsule_R14_a1p5",
     "genotype": {
       "shape": "capsule",
       "radius": 14.0,
-      "aspect": 1.3
+      "aspect": 1.5
     },
-    "fitness": 0.5655,
-    "rg0": 13.23,
-    "kappa2_0": 0.0008,
-    "rmsd_final_frac": 0.4345
+    "fitness": 0.5762,
+    "rg0": 13.62,
+    "kappa2_0": 0.0006,
+    "rmsd_final_frac": 0.4238
   },
   "5,0": {
     "cell": [
       5,
       0
     ],
-    "label": "capsule_R16_a1p5",
+    "label": "ellipsoid_prolate_R20_a1p9",
     "genotype": {
-      "shape": "capsule",
-      "radius": 16.0,
-      "aspect": 1.5
+      "shape": "ellipsoid",
+      "radius": 20.0,
+      "aspect": 1.9
     },
-    "fitness": 0.6229,
-    "rg0": 15.76,
-    "kappa2_0": 0.0003,
-    "rmsd_final_frac": 0.3771
+    "fitness": 0.6479,
+    "rg0": 16.89,
+    "kappa2_0": 0.0258,
+    "rmsd_final_frac": 0.3521
   },
   "0,4": {
     "cell": [
@@ -111,22 +127,6 @@
     "kappa2_0": 0.1163,
     "rmsd_final_frac": 0.5188
   },
-  "2,0": {
-    "cell": [
-      2,
-      0
-    ],
-    "label": "ellipsoid_prolate_R12_a3",
-    "genotype": {
-      "shape": "ellipsoid",
-      "radius": 12.0,
-      "aspect": 3.0
-    },
-    "fitness": 0.4452,
-    "rg0": 11.18,
-    "kappa2_0": 0.0037,
-    "rmsd_final_frac": 0.5548
-  },
   "2,1": {
     "cell": [
       2,
@@ -142,6 +142,70 @@
     "rg0": 11.39,
     "kappa2_0": 0.0492,
     "rmsd_final_frac": 0.5856
+  },
+  "3,2": {
+    "cell": [
+      3,
+      2
+    ],
+    "label": "ellipsoid_prolate_R16_a1p5",
+    "genotype": {
+      "shape": "ellipsoid",
+      "radius": 16.0,
+      "aspect": 1.5
+    },
+    "fitness": 0.6313,
+    "rg0": 13.02,
+    "kappa2_0": 0.0813,
+    "rmsd_final_frac": 0.3687
+  },
+  "4,1": {
+    "cell": [
+      4,
+      1
+    ],
+    "label": "ellipsoid_prolate_R19_a1p5",
+    "genotype": {
+      "shape": "ellipsoid",
+      "radius": 19.0,
+      "aspect": 1.5
+    },
+    "fitness": 0.6349,
+    "rg0": 15.37,
+    "kappa2_0": 0.0681,
+    "rmsd_final_frac": 0.3651
+  },
+  "4,3": {
+    "cell": [
+      4,
+      3
+    ],
+    "label": "ellipsoid_prolate_R20_a1p1",
+    "genotype": {
+      "shape": "ellipsoid",
+      "radius": 20.0,
+      "aspect": 1.1
+    },
+    "fitness": 0.658,
+    "rg0": 15.46,
+    "kappa2_0": 0.1211,
+    "rmsd_final_frac": 0.342
+  },
+  "5,2": {
+    "cell": [
+      5,
+      2
+    ],
+    "label": "ellipsoid_prolate_R20_a1p3",
+    "genotype": {
+      "shape": "ellipsoid",
+      "radius": 20.0,
+      "aspect": 1.3
+    },
+    "fitness": 0.6435,
+    "rg0": 15.84,
+    "kappa2_0": 0.1008,
+    "rmsd_final_frac": 0.3565
   },
   "5,1": {
     "cell": [
@@ -175,36 +239,36 @@
     "kappa2_0": 0.1536,
     "rmsd_final_frac": 0.6177
   },
-  "3,2": {
+  "1,3": {
     "cell": [
-      3,
-      2
-    ],
-    "label": "paraboloid_R18_a1p5",
-    "genotype": {
-      "shape": "paraboloid",
-      "radius": 18.0,
-      "aspect": 1.5
-    },
-    "fitness": 0.5443,
-    "rg0": 13.37,
-    "kappa2_0": 0.0842,
-    "rmsd_final_frac": 0.4557
-  },
-  "4,3": {
-    "cell": [
-      4,
+      1,
       3
     ],
-    "label": "sphere_R18",
+    "label": "sphere_R14",
     "genotype": {
       "shape": "sphere",
-      "radius": 18.0,
+      "radius": 14.0,
       "aspect": 1.0
     },
-    "fitness": 0.6451,
-    "rg0": 14.19,
-    "kappa2_0": 0.1576,
-    "rmsd_final_frac": 0.3549
+    "fitness": 0.4856,
+    "rg0": 10.76,
+    "kappa2_0": 0.143,
+    "rmsd_final_frac": 0.5144
+  },
+  "2,3": {
+    "cell": [
+      2,
+      3
+    ],
+    "label": "sphere_R16",
+    "genotype": {
+      "shape": "sphere",
+      "radius": 16.0,
+      "aspect": 1.0
+    },
+    "fitness": 0.5223,
+    "rg0": 12.29,
+    "kappa2_0": 0.135,
+    "rmsd_final_frac": 0.4777
   }
 }

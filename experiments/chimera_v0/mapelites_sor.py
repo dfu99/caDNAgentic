@@ -24,7 +24,10 @@ Usage:
 """
 import argparse
 import json
+import re
 from pathlib import Path
+
+FAMILIES = ["ellipsoid_prolate", "sphere", "capsule", "cone", "paraboloid", "superquadric"]
 
 EXP = Path(__file__).resolve().parent
 REPO = EXP.parent.parent
@@ -65,27 +68,32 @@ def cell_of(rg0, k2):
     return (b(RG_EDGES, rg0), b(K2_EDGES, k2))
 
 
-def genotype_from_grid():
-    """label -> genotype dict, pulled from the proven explore_sor_standalone GRID."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("ess", EXP / "explore_sor_standalone.py")
-    assert spec and spec.loader, "could not load explore_sor_standalone.py"
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    out = {}
-    for s in mod.GRID:
-        g = {"shape": s["shape"], "radius": float(s["radius"]), "aspect": float(s.get("aspect", 1.0))}
-        if "exponent" in s:
-            g["exponent"] = float(s["exponent"])
-        out[s["label"]] = g
-    return out
+def parse_label(label):
+    """Inverse of label_of: reconstruct {shape,radius,aspect,[exponent]} from a label.
+    (Cell placement uses MEASURED Rg0/kappa2, so this genotype is metadata + explore-surrogate
+    input only — robust enough that minor seed-label quirks don't affect archive coverage.)"""
+    fam = next((f for f in FAMILIES if label.startswith(f)), None)
+    if fam is None:
+        return None
+    rest = label[len(fam):]
+    m = re.search(r"R(\d+(?:p\d+)?)", rest)
+    am = re.search(r"_a(\d+(?:p\d+)?)", rest)
+    nm = re.search(r"_n(\d+(?:p\d+)?)", rest)
+    g = {"shape": "ellipsoid" if fam == "ellipsoid_prolate" else fam,
+         "radius": float(m.group(1).replace("p", ".")) if m else 12.0,
+         "aspect": float(am.group(1).replace("p", ".")) if am else 1.0}
+    if nm:
+        g["exponent"] = float(nm.group(1).replace("p", "."))
+    return g
 
 
-def build_archive(fidelity, genos):
-    """Place each evaluated shape in its behavior cell, keeping the highest-fitness elite."""
+def build_archive(fidelity):
+    """Place each evaluated shape in its behavior cell, keeping the highest-fitness elite.
+    Genotype is reconstructed from the label so ALL evaluated shapes are placed (not just the
+    16 GRID seeds — earlier this dropped every new shape and froze coverage at 43%)."""
     archive = {}
     for lab, fid in fidelity.items():
-        g = genos.get(lab)
+        g = parse_label(lab)
         if g is None:
             continue
         fitness = 1.0 - fid["rmsd_final_frac"]            # higher = more faithful to design
@@ -135,6 +143,71 @@ def propose(archive, evaluated_labels, n):
     return batch
 
 
+def _featurize(g):
+    """Genotype -> feature vector for the explore surrogate (family one-hot + radius + aspect)."""
+    import numpy as np
+    shapes = ["ellipsoid", "sphere", "capsule", "cone", "paraboloid", "superquadric"]
+    return np.array([g["radius"] / 10.0, g.get("aspect", 1.0)] + [1.0 if g["shape"] == s else 0.0 for s in shapes])
+
+
+def explore_propose(archive, evaluated_labels, fidelity, n, k=3):
+    """Surrogate-guided EXPLORE: propose DIVERSE genotypes predicted to land in EMPTY cells.
+
+    Pure exploit (mutate top elites) monocultures onto the best family once coverage saturates;
+    this is the diversity operator that breaks that. A kNN surrogate over evaluated shapes maps a
+    candidate genotype -> predicted (Rg0, kappa2) -> cell; we keep one candidate per empty cell,
+    spanning all families. Deterministic (fixed candidate-pool order). This is exactly the role an
+    LLM 'propose N diverse genotypes' node would play — here done with a cheap local surrogate."""
+    import numpy as np
+    ev = [(parse_label(l), fidelity[l]) for l in fidelity if parse_label(l)]
+    X = np.array([_featurize(g) for g, _ in ev])
+    Y = np.array([[f["rg0"], f["kappa2_0"]] for _, f in ev])
+    mu, sd = X.mean(0), X.std(0) + 1e-9
+    Xn = (X - mu) / sd
+
+    def predict_cell(g):
+        fn = (_featurize(g) - mu) / sd
+        idx = np.argsort(np.linalg.norm(Xn - fn, axis=1))[:k]
+        rg, k2 = Y[idx].mean(0)
+        return cell_of(rg, k2)
+
+    # candidate pool: every family across the routable radius range (lesson #220: <=17 to dodge the wall)
+    pool_families = [("ellipsoid", [1.3, 1.6, 2.0, 2.5, 3.0]), ("sphere", [1.0]),
+                     ("capsule", [1.0, 1.3, 1.6, 2.0]), ("cone", [1.5, 2.0, 2.5]),
+                     ("paraboloid", [1.5, 2.0, 2.5]), ("superquadric", [1.0, 1.2])]
+    radii = [9, 10, 11, 12, 13, 14, 15, 16, 17]
+    candidates = []
+    for shape, aspects in pool_families:
+        for r in radii:
+            for a in aspects:
+                g = {"shape": shape, "radius": float(r), "aspect": a}
+                if shape == "superquadric":
+                    g["exponent"] = 4.0
+                candidates.append(g)
+
+    filled = {tuple(e["cell"]) for e in archive.values()}
+    seen = set(evaluated_labels)
+    targeted = {}                          # empty-cell -> first candidate predicted to fill it
+    for g in candidates:
+        lab = label_of(g)
+        if lab in seen:
+            continue
+        c = predict_cell(g)
+        if c in filled or c in targeted:
+            continue
+        targeted[c] = {"label": lab, "genotype": g, "parent": f"explore->cell{c[0]},{c[1]}"}
+    return list(targeted.values())[:n]
+
+
+def mix_propose(archive, evaluated_labels, fidelity, n):
+    """Half explore (new cells, diverse families) + half exploit (refine top elites). Balanced QD."""
+    n_exp = n // 2
+    explore = explore_propose(archive, evaluated_labels, fidelity, n_exp)
+    seen = set(evaluated_labels) | {b["label"] for b in explore}
+    exploit = propose(archive, seen, n - len(explore))
+    return explore + exploit
+
+
 def make_plot(archive, out, n_proposed):
     import matplotlib
     matplotlib.use("Agg")
@@ -171,13 +244,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fidelity", default=str(FIDELITY))
     ap.add_argument("--propose", type=int, default=12)
+    ap.add_argument("--mode", choices=["exploit", "explore", "mix"], default="mix",
+                    help="exploit=mutate top elites; explore=fill empty cells (diverse); mix=half/half (default)")
     ap.add_argument("--plot", default=str(REPO / "figures" / "mapelites_archive_seed.png"))
     args = ap.parse_args()
 
     fidelity = json.loads(Path(args.fidelity).read_text())
-    genos = genotype_from_grid()
-    archive = build_archive(fidelity, genos)
-    batch = propose(archive, set(fidelity.keys()), args.propose)
+    archive = build_archive(fidelity)
+    labels = set(fidelity.keys())
+    if args.mode == "exploit":
+        batch = propose(archive, labels, args.propose)
+    elif args.mode == "explore":
+        batch = explore_propose(archive, labels, fidelity, args.propose)
+    else:
+        batch = mix_propose(archive, labels, fidelity, args.propose)
 
     Path(ARCHIVE).write_text(json.dumps(archive, indent=2))
     Path(PROPOSALS).write_text(json.dumps(batch, indent=2))
@@ -186,9 +266,9 @@ def main():
     print(f"archive: {len(archive)}/{nx*ny} cells filled ({100*len(archive)/(nx*ny):.0f}% coverage)")
     best = max(archive.values(), key=lambda e: e["fitness"])
     print(f"best elite: {best['label']}  fitness={best['fitness']}  (RMSD {100*best['rmsd_final_frac']:.0f}% Rg)")
-    print(f"\nnext batch ({len(batch)} novel genotypes, deterministic):")
+    print(f"\nnext batch ({len(batch)} novel genotypes, mode={args.mode}, deterministic):")
     for b in batch:
-        print(f"  {b['label']:30s}  <- mutate({b['parent']})")
+        print(f"  {b['label']:32s}  <- {b['parent']}")
     print(f"\nwrote {ARCHIVE.name}, {PROPOSALS.name}")
     if args.plot:
         make_plot(archive, args.plot, len(batch))

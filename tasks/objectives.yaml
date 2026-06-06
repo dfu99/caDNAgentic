@@ -1638,3 +1638,31 @@ objectives:
       a good substrate for a deterministic LLM-confined loop, but the science lever
       was the fitness. This metric is the MAP-Elites fitness for the next objective.
     connects_to: O58
+
+  - id: O58
+    date: 2026-06-05
+    statement: Closed the MAP-Elites loop on the new pod; gen-1 added 10 stable shapes, coverage 43%->57%.
+    methodology: |
+      Provisioned the new RunPod (provision_pod.sh built the oxDNA CUDA binary), then ran the
+      first MAP-Elites generation end-to-end (mapelites_run_generation.py): 12 proposals ->
+      emit -> CUDA MD -> shape_fidelity -> re-ingest, fully autonomous, no LLM in the inner loop.
+      Caught + fixed a build_archive bug that dropped all new shapes from the archive; added
+      explore_propose/mix_propose to break the pure-exploit monoculture.
+    metrics:
+      proposals: 12
+      stable: 10
+      emit_fail: 2
+      shapes_total: 27
+      coverage_before: "13/30 (43%)"
+      coverage_after: "17/30 (57%)"
+      best_elite: "ellipsoid_prolate_R20_a1p5 (fitness 0.67, RMSD 33% Rg)"
+      monoculture_finding: "pure-exploit gen-2 batch was 12/12 ellipsoid_prolate -> added explore operator"
+    figures:
+      - figures/mapelites_gen1_summary.png
+    conclusions: |
+      The codified loop produces variability (coverage +14 pts) repeatably with ZERO LLM in the
+      inner loop — directly answering the PI's 'codify the pipeline' ask. Pure exploit
+      monocultures, so an explore operator (or an LLM 'propose N diverse' node) is needed for
+      sustained diversity; ~9 of 13 empty cells look unreachable by the SoR grammar, motivating
+      grammar widening (Conway / chimeric) as the next diversity lever.
+    connects_to: null
