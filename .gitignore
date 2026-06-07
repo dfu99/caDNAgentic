@@ -33,3 +33,6 @@ experiments/chimera_v0/explore_proposals.json
 experiments/chimera_v0/explore_daemon.log
 experiments/chimera_v0/explore_daemon.stop
 experiments/chimera_v0/.explore_*.lock
+experiments/chimera_v0/.mapelites_daemon.lock
+experiments/chimera_v0/mapelites_daemon.log
+experiments/chimera_v0/mapelites_daemon.stop

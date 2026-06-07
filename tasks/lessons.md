@@ -2205,3 +2205,24 @@ while a local render is still reading a traj, or it gets pruned mid-render. Firs
 19/42 cells, families mesh:3 + sor:16, best elite = truncated_icosahedron (fidelity 0.86).
 
 Date: 2026-06-06.
+
+## Lesson #226 — generalized queue first run: 77 STABLE structures (0% shed) autonomously; turns=3 is below the pyDAEDALUS routing floor
+
+Left the rewired cron-driven queue (lesson #225) running. First ~day: 106 genotypes attempted →
+**77 MD-validated STABLE at 0% staple-shed** (mesh:62 wireframe polyhedra — Platonic, Archimedean,
+Catalan, Johnson solids + t5/t6 size variants — and sor:15), archive coverage 29/42 cells (69%, was
+45%). The wireframe DX family is *uniformly* MD-stable: every routable polyhedron that pyDAEDALUS
+emitted held its shape (0% shed) — a much stronger structural-stability story than the curved-SoR
+sweep, and a flat answer to "the queue keeps emptying out" (77 structures and counting from one
+rewire). Best elites cluster at low κ²₀ (polyhedra are near-isotropic) and large Rg₀ (meshes reach
+the 28-40nm size cells SoR can't).
+
+ROUTING-FLOOR FINDING: 30 of 31 emit_fails are `_t3` (turns=3 → A-form min_edge = 33 bp). pyDAEDALUS
+cannot route most meshes that short — the failures are at the ROUTE stage, not MD. The MeshGenerator
+heuristic of seeding big meshes (prefixes 40-53) at turns=3 to keep nt low *backfired*: they never
+reach MD. FIX (generators.py): TURNS_MIN=4 and default all seeds to turns=4; mutate() then only goes
+up (t5/t6), never to the dead t3. The genuinely unroutable meshes (bunny/stickman/bottle/torus/
+nested/goldberg) fail even at t4 — non-convex/non-manifold or DX-incompatible; those need PERDIX-2D
+or a different router, not more turns. Net: the t3 fix recovers ~30 wasted pod attempts per sweep.
+
+Date: 2026-06-07.

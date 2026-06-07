@@ -123,9 +123,9 @@ class MeshGenerator:
     """
     name = "mesh"
     inspiration = "DAEDALUS/PERDIX/TALOS/vHelix DX-wireframe (pyDAEDALUS route)"
-    TURNS_MIN, TURNS_MAX = 3, 6
-    # big/dense meshes -> fewer turns so nt count stays tractable on one GPU (trunc-icosa @4 = 16.7k nt)
-    BIG_PREFIXES = tuple(str(i) for i in range(40, 54))   # 40_goldberg .. 53_bunny
+    # turns=3 (A-form min_edge 33 bp) is BELOW the pyDAEDALUS routing floor — it emit_fails before MD
+    # (lesson #226: 30/31 fails were t3). Floor at 4; mutate() only grows from there.
+    TURNS_MIN, TURNS_MAX = 4, 6
 
     def _stem(self, ply):
         s = Path(ply).stem                  # "03_octahedron"
@@ -140,7 +140,7 @@ class MeshGenerator:
         return s
 
     def _default_turns(self, ply):
-        return 3 if Path(ply).name[:2] in self.BIG_PREFIXES else 4
+        return 4    # uniform A-form floor; big meshes that OOM in MD are caught by the attempting-claim
 
     def seeds(self):
         """All library meshes, ordered by the numeric prefix (roughly simple -> complex)."""

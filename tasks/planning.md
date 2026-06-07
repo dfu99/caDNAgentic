@@ -16,15 +16,21 @@ the moment it saturated. Rewired into a generator REGISTRY:
   breadth (untried seeds, 60+ deep — the never-empty fuel) + exploit (mutate elites) + explore
   (kNN surrogate, SoR). Genotype ledger persists mesh/chimera genotypes across re-ingest.
 - `explore_generation.py` (runner, claims `attempting` before run = OOM-safe) + `explore_daemon.sh`
-  (self-perpetuating; `touch explore_daemon.stop` to halt). First unified archive: 19/42 cells,
-  mesh:3 + sor:16, best elite truncated_icosahedron (fidelity 0.86). Figure: `figures/explore_archive.png`.
+  (self-perpetuating; `touch explore_daemon.stop` to halt).
+
+**RESULT (O60, 2026-06-07, queue still running):** the autonomous queue MD-validated **77 STABLE
+structures (0% staple-shed)** — mesh:62 wireframe polyhedra (Platonic/Archimedean/Catalan/Johnson +
+t5/t6 size variants) + sor:15 — archive coverage 29/42 cells (69%). The wireframe DX family is
+*uniformly* MD-stable. Figure: `figures/explore_progress_2026-06-07.png`. The "queue keeps emptying
+out" failure is decisively fixed.
 
 **NEXT (in order):**
-1. Run the generalized daemon across the breadth pool — every wireframe mesh + SoR family; each
-   structure self-delivers its trajectory video + archive entry (video + input oxDNA + sequences,
-   raw traj pruned). This is the PI's standing per-structure deliverable.
-2. Custom PLYs for the families the library lacks: stars, letters, bacteriophage capsid (icosa +
-   tail), curved→polygonal tube. Drop them in as `mesh` seeds (PERDIX 2D for flat letters/stars).
+1. **Fix the turns=3 routing floor** (lesson #226): 30/31 emit_fails are `_t3` (33 bp < pyDAEDALUS
+   floor). Set `TURNS_MIN=4` + default all mesh seeds to turns=4 in `generators.py` → recovers ~30
+   wasted pod attempts/sweep. *(in progress this checkpoint)*
+2. Custom PLYs for families the library lacks: stars, letters, bacteriophage capsid (icosa + tail),
+   curved→polygonal tube. Drop in as `mesh` seeds (PERDIX-2D for flat letters/stars; the unroutable
+   bunny/stickman/torus need a different router than DX).
 3. Harden the `chimera` generator's `emit()` (DNAxiS cap + DAEDALUS body via splice_chimera_v19) so
    the third arm produces structures, not emit_fail.
 

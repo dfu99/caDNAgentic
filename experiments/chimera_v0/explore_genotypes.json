@@ -370,5 +370,541 @@
     "gen": "mesh",
     "ply": "04_dodecahedron.ply",
     "turns": 5
+  },
+  "mesh_icosahedron_with_unused_vertex": {
+    "gen": "mesh",
+    "ply": "05_icosahedron_with_unused_vertex.ply",
+    "turns": 4
+  },
+  "mesh_cuboctahedron": {
+    "gen": "mesh",
+    "ply": "06_cuboctahedron.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R12_a1p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 12.0,
+    "aspect": 1.6
+  },
+  "mesh_icosidodecahedron": {
+    "gen": "mesh",
+    "ply": "07_icosidodecahedron.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R12_a2": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 12.0,
+    "aspect": 2.0
+  },
+  "mesh_rhombicuboctahedron": {
+    "gen": "mesh",
+    "ply": "08_rhombicuboctahedron.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R12_a2p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 12.0,
+    "aspect": 2.6
+  },
+  "mesh_snub_cube": {
+    "gen": "mesh",
+    "ply": "09_snub_cube.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R14_a2": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 14.0,
+    "aspect": 2.0
+  },
+  "mesh_truncated_icosahedron_t6": {
+    "gen": "mesh",
+    "ply": "13_truncated_icosahedron.ply",
+    "turns": 6
+  },
+  "mesh_dodecahedron_t3": {
+    "gen": "mesh",
+    "ply": "04_dodecahedron.ply",
+    "turns": 3
+  },
+  "mesh_dodecahedron_t6": {
+    "gen": "mesh",
+    "ply": "04_dodecahedron.ply",
+    "turns": 6
+  },
+  "mesh_truncated_cube": {
+    "gen": "mesh",
+    "ply": "10_truncated_cube.ply",
+    "turns": 4
+  },
+  "sor_ellipsoid_prolate_R14_a2p6": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 14.0,
+    "aspect": 2.6
+  },
+  "mesh_truncated_cuboctahedron": {
+    "gen": "mesh",
+    "ply": "11_truncated_cuboctahedron.ply",
+    "turns": 4
+  },
+  "sor_capsule_R11_a1p6": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 11.0,
+    "aspect": 1.6
+  },
+  "mesh_truncated_dodecahedron": {
+    "gen": "mesh",
+    "ply": "12_truncated_dodecahedron.ply",
+    "turns": 4
+  },
+  "sor_cone_R11_a2": {
+    "gen": "sor",
+    "shape": "cone",
+    "radius": 11.0,
+    "aspect": 2.0
+  },
+  "mesh_icosahedron_with_unused_vertex_t5": {
+    "gen": "mesh",
+    "ply": "05_icosahedron_with_unused_vertex.ply",
+    "turns": 5
+  },
+  "mesh_icosahedron_with_unused_vertex_t3": {
+    "gen": "mesh",
+    "ply": "05_icosahedron_with_unused_vertex.ply",
+    "turns": 3
+  },
+  "mesh_octahedron_t5": {
+    "gen": "mesh",
+    "ply": "03_octahedron.ply",
+    "turns": 5
+  },
+  "sor_ellipsoid_prolate_R10_a2p5": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 10.0,
+    "aspect": 2.5
+  },
+  "mesh_truncated_octahedron": {
+    "gen": "mesh",
+    "ply": "14_truncated_octahedron.ply",
+    "turns": 4
+  },
+  "sor_paraboloid_R11_a2": {
+    "gen": "sor",
+    "shape": "paraboloid",
+    "radius": 11.0,
+    "aspect": 2.0
+  },
+  "mesh_truncated_tetrahedron": {
+    "gen": "mesh",
+    "ply": "15_truncated_tetrahedron.ply",
+    "turns": 4
+  },
+  "sor_capsule_R14_a1p6": {
+    "gen": "sor",
+    "shape": "capsule",
+    "radius": 14.0,
+    "aspect": 1.6
+  },
+  "mesh_gyroelongated_pentagonal_pyramid_J11": {
+    "gen": "mesh",
+    "ply": "16_gyroelongated_pentagonal_pyramid_(J11).ply",
+    "turns": 4
+  },
+  "sor_cone_R14_a2": {
+    "gen": "sor",
+    "shape": "cone",
+    "radius": 14.0,
+    "aspect": 2.0
+  },
+  "mesh_icosahedron_with_unused_vertex_t6": {
+    "gen": "mesh",
+    "ply": "05_icosahedron_with_unused_vertex.ply",
+    "turns": 6
+  },
+  "mesh_octahedron_t3": {
+    "gen": "mesh",
+    "ply": "03_octahedron.ply",
+    "turns": 3
+  },
+  "mesh_cuboctahedron_t5": {
+    "gen": "mesh",
+    "ply": "06_cuboctahedron.ply",
+    "turns": 5
+  },
+  "mesh_triangular_bipyramid_J12": {
+    "gen": "mesh",
+    "ply": "17_triangular_bipyramid_(J12).ply",
+    "turns": 4
+  },
+  "sor_paraboloid_R14_a2": {
+    "gen": "sor",
+    "shape": "paraboloid",
+    "radius": 14.0,
+    "aspect": 2.0
+  },
+  "mesh_pentagonal_bipyramid_J13": {
+    "gen": "mesh",
+    "ply": "18_pentagonal_bipyramid_(J13).ply",
+    "turns": 4
+  },
+  "mesh_gyroelongated_square_bipyramid_J17": {
+    "gen": "mesh",
+    "ply": "19_gyroelongated_square_bipyramid_(J17).ply",
+    "turns": 4
+  },
+  "mesh_square_gyrobicupola_J29": {
+    "gen": "mesh",
+    "ply": "20_square_gyrobicupola_(J29).ply",
+    "turns": 4
+  },
+  "mesh_pentagonal_orthocupolarotunda_J32": {
+    "gen": "mesh",
+    "ply": "21_pentagonal_orthocupolarotunda_(J32).ply",
+    "turns": 4
+  },
+  "mesh_gyroelongated_pentagonal_pyramid_J11_t5": {
+    "gen": "mesh",
+    "ply": "16_gyroelongated_pentagonal_pyramid_(J11).ply",
+    "turns": 5
+  },
+  "mesh_gyroelongated_pentagonal_pyramid_J11_t3": {
+    "gen": "mesh",
+    "ply": "16_gyroelongated_pentagonal_pyramid_(J11).ply",
+    "turns": 3
+  },
+  "mesh_tetrahedron_t5": {
+    "gen": "mesh",
+    "ply": "01_tetrahedron.ply",
+    "turns": 5
+  },
+  "mesh_pentagonal_orthobirotunda_J34": {
+    "gen": "mesh",
+    "ply": "22_pentagonal_orthobirotunda_(J34).ply",
+    "turns": 4
+  },
+  "mesh_elongated_pentagonal_gyrobicupola_J39": {
+    "gen": "mesh",
+    "ply": "23_elongated_pentagonal_gyrobicupola_(J39).ply",
+    "turns": 4
+  },
+  "mesh_elongated_pentagonal_gyrobirotunda_J43": {
+    "gen": "mesh",
+    "ply": "24_elongated_pentagonal_gyrobirotunda_(J43).ply",
+    "turns": 4
+  },
+  "mesh_gyroelongated_square_bicupola_J45": {
+    "gen": "mesh",
+    "ply": "25_gyroelongated_square_bicupola_(J45).ply",
+    "turns": 4
+  },
+  "mesh_rhombic_dodecahedron": {
+    "gen": "mesh",
+    "ply": "26_rhombic_dodecahedron.ply",
+    "turns": 4
+  },
+  "mesh_rhombic_triacontahedron": {
+    "gen": "mesh",
+    "ply": "27_rhombic_triacontahedron.ply",
+    "turns": 4
+  },
+  "mesh_gyroelongated_square_bipyramid_J17_t5": {
+    "gen": "mesh",
+    "ply": "19_gyroelongated_square_bipyramid_(J17).ply",
+    "turns": 5
+  },
+  "mesh_gyroelongated_square_bipyramid_J17_t3": {
+    "gen": "mesh",
+    "ply": "19_gyroelongated_square_bipyramid_(J17).ply",
+    "turns": 3
+  },
+  "mesh_square_gyrobicupola_J29_t5": {
+    "gen": "mesh",
+    "ply": "20_square_gyrobicupola_(J29).ply",
+    "turns": 5
+  },
+  "mesh_deltoidal_icositetrahedron": {
+    "gen": "mesh",
+    "ply": "28_deltoidal_icositetrahedron.ply",
+    "turns": 4
+  },
+  "mesh_pentagonal_icositetrahedron": {
+    "gen": "mesh",
+    "ply": "29_pentagonal_icositetrahedron.ply",
+    "turns": 4
+  },
+  "mesh_triakis_octahedron": {
+    "gen": "mesh",
+    "ply": "30_triakis_octahedron.ply",
+    "turns": 4
+  },
+  "mesh_disdyakis_dodecahedron": {
+    "gen": "mesh",
+    "ply": "31_disdyakis_dodecahedron.ply",
+    "turns": 4
+  },
+  "mesh_triakis_icosahedron": {
+    "gen": "mesh",
+    "ply": "32_triakis_icosahedron.ply",
+    "turns": 4
+  },
+  "mesh_pentakis_dodecahedron": {
+    "gen": "mesh",
+    "ply": "33_pentakis_dodecahedron.ply",
+    "turns": 4
+  },
+  "mesh_rhombic_triacontahedron_t5": {
+    "gen": "mesh",
+    "ply": "27_rhombic_triacontahedron.ply",
+    "turns": 5
+  },
+  "mesh_rhombic_triacontahedron_t3": {
+    "gen": "mesh",
+    "ply": "27_rhombic_triacontahedron.ply",
+    "turns": 3
+  },
+  "mesh_elongated_pentagonal_gyrobicupola_J39_t5": {
+    "gen": "mesh",
+    "ply": "23_elongated_pentagonal_gyrobicupola_(J39).ply",
+    "turns": 5
+  },
+  "mesh_tetrakis_hexahedron": {
+    "gen": "mesh",
+    "ply": "34_tetrakis_hexahedron.ply",
+    "turns": 4
+  },
+  "mesh_triakis_tetrahedron": {
+    "gen": "mesh",
+    "ply": "35_triakis_tetrahedron.ply",
+    "turns": 4
+  },
+  "mesh_heptagonal_bipyramid": {
+    "gen": "mesh",
+    "ply": "36_heptagonal_bipyramid.ply",
+    "turns": 4
+  },
+  "mesh_enneagonal_trapezohedron": {
+    "gen": "mesh",
+    "ply": "37_enneagonal_trapezohedron.ply",
+    "turns": 4
+  },
+  "mesh_small_stell_dodecahedron": {
+    "gen": "mesh",
+    "ply": "38_small_stell_dodecahedron.ply",
+    "turns": 4
+  },
+  "mesh_rhombic_hexecontahedron": {
+    "gen": "mesh",
+    "ply": "39_rhombic_hexecontahedron.ply",
+    "turns": 4
+  },
+  "mesh_pentakis_dodecahedron_t5": {
+    "gen": "mesh",
+    "ply": "33_pentakis_dodecahedron.ply",
+    "turns": 5
+  },
+  "mesh_pentakis_dodecahedron_t3": {
+    "gen": "mesh",
+    "ply": "33_pentakis_dodecahedron.ply",
+    "turns": 3
+  },
+  "mesh_elongated_pentagonal_gyrobicupola_J39_t6": {
+    "gen": "mesh",
+    "ply": "23_elongated_pentagonal_gyrobicupola_(J39).ply",
+    "turns": 6
+  },
+  "mesh_goldberg_dk5dgD_t3": {
+    "gen": "mesh",
+    "ply": "40_goldberg_dk5dgD.ply",
+    "turns": 3
+  },
+  "mesh_doublehelix_t3": {
+    "gen": "mesh",
+    "ply": "41_doublehelix.ply",
+    "turns": 3
+  },
+  "mesh_nested_cube_t3": {
+    "gen": "mesh",
+    "ply": "42_nested_cube.ply",
+    "turns": 3
+  },
+  "mesh_nested_octahedron_t3": {
+    "gen": "mesh",
+    "ply": "43_nested_octahedron.ply",
+    "turns": 3
+  },
+  "mesh_torus_t3": {
+    "gen": "mesh",
+    "ply": "44_torus.ply",
+    "turns": 3
+  },
+  "mesh_double_torus_t3": {
+    "gen": "mesh",
+    "ply": "45_double_torus.ply",
+    "turns": 3
+  },
+  "mesh_enneagonal_trapezohedron_t5": {
+    "gen": "mesh",
+    "ply": "37_enneagonal_trapezohedron.ply",
+    "turns": 5
+  },
+  "mesh_enneagonal_trapezohedron_t3": {
+    "gen": "mesh",
+    "ply": "37_enneagonal_trapezohedron.ply",
+    "turns": 3
+  },
+  "mesh_elongated_pentagonal_gyrobicupola_J39_t3": {
+    "gen": "mesh",
+    "ply": "23_elongated_pentagonal_gyrobicupola_(J39).ply",
+    "turns": 3
+  },
+  "mesh_reinforced_cube_t3": {
+    "gen": "mesh",
+    "ply": "46_reinforced_cube.ply",
+    "turns": 3
+  },
+  "mesh_ball_t3": {
+    "gen": "mesh",
+    "ply": "47_ball.ply",
+    "turns": 3
+  },
+  "mesh_nickedtorus_t3": {
+    "gen": "mesh",
+    "ply": "48_nickedtorus.ply",
+    "turns": 3
+  },
+  "mesh_helix_t3": {
+    "gen": "mesh",
+    "ply": "49_helix.ply",
+    "turns": 3
+  },
+  "mesh_rod_t3": {
+    "gen": "mesh",
+    "ply": "50_rod.ply",
+    "turns": 3
+  },
+  "mesh_stickman_t3": {
+    "gen": "mesh",
+    "ply": "51_stickman.ply",
+    "turns": 3
+  },
+  "mesh_enneagonal_trapezohedron_t6": {
+    "gen": "mesh",
+    "ply": "37_enneagonal_trapezohedron.ply",
+    "turns": 6
+  },
+  "mesh_gyroelongated_square_bipyramid_J17_t6": {
+    "gen": "mesh",
+    "ply": "19_gyroelongated_square_bipyramid_(J17).ply",
+    "turns": 6
+  },
+  "mesh_rhombic_dodecahedron_t5": {
+    "gen": "mesh",
+    "ply": "26_rhombic_dodecahedron.ply",
+    "turns": 5
+  },
+  "mesh_bottle_t3": {
+    "gen": "mesh",
+    "ply": "52_bottle.ply",
+    "turns": 3
+  },
+  "mesh_bunny_t3": {
+    "gen": "mesh",
+    "ply": "53_bunny.ply",
+    "turns": 3
+  },
+  "mesh_rhombic_dodecahedron_t3": {
+    "gen": "mesh",
+    "ply": "26_rhombic_dodecahedron.ply",
+    "turns": 3
+  },
+  "mesh_heptagonal_bipyramid_t5": {
+    "gen": "mesh",
+    "ply": "36_heptagonal_bipyramid.ply",
+    "turns": 5
+  },
+  "mesh_heptagonal_bipyramid_t3": {
+    "gen": "mesh",
+    "ply": "36_heptagonal_bipyramid.ply",
+    "turns": 3
+  },
+  "mesh_triakis_tetrahedron_t5": {
+    "gen": "mesh",
+    "ply": "35_triakis_tetrahedron.ply",
+    "turns": 5
+  },
+  "mesh_triakis_tetrahedron_t3": {
+    "gen": "mesh",
+    "ply": "35_triakis_tetrahedron.ply",
+    "turns": 3
+  },
+  "mesh_heptagonal_bipyramid_t6": {
+    "gen": "mesh",
+    "ply": "36_heptagonal_bipyramid.ply",
+    "turns": 6
+  },
+  "mesh_pentagonal_bipyramid_J13_t5": {
+    "gen": "mesh",
+    "ply": "18_pentagonal_bipyramid_(J13).ply",
+    "turns": 5
+  },
+  "mesh_pentagonal_bipyramid_J13_t3": {
+    "gen": "mesh",
+    "ply": "18_pentagonal_bipyramid_(J13).ply",
+    "turns": 3
+  },
+  "mesh_triangular_bipyramid_J12_t5": {
+    "gen": "mesh",
+    "ply": "17_triangular_bipyramid_(J12).ply",
+    "turns": 5
+  },
+  "mesh_triangular_bipyramid_J12_t3": {
+    "gen": "mesh",
+    "ply": "17_triangular_bipyramid_(J12).ply",
+    "turns": 3
+  },
+  "mesh_tetrahedron_t3": {
+    "gen": "mesh",
+    "ply": "01_tetrahedron.ply",
+    "turns": 3
+  },
+  "mesh_pentagonal_bipyramid_J13_t6": {
+    "gen": "mesh",
+    "ply": "18_pentagonal_bipyramid_(J13).ply",
+    "turns": 6
+  },
+  "mesh_triangular_bipyramid_J12_t6": {
+    "gen": "mesh",
+    "ply": "17_triangular_bipyramid_(J12).ply",
+    "turns": 6
+  },
+  "sor_sphere_R19": {
+    "gen": "sor",
+    "shape": "sphere",
+    "radius": 19,
+    "aspect": 1.0
+  },
+  "sor_ellipsoid_prolate_R15_a1p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 15.0,
+    "aspect": 1.1
+  },
+  "sor_ellipsoid_prolate_R17_a1p1": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 17.0,
+    "aspect": 1.1
+  },
+  "sor_ellipsoid_prolate_R19": {
+    "gen": "sor",
+    "shape": "ellipsoid",
+    "radius": 19.0,
+    "aspect": 1.0
   }
 }

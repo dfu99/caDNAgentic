@@ -1694,4 +1694,31 @@ objectives:
       wireframe-mesh elites now compete in ONE quality-diversity map (meshes extend the size axis to
       40nm, where SoR cannot reach), directly realizing "generalized strategies to create any
       structure." Next: custom PLYs (stars/letters/phage), harden the chimera emit() arm.
+    connects_to: O60
+
+  - id: O60
+    date: 2026-06-07
+    statement: Generalized queue ran autonomously and MD-validated 77 STABLE structures (0% shed) across two families in ~1 day.
+    methodology: |
+      Left the rewired cron-driven queue (O59) running unattended. It drained the breadth pool
+      through the shared pipeline (emit -> CUDA MD on RunPod -> disassoc verdict -> shape_fidelity
+      -> ChimeraX video -> archive+prune), no LLM in the inner loop. Built render_explore_progress.py
+      (read-only, safe to run mid-generation) for the archive heatmap + family/verdict tally.
+    metrics:
+      attempted: 106
+      stable_0pct_shed: 77
+      stable_by_family: "mesh:62 (wireframe polyhedra + size variants), sor:15"
+      archive_coverage: "29/42 cells (69%), was 19/42 (45%) at rewire"
+      emit_fail: 31
+      emit_fail_turns3: 30
+      best_elite: "truncated_icosahedron (fidelity 0.86, 16740 nt)"
+    figures:
+      - figures/explore_progress_2026-06-07.png
+    conclusions: |
+      The wireframe DX family is uniformly MD-stable — every routable polyhedron pyDAEDALUS emitted
+      held its shape at 0% shed, a far stronger stability story than the curved-SoR sweep and a
+      decisive answer to "the queue keeps emptying out" (77 structures from one rewire, still
+      running). Key fixable loss: 30/31 emit_fails are turns=3 (below the pyDAEDALUS routing floor);
+      raising TURNS_MIN to 4 recovers ~30 wasted pod attempts per sweep (lesson #226). Genuinely
+      unroutable meshes (bunny/stickman/torus/nested) need PERDIX-2D or a different router.
     connects_to: null
