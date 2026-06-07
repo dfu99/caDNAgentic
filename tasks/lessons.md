@@ -2226,3 +2226,20 @@ nested/goldberg) fail even at t4 — non-convex/non-manifold or DX-incompatible;
 or a different router, not more turns. Net: the t3 fix recovers ~30 wasted pod attempts per sweep.
 
 Date: 2026-06-07.
+
+## Lesson #227 — custom PLYs extend the queue to "stars"; flat extruded letters need PERDIX-2D (degree-2 vertex kills DX routing)
+
+PI named "stars, letters." Hand-authored closed-manifold PLYs (gen_custom_ply.py) drop into
+experiments/chimera_v0/custom_ply/ and MeshGenerator.seeds() scans that dir too (genotype path kept
+as `custom_ply/<name>.ply`; emit() resolves a "/"-containing path relative to EXP, else PLY_DIR).
+WORKS: *star bipyramids* — a 2N-point star polygon as the equator of a dipyramid, all-triangle faces
+-> robustly manifold. star_bipyramid_5 routes to 7340 nt, _6 to 9864 nt through the normal
+emit_mesh_pydaedalus path. So "stars" are done.
+
+FAILS: a flat extruded block letter (letter_L) -> `IndexError` in pyDAEDALUS set_routing_direction
+(`vert_to_face[first_face_route[2]]`, size 2). Cause: a thin extruded prism has vertices where only
+2 faces meet in the face-adjacency graph; DAEDALUS's A-trail needs >=3. Letters/flat 2D outlines are
+PERDIX-2D's domain (2D wireframe), not DAEDALUS DX. gen_custom_ply.py keeps letter_L behind
+`--include-drafts` until a PERDIX-2D route or a valid-polyhedron letter construction lands.
+
+Date: 2026-06-07.

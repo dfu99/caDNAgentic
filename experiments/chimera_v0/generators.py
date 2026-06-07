@@ -35,6 +35,7 @@ EXP = Path(__file__).resolve().parent
 REPO = EXP.parent.parent
 ITER = EXP / "iterations"
 PLY_DIR = REPO / ".repos/pyDAEDALUS/PLY_Files"
+CUSTOM_PLY_DIR = EXP / "custom_ply"          # hand-authored meshes (stars/…); see gen_custom_ply.py
 
 
 def _clamp(x, lo, hi):
@@ -143,10 +144,13 @@ class MeshGenerator:
         return 4    # uniform A-form floor; big meshes that OOM in MD are caught by the attempting-claim
 
     def seeds(self):
-        """All library meshes, ordered by the numeric prefix (roughly simple -> complex)."""
+        """All library meshes (numeric-prefix order, simple -> complex) + custom-authored meshes
+        (stars/letters etc. from custom_ply/). Custom plys keep their dir in the genotype path."""
         out = []
         for ply in sorted(PLY_DIR.glob("*.ply")):
             out.append({"gen": "mesh", "ply": ply.name, "turns": self._default_turns(ply)})
+        for ply in sorted(CUSTOM_PLY_DIR.glob("*.ply")):
+            out.append({"gen": "mesh", "ply": f"custom_ply/{ply.name}", "turns": 4})
         return out
 
     def mutate(self, g):
@@ -162,10 +166,9 @@ class MeshGenerator:
 
     def emit(self, g, out_dir):
         from emit_mesh_pydaedalus import emit as mesh_emit
-        ply = g["ply"]
-        ply_path = Path(ply)
+        ply_path = Path(g["ply"])
         if not ply_path.is_absolute():
-            ply_path = PLY_DIR / ply
+            ply_path = (EXP / g["ply"]) if "/" in g["ply"] else (PLY_DIR / g["ply"])
         return mesh_emit(ply_path, out_dir, turns=int(g.get("turns", 4)), aform=True)
 
 
@@ -237,10 +240,13 @@ def infer_genotype(label):
         if "_t" in rest and rest.rsplit("_t", 1)[1].isdigit():
             rest, t = rest.rsplit("_t", 1)
             turns = int(t)
-        # find the PLY whose stem matches
+        # find the PLY whose stem matches (library first, then custom-authored meshes)
         for ply in PLY_DIR.glob("*.ply"):
             if MeshGenerator()._stem(ply.name) == rest:
                 return {"gen": "mesh", "ply": ply.name, "turns": turns}
+        for ply in CUSTOM_PLY_DIR.glob("*.ply"):
+            if MeshGenerator()._stem(ply.name) == rest:
+                return {"gen": "mesh", "ply": f"custom_ply/{ply.name}", "turns": turns}
         return {"gen": "mesh", "ply": rest + ".ply", "turns": turns}
     if label.startswith("chimera_"):
         return {"gen": "chimera", "recipe": label[len("chimera_"):]}
