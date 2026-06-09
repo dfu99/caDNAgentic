@@ -1696,6 +1696,33 @@ objectives:
       structure." Next: custom PLYs (stars/letters/phage), harden the chimera emit() arm.
     connects_to: O60
 
+  - id: O61
+    date: 2026-06-09
+    statement: First STABLE chimeric splice — DNAxiS dome cap + polyhedral prism as one manifold, 0% staple shed.
+    methodology: |
+      PI: "make splices; utilize dnaxis, magicdna, polyhedral." Instead of the V19 oxDNA-coordinate
+      cap+body splice (MARGINAL, 10-22% shed — the glued seam fails), authored the chimera as a SINGLE
+      closed manifold: a DNAxiS surface-of-revolution profile r(z) straight over a polygonal prism
+      body, curving over a dome cap, with edge length/vertex angle smooth across the junction (MagicDNA
+      edge-gradient law), routed through pyDAEDALUS (gen_chimera_ply.py + ChimeraGenerator). MD-validated
+      chimera_domed_hex_prism (3e6 steps, DNA2, CUDA on the backup pod since the registry pod was down).
+    metrics:
+      structure: "chimera_domed_hex_prism (DNAxiS dome cap + hexagonal prism body)"
+      n_nt: 34428
+      strands: "404 (1 scaffold 16764 nt + 403 staples)"
+      verdict: "STABLE, 0% staples shed"
+      vs_old_splice: "V19 cap+body splices shed 10-22% (best chimera_R10_J43 = 10%)"
+      splices_built: "4 routed to oxDNA (domed_hex/oct_prism, capsule_hex_prism, cone_to_poly_tube)"
+    figures:
+      - figures/chimera_domed_hex_prism_initial_vs_final.png
+    conclusions: |
+      Confirmed the right way to splice curved+polyhedral: as one seamless manifold, not a glued
+      two-part assembly. Removing the seam takes the chimera from 10-22% shed (V19) to 0% shed — it
+      inherits the wireframe family's stability. The chimera arm of the queue now produces validated
+      structures. Next: validate the other 3 splices, add bacteriophage (icosa head + prism tail) as
+      one manifold, and clear the pod-outage md_fail churn (resume_queue.sh) when the pod returns.
+    connects_to: null
+
   - id: O60
     date: 2026-06-07
     statement: Generalized queue ran autonomously and MD-validated 77 STABLE structures (0% shed) across two families in ~1 day.

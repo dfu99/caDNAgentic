@@ -38,10 +38,17 @@ out" failure is decisively fixed.
    chimera_*.ply; the queue MD-validates + renders them. MD proof of domed_hex_prism running on the pod.
    Figure: `figures/chimera_splices_geometry.png`.
 
+**RESULT (O61, 2026-06-09):** first chimeric splice MD-VALIDATED — `chimera_domed_hex_prism`
+(34,428 nt) is *STABLE at 0% staple shed*, vs the old V19 cap+body splices at 10–22%. The
+single-manifold approach is confirmed: removing the seam gives wireframe-grade stability. Video
+archived (`archive/chimera_domed_hex_prism/`), figure `figures/chimera_domed_hex_prism_initial_vs_final.png`.
+
 **NEXT:**
-- Confirm the chimera MD verdict (expect STABLE/0% shed like the other wireframes); send the video.
-- More chimera variety: curved→polygonal tubes with sharper gradients, bicapped antiprisms,
-  bacteriophage (icosa head + prism tail) as one manifold.
+- BLOCKER: registry pod `213.173.102.219:12447` down → queue PAUSED (`explore_daemon.stop`). When the
+  pod returns, run `experiments/chimera_v0/resume_queue.sh` (clears outage md_fail incl. the 4 chimera
+  seeds + ~30 others, lifts the pause). The other 3 splices validate when the queue resumes.
+- More chimera variety: sharper curved→polygonal tubes, bicapped antiprisms, bacteriophage
+  (icosa head + prism tail) as one manifold.
 - True two-part MagicDNA-style oxDNA assembly (separate scaffolds joined by linkers) — harder track.
 
 ---
