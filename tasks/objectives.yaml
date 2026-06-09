@@ -1721,6 +1721,26 @@ objectives:
       inherits the wireframe family's stability. The chimera arm of the queue now produces validated
       structures. Next: validate the other 3 splices, add bacteriophage (icosa head + prism tail) as
       one manifold, and clear the pod-outage md_fail churn (resume_queue.sh) when the pod returns.
+    connects_to: O62
+
+  - id: O62
+    date: 2026-06-09
+    statement: turns=4 floor (lesson #226) recovered 8 previously-unroutable topologies — all STABLE, incl. genus-1/2 tori.
+    methodology: |
+      After the TURNS_MIN=4 fix, the autonomous queue retried the meshes that emit_failed at turns=3
+      (the big/complex PLYs) and MD-validated them on the pod. Regenerated the unified progress figure
+      (render_explore_progress.py, read-only) covering all families.
+    metrics:
+      recovered_stable: "8: torus (34344 nt), double_torus (24856), doublehelix (30040), ball (22320), goldberg_dk5dgD (39060), nested_cube (9120), nested_octahedron (10332), reinforced_cube (3876)"
+      all_verdicts: "STABLE, 0% staple shed"
+      archive_total: "91 STABLE (mesh:72 sor:19) + 1 chimera (O61); 30/42 behaviour cells"
+      notable: "genus-1 torus, genus-2 double torus, cage-in-cage nested solids — all hold shape"
+    figures:
+      - figures/explore_progress_2026-06-09.png
+    conclusions: |
+      The turns=4 routing floor was the only thing blocking the topologically richest meshes; with it
+      fixed they route and are uniformly MD-stable, including non-spherical-genus surfaces (tori) and
+      nested cages. The wireframe family's 0%-shed stability extends well beyond simple convex polyhedra.
     connects_to: null
 
   - id: O60

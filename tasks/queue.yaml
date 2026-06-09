@@ -352,3 +352,14 @@ queue:
     \ FIX: run_md_runpod.sh now drops the remote trajectory after each pull,\n  so\
     \ the batch/confirm/cron runners can't refill the volume. Lesson #210.\n- Corrected\
     \ lesson #209 item 4: the 5 large-cap "
+- objective: Make splices. Utilize whatever you can from dnaxis, magicdna, and polyhedral
+    techniques
+  priority: 3
+  status: completed
+  added: 2026-06-09 03:05
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-06-09 03:06
+  completed: 2026-06-09 03:15
+  commits: 18
+  notes: Recovered completion from done marker after stale session.

@@ -43,6 +43,12 @@ out" failure is decisively fixed.
 single-manifold approach is confirmed: removing the seam gives wireframe-grade stability. Video
 archived (`archive/chimera_domed_hex_prism/`), figure `figures/chimera_domed_hex_prism_initial_vs_final.png`.
 
+**RESULT (O62, 2026-06-09):** the turns=4 floor (lesson #226) recovered 8 previously-unroutable
+topologies, ALL STABLE 0% shed — incl. a genus-1 **torus**, genus-2 **double torus**, nested
+cube/octahedron cages, double helix, Goldberg polyhedron. Archive now 91 STABLE (mesh:72 sor:19) +
+1 chimera; figure `figures/explore_progress_2026-06-09.png`. (Chimera shows md_fail in explore_state
+from the outage — an artifact; resume_queue.sh reconciles it.)
+
 **NEXT:**
 - BLOCKER: registry pod `213.173.102.219:12447` down → queue PAUSED (`explore_daemon.stop`). When the
   pod returns, run `experiments/chimera_v0/resume_queue.sh` (clears outage md_fail incl. the 4 chimera
