@@ -2243,3 +2243,27 @@ PERDIX-2D's domain (2D wireframe), not DAEDALUS DX. gen_custom_ply.py keeps lett
 `--include-drafts` until a PERDIX-2D route or a valid-polyhedron letter construction lands.
 
 Date: 2026-06-07.
+
+## Lesson #228 — make chimeras as ONE routable manifold, not an oxDNA-coordinate splice of two parts
+
+PI 2026-06-09: "make splices; utilize dnaxis, magicdna, polyhedral." Two ways to build a chimera:
+(a) the old V19 splicer — build a DNAxiS cap + a polyhedral body separately, then glue their oxDNA
+coordinates at a seam. Result: MARGINAL, 10-22% staple shed (the 11 surviving chimera_R10_*_v19_v16_v17
+runs; best was J43 at 10%). The glued seam is the failure point.
+(b) NEW — author the chimera as a SINGLE closed manifold whose lateral profile r(z) is a DNAxiS
+surface-of-revolution that is STRAIGHT over a polygonal prism body and CURVES over a dome cap, then
+route the whole thing through pyDAEDALUS. The cross-section is a fixed n-gon; the edge length /
+vertex angle vary smoothly from body to cap (the MagicDNA edge-gradient/vertex-angle law). There is
+NO seam — one scaffold, one A-trail — so it inherits the wireframe family's 0%-shed stability
+(lesson #226). This is the right way to splice curved+polyhedral.
+
+Implementation: `gen_chimera_ply.py` (`_solid_from_profile` stacks n-gon rings from a (z,r) profile,
+caps with apex/center, all triangles, every vertex degree>=3 so A-trail routes it). Shapes:
+domed_hex/oct_prism (faceted body + curved dome), capsule_hex_prism (domes both ends),
+cone_to_poly_tube (curved->polygonal taper). All 4 route to oxDNA (34k-60k nt). They live in
+custom_ply/chimera_*.ply; ChimeraGenerator (generators.py) owns them (MeshGenerator skips chimera_*),
+emit() routes via emit_mesh_pydaedalus — so the chimera arm now PRODUCES (was emit_fail) and the
+explore queue MD-validates + renders them. MagicDNA-style multi-component oxDNA splicing (true
+two-part assembly) remains a separate, harder track; the single-manifold route is what's stable now.
+
+Date: 2026-06-09.

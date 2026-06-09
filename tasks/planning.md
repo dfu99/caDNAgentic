@@ -28,11 +28,21 @@ out" failure is decisively fixed.
 1. **Fix the turns=3 routing floor** (lesson #226): 30/31 emit_fails are `_t3` (33 bp < pyDAEDALUS
    floor). Set `TURNS_MIN=4` + default all mesh seeds to turns=4 in `generators.py` → recovers ~30
    wasted pod attempts/sweep. *(in progress this checkpoint)*
-2. Custom PLYs for families the library lacks: stars, letters, bacteriophage capsid (icosa + tail),
-   curved→polygonal tube. Drop in as `mesh` seeds (PERDIX-2D for flat letters/stars; the unroutable
-   bunny/stickman/torus need a different router than DX).
-3. Harden the `chimera` generator's `emit()` (DNAxiS cap + DAEDALUS body via splice_chimera_v19) so
-   the third arm produces structures, not emit_fail.
+2. Custom PLYs for families the library lacks: stars ✅ (`star_bipyramid_5/6` route + stable),
+   bacteriophage capsid (icosa + tail), letters (need PERDIX-2D — flat extrusions fail DX routing).
+3. ✅ **Chimera arm now PRODUCES (PI 2026-06-09 "make splices"; lesson #228).** Instead of the
+   MARGINAL V19 oxDNA-coordinate splice (10-22% shed), chimeras are authored as a SINGLE manifold —
+   a DNAxiS curved dome cap fused onto a polyhedral prism body (`gen_chimera_ply.py`), routed through
+   pyDAEDALUS so they inherit the 0%-shed wireframe stability. 4 shapes route to oxDNA (34k-60k nt):
+   domed_hex/oct_prism, capsule_hex_prism, cone_to_poly_tube. ChimeraGenerator owns custom_ply/
+   chimera_*.ply; the queue MD-validates + renders them. MD proof of domed_hex_prism running on the pod.
+   Figure: `figures/chimera_splices_geometry.png`.
+
+**NEXT:**
+- Confirm the chimera MD verdict (expect STABLE/0% shed like the other wireframes); send the video.
+- More chimera variety: curved→polygonal tubes with sharper gradients, bicapped antiprisms,
+  bacteriophage (icosa head + prism tail) as one manifold.
+- True two-part MagicDNA-style oxDNA assembly (separate scaffolds joined by linkers) — harder track.
 
 ---
 

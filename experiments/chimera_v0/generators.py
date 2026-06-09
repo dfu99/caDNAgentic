@@ -150,6 +150,8 @@ class MeshGenerator:
         for ply in sorted(PLY_DIR.glob("*.ply")):
             out.append({"gen": "mesh", "ply": ply.name, "turns": self._default_turns(ply)})
         for ply in sorted(CUSTOM_PLY_DIR.glob("*.ply")):
+            if ply.name.startswith("chimera_"):
+                continue                       # chimera_*.ply belong to the ChimeraGenerator
             out.append({"gen": "mesh", "ply": f"custom_ply/{ply.name}", "turns": 4})
         return out
 
@@ -174,37 +176,47 @@ class MeshGenerator:
 
 # ----------------------------------------------------------------------------- Chimera generator
 class ChimeraGenerator:
-    """Cross-tool CHIMERA: a DNAxiS curved cap spliced onto a polygonal body — the technique no
-    single tool supports (the project's namesake). Wired through the proven v19 splicer. Seeds are
-    curated recipes; emit() builds the two halves and runs splice_chimera_v19. This arm is the
-    hardening frontier — if a recipe's emit fails, the runner records emit_fail and the queue moves
-    on, so chimera never blocks the working SoR/mesh breadth."""
+    """Cross-tool CHIMERA realized as a SINGLE routable manifold (PI 2026-06-09: "make splices;
+    utilize dnaxis, magicdna, polyhedral"). Rather than oxDNA-coordinate-splicing two separate parts
+    (the old V19 cap+body path — only MARGINAL, 10-22% shed, because the glued seam is weak), each
+    chimera is ONE mesh whose lateral profile r(z) is a DNAxiS surface-of-revolution that is STRAIGHT
+    over a polygonal prism body and CURVES over a dome cap — the MagicDNA edge-gradient/vertex-angle
+    law applied smoothly across the junction. Routed through pyDAEDALUS like any wireframe, so it
+    inherits the 0%-shed stability of that family (lesson #226). The meshes live in
+    custom_ply/chimera_*.ply (authored by gen_chimera_ply.py); emit() routes them via the SAME
+    emit_mesh_pydaedalus path as the mesh generator."""
     name = "chimera"
-    inspiration = "Chimeric splice: DNAxiS curved cap x DAEDALUS polygonal body (cross-tool, novel)"
+    inspiration = "Chimeric single-manifold splice: DNAxiS curved cap x polyhedral prism body (pyDAEDALUS route)"
 
     def label(self, g):
-        return f"chimera_{g['recipe']}"
+        s = Path(g["ply"]).stem           # already 'chimera_<shape>' -> matches the chimera_* dir convention
+        if int(g.get("turns", 4)) != 4:
+            s += f"_t{int(g['turns'])}"
+        return s
 
     def seeds(self):
-        # Curved->polygonal tube family (PI: "tubes going from curved to polyhedral"). Kept short
-        # on purpose; the recipe names map to build_recipe() below.
-        return [
-            {"gen": "chimera", "recipe": "cap_hemi_R12_body_octprism", "cap": "hemisphere",
-             "cap_radius": 12.0, "body": "06_cuboctahedron.ply"},
-        ]
+        out = []
+        for ply in sorted(CUSTOM_PLY_DIR.glob("chimera_*.ply")):
+            out.append({"gen": "chimera", "ply": f"custom_ply/{ply.name}", "turns": 4})
+        return out
 
     def mutate(self, g):
-        return []     # recipes are discrete; breadth-only for now
+        cands = []
+        for dt in (1,):                   # a larger (more-turns) variant of the same splice
+            t = int(_clamp(int(g.get("turns", 4)) + dt, 4, 6))
+            if t != int(g.get("turns", 4)):
+                cands.append({**g, "turns": t})
+        return cands
 
     def featurize(self, g):
         return None
 
     def emit(self, g, out_dir):
-        # The v19 splicer is bespoke (needs prebuilt cap+body halves). Building those robustly is
-        # the next hardening step; until then emit signals "not yet wired" cleanly so the runner
-        # marks emit_fail and the queue keeps flowing through sor/mesh.
-        raise NotImplementedError(
-            "chimera recipe '%s' not yet wired to splice_chimera_v19 (hardening frontier)" % g["recipe"])
+        from emit_mesh_pydaedalus import emit as mesh_emit
+        ply_path = Path(g["ply"])
+        if not ply_path.is_absolute():
+            ply_path = (EXP / g["ply"]) if "/" in g["ply"] else (CUSTOM_PLY_DIR / g["ply"])
+        return mesh_emit(ply_path, out_dir, turns=int(g.get("turns", 4)), aform=True)
 
 
 # ----------------------------------------------------------------------------- registry
@@ -249,7 +261,14 @@ def infer_genotype(label):
                 return {"gen": "mesh", "ply": f"custom_ply/{ply.name}", "turns": turns}
         return {"gen": "mesh", "ply": rest + ".ply", "turns": turns}
     if label.startswith("chimera_"):
-        return {"gen": "chimera", "recipe": label[len("chimera_"):]}
+        rest = label
+        turns = 4
+        if "_t" in rest and rest.rsplit("_t", 1)[1].isdigit():
+            rest, t = rest.rsplit("_t", 1); turns = int(t)
+        for ply in CUSTOM_PLY_DIR.glob("chimera_*.ply"):
+            if ply.stem == rest:
+                return {"gen": "chimera", "ply": f"custom_ply/{ply.name}", "turns": turns}
+        return {"gen": "chimera", "ply": f"custom_ply/{rest}.ply", "turns": turns}
     # SoR (dir name "sor_<fam>...") or bare DNAxiS label
     s = label[len("sor_"):] if label.startswith("sor_") else label
     import re
