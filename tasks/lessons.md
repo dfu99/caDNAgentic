@@ -2267,3 +2267,21 @@ explore queue MD-validates + renders them. MagicDNA-style multi-component oxDNA 
 two-part assembly) remains a separate, harder track; the single-manifold route is what's stable now.
 
 Date: 2026-06-09.
+
+## Lesson #229 — a pod outage SILENTLY and PERMANENTLY drops queue shapes (md_fail is treated as "tried"); use resume_queue.sh to recover
+
+The proposer's seen-set unions explore_state `done` keys of ALL statuses, including `md_fail`. So when
+run_md_runpod can't reach the pod (registry pod down -> `Connection refused`), every shape the queue
+touches gets `md_fail` and is NEVER re-queued — a transient infra outage becomes permanent coverage
+loss. The 2026-06-09 outage (registry pod 213.173.102.219:12447 refused; the older 213.173.109.6:11363
+was still up) burned all 4 chimera splice seeds + ~30 others to md_fail in one cron pass.
+
+Mitigations: (1) `run_md_runpod.sh` honors `RUNPOD_HOST/RUNPOD_PORT/RUNPOD_KEY` env overrides (precede
+the registry) — use them to run on a backup pod without touching shared infra. (2) During an outage,
+`touch explore_daemon.stop` to halt the cron's drain loop so it stops churning md_fail. (3) Recover
+with `resume_queue.sh`: it clears md_fail+attempting (false failures) so they re-queue, KEEPS real
+verdicts, and removes the stop file. Always confirm the registry points to a LIVE pod before resuming.
+Better long-term fix (TODO): distinguish infra-failure (retry) from structure-failure (don't) in
+explore_generation, instead of one md_fail bucket.
+
+Date: 2026-06-09.
