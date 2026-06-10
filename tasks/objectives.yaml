@@ -1723,6 +1723,30 @@ objectives:
       one manifold, and clear the pod-outage md_fail churn (resume_queue.sh) when the pod returns.
     connects_to: O62
 
+  - id: O63
+    date: 2026-06-09
+    statement: Engineered a synthesis-ready chimera — 1× p8064 scaffold + all staples <60 nt — MD-validated STABLE.
+    methodology: |
+      PI: fit a chimera to a p8064 scaffold and condense staples below 60 nt (ref Benson et al. ACS
+      Nano 2019). Reverse-engineered pyDAEDALUS DX scaling: scaffold ≈ 2×Σ(edge_bp), so built a
+      uniform-edge hexagonal tube (gen_chimera_p8064.py) to control scaffold length; wrote
+      rebreak_staples.py to split the residual long vertex-staples at a nick (conf reused). MD on the
+      backup pod (registry pod down).
+    metrics:
+      scaffold: "7,260 nt (1 strand) — fits p8064 (8,064); was 16,764 for domed_hex_prism"
+      staples: "180, all 22–54 nt (was up to 81); 12×81 vertex-staples split into ~40-mers"
+      verdict: "STABLE, 0% staples shed (breaking long staples cost zero stability)"
+      total_nt: 15300
+      edge_uniformity: "ratio 1.16 (was 4.5); ~90 uniform edges is the p8064 ceiling at turns=4"
+    figures:
+      - figures/chimera_p8064_engineering.png
+    conclusions: |
+      Both synthesis targets are reachable AND stable: uniform-edge sizing controls the scaffold,
+      staple rebreak controls staple length, and neither hurts MD stability. A curved+polyhedral
+      chimera is now orderable — one common scaffold, ≤54-nt staples, 0% shed. Next: 6-ring M13
+      variant, size sweep, and re-run the whole queue with this engineering once the pod returns.
+    connects_to: null
+
   - id: O62
     date: 2026-06-09
     statement: turns=4 floor (lesson #226) recovered 8 previously-unroutable topologies — all STABLE, incl. genus-1/2 tori.
