@@ -2285,3 +2285,29 @@ Better long-term fix (TODO): distinguish infra-failure (retry) from structure-fa
 explore_generation, instead of one md_fail bucket.
 
 Date: 2026-06-09.
+
+## Lesson #230 — engineering wireframe chimeras for synthesis: p8064 scaffold + <60 nt staples
+
+PI 2026-06-09: fit a chimera into a commonly-available scaffold (p8064 = 8064 nt) and get staples
+<60 nt. Two empirical laws for pyDAEDALUS DX output (turns=4, min_edge=44 bp; turns=3 fails routing):
+
+SCAFFOLD ≈ 2 × Σ(edge_bp). pyDAEDALUS pins the SHORTEST edge to min_edge and scales the rest, so
+non-uniform edges blow up the scaffold (domed_hex_prism: edge ratio 4.5 → 16,764 nt). Fix: UNIFORM
+edges + few edges. A gently-curved hexagonal tube (radius modulated ~16%, ratio 1.16, quad side
+faces, polygon hex end-caps, n=6 so hexagon radius==edge) at 7 rings (78 edges) → scaffold 7,260 nt,
+FITS p8064. ~90 uniform edges is the p8064 ceiling at turns=4. (8 rings = 8,448, just over.)
+
+STAPLES are quantized to {22,33,44,54,81} by the DX routing. The 81-nt staples are VERTEX staples and
+persist even on uniform, degree-≤4 meshes (they're NOT just from edge length or degree-5 — octahedron/
+cuboctahedron happen to avoid them; icosahedron + hex tubes get a few). Geometry alone won't kill them.
+Fix: `rebreak_staples.py` splits any staple >max_len at an internal backbone bond into near-equal
+pieces (standard origami practice; nucleotides don't move, so the .oxdna conf is REUSED unchanged —
+only topology connectivity + n_strands change; scaffold never split). hextube_p8064: 12×81 → 12×40 +
+12×41, every staple now ≤54 nt. 169→181 strands.
+
+So both synthesis targets are reachable: uniform-edge sizing for the scaffold, staple rebreak for
+length. Caveat: 7,260 nt fits p8064 but is ~11 nt over M13 (7,249) — drop to 6 rings for M13.
+Tools: gen_chimera_p8064.py (hex_vase/hex_tube builders) + rebreak_staples.py. MD-validating the
+rebroken structure on the backup pod to confirm the shorter staples still fold (expected STABLE).
+
+Date: 2026-06-09.
