@@ -38,10 +38,13 @@ out" failure is decisively fixed.
    chimera_*.ply; the queue MD-validates + renders them. MD proof of domed_hex_prism running on the pod.
    Figure: `figures/chimera_splices_geometry.png`.
 
-**RESULT (O61, 2026-06-09):** first chimeric splice MD-VALIDATED — `chimera_domed_hex_prism`
-(34,428 nt) is *STABLE at 0% staple shed*, vs the old V19 cap+body splices at 10–22%. The
-single-manifold approach is confirmed: removing the seam gives wireframe-grade stability. Video
-archived (`archive/chimera_domed_hex_prism/`), figure `figures/chimera_domed_hex_prism_initial_vs_final.png`.
+**RESULT (O61, 2026-06-09) — LANDMARK (PI: "HUGE win"):** first chimeric splice MD-VALIDATED —
+`chimera_domed_hex_prism` (34,428 nt) is *STABLE at 0% staple shed*, vs the old V19 cap+body splices
+at 10–22%. The single-manifold approach is confirmed: removing the seam gives wireframe-grade
+stability. Structure: 1 scaffold (16,764 nt = 48.7%) + 403 staples; staple lengths quantized to
+{22,33,44,54,81} nt (DX edges = integer turns), mean 44. Caveat: 16.7k-nt scaffold > M13 (~7249),
+needs a custom long scaffold. `chimera_cone_to_poly_tube` (curved→polygonal tube) ALSO STABLE 0% shed
+(60,240 nt, 685 staples). Marked in memory ([[project_chimera_splice_breakthrough]]). Videos archived.
 
 **RESULT (O62, 2026-06-09):** the turns=4 floor (lesson #226) recovered 8 previously-unroutable
 topologies, ALL STABLE 0% shed — incl. a genus-1 **torus**, genus-2 **double torus**, nested
