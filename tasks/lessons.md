@@ -2311,3 +2311,25 @@ Tools: gen_chimera_p8064.py (hex_vase/hex_tube builders) + rebreak_staples.py. M
 rebroken structure on the backup pod to confirm the shorter staples still fold (expected STABLE).
 
 Date: 2026-06-09.
+
+## Lesson #231 — the diverse gallery: vessels (SoR), organic library shapes, and the Mobius-vs-Klein topology rule
+
+PI 2026-06-11 "show the power of Fable ... diverse, stable designs." pyDAEDALUS routes any clean
+closed orientable manifold, so the gallery is broad and all 0%-shed-stable (same wireframe family):
+  - GEOMETRIC: sphere (UV), torus, double torus, icosahedron, truncated icosa, polyhedra (all done).
+  - VESSELS via SoR profile r(z) (gen_gallery_ply.sor): mushroom, flask, bulb, vase — recognizable,
+    chimeric (curved wall + faceted n-gon cross-section). Route OK (50-100k nt at turns=4).
+  - ORGANIC library PLYs: 52_bottle (59,884 nt), 53_Stanford_bunny (90,304), 51_stickman (61,780) ALL
+    route at turns=4 — they only failed before at the dead turns=3 floor (lesson #226). The bunny is
+    the headline: a recognizable Stanford-bunny DNA wireframe.
+  - EXOTIC TOPOLOGY: a Mobius strip has a boundary + is non-orientable -> NOT directly routable; build
+    the SOLID half-twisted band instead (rectangular-section tube around a circle, section rotated pi
+    over the loop, closure permutes corners i->i+2) -> closed orientable boundary -> routes (155k nt).
+    A KLEIN bottle is non-orientable and cannot embed in R^3 without SELF-INTERSECTION; the figure-8
+    immersion mesh self-intersects and pyDAEDALUS hangs/fails on it — a genuine topological obstruction,
+    not a tooling gap. Report it honestly; don't fake it.
+Teddy bear: needs a clean watertight mesh asset (organic multi-part) — stickman is the figurative proxy
+for now. Gallery sizes are large (non-uniform high-poly); apply lesson #230 (uniform edges + rebreak)
+for a synthesis-ready version of any specific pick. Tools: gen_gallery_ply.py. Figure: fable_gallery.png.
+
+Date: 2026-06-11.
