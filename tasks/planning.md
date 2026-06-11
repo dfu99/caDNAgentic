@@ -1,5 +1,16 @@
 # Planning -- caDNAgentic
 
+## RECENTLY COMPLETED (2026-06-09 → 06-11)
+- **Chimera splices VALIDATED (O61/O63):** single-manifold curved+polyhedral splices are MD-STABLE
+  0% shed (domed_hex_prism, cone_to_poly_tube); engineered a synthesis-ready variant — `chimera_hextube_p8064`,
+  scaffold 7,260 nt (fits p8064) + all staples ≤54 nt (rebreak_staples.py), STABLE. Lessons #228/#230.
+- **Diverse gallery (lesson #231, `gen_gallery_ply.py`, `figures/fable_gallery.png`):** 16 single-manifold
+  designs route to oxDNA — sphere/torus/double-torus/polyhedra, SoR vessels (mushroom/flask/bulb/vase/bottle),
+  organic (Stanford bunny 90,304 nt, stickman), and a SOLID Möbius band. Klein bottle is NOT routable
+  (non-orientable, self-intersects). Stanford-bunny MD validating on the backup pod.
+- **NEXT:** teddy bear needs a watertight mesh asset; make synthesis-ready (p8064+<60nt) versions of
+  gallery favorites; resume the main queue (`resume_queue.sh`) once the registry pod is back.
+
 ## TOP PRIORITY (set 2026-06-06, PI Slack: "Rewire the chimera-explore queue with the generalized strategies to create any structure.")
 
 **DONE — the explore queue is now GENERATOR-AGNOSTIC (O59, lesson #225).** The old loop
