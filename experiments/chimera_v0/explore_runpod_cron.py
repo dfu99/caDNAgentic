@@ -381,7 +381,7 @@ def git_commit(lower, upper, verdict, frac):
         msg = (f"cron-explore: {lower}+{upper} -> {verdict}"
                f"{f' ({100*frac:.0f}% staples off)' if isinstance(frac, (int, float)) else ''}\n\n"
                "Autonomous hourly chimera exploration + RunPod MD validation.\n\n"
-               "Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>")
+               "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>")
         subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", msg],
                        capture_output=True, text=True)
     except Exception:

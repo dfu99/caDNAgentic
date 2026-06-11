@@ -209,7 +209,7 @@ def do_shape(spec, st, salvage=False):
         run(["git", "-C", str(REPO), "commit", "-q", "-m",
              f"sor-explore: {label} -> {verdict} ({fpct})\n\n"
              "Standalone surface-of-revolution shape, MD-validated on RunPod.\n\n"
-             "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"])
+             "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"])
     except Exception:
         pass
 
