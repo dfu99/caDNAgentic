@@ -2331,5 +2331,8 @@ closed orientable manifold, so the gallery is broad and all 0%-shed-stable (same
 Teddy bear: needs a clean watertight mesh asset (organic multi-part) — stickman is the figurative proxy
 for now. Gallery sizes are large (non-uniform high-poly); apply lesson #230 (uniform edges + rebreak)
 for a synthesis-ready version of any specific pick. Tools: gen_gallery_ply.py. Figure: fable_gallery.png.
+VALIDATED: the Stanford bunny is MD-STABLE — 90,304 nt, 1 scaffold (44,132 nt) + 1,104 staples, 0%
+shed; chimera domed_oct_prism + cone_to_poly_tube also STABLE 0% (capsule_hex_prism MD returned no
+verdict — indeterminate). So organic + vessel + exotic shapes hold, not just convex polyhedra.
 
 Date: 2026-06-11.

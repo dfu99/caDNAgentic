@@ -7,7 +7,8 @@
 - **Diverse gallery (lesson #231, `gen_gallery_ply.py`, `figures/fable_gallery.png`):** 16 single-manifold
   designs route to oxDNA — sphere/torus/double-torus/polyhedra, SoR vessels (mushroom/flask/bulb/vase/bottle),
   organic (Stanford bunny 90,304 nt, stickman), and a SOLID Möbius band. Klein bottle is NOT routable
-  (non-orientable, self-intersects). Stanford-bunny MD validating on the backup pod.
+  (non-orientable, self-intersects). **Stanford bunny MD-VALIDATED STABLE 0% shed** (O64); chimera
+  domed_oct + cone_to_poly_tube also STABLE.
 - **NEXT:** teddy bear needs a watertight mesh asset; make synthesis-ready (p8064+<60nt) versions of
   gallery favorites; resume the main queue (`resume_queue.sh`) once the registry pod is back.
 

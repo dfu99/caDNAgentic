@@ -1,5 +1,6 @@
 {
-  "_comment": "Project-level hooks for caDNAgentic. Inherits global hooks from ~/.claude/settings.json. The PostToolUse hook below codifies lesson #100 (internucleotide distance eval) so the validator is never skipped when a chimera structure is generated.",
+  "model": "claude-fable-5",
+  "_comment": "Project-level hooks for caDNAgentic. Inherits global hooks from ~/.claude/settings.json. The PostToolUse hook below codifies lesson #100 (internucleotide distance eval) so the validator is never skipped when a chimera structure is generated. The `model` key above pins this project to Claude Fable (set by PI request 2026-06-09); the swarm launcher passes no --model flag, so this settings value is authoritative.",
   "hooks": {
     "PostToolUse": [
       {

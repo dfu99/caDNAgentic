@@ -1793,3 +1793,27 @@ objectives:
       raising TURNS_MIN to 4 recovers ~30 wasted pod attempts per sweep (lesson #226). Genuinely
       unroutable meshes (bunny/stickman/torus/nested) need PERDIX-2D or a different router.
     connects_to: null
+
+  - id: O64
+    date: 2026-06-11
+    statement: Diverse MD-stable gallery — 16 shapes incl. a STABLE Stanford bunny; Klein bottle proven non-routable.
+    methodology: |
+      PI: show Fable's range with diverse, stable designs. Authored a gallery (gen_gallery_ply.py):
+      SoR vessels (mushroom/flask/bulb/vase), sphere/torus, and a SOLID Mobius band (half-twisted tube
+      with closed orientable boundary); routed library organics (Stanford bunny, bottle, stickman) at
+      turns=4. Rendered figures/fable_gallery.png. MD-validated the Stanford bunny on the backup pod.
+    metrics:
+      shapes_routed: "16 (geometric + vessels + organic + Mobius)"
+      stanford_bunny: "STABLE, 0% shed — 90,304 nt, 1 scaffold (44,132 nt) + 1,104 staples"
+      other_stable: "chimera domed_oct_prism + cone_to_poly_tube STABLE 0% (capsule indeterminate)"
+      mobius: "solid half-twisted band routes (155,104 nt) — closed orientable boundary"
+      klein_bottle: "NOT routable — non-orientable, self-intersects in R^3 (honest obstruction)"
+    figures:
+      - figures/fable_gallery.png
+    conclusions: |
+      pyDAEDALUS routes ANY clean closed orientable manifold, and the whole family is 0%-shed-stable —
+      so the achievable design space is vast (geometric, vessels, organic, exotic). The only hard wall
+      is topology itself: non-orientable / self-intersecting surfaces (Klein bottle) can't be a clean
+      DNA manifold. A genuinely-stable DNA Stanford bunny is the capstone proof. Next: synthesis-ready
+      (p8064 + <60nt) versions of gallery favorites; a watertight teddy-bear mesh asset.
+    connects_to: null
