@@ -1817,3 +1817,25 @@ objectives:
       DNA manifold. A genuinely-stable DNA Stanford bunny is the capstone proof. Next: synthesis-ready
       (p8064 + <60nt) versions of gallery favorites; a watertight teddy-bear mesh asset.
     connects_to: null
+
+  - id: O65
+    date: 2026-06-12
+    statement: Coarsened the gallery to synthesis scale — 6 diverse shapes, one scaffold each, all MD-STABLE 0% shed.
+    methodology: |
+      PI: 287k-nt designs are unsynthesizable; make coarse meshes in real DNA-origami range. Found the
+      scaffold law (scaffold ≈ 2·Σ edge_bp; pyDAEDALUS pins the shortest edge to 44 bp) so coarsened +
+      compressed each shape's radius range to keep edges near the 44-bp floor (gen_coarse.py). Ran
+      emit -> rebreak_staples(<60) -> oxDNA MD on the backup pod for each.
+    metrics:
+      scaffold_nt: "vase 5808, bulb 6468, sphere 6930, flask 8184, mushroom 8316, torus 8448 (was 50k-108k total)"
+      staples: "all 22-54 nt (rebroken <60); synthesis-ready"
+      verdict: "all 6 STABLE, 0% staples shed"
+      scaffold_class: "vase/bulb/sphere <= p8064; flask/mushroom/torus ~ p8634; one common scaffold each"
+    figures:
+      - figures/coarse_scale_comparison.png
+    conclusions: |
+      Diverse shapes are achievable at orderable scale: one standard scaffold + <60-nt staples + MD-
+      stable, not just routable-but-huge. The binding lever is edge uniformity near the 44-bp floor,
+      not face count alone. Outstanding: Möbius/Klein swept tubes (~2× scaffold), and the organic
+      Stanford bunny needs a mesh-decimation pass (no decimation lib installed) to coarsen.
+    connects_to: null
