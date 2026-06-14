@@ -1839,3 +1839,25 @@ objectives:
       not face count alone. Outstanding: Möbius/Klein swept tubes (~2× scaffold), and the organic
       Stanford bunny needs a mesh-decimation pass (no decimation lib installed) to coarsen.
     connects_to: null
+
+  - id: O66
+    date: 2026-06-13
+    statement: DNAxiS curving strategy re-centered — 6 smooth-shell shapes MD-STABLE, ~9x more nt-efficient than faceting.
+    methodology: |
+      PI flagged a polyhedral bias (everything via pyDAEDALUS faceting). Re-ran the DNAxiS curved
+      surface-of-revolution emitter (emit_hemisphere_dnaxis.py, stacked concentric DNA rings) for
+      sphere/ellipsoid/capsule/paraboloid/cone (+big sphere), MD on the backup pod, rendered curved
+      trajectories. Built the curved-vs-faceted contrast figure.
+    metrics:
+      shapes: "sphere 2226, ellipsoid 3066, paraboloid 3318, sphere_big 3570, capsule 4116, cone 1596 (nt)"
+      verdict: "all 6 STABLE, 0% staples shed"
+      efficiency: "curved sphere 1.5-2.2k nt vs faceted wireframe sphere 14,490 nt (~7-9x fewer)"
+      staples: "~26-60 nt (mostly synthesis-ready as-is)"
+    figures:
+      - figures/curved_vs_faceted.png
+    conclusions: |
+      DNAxiS curving is smooth (not faceted) AND far cheaper than pyDAEDALUS wireframe — the right
+      tool for round/curved shapes. Correcting the bias: match strategy to shape (curved->DNAxiS,
+      faceted->pyDAEDALUS, chimera=splice). Next: a MagicDNA-style twisting-bundle emitter and a true
+      DNAxiS-cap + pyDAEDALUS-body chimera.
+    connects_to: null
