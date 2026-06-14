@@ -2336,3 +2336,22 @@ shed; chimera domed_oct_prism + cone_to_poly_tube also STABLE 0% (capsule_hex_pr
 verdict — indeterminate). So organic + vessel + exotic shapes hold, not just convex polyhedra.
 
 Date: 2026-06-11.
+
+## Lesson #232 — don't over-index on pyDAEDALUS (faceting); DNAxiS (curving) is a distinct, more efficient strategy
+
+PI 2026-06-13 caught a real bias: I routed EVERYTHING (gallery, vessels, even "chimeras") through
+pyDAEDALUS DX wireframe — a polyhedral/FACETED strategy. DNAxiS (the PI's own tool) and MagicDNA are
+CURVING/TWISTING strategies and were sidelined. The two are fundamentally different:
+  - pyDAEDALUS: edges -> DX helix bundles -> a faceted WIREFRAME CAGE. General (any mesh) but
+    nt-hungry (scaffold ≈ 2·Σedge_bp) and visibly faceted.
+  - DNAxiS (emit_hemisphere_dnaxis.py): concentric DNA RINGS stacked along a surface-of-revolution
+    profile r(z) -> a SMOOTH CURVED SHELL. Much more nt-efficient: a curved sphere is 1,554 nt vs
+    14,490 nt faceted (~9×); the whole curved family (sphere/ellipsoid/paraboloid/capsule/cone/
+    superquadric) is <4k nt, staples already ~26-60. Validated 0%-shed earlier (O56).
+  - MagicDNA: multi-component, TWISTING helix bundles (torsioned) — no emitter yet; the genuine next
+    capability (chimera caps via the edge-gradient/vertex-angle law).
+Takeaway: pick the strategy to the shape. Curved/round -> DNAxiS (smooth + cheap). Faceted/polyhedral
+or arbitrary topology -> pyDAEDALUS. Chimera = splice the two. Default reach should NOT be pyDAEDALUS
+for everything. Figure: figures/curved_vs_faceted.png.
+
+Date: 2026-06-13.

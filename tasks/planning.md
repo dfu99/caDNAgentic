@@ -1,6 +1,23 @@
 # Planning -- caDNAgentic
 
-## RECENTLY COMPLETED (2026-06-09 → 06-11)
+## TOP PRIORITY (set 2026-06-13, PI Slack: "This seems biased toward polyhedral strategies. What about the twisting/curving strategies like DNAxiS and MagicDNA?")
+
+**Valid critique — I over-indexed on pyDAEDALUS (faceted wireframe). Correcting it (lesson #232).**
+- **DNAxiS curving (the PI's own tool, `emit_hemisphere_dnaxis.py`):** smooth shells from stacked
+  concentric DNA rings. Far more efficient than faceting — curved sphere *1,554 nt* vs faceted 14,490
+  (~9×); whole curved family <4k nt, staples ~26–60. MD batch running (sphere/ellipsoid/capsule/
+  paraboloid/cone) for fresh curved trajectory videos. Figure `figures/curved_vs_faceted.png`.
+- **MagicDNA twisting:** multi-component torsioned helix bundles — NO emitter yet; the genuine next
+  capability to build (and the proper way to do chimera caps via the edge-gradient/vertex-angle law).
+- **Rule:** match strategy to shape — curved/round → DNAxiS; faceted/arbitrary-topology → pyDAEDALUS;
+  chimera = splice the two. Stop defaulting to pyDAEDALUS for everything.
+- **NEXT:** deliver the curved DNAxiS trajectory videos; build a MagicDNA-style twisting-bundle emitter
+  (or twisted DNAxiS variants); a TRUE chimera = DNAxiS curved cap + pyDAEDALUS body (not a faceted dome).
+
+## RECENTLY COMPLETED (2026-06-09 → 06-12)
+- **Coarse synthesis-scale gallery VALIDATED (O65):** 6 shapes (vase/bulb/sphere/flask/mushroom/torus)
+  at one standard scaffold (5.8–8.4k nt) + staples ≤54 nt, all MD-STABLE 0% shed. `gen_coarse.py`;
+  `figures/coarse_scale_comparison.png`. (Möbius/Klein ~2× scaffold; bunny needs decimation — trimesh now installed.)
 - **Chimera splices VALIDATED (O61/O63):** single-manifold curved+polyhedral splices are MD-STABLE
   0% shed (domed_hex_prism, cone_to_poly_tube); engineered a synthesis-ready variant — `chimera_hextube_p8064`,
   scaffold 7,260 nt (fits p8064) + all staples ≤54 nt (rebreak_staples.py), STABLE. Lessons #228/#230.
