@@ -36,3 +36,6 @@ experiments/chimera_v0/.explore_*.lock
 experiments/chimera_v0/.mapelites_daemon.lock
 experiments/chimera_v0/mapelites_daemon.log
 experiments/chimera_v0/mapelites_daemon.stop
+
+# design registry: binary query cache (rebuild via design_registry.py build)
+designs/registry.sqlite

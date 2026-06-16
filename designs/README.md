@@ -1,5 +1,17 @@
 # Verified DNA Origami Designs
 
+> **The complete, queryable catalog is the deterministic registry — not this file.**
+> This README only lists the early hand-curated cavity/template designs. The 870+ designs
+> generated since (chimera / mesh / sor / dnaxis / composite families, with MD verdicts) are
+> indexed by `design_registry.py`, which **rebuilds the whole catalog by scanning the on-disk
+> artifacts** — so nothing is ever lost to context. Source of truth = the iteration dirs.
+>
+> - `python design_registry.py build` — (re)scan → `registry.jsonl` + `registry.sqlite` + `CATALOG.md`
+> - `python design_registry.py query --stable --family composite` — filter
+> - `python design_registry.py stats` — rollup by family / MD verdict
+> - `designs/CATALOG.md` — human-readable rollup (auto-generated; every STABLE design)
+> - `designs/registry.sqlite` — full SQL access incl. the component graph (`components` table)
+
 All designs below have `scaffold_starts=0` (closed scaffold loop) and have been
 verified with `tools/cadnano_verifier.py`.
 

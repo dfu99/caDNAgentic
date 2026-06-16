@@ -68,4 +68,7 @@ while [ "$(date +%s)" -lt "$DEADLINE" ]; do
   n=$((n + 1))
   echo "generation $n done (rc=$rc, $(count_proposals) proposals queued for next round)"
 done
+# Deterministic design cache (PI 2026-06-16): re-index every design from on-disk artifacts so the
+# catalog never drifts and nothing is lost to context. Pure function of the iteration dirs.
+python "$REPO/design_registry.py" build >/dev/null 2>&1 && echo "design registry re-indexed"
 echo "===== done: $n generation(s) this invocation, $(date '+%H:%M:%S') ====="
