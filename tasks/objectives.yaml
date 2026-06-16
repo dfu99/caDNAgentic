@@ -1860,4 +1860,32 @@ objectives:
       tool for round/curved shapes. Correcting the bias: match strategy to shape (curved->DNAxiS,
       faceted->pyDAEDALUS, chimera=splice). Next: a MagicDNA-style twisting-bundle emitter and a true
       DNAxiS-cap + pyDAEDALUS-body chimera.
+    connects_to: O67
+
+  - id: O67
+    date: 2026-06-14
+    statement: MagicDNA twist DOF built — contour-adaptive composites mixing facet/twist/curve, 2 MD-STABLE 0% shed.
+    methodology: |
+      PI 2026-06-14: mix techniques per surface contour to make shapes too complex to hand-design.
+      Built gen_composite.py — every cross-section ring carries (z, radius, twist), so a single
+      routable manifold blends FACET (straight prism band), TWIST (cross-section rotates along z,
+      MagicDNA-like), and CURVE (smooth r(z) profile, DNAxiS-like) per region. Generated 3 composites,
+      routed via pyDAEDALUS wireframe -> oxDNA, ran the 3e6-step CUDA MD protocol on the RunPod GPU,
+      rendered trajectories + initial-vs-final stills.
+    metrics:
+      twisted_prism: "pure 360deg torsion drill, 12,568 nt (1 scaffold 5,984 + 156 staples) — STABLE, 0/156 shed"
+      totem: "facet base + twisted waist + DNAxiS-curved dome cap, 45,756 nt (1 scaffold 22,308 + 582 staples) — STABLE, 0/582 shed"
+      helix_ramp: "curve+twist coil, 43,860 nt — routed; MD running on the pod (verdict pending)"
+      verdict: "2/2 completed composites STABLE at 0% staple shed under the full PI MD protocol"
+    figures:
+      - figures/composite_preview.png
+      - figures/composite_totem.mp4
+      - figures/composite_twisted_prism_initial_vs_final.png
+    conclusions: |
+      The twisting HALF of MagicDNA is built and MD-proven: twist expressed as a per-ring mesh DOF
+      yields chiral/torsioned manifolds that route through pyDAEDALUS and inherit wireframe-grade
+      0%-shed stability — including a 3-technique totem no single classical tool can make. HONEST GAP:
+      this bakes twist into one continuous mesh; the NATIVE MagicDNA capability (separate torsioned
+      helix-bundle components joined by linkers at the oxDNA/duplex level — true multi-emitter
+      splicing) is NOT built. That is the next objective.
     connects_to: null

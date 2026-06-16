@@ -11,8 +11,17 @@
   capability to build (and the proper way to do chimera caps via the edge-gradient/vertex-angle law).
 - **Rule:** match strategy to shape — curved/round → DNAxiS; faceted/arbitrary-topology → pyDAEDALUS;
   chimera = splice the two. Stop defaulting to pyDAEDALUS for everything.
-- **NEXT:** deliver the curved DNAxiS trajectory videos; build a MagicDNA-style twisting-bundle emitter
-  (or twisted DNAxiS variants); a TRUE chimera = DNAxiS curved cap + pyDAEDALUS body (not a faceted dome).
+- ✅ **DNAxiS curved videos delivered (O66)** + ✅ **MagicDNA twist DOF built & MD-validated (O67).**
+  `gen_composite.py` gives every cross-section ring a (z, radius, twist) so one routable manifold mixes
+  FACET/TWIST/CURVE per region. 2/2 finished composites MD-STABLE 0% shed — `twisted_prism` (pure 360°
+  torsion drill, 12,568 nt) and `totem` (faceted base→twisted waist→curved cap, 45,756 nt, a shape no
+  single tool makes). `helix_ramp` coil (43,860 nt) routed → MD running on the pod (`logs/helix_ramp_md.log`).
+- **NEXT (the genuine gap — twist-as-mesh is built; native bundle CAD is not):**
+  1. **Native MagicDNA multi-helix-BUNDLE emitter** — separate torsioned bundle components joined by
+     linker strands at the oxDNA/duplex level (true multi-emitter splicing: DNAxiS rings ⊕ pyDAEDALUS
+     cage), NOT twist baked into one continuous wireframe mesh. This is what "MagicDNA capability" really means.
+  2. A TRUE chimera = DNAxiS curved cap + pyDAEDALUS body (not a faceted dome).
+  3. Collect the `helix_ramp` verdict + render its trajectory video when MD finishes.
 
 ## RECENTLY COMPLETED (2026-06-09 → 06-12)
 - **Coarse synthesis-scale gallery VALIDATED (O65):** 6 shapes (vase/bulb/sphere/flask/mushroom/torus)
