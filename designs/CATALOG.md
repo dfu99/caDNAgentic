@@ -1,9 +1,9 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-16 16:15Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-16 16:26Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 870*  (300 MD-validated)
+*Total designs indexed: 877*  (300 MD-validated)
 
 ## By family (technique)
 
@@ -14,13 +14,14 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `sor` | 106 | DNAxiS surface-of-revolution (curved) |
 | `dnaxis` | 100 | DNAxiS curved shell |
 | `other` | 37 | uncategorized |
+| `letter` | 7 | block-letter / text (voxel slab -> pyDAEDALUS wireframe) |
 | `composite` | 3 | multi-technique (facet+twist+curve on one manifold) |
 
 ## By MD verdict
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 570 |
+| (no MD yet) | 577 |
 | STABLE | 173 |
 | UNSTABLE | 82 |
 | MARGINAL | 45 |

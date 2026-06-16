@@ -23,6 +23,20 @@
   2. A TRUE chimera = DNAxiS curved cap + pyDAEDALUS body (not a faceted dome).
   3. Collect the `helix_ramp` verdict + render its trajectory video when MD finishes.
 
+## RECENTLY COMPLETED (2026-06-16)
+- **Deterministic design registry (PI Slack: "save a knowledge-graph lookup table; don't strew designs
+  in memory").** `design_registry.py` rebuilds the WHOLE catalog by scanning on-disk artifacts (iteration
+  dirs + oxDNA topologies + MD verdicts) — never trusts memory, so nothing is lost to context. Outputs
+  `designs/registry.{jsonl,sqlite}` + `CATALOG.md`; query CLI (`query --stable --family ...`); a
+  `components` graph table. 877 designs indexed (173 STABLE). Cron re-indexes after each drain; sqlite
+  gitignored (rebuildable). README points to it as source of truth.
+- **Letters (PI Slack: "can you design things like letters?") — YES for hole-free glyphs.** `gen_letter.py`
+  rasterizes a glyph to a voxel slab (each cell a cube, walls only on exposed sides, depth ~1 cell) so
+  every vertex has ≥3 faces → routes via pyDAEDALUS (fixes the degree-2 failure of lesson #227). Spelled
+  **"CELL"** — C/E/L/L all routed to oxDNA (11k–17k nt, ~115–173 staples); also H/E/I/T. `figures/letters_cell.png`.
+  STILL need PERDIX-2D (not wired in): counters/holes (D/A/O) break staple assignment; voxel X pinches
+  non-manifold. MD-validation of a letter queued behind the coil. Lesson #233.
+
 ## RECENTLY COMPLETED (2026-06-09 → 06-12)
 - **Coarse synthesis-scale gallery VALIDATED (O65):** 6 shapes (vase/bulb/sphere/flask/mushroom/torus)
   at one standard scaffold (5.8–8.4k nt) + staples ≤54 nt, all MD-STABLE 0% shed. `gen_coarse.py`;

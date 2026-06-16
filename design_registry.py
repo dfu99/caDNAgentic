@@ -44,6 +44,7 @@ CATALOG = OUT / "CATALOG.md"
 
 # family <- name prefix (technique provenance). Order matters: first match wins.
 FAMILY_RULES = [
+    ("letter", r"^letter_", "block-letter / text (voxel slab -> pyDAEDALUS wireframe)"),
     ("composite", r"^composite_", "multi-technique (facet+twist+curve on one manifold)"),
     ("chimera", r"^chimera_", "splice (DNAxiS-curved cap + faceted/polyhedral body)"),
     ("chimera", r"^cron_.*chimera", "splice (autonomous cron pair)"),

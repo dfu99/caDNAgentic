@@ -2355,3 +2355,23 @@ or arbitrary topology -> pyDAEDALUS. Chimera = splice the two. Default reach sho
 for everything. Figure: figures/curved_vs_faceted.png.
 
 Date: 2026-06-13.
+
+## Lesson #233 — block letters DO route as VOXEL SLABS (fixes #227's degree-2 problem); only counters/holes still need PERDIX
+
+Refines #227. The old letter failure was a single thin extruded prism with degree-2 vertices (only 2
+faces meet -> DAEDALUS A-trail needs >=3). The fix #227 anticipated ("a valid-polyhedron letter
+construction") is the VOXEL SLAB (gen_letter.py): rasterize the glyph to a 5-row grid, make each
+filled cell a unit cube, and emit a wall quad ONLY on sides facing an empty cell / grid edge (interior
+cell-faces stay flat, shared by 2 coplanar caps). Depth ~ 1 cell so it's a chunky 3D slab, not flat.
+Every vertex then has >=3 faces -> genus-0 glyphs route through the normal emit_mesh_pydaedalus path.
+ROUTES (turns=4): H/E 17,112 nt 173 stap, I/C 14,136 nt ~143 stap, L 11,160 nt 115 stap, T. So
+hole-free words work — spelled "CELL" (figures/letters_cell.png), all 4 routed.
+STILL FAILS: (1) genus-1 letters with enclosed counters — D, A, O -> IndexError in
+assign_staples_wChoices (the hole breaks staple assignment, a different code path than #227's). (2)
+voxel "X" -> non-manifold corner-PINCH where diagonal cells meet at a single point (degenerate vertex).
+So: hole-free, pinch-free letters -> our wireframe path; holed letters (D/A/O/P/R/B/Q) and pinch glyphs
+(X) -> still need PERDIX-2D (not wired into the stack yet) or a manifold-repair that thickens the hole
+rim / corner. MD-validation of a routed letter is queued behind the composite coil. gen_letter.py +
+render_letters.py; letters indexed in the design registry under family `letter`.
+
+Date: 2026-06-16.
