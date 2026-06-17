@@ -1,9 +1,9 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-16 16:26Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 04:00Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 877*  (300 MD-validated)
+*Total designs indexed: 877*  (301 MD-validated)
 
 ## By family (technique)
 
@@ -21,12 +21,12 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 577 |
-| STABLE | 173 |
+| (no MD yet) | 576 |
+| STABLE | 174 |
 | UNSTABLE | 82 |
 | MARGINAL | 45 |
 
-## STABLE designs (0% staple shed) — 173
+## STABLE designs (0% staple shed) — 174
 
 | Design | Family | nt | scaffold | staples | video |
 |--------|--------|---:|---------:|--------:|:-----:|
@@ -36,6 +36,7 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `chimera_domed_oct_prism_proof` | chimera | 52240 | 25520 | 623 |  |
 | `chimera_cone_to_poly_tube_proof` | chimera | 60240 | 29040 | 685 |  |
 | `composite_twisted_prism` | composite | 12568 | 5984 | 156 | ✅ |
+| `composite_helix_ramp` | composite | 43860 | 21120 | 477 |  |
 | `composite_totem` | composite | 45756 | 22308 | 582 | ✅ |
 | `dnaxis_cone` | dnaxis | 1596 | 798 | 20 | ✅ |
 | `dnaxis_sphere` | dnaxis | 2226 | 1113 | 28 | ✅ |

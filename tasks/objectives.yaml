@@ -1875,8 +1875,8 @@ objectives:
     metrics:
       twisted_prism: "pure 360deg torsion drill, 12,568 nt (1 scaffold 5,984 + 156 staples) — STABLE, 0/156 shed"
       totem: "facet base + twisted waist + DNAxiS-curved dome cap, 45,756 nt (1 scaffold 22,308 + 582 staples) — STABLE, 0/582 shed"
-      helix_ramp: "curve+twist coil, 43,860 nt — routed; MD running on the pod (verdict pending)"
-      verdict: "2/2 completed composites STABLE at 0% staple shed under the full PI MD protocol"
+      helix_ramp: "curve+twist coil, 43,860 nt (477 staples) — STABLE, 0/477 shed"
+      verdict: "3/3 composites STABLE at 0% staple shed under the full PI MD protocol"
     figures:
       - figures/composite_preview.png
       - figures/composite_totem.mp4
