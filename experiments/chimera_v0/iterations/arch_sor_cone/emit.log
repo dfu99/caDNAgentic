@@ -1,0 +1,76 @@
+/home/dan/anaconda3/envs/cn24-agentic/lib/python3.10/site-packages/flask_session/redis/redis.py:51: RuntimeWarning: No valid Redis instance provided, attempting to create a new instance on localhost with default settings.
+  warnings.warn(
+
+shape=cone R=14.0 aspect=2.0 exponent=2.0
+Built 5 rings, total scaffold bp = 1029
+  ring: bp= 252  z=  0.00  dir=True
+  ring: bp= 231  z=  2.60  dir=False
+  ring: bp= 210  z=  5.20  dir=True
+  ring: bp= 189  z=  7.80  dir=False
+  ring: bp= 147  z= 10.40  dir=True
+[INFO]:app.routing.sym_origami:Creating ORIGAMI (filename = hemisphere ; option = s )
+
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+WARNING: Input was not given turns per crossovers and number of crossovers for calculating turns. Refitting for those parameters based on XOVER_FACTOR.
+Created hemisphere with 5 rings, scaffold = 1029 bp
+[INFO]:app.routing.marking:Protected list initialized.
+
+Computing auto_connections...
+RingModule [[0.  0.  2.6]] [231, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0. 0. 0.]] [252, 0.0, True] [(0, 0) NA]
+RingModule [[0. 0. 0.]] [252, 0.0, True] [(0, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [231, 2.6, False] [(1, 0) NA]
+RingModule [[0.  0.  5.2]] [210, 5.2, True] [(2, 0) NA] set adjacent to RingModule [[0.  0.  2.6]] [231, 2.6, False] [(1, 0) NA]
+RingModule [[0.  0.  2.6]] [231, 2.6, False] [(1, 0) NA] set adjacent to RingModule [[0.  0.  5.2]] [210, 5.2, True] [(2, 0) NA]
+RingModule [[0.  0.  7.8]] [189, 7.8, False] [(3, 0) NA] set adjacent to RingModule [[0.  0.  5.2]] [210, 5.2, True] [(2, 0) NA]
+RingModule [[0.  0.  5.2]] [210, 5.2, True] [(2, 0) NA] set adjacent to RingModule [[0.  0.  7.8]] [189, 7.8, False] [(3, 0) NA]
+RingModule [[ 0.   0.  10.4]] [147, 10.4, True] [(4, 0) NA] set adjacent to RingModule [[0.  0.  7.8]] [189, 7.8, False] [(3, 0) NA]
+RingModule [[0.  0.  7.8]] [189, 7.8, False] [(3, 0) NA] set adjacent to RingModule [[ 0.   0.  10.4]] [147, 10.4, True] [(4, 0) NA]
+Non-cyclic segments: False
+Routing scaffold...
+[INFO]:app.routing.scxover:Adding scaffold crossovers to routing and removing colliding staple crossovers.
+
+[INFO]:app.routing.scxover:Checking if the structure requires multiple scaffolds.
+
+[INFO]:app.routing.scxover:This origami seems to require only one scaffold.Segmentation skipped.
+
+WARNING: Increasing bond length locally from 3.0 to 3.1
+WARNING: Increasing bond length locally from 3.1 to 3.2
+WARNING: Increasing bond length locally from 3.2 to 3.3
+WARNING: Increasing bond length locally from 3.3 to 3.4
+WARNING: Increasing bond length locally from 3.4 to 3.5
+Routing staples...
+[INFO]:app.routing.stxover:Proposed initial placement of staple crossovers.
+
+Applying nicks...
+[INFO]:app.routing.nicking:Running nicking algorithm.
+
+[INFO]:app.routing.nicking:Nicking staple into short strands.
+
+[INFO]:app.routing.nicking:Running merger algorithm to combine short strands.
+
+[INFO]:app.routing.scnicking:Looking for 1 scaffold strand nick locations.
+
+Applying scaffold sequence...
+[INFO]:app.routing.sequence:Applying 1 scaffold sequences. Run apply_scaf_seq to apply different scaffold.
+
+[INFO]:app.routing.sequence:Applying p8064 base pair sequence of length 8064 to scaffold strand starting at 1 of length 1029.
+
+[INFO]:app.routing.sequence:Successfully applied 1029 base pairs.
+
+Saving outputs...
+[INFO]:app.routing.sym_origami:Saving outputs.
+
+[INFO]:app.routing.export:Strand sequences exported to CSV format.
+
+[INFO]:app.routing.export:Functionalized strand sequences export to CSV format.
+
+[INFO]:app.routing.export:Input rings exporting to CSV format.
+
+[INFO]:app.routing.export:Connections exported to CSV format.
+
+[INFO]:app.routing.export:Pathway exported to CSV format.
+
+Done. Outputs in /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/iterations/arch_sor_cone
+

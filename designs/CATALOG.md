@@ -1,9 +1,9 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 19:30Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 21:15Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 933*  (341 MD-validated)
+*Total designs indexed: 933*  (352 MD-validated)
 
 ## By family (technique)
 
@@ -21,12 +21,12 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 592 |
-| STABLE | 206 |
+| (no MD yet) | 581 |
+| STABLE | 217 |
 | UNSTABLE | 85 |
 | MARGINAL | 50 |
 
-## STABLE designs (0% staple shed) — 206
+## STABLE designs (0% staple shed) — 217
 
 | Design | Family | nt | scaffold | staples | video |
 |--------|--------|---:|---------:|--------:|:-----:|
@@ -121,11 +121,20 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `mesh_enneagonal_trapezohedron_t5` | mesh | 36792 | 18216 | 420 | ✅ |
 | `mesh_goldberg_dk5dgD` | mesh | 39060 | 18480 | 350 | ✅ |
 | `mesh_enneagonal_trapezohedron_t6` | mesh | 44712 | 22176 | 509 | ✅ |
+| `arch_poly_tetrahedron` | other | 1116 | 528 | 10 |  |
 | `wireframe_tetrahedron_daedalus` | other | 1116 | 528 | 10 | ✅ |
 | `battery_cone_bent` | other | 1596 | 798 | 21 |  |
 | `battery_sor_cone` | other | 1596 | 798 | 21 |  |
+| `arch_sor_sphere` | other | 1722 | 861 | 23 |  |
 | `battery_sor_sphere` | other | 1722 | 861 | 22 |  |
+| `arch_sor_paraboloid` | other | 2016 | 1008 | 25 |  |
+| `arch_sor_cone` | other | 2058 | 1029 | 27 |  |
+| `arch_poly_cube` | other | 2232 | 1056 | 20 |  |
+| `arch_poly_octahedron` | other | 2232 | 1056 | 24 |  |
+| `arch_sor_ellipsoid` | other | 2310 | 1155 | 30 |  |
 | `battery_sor_ellipsoid` | other | 2310 | 1155 | 31 |  |
+| `arch_sor_capsule` | other | 5250 | 2625 | 67 |  |
+| `arch_poly_icosahedron` | other | 5580 | 2640 | 54 |  |
 | `wireframe_icosahedron_daedalus` | other | 5580 | 2640 | 54 | ✅ |
 | `battery_arc120` | other | 5586 | 2793 | 70 |  |
 | `battery_arc150` | other | 5586 | 2793 | 70 |  |
@@ -155,7 +164,9 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `battery_long_arc90` | other | 9996 | 4998 | 125 |  |
 | `battery_long_coil` | other | 9996 | 4998 | 125 |  |
 | `battery_long_wave4` | other | 9996 | 4998 | 125 |  |
+| `arch_vessel_vase` | other | 12156 | 5808 | 154 |  |
 | `coarse_vase` | other | 12156 | 5808 | 158 | ✅ |
+| `arch_composite_tprism` | other | 12568 | 5984 | 148 |  |
 | `coarse_bulb` | other | 13476 | 6468 | 173 | ✅ |
 | `coarse_sphere` | other | 14490 | 6930 | 190 | ✅ |
 | `coarse_flask` | other | 16908 | 8184 | 223 | ✅ |
