@@ -2375,3 +2375,24 @@ rim / corner. MD-validation of a routed letter is queued behind the composite co
 render_letters.py; letters indexed in the design registry under family `letter`.
 
 Date: 2026-06-16.
+
+## Lesson #234 — headless ChimeraX molecular stills: tube style + ABSOLUTE save paths
+
+The PI wants the ACTUAL molecular model (folded oxDNA as DNA), not voxel/mesh schematics. Pipeline that
+works on the cron box (no GPU, OSMesa software GL): `oat oxDNA_PDB <top> <conf> 35 -o m.pdb -q` then
+`chimerax --offscreen --nogui s.cxc`. render_still_chimerax.py wraps it; mol_batch.sh does it directly.
+TWO failure modes cost a lot of time here:
+(1) `nucleotides ladder` geometry OOMs/stalls software GL on big structures (a 12.5k-nt conf = ~320k
+    atoms; the per-base rungs explode the vertex count → ChimeraX sits at ~0% CPU for many minutes then
+    dies). FIX: use the CARTOON TUBE style only — `cartoon` + `cartoon style nucleic xsection oval` +
+    `color bychain`, NO `nucleotides ladder`. Looks like smooth coloured duplex tubes (a clean, real
+    molecular model) and renders in ~1 min. `--style tube` is now the default; `ladder` is opt-in.
+(2) ChimeraX `save <path>` resolves RELATIVE paths from ChimeraX's OWN cwd, not the shell's → a relative
+    `figures/mol/x.png` fails with `Directory "figures/mol" does not exist` and "cmd> EOF". This was the
+    real cause of every early "cmd> EOF" MISS (not the OOM). FIX: always pass an ABSOLUTE save path
+    (`realpath -m` / `out.resolve()`).
+Also: keep `--supersample 1` (ss2 = N^2 memory, OOMs offscreen GL). Camera: `view orient` aligns to
+inertial axes — fine for composites, but WIREFRAME letters render as an open DNA lattice tracing the
+glyph (DNA only on edges), never a solid glyph, regardless of angle; crisp filled letters need PERDIX-2D.
+
+Date: 2026-06-17.
