@@ -2434,3 +2434,24 @@ line (it contains "chimerax") and kills the parent shell -> empty output + nonze
 `ps -eo pid,comm | awk '$2=="chimerax"{print $1}'` (matches comm, not cmdline) instead.
 
 Date: 2026-06-17.
+
+## Lesson #237 — curved-bundle stability envelope: bend is free, TWIST density is the killer (validated)
+
+A 38-design space-curve campaign (bend_oxdna.py modes arc/scurve/wave/helix/coil on a 5,586-nt DNAxiS
+tube, full PI MD each) mapped the stability frontier of curved multi-helix bundles, then validated it
+predict->test->refine->re-test:
+- PURE BEND is nearly unbreakable: arc 240deg and 300deg both STABLE 0/70 shed; closed ring360 STABLE 6%.
+  S-curves, serpentine waves (any lobes), and DNAxiS surface-of-revolution shapes (sphere/ellipsoid/cone)
+  all STABLE 0%. Double-scaffold (9,996 nt) arc to 270deg also 0%.
+- TWIST DENSITY is the failure driver. At 360deg bend the twist sweep degrades monotonically:
+  twist 120=STABLE(10%, edge), 200=MARGINAL(11%), 270=MARGINAL(12%), 450=MARGINAL(15%), 630=MARGINAL(26%),
+  720=UNSTABLE(32%). Extreme coil 540bend+900twist=UNSTABLE(50%); coiled ellipsoid (helix mode)=UNSTABLE(48%).
+- It is the bend x twist PRODUCT, not twist alone: the safe twist budget SHRINKS as bend rises. At a full
+  360deg bend the STABLE/MARGINAL line sits near ~120-150deg twist (120=10% edge, 200=11% over). Lower bend
+  buys more twist (240bend+150twist=STABLE 0%).
+DESIGN RULE: bend/curve a DNAxiS bundle as hard as you want (>=300deg fine); keep stacked twist low,
+and lower it further the more you bend (at 360deg bend keep twist <~120deg for a comfortable STABLE).
+Verified by design-to-spec: shapes built inside this envelope come back STABLE as predicted. See O69.
+Every non-STABLE design in the whole campaign was a high-twist coil — nothing else ever failed.
+
+Date: 2026-06-17.
