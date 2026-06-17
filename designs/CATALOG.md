@@ -1,9 +1,9 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 04:00Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 13:30Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 877*  (301 MD-validated)
+*Total designs indexed: 909*  (320 MD-validated)
 
 ## By family (technique)
 
@@ -13,7 +13,7 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `mesh` | 115 | pyDAEDALUS wireframe (faceted) |
 | `sor` | 106 | DNAxiS surface-of-revolution (curved) |
 | `dnaxis` | 100 | DNAxiS curved shell |
-| `other` | 37 | uncategorized |
+| `other` | 69 | uncategorized |
 | `letter` | 7 | block-letter / text (voxel slab -> pyDAEDALUS wireframe) |
 | `composite` | 3 | multi-technique (facet+twist+curve on one manifold) |
 
@@ -21,12 +21,12 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 576 |
-| STABLE | 174 |
+| (no MD yet) | 589 |
+| STABLE | 192 |
 | UNSTABLE | 82 |
-| MARGINAL | 45 |
+| MARGINAL | 46 |
 
-## STABLE designs (0% staple shed) — 174
+## STABLE designs (0% staple shed) — 192
 
 | Design | Family | nt | scaffold | staples | video |
 |--------|--------|---:|---------:|--------:|:-----:|
@@ -123,6 +123,24 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `mesh_enneagonal_trapezohedron_t6` | mesh | 44712 | 22176 | 509 | ✅ |
 | `wireframe_tetrahedron_daedalus` | other | 1116 | 528 | 10 | ✅ |
 | `wireframe_icosahedron_daedalus` | other | 5580 | 2640 | 54 | ✅ |
+| `battery_arc120` | other | 5586 | 2793 | 70 |  |
+| `battery_arc150` | other | 5586 | 2793 | 70 |  |
+| `battery_arc240` | other | 5586 | 2793 | 70 |  |
+| `battery_arc30` | other | 5586 | 2793 | 70 |  |
+| `battery_arc90` | other | 5586 | 2793 | 70 |  |
+| `battery_helix180` | other | 5586 | 2793 | 70 |  |
+| `battery_ring360` | other | 5586 | 2793 | 70 |  |
+| `battery_scurve160` | other | 5586 | 2793 | 70 |  |
+| `battery_scurve90` | other | 5586 | 2793 | 70 |  |
+| `battery_wave2` | other | 5586 | 2793 | 70 |  |
+| `battery_wave3` | other | 5586 | 2793 | 70 |  |
+| `curved_bundle_dnaxis_v1` | other | 5586 | 2793 | 70 |  |
+| `battery_wide_arc90` | other | 9198 | 4599 | 120 |  |
+| `battery_wide_helix` | other | 9198 | 4599 | 120 |  |
+| `battery_long_arc180` | other | 9996 | 4998 | 125 |  |
+| `battery_long_arc90` | other | 9996 | 4998 | 125 |  |
+| `battery_long_coil` | other | 9996 | 4998 | 125 |  |
+| `battery_long_wave4` | other | 9996 | 4998 | 125 |  |
 | `coarse_vase` | other | 12156 | 5808 | 158 | ✅ |
 | `coarse_bulb` | other | 13476 | 6468 | 173 | ✅ |
 | `coarse_sphere` | other | 14490 | 6930 | 190 | ✅ |

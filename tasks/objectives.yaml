@@ -1916,4 +1916,36 @@ objectives:
       bend (bend_oxdna.py). NEXT: honeycomb-packed bundle with designed insertions/deletions producing
       the curvature natively (true MagicDNA lattice), chaining bent segments into S-curves/loops, and
       pushing the bend angle to find the shedding limit.
+    connects_to: O69
+
+  - id: O69
+    date: 2026-06-17
+    statement: Space-curve bundle campaign maps the curved-bundle stability frontier — STABLE to 240deg bend; limit is twist+bend density.
+    methodology: |
+      PI 2026-06-17 "keep trying structures, don't stop." Built a sustained generation+simulation
+      campaign: bend_oxdna.py space-curve engine (Frenet integration of curvature kappa(s) + torsion
+      tau(s)) turns ONE proven DNAxiS tube into arcs / S-curves / serpentine waves / 3D coils / closed
+      rings, plus longer + wider base tubes and DNAxiS surface-of-revolution shapes (different
+      principle) and bent-SoR mixes. md_campaign.sh runs the queue serially on the RunPod GPU
+      (CPU min -> CUDA relax 3e6), logs each disassociation verdict, re-indexes the registry; a tracked
+      watcher re-invokes the agent at each verdict milestone to report + generate the next batch.
+    metrics:
+      validated: "18 designs: 17 STABLE + 1 MARGINAL (pod died after these; 13 more queued unrun)"
+      arc_sweep: "arc 30/90/120/150/240deg all STABLE 0/70 shed (single scaffold 5,586 nt)"
+      double_scaffold: "9,996 nt long-tube arc90/arc180/wave = 0%, coil = 2% — all STABLE"
+      other_stable: "S-curves 90/160, serpentine waves, helix180, wide-tube arc/helix, closed ring360 (6%)"
+      limit: "coil360 (360deg bend + 540deg twist) = MARGINAL 13/70 = 19% shed — the only non-STABLE"
+      finding: "the breaking driver is stacked TWIST+BEND density, NOT bend magnitude (240deg pure bend held; closed ring held)"
+    figures:
+      - figures/mol/battery_grid.png
+      - figures/mol/arc240_folded.png
+      - figures/mol/ring_vs_coil.png
+      - figures/mol/long_coil_folded.png
+    conclusions: |
+      Post-hoc space-curve bending of a DNAxiS bundle is remarkably MD-robust: the entire arc sweep to
+      240deg, S-curves, waves, rings, and double-scaffold variants hold 0-6% shed. The stability edge is
+      a TWIST+BEND density limit (coil360 MARGINAL at 19%), not bend angle. NEXT (auto-resumes when a
+      pod is back): finish the twist sweep 270->720deg to pin the STABLE->MARGINAL->UNSTABLE crossover,
+      run the SoR + bent-SoR mixes, push arc300+. BLOCKER LOGGED: RunPod pod died mid-campaign; MD
+      requires PI to restart/re-register a pod.
     connects_to: null
