@@ -23,6 +23,20 @@
   2. A TRUE chimera = DNAxiS curved cap + pyDAEDALUS body (not a faceted dome).
   3. Collect the `helix_ramp` verdict + render its trajectory video when MD finishes.
 
+## RECENTLY COMPLETED (2026-06-17)
+- **Curved multi-helix bundle — MagicDNA CURVED principle, MD-STABLE (O68).** PI Slack: the twist
+  composite was twist-only, not curved — "use MagicDNA curved design principles, simulate on the pod."
+  Built the curved bundle the Castro/Dietz way: DNAxiS routes a straight multi-helix tube (real scaffold
+  + 70 staple crossovers, 5,586 nt), then `bend_oxdna.py` sweeps the centerline along a 60° arc with the
+  cross-section rigid (rotate pos + a1/a3 about y; `.top`/crossovers untouched). Full PI MD on the pod
+  (CPU min → CUDA relax 3e6) → **STABLE 0/70 shed** despite ~21% bend strain. So the CURVED half of
+  MagicDNA is now MD-proven alongside O67's twist half. `curved_bundle_dnaxis_v1`, lesson #235,
+  `figures/mol/curved_bundle_{dnaxis,folded}.png` + `_traj.mp4`. Also: molecular-model still renderer
+  (`render_still_chimerax.py`, ChimeraX tube style — lesson #234) replacing voxel/mesh schematics for
+  reporting; `render_traj_chimerax.py` switched to tube style too.
+- **NEXT for the curved bundle:** push `--bend-deg` to find the shedding limit (90°≈31% strain untested);
+  S-curves / loops by chaining bent segments; then native curvature via designed insertions/deletions.
+
 ## RECENTLY COMPLETED (2026-06-16)
 - **Deterministic design registry (PI Slack: "save a knowledge-graph lookup table; don't strew designs
   in memory").** `design_registry.py` rebuilds the WHOLE catalog by scanning on-disk artifacts (iteration

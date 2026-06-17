@@ -2396,3 +2396,22 @@ inertial axes — fine for composites, but WIREFRAME letters render as an open D
 glyph (DNA only on edges), never a solid glyph, regardless of angle; crisp filled letters need PERDIX-2D.
 
 Date: 2026-06-17.
+
+## Lesson #235 — curved multi-helix bundles: bend a DNAxiS tube post-hoc; MD-stable at 60deg / ~21% strain
+
+MagicDNA's "curved" principle (bend a helix bundle along a path, not just twist it) is achievable WITHOUT
+a from-scratch honeycomb-bundle emitter. Route a STRAIGHT multi-helix tube with DNAxiS
+(emit_hemisphere_dnaxis.py --shape capsule -> real scaffold + staple crossovers), then bend_oxdna.py
+sweeps the centerline along a circular arc with the cross-section held RIGID: rotate each base's position
++ a1/a3 about y by phi = z/R_arc, translate onto the arc; the .top is copied through untouched so EVERY
+crossover is preserved. curved_bundle_dnaxis_v1: 5,586 nt, 60deg arc, R_arc=39nm, ~21% outer-wall rise
+strain -> MD-STABLE 0/70 staples shed under the full PI protocol (CPU min -> CUDA relax 3e6). The bend
+strain relaxes during minimization without melting staples; the arc is preserved (doesn't snap straight).
+This is the CURVED half of MagicDNA, pairing with O67's twist half — both now MD-proven.
+KNOBS/LIMITS: strain ~ r/R_arc. 90deg on this tube = R_arc 26nm = ~31% strain (likely near the shedding
+edge — untested; push --bend-deg to find it). Thinner tube (smaller DNAxiS radius) or longer tube lowers
+strain for a given bend angle. CAVEAT: this is a post-hoc GEOMETRIC bend, not native curvature; the true
+MagicDNA lattice gets curvature from designed per-helix insertions/deletions. But for a curved bundle
+that routes + simulates stably today, bend-a-DNAxiS-tube works and reuses proven crossover routing.
+
+Date: 2026-06-17.
