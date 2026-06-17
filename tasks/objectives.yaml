@@ -1937,6 +1937,8 @@ objectives:
       twist_sweep: "at fixed 360deg bend: twist 270=MARGINAL12%, 360=STABLE10%, 450=MARGINAL15%, 540=MARGINAL19%, 630=MARGINAL26%, 720=UNSTABLE32%; extreme coil(540bend+900twist)=UNSTABLE50%"
       pure_bend: "arc 240deg & 300deg both STABLE 0/70 shed — pure bend is nearly unbreakable"
       finding: "the breaking driver is stacked TWIST density, NOT bend magnitude — staples shed past ~270deg twist, bundle fails (UNSTABLE) by ~720deg; pure bend holds to >=300deg"
+      predict_verify: "law validated predict->test->refine->re-test: 360b/200t MARGINAL(11%) refined the rule, 360b/120t STABLE(10% edge), 240b/150t STABLE(0%) confirmed it"
+      design_to_spec: "3/3 designed shapes inside the envelope came back STABLE as predicted — hook(200deg arc)=0%, spring(360b/100t)=10%, zigzag(wave)=0%. The law is PREDICTIVE — can design to a stability spec."
     figures:
       - figures/mol/battery_grid.png
       - figures/mol/arc240_folded.png
