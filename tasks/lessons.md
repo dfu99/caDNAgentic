@@ -2415,3 +2415,22 @@ MagicDNA lattice gets curvature from designed per-helix insertions/deletions. Bu
 that routes + simulates stably today, bend-a-DNAxiS-tube works and reuses proven crossover routing.
 
 Date: 2026-06-17.
+
+## Lesson #236 — render_traj_chimerax.py multimodel is too heavy for headless software-GL on big/long trajs
+
+Rendering an oxDNA MD TRAJECTORY as a molecular video via the multi-MODEL PDB path (build_multimodel ->
+ChimeraX coordsets) does NOT scale on the GPU-less cron/local box (OSMesa software GL). The multimodel PDB
+is n_frames x n_nt full-atomic: for curved_bundle (5,586 nt) x 80 frames that's a 941 MB PDB / ~9.8M atom
+records, and ChimeraX sat >10 min with ZERO frames rendered; even 16 frames (187 MB) timed out at >9 min.
+A SINGLE-frame still of the same structure renders fine in ~1 min (lesson #234) — the killer is loading all
+frames at once. IMPLICATION: the explore-cron's trajectory videos likely silently hang/slow for any design
+more than a few thousand nt. FIXES (pick by context): (a) render the trajectory on the POD GPU where
+ChimeraX is hardware-accelerated (push top+traj, render, pull mp4); (b) render N frames as INDEPENDENT
+single-frame stills (each loads only ~n_nt atoms, proven fast) then ffmpeg them into a gif/mp4 — avoids the
+multimodel entirely; (c) for a quick report, an as-built -> MD-relaxed SIDE-BY-SIDE of two stills
+(montage of curved_bundle_{dnaxis,folded}.png) shows the relaxation outcome with no video at all.
+PITFALL that wasted time here: `pkill -f chimerax` (or `pgrep -f chimerax`) MATCHES YOUR OWN shell command
+line (it contains "chimerax") and kills the parent shell -> empty output + nonzero exit. Kill by PID via
+`ps -eo pid,comm | awk '$2=="chimerax"{print $1}'` (matches comm, not cmdline) instead.
+
+Date: 2026-06-17.
