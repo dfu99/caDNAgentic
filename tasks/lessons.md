@@ -2455,3 +2455,27 @@ Verified by design-to-spec: shapes built inside this envelope come back STABLE a
 Every non-STABLE design in the whole campaign was a high-twist coil — nothing else ever failed.
 
 Date: 2026-06-17.
+
+## Lesson #238 — multi-archetype campaign: route each shape FAMILY with its own emitter, watch mesh scaffold size
+
+PI 2026-06-17: "don't fixate on one archetype — populate the campaign with all branches." The shape tree
+spans families, each with its OWN best emitter (NOT one-size-fits-all):
+- WIREFRAME polyhedra / vessels / organic / topological → `emit_mesh_pydaedalus.py --ply X --out Y --turns N`
+  (routes any manifold PLY to oxDNA). Platonic solids: hardcode V/F (canonical icosahedron faces; my
+  nearest-neighbour face-building produced non-manifold FAILs — use the standard face list).
+- SoR curved surfaces / shells → `emit_hemisphere_dnaxis.py --shape {sphere,ellipsoid,cone,paraboloid,capsule}`.
+- COMPOSITE (facet+twist+curve) → `gen_composite.py`. SPACE-CURVE (arc/coil/ring) → `bend_oxdna.py`.
+- CHIMERA (curved⊕polyhedral splice) → its OWN pipeline `gen_chimera_ply.py` (makes chimera PLYs); routing
+  those PLYs through generic `emit_mesh_pydaedalus` tends to FAIL / blow scaffold — use the chimera path.
+- LETTERS → `gen_letter.py` (voxel slab, hole-free only; see #233).
+SCAFFOLD-SIZE GOTCHA (the big one): wireframe nt ≈ total edge length, so FINE meshes explode —
+gallery_sphere=63k nt, coarse_mobius@turns4=35k, even a low-res torus stayed ~27k. Keep ≤~16k (PI's
+single/double scaffold) by: COARSE meshes (few faces), SMALL physical size (short edges), and turns=2
+(22 bp/edge) not 4 (44 bp). Polyhedra are inherently small (tetra 1116, cube/octa 2232, icosa 5580 nt);
+DNAxiS SoR are small (1.6–5k); topological wireframes (Möbius/Klein) stay over-scaffold even coarse — cover
+the topological RING via the space-curve `ring360` instead. Result this session: 12/12 fresh archetype reps
+MD-STABLE 0% (polyhedra ×4, DNAxiS surfaces ×6, composite, vessel); registry has 918 designs / 341
+MD-validated spanning chimera(510)/mesh(115)/sor(106)/dnaxis(100)/composite/letter — pull reps from history,
+don't only regenerate. `gen_archetypes.sh`.
+
+Date: 2026-06-17.
