@@ -124,6 +124,8 @@ def main():
     rows[:, 0:3] = new_pos; rows[:, 3:6] = new_a1; rows[:, 6:9] = new_a3
     out = [t_line, f"b = {box_s:.6f} {box_s:.6f} {box_s:.6f}", "E = 0.0 0.0 0.0"]
     out += [" ".join(f"{v:.6f}" for v in r) for r in rows]
+    Path(args.out_conf).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out_top).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out_conf).write_text("\n".join(out) + "\n")
     Path(args.out_top).write_text(Path(args.top).read_text())
     print(f"{args.mode}: {P.shape[0]} nt, bend={args.bend_deg} twist={args.twist_deg} "

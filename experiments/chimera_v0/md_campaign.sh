@@ -17,9 +17,10 @@ for d in "$@"; do
 import json
 d=json.load(open('$d/md_pi/disassoc.json'))
 f=d.get('final',d)
-print(d.get('verdict','?'), f.get('frac_dissoc', f.get('n_off','?')))
+print(d.get('verdict','?'), f"{f.get('disassociated','?')}/{f.get('of','?')}")
 " 2>/dev/null)
     echo "{\"name\":\"$name\",\"verdict\":\"$verdict\",\"metric\":\"$frac\"}" >> "$SUMMARY"
+    rm -f "$d/md_pi/traj_relax.dat" "$d/md_pi/traj_min.dat"  # free disk; verdict uses relax_last.conf
     echo "[campaign $(date +%H:%M:%S)] DONE  $name -> $verdict ($frac)"
   else
     echo "{\"name\":\"$name\",\"verdict\":\"MD_FAILED\"}" >> "$SUMMARY"
