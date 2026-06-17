@@ -1,9 +1,9 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 13:30Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 15:00Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 909*  (320 MD-validated)
+*Total designs indexed: 909*  (327 MD-validated)
 
 ## By family (technique)
 
@@ -21,12 +21,12 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 589 |
-| STABLE | 192 |
-| UNSTABLE | 82 |
-| MARGINAL | 46 |
+| (no MD yet) | 582 |
+| STABLE | 194 |
+| UNSTABLE | 84 |
+| MARGINAL | 49 |
 
-## STABLE designs (0% staple shed) — 192
+## STABLE designs (0% staple shed) — 194
 
 | Design | Family | nt | scaffold | staples | video |
 |--------|--------|---:|---------:|--------:|:-----:|
@@ -127,7 +127,9 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `battery_arc150` | other | 5586 | 2793 | 70 |  |
 | `battery_arc240` | other | 5586 | 2793 | 70 |  |
 | `battery_arc30` | other | 5586 | 2793 | 70 |  |
+| `battery_arc300` | other | 5586 | 2793 | 70 |  |
 | `battery_arc90` | other | 5586 | 2793 | 70 |  |
+| `battery_coil_tw360` | other | 5586 | 2793 | 73 |  |
 | `battery_helix180` | other | 5586 | 2793 | 70 |  |
 | `battery_ring360` | other | 5586 | 2793 | 70 |  |
 | `battery_scurve160` | other | 5586 | 2793 | 70 |  |

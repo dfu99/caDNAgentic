@@ -1934,8 +1934,9 @@ objectives:
       arc_sweep: "arc 30/90/120/150/240deg all STABLE 0/70 shed (single scaffold 5,586 nt)"
       double_scaffold: "9,996 nt long-tube arc90/arc180/wave = 0%, coil = 2% — all STABLE"
       other_stable: "S-curves 90/160, serpentine waves, helix180, wide-tube arc/helix, closed ring360 (6%)"
-      limit: "coil360 (360deg bend + 540deg twist) = MARGINAL 13/70 = 19% shed — the only non-STABLE"
-      finding: "the breaking driver is stacked TWIST+BEND density, NOT bend magnitude (240deg pure bend held; closed ring held)"
+      twist_sweep: "at fixed 360deg bend: twist 270=MARGINAL12%, 360=STABLE10%, 450=MARGINAL15%, 540=MARGINAL19%, 630=MARGINAL26%, 720=UNSTABLE32%; extreme coil(540bend+900twist)=UNSTABLE50%"
+      pure_bend: "arc 240deg & 300deg both STABLE 0/70 shed — pure bend is nearly unbreakable"
+      finding: "the breaking driver is stacked TWIST density, NOT bend magnitude — staples shed past ~270deg twist, bundle fails (UNSTABLE) by ~720deg; pure bend holds to >=300deg"
     figures:
       - figures/mol/battery_grid.png
       - figures/mol/arc240_folded.png
