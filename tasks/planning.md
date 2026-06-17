@@ -1,27 +1,23 @@
 # Planning -- caDNAgentic
 
-## TOP PRIORITY (set 2026-06-13, PI Slack: "This seems biased toward polyhedral strategies. What about the twisting/curving strategies like DNAxiS and MagicDNA?")
+## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
-**Valid critique — I over-indexed on pyDAEDALUS (faceted wireframe). Correcting it (lesson #232).**
-- **DNAxiS curving (the PI's own tool, `emit_hemisphere_dnaxis.py`):** smooth shells from stacked
-  concentric DNA rings. Far more efficient than faceting — curved sphere *1,554 nt* vs faceted 14,490
-  (~9×); whole curved family <4k nt, staples ~26–60. MD batch running (sphere/ellipsoid/capsule/
-  paraboloid/cone) for fresh curved trajectory videos. Figure `figures/curved_vs_faceted.png`.
-- **MagicDNA twisting:** multi-component torsioned helix bundles — NO emitter yet; the genuine next
-  capability to build (and the proper way to do chimera caps via the edge-gradient/vertex-angle law).
-- **Rule:** match strategy to shape — curved/round → DNAxiS; faceted/arbitrary-topology → pyDAEDALUS;
-  chimera = splice the two. Stop defaulting to pyDAEDALUS for everything.
-- ✅ **DNAxiS curved videos delivered (O66)** + ✅ **MagicDNA twist DOF built & MD-validated (O67).**
-  `gen_composite.py` gives every cross-section ring a (z, radius, twist) so one routable manifold mixes
-  FACET/TWIST/CURVE per region. 2/2 finished composites MD-STABLE 0% shed — `twisted_prism` (pure 360°
-  torsion drill, 12,568 nt) and `totem` (faceted base→twisted waist→curved cap, 45,756 nt, a shape no
-  single tool makes). `helix_ramp` coil (43,860 nt) routed → MD running on the pod (`logs/helix_ramp_md.log`).
-- **NEXT (the genuine gap — twist-as-mesh is built; native bundle CAD is not):**
-  1. **Native MagicDNA multi-helix-BUNDLE emitter** — separate torsioned bundle components joined by
-     linker strands at the oxDNA/duplex level (true multi-emitter splicing: DNAxiS rings ⊕ pyDAEDALUS
-     cage), NOT twist baked into one continuous wireframe mesh. This is what "MagicDNA capability" really means.
-  2. A TRUE chimera = DNAxiS curved cap + pyDAEDALUS body (not a faceted dome).
-  3. Collect the `helix_ramp` verdict + render its trajectory video when MD finishes.
+**Broaden the active campaign across ALL shape-archetype families — not just space-curve bundles.**
+The space-curve thread is mapped + validated (O69, lesson #237); now span the project's whole history:
+- **Wireframe polyhedra** (pyDAEDALUS): octahedron/cube/tetra/icosahedron (small, good); Goldberg/Johnson/Catalan deeper.
+- **SoR vessels + curved shells** (DNAxiS): sphere/ellipsoid/cone/paraboloid/capsule/vase/bulb/mushroom/hemisphere/dome.
+- **Topological:** torus, Möbius, Klein, double-torus.
+- **Composite** (`gen_composite.py`): facet+twist+curve in one manifold.
+- **Chimera:** curved ⊕ polyhedral splices (the canonical cross-tool goal).
+- **Letters** (`gen_letter.py`): text/glyphs (hole-free).
+- **Space-curve** (`bend_oxdna.py`): arcs/coils/S-curves/waves/rings — DONE (frontier mapped, O69).
+- **Organic:** bunny, stickman, freeform.
+- **`gen_archetypes.sh`** routes one fresh representative per family → oxDNA → pod MD via `md_campaign.sh`.
+  SCAFFOLD GUARD: keep ≤~16k nt (single/double). Polyhedra are small; coarse meshes + turns=2–4 control
+  mesh size (fine meshes blow up: gallery_sphere=63k, coarse_mobius@turns4=35k — use turns=2 or coarser).
+- **NEXT:** queue the archetype battery (in-scaffold filter), render a multi-archetype "zoo" grid, report
+  STABLE/MARGINAL/UNSTABLE per family, then deepen each branch (more polyhedra families, more vessels,
+  chimera splices, native honeycomb bundle for curvature-via-insertions).
 
 ## RECENTLY COMPLETED (2026-06-17)
 - **Curved multi-helix bundle — MagicDNA CURVED principle, MD-STABLE (O68).** PI Slack: the twist
@@ -34,8 +30,14 @@
   `figures/mol/curved_bundle_{dnaxis,folded}.png` + `_traj.mp4`. Also: molecular-model still renderer
   (`render_still_chimerax.py`, ChimeraX tube style — lesson #234) replacing voxel/mesh schematics for
   reporting; `render_traj_chimerax.py` switched to tube style too.
-- **NEXT for the curved bundle:** push `--bend-deg` to find the shedding limit (90°≈31% strain untested);
-  S-curves / loops by chaining bent segments; then native curvature via designed insertions/deletions.
+- **Space-curve bundle CAMPAIGN — frontier mapped + design law validated (O69, lesson #237).** Generalized
+  `bend_oxdna.py` to a space-curve engine (Frenet κ(s)/τ(s): arc/scurve/wave/helix/coil/ring). Ran a
+  39-design sustained campaign (`gen_battery*.sh` + `md_campaign.sh`, serial pod MD, watcher-driven loop):
+  24 STABLE / 4 MARGINAL / 3 UNSTABLE. **Design law:** pure bend is nearly unbreakable (arc to 300° = 0%
+  shed, double-scaffold to 270°); **twist density is the killer** — at 360° bend the STABLE→UNSTABLE line
+  runs twist 120°(10%)→720°(32%); safe twist budget shrinks as bend rises. Validated predict→test→refine→
+  re-test and **design-to-spec 3/3** (hook/spring/zigzag came back STABLE as predicted). Survived a logger
+  bug + disk-fill + pod crash + self-recovery. Figures `figures/mol/{battery_grid,twist_limit,design_to_spec,arc240}.png`.
 
 ## RECENTLY COMPLETED (2026-06-16)
 - **Deterministic design registry (PI Slack: "save a knowledge-graph lookup table; don't strew designs

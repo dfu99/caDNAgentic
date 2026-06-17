@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/emit_mesh_pydaedalus.py", line 79, in <module>
+    main()
+  File "/home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/emit_mesh_pydaedalus.py", line 73, in main
+    top, conf = emit(a.ply, a.out, turns=a.turns, aform=not a.bform)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/emit_mesh_pydaedalus.py", line 55, in emit
+    raise RuntimeError("tacoxDNA conversion failed:\n" + (c.stderr[-600:] or c.stdout[-600:]))
+RuntimeError: tacoxDNA conversion failed:
+an/Documents/code/caDNAgentic/.repos/tacoxDNA/src/CanDo_oxDNA.py", line 403, in <module>
+    s = load_and_convert(opts)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dan/Documents/code/caDNAgentic/.repos/tacoxDNA/src/CanDo_oxDNA.py", line 340, in load_and_convert
+    strands = reconstruct_strands(three_primes, bases)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dan/Documents/code/caDNAgentic/.repos/tacoxDNA/src/CanDo_oxDNA.py", line 168, in reconstruct_strands
+    raise Exception("error while processing circular strand")
+Exception: error while processing circular strand
+

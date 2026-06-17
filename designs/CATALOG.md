@@ -1,19 +1,19 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 17:15Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 19:30Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 917*  (339 MD-validated)
+*Total designs indexed: 933*  (341 MD-validated)
 
 ## By family (technique)
 
 | Family | Count | Technique |
 |--------|------:|-----------|
-| `chimera` | 509 | splice (DNAxiS-curved cap + faceted/polyhedral body) |
+| `chimera` | 510 | splice (DNAxiS-curved cap + faceted/polyhedral body) |
 | `mesh` | 115 | pyDAEDALUS wireframe (faceted) |
 | `sor` | 106 | DNAxiS surface-of-revolution (curved) |
 | `dnaxis` | 100 | DNAxiS curved shell |
-| `other` | 77 | uncategorized |
+| `other` | 92 | uncategorized |
 | `letter` | 7 | block-letter / text (voxel slab -> pyDAEDALUS wireframe) |
 | `composite` | 3 | multi-technique (facet+twist+curve on one manifold) |
 
@@ -21,12 +21,12 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 578 |
-| STABLE | 204 |
+| (no MD yet) | 592 |
+| STABLE | 206 |
 | UNSTABLE | 85 |
 | MARGINAL | 50 |
 
-## STABLE designs (0% staple shed) — 204
+## STABLE designs (0% staple shed) — 206
 
 | Design | Family | nt | scaffold | staples | video |
 |--------|--------|---:|---------:|--------:|:-----:|
@@ -146,6 +146,8 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `battery_wave_safe` | other | 5586 | 2793 | 73 |  |
 | `curved_bundle_dnaxis_v1` | other | 5586 | 2793 | 70 |  |
 | `spec_hook` | other | 5586 | 2793 | 73 |  |
+| `spec_spring` | other | 5586 | 2793 | 73 |  |
+| `spec_zigzag` | other | 5586 | 2793 | 73 |  |
 | `battery_wide_arc90` | other | 9198 | 4599 | 120 |  |
 | `battery_wide_helix` | other | 9198 | 4599 | 120 |  |
 | `battery_long_arc180` | other | 9996 | 4998 | 125 |  |
