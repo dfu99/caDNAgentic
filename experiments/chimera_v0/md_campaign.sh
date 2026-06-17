@@ -17,7 +17,7 @@ for d in "$@"; do
 import json
 d=json.load(open('$d/md_pi/disassoc.json'))
 f=d.get('final',d)
-print(d.get('verdict','?'), f"{f.get('disassociated','?')}/{f.get('of','?')}")
+print(d.get('verdict','?'), str(f.get('disassociated','?'))+'/'+str(f.get('of','?')))
 " 2>/dev/null)
     echo "{\"name\":\"$name\",\"verdict\":\"$verdict\",\"metric\":\"$frac\"}" >> "$SUMMARY"
     rm -f "$d/md_pi/traj_relax.dat" "$d/md_pi/traj_min.dat"  # free disk; verdict uses relax_last.conf
