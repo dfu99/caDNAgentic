@@ -84,8 +84,7 @@ set bgColor white
 open {pdb}
 hide atoms
 cartoon
-cartoon style nucleic xsection oval width 12 thickness 12
-nucleotides ladder radius 1.2
+cartoon style nucleic xsection oval width 14 thickness 14
 color bychain
 lighting soft
 lighting shadows {shadows}

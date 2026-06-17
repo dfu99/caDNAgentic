@@ -1888,4 +1888,32 @@ objectives:
       this bakes twist into one continuous mesh; the NATIVE MagicDNA capability (separate torsioned
       helix-bundle components joined by linkers at the oxDNA/duplex level — true multi-emitter
       splicing) is NOT built. That is the next objective.
+    connects_to: O68
+
+  - id: O68
+    date: 2026-06-17
+    statement: Curved multi-helix bundle (MagicDNA bend) — DNAxiS tube swept along a 60deg arc — MD-STABLE 0% shed.
+    methodology: |
+      PI 2026-06-17: the twist composite was twist-only, not curved — "use MagicDNA curved design
+      principles, simulate on the pod." Built a genuine curved bundle the Castro/Dietz way: DNAxiS
+      routes a STRAIGHT multi-helix tube (real scaffold + 70 staple crossovers), then bend_oxdna.py
+      sweeps the centerline along a circular arc with the cross-section held rigid (rotate each base's
+      position + a1/a3 frame about y by phi=z/R_arc; topology and every crossover untouched). Ran the
+      full PI MD protocol on the RunPod GPU (CPU min 1e4 -> CUDA MD relax 3e6, DNA2), analyzed staple
+      disassociation at 2.5 nm, rendered the relaxed molecular model + trajectory in ChimeraX.
+    metrics:
+      design: "curved_bundle_dnaxis_v1: 5,586 nt (1 scaffold 2,793 + 70 staples), 60deg arc, R_arc=39nm"
+      strain: "~21% rise strain on the outer wall from the rigid bend"
+      verdict: "STABLE — 0/70 staples shed (0%) after 3e6 CUDA steps; 200-frame traj 0->0 off"
+    figures:
+      - figures/mol/curved_bundle_dnaxis.png
+      - figures/mol/curved_bundle_folded.png
+      - figures/mol/curved_bundle_traj.mp4
+    conclusions: |
+      The CURVED half of MagicDNA is now MD-proven, complementing the twist half (O67): a real
+      multi-helix bundle bent along an arc holds 0% shed despite ~21% bend strain — minimization
+      relaxes the strain without melting staples. Reuses DNAxiS crossover routing + a post-hoc rigid
+      bend (bend_oxdna.py). NEXT: honeycomb-packed bundle with designed insertions/deletions producing
+      the curvature natively (true MagicDNA lattice), chaining bent segments into S-curves/loops, and
+      pushing the bend angle to find the shedding limit.
     connects_to: null
