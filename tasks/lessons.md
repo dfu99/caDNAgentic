@@ -2479,3 +2479,25 @@ MD-validated spanning chimera(510)/mesh(115)/sor(106)/dnaxis(100)/composite/lett
 don't only regenerate. `gen_archetypes.sh`.
 
 Date: 2026-06-17.
+
+## Lesson #239 — a campaign must NEVER drain to idle; self-refill in code, never via the agent
+
+PI 2026-06-17, alarmed: "HAS THE CAMPAIGN STOPPED? WHAT CAUSED THE CAMPAIGN TO STOP?" Root cause: the
+watcher-loop design required the AGENT to queue each next wave (watcher fires -> agent reports verdicts ->
+agent decides next wave). When the agent treated a milestone (the grand zoo) as a "capstone," it stopped
+refilling, the md_campaign queues hit QUEUE COMPLETE, and the pod sat at 0% — a dead campaign. Reporting
+a milestone is NOT a stop point; the queue must always be refilling.
+FIX (codified, not intention): `campaign_daemon.py` — a detached infinite loop (generate a randomized
+design across families -> MD -> archive -> repeat) launched with `setsid nohup` so it survives the agent
+session and keeps the pod busy with ZERO agent involvement. The agent now only REPORTS on a campaign that
+runs itself; it is off the critical path. Heartbeat at logs/daemon_heartbeat.txt; counter persists in
+logs/daemon_counter.txt so it resumes after any restart. If you ever find the pod idle, the daemon died —
+relaunch it (`setsid nohup python3 campaign_daemon.py >logs/daemon.log 2>&1 &`); do not hand-queue waves.
+ARCHIVE EVERYTHING (PI: "keep a folder for every structure that has ever been tried... a collage of every
+single design"): every design lives at experiments/chimera_v0/iterations/<name>/ and is NEVER deleted
+(the daemon never prunes; do not `rm` iteration dirs even for over-scaffold/failed routes). Master index:
+designs/all_structures_manifest.jsonl (append-only, backfilled from the registry + appended by the daemon).
+Walker: designs/collage_all.py renders one cached thumbnail per design and montages all into paginated
+collage sheets — ready for the "collage of every design" ask.
+
+Date: 2026-06-17.
