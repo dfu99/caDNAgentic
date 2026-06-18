@@ -127,7 +127,12 @@ def main():
         with open(MANIFEST, "a") as f: f.write(json.dumps(rec) + "\n")
         open(COUNTER, "w").write(str(i))
         # NEVER delete iteration dirs — every structure ever tried is kept (PI archive directive)
-        time.sleep(2)
+        # Back off when MD was attempted but produced no verdict (pod down) so we don't spin
+        # out thousands of un-simulated dirs while the GPU is unreachable.
+        if verdict in ("NOT_RUN",) and 0 < nt <= 16500:
+            time.sleep(300)
+        else:
+            time.sleep(2)
 
 if __name__ == "__main__":
     main()
