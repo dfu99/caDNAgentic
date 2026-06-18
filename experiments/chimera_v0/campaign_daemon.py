@@ -93,47 +93,62 @@ def nt_of(d):
     try: return int(open(t).readline().split()[0])
     except: return 0
 
+import threading
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+
+_clock = threading.Lock()   # protects the counter
+_mlock = threading.Lock()   # protects the manifest append
+_TOP = [None]; _CONF = [None]
+
+def do_one(i):
+    fam = i % 3
+    name = "auto_%05d" % i
+    out = os.path.join(ITER, name)
+    os.makedirs(out, exist_ok=True)
+    open(HEARTBEAT, "w").write("cycle %d  %s  family=%d\n" % (i, time.strftime("%Y-%m-%d %H:%M:%S"), fam))
+    try:
+        if fam == 0: desc = gen_polyhedron(out, random.choice([16,18,20]))
+        elif fam == 1: desc = gen_sor(out)
+        else:
+            if not _TOP[0] or not os.path.exists(_TOP[0]): _TOP[0], _CONF[0] = base_tube()
+            desc = gen_spacecurve(out, _TOP[0], _CONF[0])
+    except Exception as e:
+        desc = "GENFAIL:%s" % e
+    nt = nt_of(out)
+    verdict = "NOT_RUN"; frac = None
+    if 0 < nt <= 16500 and os.path.exists(os.path.join(out,"chimera.top")):
+        if not os.path.exists(os.path.join(out,"chimera.conf")) and os.path.exists(os.path.join(out,"chimera.oxdna")):
+            subprocess.run(["cp",os.path.join(out,"chimera.oxdna"),os.path.join(out,"chimera.conf")])
+        sh("bash md_campaign.sh %s" % out, timeout=2400)   # run_md_runpod honours RUNPOD_SLOTS for concurrency
+        dj = os.path.join(out,"md_pi","disassoc.json")
+        if os.path.exists(dj):
+            try:
+                D=json.load(open(dj)); verdict=D.get("verdict","?"); frac=D.get("final",{}).get("frac")
+            except: pass
+    rec = {"i": i, "name": name, "desc": desc, "n_nt": nt, "verdict": verdict,
+           "frac": frac, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "dir": "experiments/chimera_v0/iterations/%s" % name}
+    with _mlock:
+        with open(MANIFEST, "a") as f: f.write(json.dumps(rec) + "\n")
+    # NEVER delete iteration dirs — every structure ever tried is kept (PI archive directive)
+    return verdict
+
 def main():
     random.seed()  # wall-clock seed; daemon, not a workflow
+    N = int(os.environ.get("DAEMON_WORKERS", "4"))   # concurrent designs -> saturate the GPU
+    os.environ["RUNPOD_SLOTS"] = str(N)              # run_md_runpod allows N concurrent MD jobs
+    _TOP[0], _CONF[0] = base_tube()
     i = int(open(COUNTER).read().strip()) if os.path.exists(COUNTER) else 0
-    top, conf = base_tube()
-    while True:
-        i += 1
-        fam = i % 3
-        name = "auto_%05d" % i
-        out = os.path.join(ITER, name)
-        os.makedirs(out, exist_ok=True)
-        open(HEARTBEAT, "w").write("cycle %d  %s  family=%d\n" % (i, time.strftime("%Y-%m-%d %H:%M:%S"), fam))
-        try:
-            if fam == 0: desc = gen_polyhedron(out, random.choice([16,18,20]))
-            elif fam == 1: desc = gen_sor(out)
-            else:
-                if not os.path.exists(top): top, conf = base_tube()
-                desc = gen_spacecurve(out, top, conf)
-        except Exception as e:
-            desc = "GENFAIL:%s" % e
-        nt = nt_of(out)
-        verdict = "NOT_RUN"; frac = None
-        if 0 < nt <= 16500 and os.path.exists(os.path.join(out,"chimera.top")):
-            if not os.path.exists(os.path.join(out,"chimera.conf")) and os.path.exists(os.path.join(out,"chimera.oxdna")):
-                subprocess.run(["cp",os.path.join(out,"chimera.oxdna"),os.path.join(out,"chimera.conf")])
-            sh("bash md_campaign.sh %s" % out, timeout=2400)
-            dj = os.path.join(out,"md_pi","disassoc.json")
-            if os.path.exists(dj):
-                try:
-                    D=json.load(open(dj)); verdict=D.get("verdict","?"); frac=D.get("final",{}).get("frac")
-                except: pass
-        rec = {"i": i, "name": name, "desc": desc, "n_nt": nt, "verdict": verdict,
-               "frac": frac, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "dir": "experiments/chimera_v0/iterations/%s" % name}
-        with open(MANIFEST, "a") as f: f.write(json.dumps(rec) + "\n")
-        open(COUNTER, "w").write(str(i))
-        # NEVER delete iteration dirs — every structure ever tried is kept (PI archive directive)
-        # Back off when MD was attempted but produced no verdict (pod down) so we don't spin
-        # out thousands of un-simulated dirs while the GPU is unreachable.
-        if verdict in ("NOT_RUN",) and 0 < nt <= 16500:
-            time.sleep(300)
-        else:
-            time.sleep(2)
+    def claim():
+        nonlocal i
+        with _clock:
+            i += 1; open(COUNTER, "w").write(str(i)); return i
+    with ThreadPoolExecutor(max_workers=N) as ex:
+        futures = set()
+        while True:
+            while len(futures) < N:                  # keep N designs in flight at all times
+                futures.add(ex.submit(do_one, claim()))
+            done, futures = wait(futures, return_when=FIRST_COMPLETED)
+            time.sleep(1)
 
 if __name__ == "__main__":
     main()

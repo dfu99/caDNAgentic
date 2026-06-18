@@ -22,10 +22,22 @@ set -euo pipefail
 # pair and moves on) rather than blocking forever.
 _RUNPOD_LOCKDIR=/home/dan/Documents/code/caDNAgentic/logs
 mkdir -p "$_RUNPOD_LOCKDIR"
-exec 9>"$_RUNPOD_LOCKDIR/.runpod_md.lock"
-if ! flock -w 1800 9; then
-  echo "run_md_runpod: pod busy (another MD holds the lock) — skipping" >&2
-  exit 75
+# N-slot GPU semaphore: allow RUNPOD_SLOTS concurrent MD jobs so the GPU stays
+# saturated (small oxDNA systems use ~0.5GB each; a few fit on one card).
+# Default 1 = original serial behaviour. Acquire the first FREE slot non-blocking;
+# if all are busy, wait up to 30 min for slot 0.
+_RUNPOD_SLOTS="${RUNPOD_SLOTS:-1}"
+_got=0
+for _s in $(seq 0 $((_RUNPOD_SLOTS-1))); do
+  exec 9>"$_RUNPOD_LOCKDIR/.runpod_md.lock.$_s"
+  if flock -n 9; then _got=1; break; fi
+done
+if [ "$_got" = 0 ]; then
+  exec 9>"$_RUNPOD_LOCKDIR/.runpod_md.lock.0"
+  if ! flock -w 1800 9; then
+    echo "run_md_runpod: all $_RUNPOD_SLOTS GPU slots busy — skipping" >&2
+    exit 75
+  fi
 fi
 
 # Resolve the pod from the Mission Control registry (mc runpod register ...),
