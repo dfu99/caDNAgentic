@@ -19,6 +19,20 @@ The space-curve thread is mapped + validated (O69, lesson #237); now span the pr
   STABLE/MARGINAL/UNSTABLE per family, then deepen each branch (more polyhedra families, more vessels,
   chimera splices, native honeycomb bundle for curvature-via-insertions).
 
+**SELF-SUSTAINING NOW (PI 2026-06-17 "HAS THE CAMPAIGN STOPPED?" — root cause: queues drained, agent
+treated milestones as stop points; lesson #239).** `campaign_daemon.py` runs detached (setsid), infinite
+generate→MD→archive loop across families with the agent OFF the critical path. If the pod is idle, the
+DAEMON DIED — relaunch `setsid nohup python3 campaign_daemon.py >>logs/daemon.log 2>&1 &` (counter
+persists). Health watcher fires on death / pod-down / +40 designs. All 3 families clean (polyhedron needs
+conda + turns=4; SoR conda; space-curve modes arc/scurve/wave/helix/coil — NO "ring"). ~84% STABLE.
+- **ARCHIVE (PI: keep every structure ever tried for a future collage):** `iterations/<name>/` NEVER
+  deleted; `designs/all_structures_manifest.jsonl` (984+, backfilled+live); `designs/collage_all.py` walks
+  + montages every design (cached thumbs) on demand.
+- **FUTURE / watch:** (1) DISK — iterations 8.1G, ~300-500MB/day, 35G free ≈ 70-100 days; later trim bulky
+  reproducible intermediates (md_pi confs) but KEEP design files + verdict + a thumbnail. (2) Pre-render
+  collage thumbnails continuously (separate walker) so the "every design" collage is always ready.
+  (3) Add chimera (`gen_chimera_ply`) + composite families to the daemon's rotation.
+
 ## RECENTLY COMPLETED (2026-06-17)
 - **Curved multi-helix bundle — MagicDNA CURVED principle, MD-STABLE (O68).** PI Slack: the twist
   composite was twist-only, not curved — "use MagicDNA curved design principles, simulate on the pod."
