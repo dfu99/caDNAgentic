@@ -76,11 +76,11 @@ def gen_sor(out):
     return "sor:%s_R%d_a%s" % (shape, R, asp)
 
 def gen_spacecurve(out, top, conf):
-    mode = random.choice(["arc","scurve","wave","helix","coil","ring"])
+    # valid bend_oxdna modes only (no "ring" — a 360deg arc already closes a ring)
+    mode = random.choice(["arc","scurve","wave","helix","coil"])
     args = "--mode %s" % mode
-    if mode in ("arc","scurve"): args += " --bend-deg %d" % random.choice([60,90,120,180,240,300])
+    if mode in ("arc","scurve"): args += " --bend-deg %d" % random.choice([60,90,120,180,240,300,360])
     elif mode == "wave": args += " --bend-deg %d --n-wave %d" % (random.choice([120,200,240]), random.choice([3,4,5]))
-    elif mode == "ring": args += " --bend-deg 360"
     else: args += " --bend-deg %d --twist-deg %d" % (random.choice([180,240,360]), random.choice([90,120,180,240,360,540]))
     os.makedirs(out, exist_ok=True)
     sh("python bend_oxdna.py --top %s --conf %s %s --out-top %s/chimera.top --out-conf %s/chimera.oxdna"
