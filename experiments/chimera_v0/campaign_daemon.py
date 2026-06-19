@@ -119,7 +119,7 @@ def do_one(i):
     if 0 < nt <= 16500 and os.path.exists(os.path.join(out,"chimera.top")):
         if not os.path.exists(os.path.join(out,"chimera.conf")) and os.path.exists(os.path.join(out,"chimera.oxdna")):
             subprocess.run(["cp",os.path.join(out,"chimera.oxdna"),os.path.join(out,"chimera.conf")])
-        sh("bash md_campaign.sh %s" % out, timeout=2400)   # run_md_runpod honours RUNPOD_SLOTS for concurrency
+        sh("bash md_campaign.sh %s" % out, timeout=7200)   # 2h: N-way GPU sharing slows each relax ~4-7x
         dj = os.path.join(out,"md_pi","disassoc.json")
         if os.path.exists(dj):
             try:
