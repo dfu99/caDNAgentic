@@ -1,19 +1,19 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-17 21:15Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-06-20 06:30Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
-*Total designs indexed: 933*  (352 MD-validated)
+*Total designs indexed: 1295*  (697 MD-validated)
 
 ## By family (technique)
 
 | Family | Count | Technique |
 |--------|------:|-----------|
 | `chimera` | 510 | splice (DNAxiS-curved cap + faceted/polyhedral body) |
+| `other` | 454 | uncategorized |
 | `mesh` | 115 | pyDAEDALUS wireframe (faceted) |
 | `sor` | 106 | DNAxiS surface-of-revolution (curved) |
 | `dnaxis` | 100 | DNAxiS curved shell |
-| `other` | 92 | uncategorized |
 | `letter` | 7 | block-letter / text (voxel slab -> pyDAEDALUS wireframe) |
 | `composite` | 3 | multi-technique (facet+twist+curve on one manifold) |
 
@@ -21,12 +21,12 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 
 | Verdict | Count |
 |---------|------:|
-| (no MD yet) | 581 |
-| STABLE | 217 |
+| (no MD yet) | 598 |
+| STABLE | 557 |
 | UNSTABLE | 85 |
-| MARGINAL | 50 |
+| MARGINAL | 55 |
 
-## STABLE designs (0% staple shed) — 217
+## STABLE designs (0% staple shed) — 557
 
 | Design | Family | nt | scaffold | staples | video |
 |--------|--------|---:|---------:|--------:|:-----:|
@@ -121,21 +121,352 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `mesh_enneagonal_trapezohedron_t5` | mesh | 36792 | 18216 | 420 | ✅ |
 | `mesh_goldberg_dk5dgD` | mesh | 39060 | 18480 | 350 | ✅ |
 | `mesh_enneagonal_trapezohedron_t6` | mesh | 44712 | 22176 | 509 | ✅ |
+| `auto_00178` | other | 672 | 336 | 9 |  |
+| `auto_00226` | other | 672 | 336 | 9 |  |
+| `auto_00274` | other | 672 | 336 | 9 |  |
+| `auto_00022` | other | 714 | 357 | 9 |  |
+| `auto_00031` | other | 714 | 357 | 9 |  |
+| `auto_00166` | other | 714 | 357 | 9 |  |
+| `auto_00082` | other | 756 | 378 | 10 |  |
+| `auto_00085` | other | 1008 | 504 | 13 |  |
+| `auto_00115` | other | 1008 | 504 | 13 |  |
+| `auto_00172` | other | 1008 | 504 | 13 |  |
+| `auto_00214` | other | 1008 | 504 | 13 |  |
+| `auto_00277` | other | 1008 | 504 | 14 |  |
+| `auto_00280` | other | 1008 | 504 | 13 |  |
+| `auto_00289` | other | 1008 | 504 | 13 |  |
+| `auto_00292` | other | 1008 | 504 | 13 |  |
+| `auto_00334` | other | 1008 | 504 | 13 |  |
+| `auto_00346` | other | 1008 | 504 | 14 |  |
+| `auto_00355` | other | 1008 | 504 | 13 |  |
+| `auto_00043` | other | 1092 | 546 | 14 |  |
+| `auto_00070` | other | 1092 | 546 | 14 |  |
 | `arch_poly_tetrahedron` | other | 1116 | 528 | 10 |  |
+| `auto_00018` | other | 1116 | 528 | 10 |  |
+| `auto_00021` | other | 1116 | 528 | 10 |  |
+| `auto_00045` | other | 1116 | 528 | 10 |  |
+| `auto_00051` | other | 1116 | 528 | 10 |  |
+| `auto_00108` | other | 1116 | 528 | 10 |  |
+| `auto_00111` | other | 1116 | 528 | 10 |  |
+| `auto_00117` | other | 1116 | 528 | 10 |  |
+| `auto_00138` | other | 1116 | 528 | 10 |  |
+| `auto_00156` | other | 1116 | 528 | 10 |  |
+| `auto_00159` | other | 1116 | 528 | 10 |  |
+| `auto_00165` | other | 1116 | 528 | 10 |  |
+| `auto_00168` | other | 1116 | 528 | 10 |  |
+| `auto_00171` | other | 1116 | 528 | 10 |  |
+| `auto_00177` | other | 1116 | 528 | 10 |  |
+| `auto_00180` | other | 1116 | 528 | 10 |  |
+| `auto_00189` | other | 1116 | 528 | 10 |  |
+| `auto_00201` | other | 1116 | 528 | 10 |  |
+| `auto_00231` | other | 1116 | 528 | 10 |  |
+| `auto_00243` | other | 1116 | 528 | 10 |  |
+| `auto_00264` | other | 1116 | 528 | 10 |  |
+| `auto_00273` | other | 1116 | 528 | 10 |  |
+| `auto_00285` | other | 1116 | 528 | 10 |  |
+| `auto_00288` | other | 1116 | 528 | 10 |  |
+| `auto_00303` | other | 1116 | 528 | 10 |  |
+| `auto_00339` | other | 1116 | 528 | 10 |  |
+| `auto_00342` | other | 1116 | 528 | 10 |  |
+| `auto_00345` | other | 1116 | 528 | 10 |  |
+| `auto_00354` | other | 1116 | 528 | 10 |  |
 | `wireframe_tetrahedron_daedalus` | other | 1116 | 528 | 10 | ✅ |
+| `auto_00184` | other | 1134 | 567 | 15 |  |
+| `auto_00298` | other | 1302 | 651 | 17 |  |
+| `auto_00010` | other | 1344 | 672 | 18 |  |
+| `auto_00046` | other | 1344 | 672 | 18 |  |
+| `auto_00130` | other | 1386 | 693 | 18 |  |
+| `auto_00058` | other | 1428 | 714 | 20 |  |
+| `auto_00097` | other | 1428 | 714 | 20 |  |
+| `auto_00238` | other | 1428 | 714 | 19 |  |
+| `auto_00004` | other | 1554 | 777 | 21 |  |
+| `auto_00049` | other | 1554 | 777 | 20 |  |
+| `auto_00163` | other | 1554 | 777 | 20 |  |
+| `auto_00262` | other | 1554 | 777 | 21 |  |
+| `auto_00013` | other | 1596 | 798 | 21 |  |
+| `auto_00340` | other | 1596 | 798 | 21 |  |
 | `battery_cone_bent` | other | 1596 | 798 | 21 |  |
 | `battery_sor_cone` | other | 1596 | 798 | 21 |  |
+| `auto_00199` | other | 1680 | 840 | 22 |  |
 | `arch_sor_sphere` | other | 1722 | 861 | 23 |  |
+| `auto_00025` | other | 1722 | 861 | 23 |  |
+| `auto_00148` | other | 1722 | 861 | 22 |  |
+| `auto_00211` | other | 1722 | 861 | 22 |  |
+| `auto_00217` | other | 1722 | 861 | 23 |  |
 | `battery_sor_sphere` | other | 1722 | 861 | 22 |  |
+| `auto_00112` | other | 1764 | 882 | 24 |  |
+| `auto_00343` | other | 1764 | 882 | 23 |  |
+| `auto_00208` | other | 1848 | 924 | 25 |  |
+| `auto_00316` | other | 1848 | 924 | 24 |  |
+| `auto_00142` | other | 1890 | 945 | 25 |  |
+| `auto_00310` | other | 1890 | 945 | 24 |  |
 | `arch_sor_paraboloid` | other | 2016 | 1008 | 25 |  |
+| `auto_00055` | other | 2016 | 1008 | 26 |  |
+| `auto_00106` | other | 2016 | 1008 | 26 |  |
+| `auto_00205` | other | 2016 | 1008 | 27 |  |
 | `arch_sor_cone` | other | 2058 | 1029 | 27 |  |
+| `auto_00037` | other | 2100 | 1050 | 27 |  |
+| `auto_00247` | other | 2100 | 1050 | 28 |  |
+| `auto_00133` | other | 2142 | 1071 | 28 |  |
+| `auto_00154` | other | 2184 | 1092 | 28 |  |
+| `auto_00145` | other | 2226 | 1113 | 29 |  |
+| `auto_00223` | other | 2226 | 1113 | 31 |  |
+| `auto_00283` | other | 2226 | 1113 | 29 |  |
 | `arch_poly_cube` | other | 2232 | 1056 | 20 |  |
 | `arch_poly_octahedron` | other | 2232 | 1056 | 24 |  |
+| `auto_00024` | other | 2232 | 1056 | 24 |  |
+| `auto_00027` | other | 2232 | 1056 | 20 |  |
+| `auto_00030` | other | 2232 | 1056 | 24 |  |
+| `auto_00033` | other | 2232 | 1056 | 20 |  |
+| `auto_00039` | other | 2232 | 1056 | 20 |  |
+| `auto_00042` | other | 2232 | 1056 | 20 |  |
+| `auto_00048` | other | 2232 | 1056 | 20 |  |
+| `auto_00057` | other | 2232 | 1056 | 20 |  |
+| `auto_00063` | other | 2232 | 1056 | 24 |  |
+| `auto_00066` | other | 2232 | 1056 | 24 |  |
+| `auto_00072` | other | 2232 | 1056 | 20 |  |
+| `auto_00078` | other | 2232 | 1056 | 20 |  |
+| `auto_00090` | other | 2232 | 1056 | 20 |  |
+| `auto_00102` | other | 2232 | 1056 | 20 |  |
+| `auto_00123` | other | 2232 | 1056 | 20 |  |
+| `auto_00126` | other | 2232 | 1056 | 20 |  |
+| `auto_00129` | other | 2232 | 1056 | 24 |  |
+| `auto_00135` | other | 2232 | 1056 | 24 |  |
+| `auto_00141` | other | 2232 | 1056 | 20 |  |
+| `auto_00147` | other | 2232 | 1056 | 24 |  |
+| `auto_00150` | other | 2232 | 1056 | 20 |  |
+| `auto_00153` | other | 2232 | 1056 | 20 |  |
+| `auto_00183` | other | 2232 | 1056 | 20 |  |
+| `auto_00192` | other | 2232 | 1056 | 20 |  |
+| `auto_00195` | other | 2232 | 1056 | 24 |  |
+| `auto_00204` | other | 2232 | 1056 | 24 |  |
+| `auto_00207` | other | 2232 | 1056 | 20 |  |
+| `auto_00210` | other | 2232 | 1056 | 20 |  |
+| `auto_00213` | other | 2232 | 1056 | 24 |  |
+| `auto_00216` | other | 2232 | 1056 | 20 |  |
+| `auto_00219` | other | 2232 | 1056 | 20 |  |
+| `auto_00222` | other | 2232 | 1056 | 24 |  |
+| `auto_00228` | other | 2232 | 1056 | 24 |  |
+| `auto_00234` | other | 2232 | 1056 | 24 |  |
+| `auto_00237` | other | 2232 | 1056 | 20 |  |
+| `auto_00240` | other | 2232 | 1056 | 24 |  |
+| `auto_00252` | other | 2232 | 1056 | 24 |  |
+| `auto_00255` | other | 2232 | 1056 | 20 |  |
+| `auto_00258` | other | 2232 | 1056 | 24 |  |
+| `auto_00261` | other | 2232 | 1056 | 20 |  |
+| `auto_00267` | other | 2232 | 1056 | 24 |  |
+| `auto_00270` | other | 2232 | 1056 | 20 |  |
+| `auto_00276` | other | 2232 | 1056 | 24 |  |
+| `auto_00279` | other | 2232 | 1056 | 20 |  |
+| `auto_00282` | other | 2232 | 1056 | 20 |  |
+| `auto_00297` | other | 2232 | 1056 | 24 |  |
+| `auto_00300` | other | 2232 | 1056 | 20 |  |
+| `auto_00309` | other | 2232 | 1056 | 20 |  |
+| `auto_00318` | other | 2232 | 1056 | 20 |  |
+| `auto_00321` | other | 2232 | 1056 | 20 |  |
+| `auto_00324` | other | 2232 | 1056 | 20 |  |
+| `auto_00327` | other | 2232 | 1056 | 24 |  |
+| `auto_00330` | other | 2232 | 1056 | 20 |  |
+| `auto_00336` | other | 2232 | 1056 | 24 |  |
+| `auto_00348` | other | 2232 | 1056 | 24 |  |
+| `auto_00351` | other | 2232 | 1056 | 20 |  |
+| `auto_00357` | other | 2232 | 1056 | 24 |  |
+| `auto_00319` | other | 2268 | 1134 | 29 |  |
 | `arch_sor_ellipsoid` | other | 2310 | 1155 | 30 |  |
+| `auto_00229` | other | 2310 | 1155 | 29 |  |
+| `auto_00328` | other | 2310 | 1155 | 31 |  |
 | `battery_sor_ellipsoid` | other | 2310 | 1155 | 31 |  |
+| `auto_00337` | other | 2352 | 1176 | 30 |  |
+| `auto_00079` | other | 2394 | 1197 | 31 |  |
+| `auto_00313` | other | 2394 | 1197 | 32 |  |
+| `auto_00331` | other | 2478 | 1239 | 35 |  |
+| `auto_00061` | other | 2520 | 1260 | 33 |  |
+| `arch_sor_paraboloid2` | other | 2814 | 1407 | 37 |  |
+| `auto_00001` | other | 2898 | 1449 | 37 |  |
+| `auto_00151` | other | 2940 | 1470 | 37 |  |
+| `auto_00064` | other | 2982 | 1491 | 39 |  |
+| `auto_00067` | other | 2982 | 1491 | 39 |  |
+| `auto_00109` | other | 2982 | 1491 | 39 |  |
+| `auto_00136` | other | 2982 | 1491 | 39 |  |
+| `auto_00235` | other | 3066 | 1533 | 39 |  |
+| `auto_00100` | other | 3108 | 1554 | 40 |  |
+| `auto_00232` | other | 3150 | 1575 | 41 |  |
+| `auto_00352` | other | 3150 | 1575 | 41 |  |
+| `auto_00187` | other | 3192 | 1596 | 43 |  |
+| `auto_00250` | other | 3192 | 1596 | 43 |  |
+| `auto_00202` | other | 3318 | 1659 | 45 |  |
+| `auto_00028` | other | 3402 | 1701 | 43 |  |
+| `auto_00175` | other | 3402 | 1701 | 44 |  |
+| `auto_00157` | other | 3444 | 1722 | 45 |  |
+| `auto_00193` | other | 3444 | 1722 | 45 |  |
+| `auto_00259` | other | 3486 | 1743 | 46 |  |
+| `auto_00052` | other | 3570 | 1785 | 45 |  |
+| `auto_00244` | other | 3570 | 1785 | 47 |  |
+| `auto_00019` | other | 3696 | 1848 | 49 |  |
+| `auto_00091` | other | 3696 | 1848 | 48 |  |
+| `auto_00268` | other | 3696 | 1848 | 48 |  |
+| `auto_00094` | other | 3738 | 1869 | 46 |  |
+| `auto_00124` | other | 3738 | 1869 | 48 |  |
+| `auto_00220` | other | 3738 | 1869 | 50 |  |
+| `auto_00241` | other | 3738 | 1869 | 49 |  |
+| `auto_00103` | other | 4032 | 2016 | 51 |  |
+| `auto_00265` | other | 4032 | 2016 | 51 |  |
+| `auto_00325` | other | 4032 | 2016 | 51 |  |
+| `auto_00169` | other | 4074 | 2037 | 53 |  |
+| `auto_00286` | other | 4074 | 2037 | 54 |  |
+| `auto_00127` | other | 4158 | 2079 | 55 |  |
+| `auto_00307` | other | 4158 | 2079 | 55 |  |
+| `auto_00196` | other | 4536 | 2268 | 60 |  |
+| `auto_00349` | other | 4536 | 2268 | 59 |  |
+| `auto_00256` | other | 4872 | 2436 | 64 |  |
+| `auto_00301` | other | 5040 | 2520 | 66 |  |
 | `arch_sor_capsule` | other | 5250 | 2625 | 67 |  |
+| `auto_00034` | other | 5376 | 2688 | 71 |  |
+| `auto_00304` | other | 5376 | 2688 | 68 |  |
+| `auto_00007` | other | 5544 | 2772 | 73 |  |
+| `auto_00121` | other | 5544 | 2772 | 73 |  |
 | `arch_poly_icosahedron` | other | 5580 | 2640 | 54 |  |
+| `auto_00036` | other | 5580 | 2640 | 54 |  |
+| `auto_00054` | other | 5580 | 2640 | 54 |  |
+| `auto_00060` | other | 5580 | 2640 | 54 |  |
+| `auto_00069` | other | 5580 | 2640 | 54 |  |
+| `auto_00075` | other | 5580 | 2640 | 54 |  |
+| `auto_00081` | other | 5580 | 2640 | 54 |  |
+| `auto_00084` | other | 5580 | 2640 | 54 |  |
+| `auto_00087` | other | 5580 | 2640 | 54 |  |
+| `auto_00093` | other | 5580 | 2640 | 54 |  |
+| `auto_00096` | other | 5580 | 2640 | 54 |  |
+| `auto_00099` | other | 5580 | 2640 | 54 |  |
+| `auto_00105` | other | 5580 | 2640 | 54 |  |
+| `auto_00114` | other | 5580 | 2640 | 54 |  |
+| `auto_00120` | other | 5580 | 2640 | 54 |  |
+| `auto_00132` | other | 5580 | 2640 | 54 |  |
+| `auto_00162` | other | 5580 | 2640 | 54 |  |
+| `auto_00174` | other | 5580 | 2640 | 54 |  |
+| `auto_00186` | other | 5580 | 2640 | 54 |  |
+| `auto_00198` | other | 5580 | 2640 | 54 |  |
+| `auto_00225` | other | 5580 | 2640 | 54 |  |
+| `auto_00246` | other | 5580 | 2640 | 54 |  |
+| `auto_00249` | other | 5580 | 2640 | 54 |  |
+| `auto_00291` | other | 5580 | 2640 | 54 |  |
+| `auto_00294` | other | 5580 | 2640 | 54 |  |
+| `auto_00306` | other | 5580 | 2640 | 54 |  |
+| `auto_00312` | other | 5580 | 2640 | 54 |  |
+| `auto_00315` | other | 5580 | 2640 | 54 |  |
+| `auto_00333` | other | 5580 | 2640 | 54 |  |
 | `wireframe_icosahedron_daedalus` | other | 5580 | 2640 | 54 | ✅ |
+| `auto_00002` | other | 5586 | 2793 | 73 |  |
+| `auto_00005` | other | 5586 | 2793 | 73 |  |
+| `auto_00008` | other | 5586 | 2793 | 73 |  |
+| `auto_00011` | other | 5586 | 2793 | 73 |  |
+| `auto_00014` | other | 5586 | 2793 | 73 |  |
+| `auto_00017` | other | 5586 | 2793 | 73 |  |
+| `auto_00023` | other | 5586 | 2793 | 73 |  |
+| `auto_00029` | other | 5586 | 2793 | 73 |  |
+| `auto_00032` | other | 5586 | 2793 | 73 |  |
+| `auto_00035` | other | 5586 | 2793 | 73 |  |
+| `auto_00038` | other | 5586 | 2793 | 73 |  |
+| `auto_00041` | other | 5586 | 2793 | 73 |  |
+| `auto_00044` | other | 5586 | 2793 | 73 |  |
+| `auto_00047` | other | 5586 | 2793 | 73 |  |
+| `auto_00050` | other | 5586 | 2793 | 73 |  |
+| `auto_00053` | other | 5586 | 2793 | 73 |  |
+| `auto_00056` | other | 5586 | 2793 | 73 |  |
+| `auto_00059` | other | 5586 | 2793 | 73 |  |
+| `auto_00062` | other | 5586 | 2793 | 73 |  |
+| `auto_00065` | other | 5586 | 2793 | 73 |  |
+| `auto_00068` | other | 5586 | 2793 | 73 |  |
+| `auto_00071` | other | 5586 | 2793 | 73 |  |
+| `auto_00074` | other | 5586 | 2793 | 73 |  |
+| `auto_00077` | other | 5586 | 2793 | 73 |  |
+| `auto_00080` | other | 5586 | 2793 | 73 |  |
+| `auto_00083` | other | 5586 | 2793 | 73 |  |
+| `auto_00086` | other | 5586 | 2793 | 73 |  |
+| `auto_00089` | other | 5586 | 2793 | 73 |  |
+| `auto_00092` | other | 5586 | 2793 | 73 |  |
+| `auto_00095` | other | 5586 | 2793 | 73 |  |
+| `auto_00101` | other | 5586 | 2793 | 73 |  |
+| `auto_00104` | other | 5586 | 2793 | 73 |  |
+| `auto_00107` | other | 5586 | 2793 | 73 |  |
+| `auto_00110` | other | 5586 | 2793 | 73 |  |
+| `auto_00113` | other | 5586 | 2793 | 73 |  |
+| `auto_00116` | other | 5586 | 2793 | 73 |  |
+| `auto_00122` | other | 5586 | 2793 | 73 |  |
+| `auto_00125` | other | 5586 | 2793 | 73 |  |
+| `auto_00128` | other | 5586 | 2793 | 73 |  |
+| `auto_00131` | other | 5586 | 2793 | 73 |  |
+| `auto_00134` | other | 5586 | 2793 | 73 |  |
+| `auto_00137` | other | 5586 | 2793 | 73 |  |
+| `auto_00140` | other | 5586 | 2793 | 73 |  |
+| `auto_00143` | other | 5586 | 2793 | 73 |  |
+| `auto_00146` | other | 5586 | 2793 | 73 |  |
+| `auto_00152` | other | 5586 | 2793 | 73 |  |
+| `auto_00155` | other | 5586 | 2793 | 73 |  |
+| `auto_00158` | other | 5586 | 2793 | 73 |  |
+| `auto_00161` | other | 5586 | 2793 | 73 |  |
+| `auto_00164` | other | 5586 | 2793 | 73 |  |
+| `auto_00167` | other | 5586 | 2793 | 73 |  |
+| `auto_00170` | other | 5586 | 2793 | 73 |  |
+| `auto_00173` | other | 5586 | 2793 | 73 |  |
+| `auto_00176` | other | 5586 | 2793 | 73 |  |
+| `auto_00179` | other | 5586 | 2793 | 73 |  |
+| `auto_00182` | other | 5586 | 2793 | 73 |  |
+| `auto_00185` | other | 5586 | 2793 | 73 |  |
+| `auto_00188` | other | 5586 | 2793 | 73 |  |
+| `auto_00191` | other | 5586 | 2793 | 73 |  |
+| `auto_00194` | other | 5586 | 2793 | 73 |  |
+| `auto_00197` | other | 5586 | 2793 | 73 |  |
+| `auto_00200` | other | 5586 | 2793 | 73 |  |
+| `auto_00203` | other | 5586 | 2793 | 73 |  |
+| `auto_00206` | other | 5586 | 2793 | 73 |  |
+| `auto_00209` | other | 5586 | 2793 | 73 |  |
+| `auto_00212` | other | 5586 | 2793 | 73 |  |
+| `auto_00215` | other | 5586 | 2793 | 73 |  |
+| `auto_00218` | other | 5586 | 2793 | 73 |  |
+| `auto_00221` | other | 5586 | 2793 | 73 |  |
+| `auto_00224` | other | 5586 | 2793 | 73 |  |
+| `auto_00227` | other | 5586 | 2793 | 73 |  |
+| `auto_00230` | other | 5586 | 2793 | 73 |  |
+| `auto_00233` | other | 5586 | 2793 | 73 |  |
+| `auto_00236` | other | 5586 | 2793 | 73 |  |
+| `auto_00239` | other | 5586 | 2793 | 73 |  |
+| `auto_00242` | other | 5586 | 2793 | 73 |  |
+| `auto_00245` | other | 5586 | 2793 | 73 |  |
+| `auto_00248` | other | 5586 | 2793 | 73 |  |
+| `auto_00251` | other | 5586 | 2793 | 73 |  |
+| `auto_00254` | other | 5586 | 2793 | 73 |  |
+| `auto_00257` | other | 5586 | 2793 | 73 |  |
+| `auto_00260` | other | 5586 | 2793 | 73 |  |
+| `auto_00263` | other | 5586 | 2793 | 73 |  |
+| `auto_00266` | other | 5586 | 2793 | 73 |  |
+| `auto_00269` | other | 5586 | 2793 | 73 |  |
+| `auto_00272` | other | 5586 | 2793 | 73 |  |
+| `auto_00275` | other | 5586 | 2793 | 73 |  |
+| `auto_00278` | other | 5586 | 2793 | 73 |  |
+| `auto_00281` | other | 5586 | 2793 | 73 |  |
+| `auto_00284` | other | 5586 | 2793 | 73 |  |
+| `auto_00287` | other | 5586 | 2793 | 73 |  |
+| `auto_00290` | other | 5586 | 2793 | 73 |  |
+| `auto_00293` | other | 5586 | 2793 | 73 |  |
+| `auto_00296` | other | 5586 | 2793 | 73 |  |
+| `auto_00299` | other | 5586 | 2793 | 73 |  |
+| `auto_00302` | other | 5586 | 2793 | 73 |  |
+| `auto_00305` | other | 5586 | 2793 | 73 |  |
+| `auto_00308` | other | 5586 | 2793 | 73 |  |
+| `auto_00311` | other | 5586 | 2793 | 73 |  |
+| `auto_00314` | other | 5586 | 2793 | 73 |  |
+| `auto_00317` | other | 5586 | 2793 | 73 |  |
+| `auto_00320` | other | 5586 | 2793 | 73 |  |
+| `auto_00326` | other | 5586 | 2793 | 73 |  |
+| `auto_00329` | other | 5586 | 2793 | 73 |  |
+| `auto_00332` | other | 5586 | 2793 | 73 |  |
+| `auto_00335` | other | 5586 | 2793 | 73 |  |
+| `auto_00338` | other | 5586 | 2793 | 73 |  |
+| `auto_00344` | other | 5586 | 2793 | 73 |  |
+| `auto_00347` | other | 5586 | 2793 | 73 |  |
+| `auto_00350` | other | 5586 | 2793 | 73 |  |
+| `auto_00353` | other | 5586 | 2793 | 73 |  |
+| `auto_00356` | other | 5586 | 2793 | 73 |  |
 | `battery_arc120` | other | 5586 | 2793 | 70 |  |
 | `battery_arc150` | other | 5586 | 2793 | 70 |  |
 | `battery_arc240` | other | 5586 | 2793 | 70 |  |
@@ -157,6 +488,14 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `spec_hook` | other | 5586 | 2793 | 73 |  |
 | `spec_spring` | other | 5586 | 2793 | 73 |  |
 | `spec_zigzag` | other | 5586 | 2793 | 73 |  |
+| `auto_00295` | other | 5754 | 2877 | 77 |  |
+| `auto_00040` | other | 6972 | 3486 | 94 |  |
+| `auto_00088` | other | 7854 | 3927 | 104 |  |
+| `auto_00139` | other | 7854 | 3927 | 101 |  |
+| `auto_00160` | other | 8400 | 4200 | 111 |  |
+| `auto_00118` | other | 8904 | 4452 | 116 |  |
+| `auto_00253` | other | 8988 | 4494 | 121 |  |
+| `auto_00322` | other | 8988 | 4494 | 122 |  |
 | `battery_wide_arc90` | other | 9198 | 4599 | 120 |  |
 | `battery_wide_helix` | other | 9198 | 4599 | 120 |  |
 | `battery_long_arc180` | other | 9996 | 4998 | 125 |  |
@@ -164,6 +503,7 @@ This file is a CACHE; the source of truth is the iteration dirs. Query with `pyt
 | `battery_long_arc90` | other | 9996 | 4998 | 125 |  |
 | `battery_long_coil` | other | 9996 | 4998 | 125 |  |
 | `battery_long_wave4` | other | 9996 | 4998 | 125 |  |
+| `auto_00076` | other | 10794 | 5397 | 144 |  |
 | `arch_vessel_vase` | other | 12156 | 5808 | 154 |  |
 | `coarse_vase` | other | 12156 | 5808 | 158 | ✅ |
 | `arch_composite_tprism` | other | 12568 | 5984 | 148 |  |

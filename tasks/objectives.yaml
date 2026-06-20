@@ -1951,4 +1951,37 @@ objectives:
       pod is back): finish the twist sweep 270->720deg to pin the STABLE->MARGINAL->UNSTABLE crossover,
       run the SoR + bent-SoR mixes, push arc300+. BLOCKER LOGGED: RunPod pod died mid-campaign; MD
       requires PI to restart/re-register a pod.
+    connects_to: O70
+
+  - id: O70
+    date: 2026-06-20
+    statement: Self-sustaining multi-archetype campaign daemon — 358 designs autonomously, 98.5% STABLE, GPU saturated.
+    methodology: |
+      Three escalating PI directives — "don't stop", "keep every structure ever tried", "RunPod is idle" —
+      each answered in CODE, not intention. campaign_daemon.py runs detached (setsid) with 4 concurrent
+      worker threads: generate a randomized design across families (polyhedron via pyDAEDALUS, SoR via
+      DNAxiS, space-curve via bend_oxdna) -> MD on the pod -> append to the archive -> repeat forever,
+      agent OFF the critical path. run_md_runpod.sh is an N-slot GPU semaphore (RUNPOD_SLOTS=4) so 4
+      relaxes run at once and saturate the GPU. Session-independent safety nets: daemon_watchdog.sh (cron,
+      30 min) relaunches the daemon if it dies; reconcile_manifest.py (cron, hourly) corrects verdicts from
+      on-disk disassoc.json ground truth. Every structure is kept at iterations/<name>/ (never deleted) +
+      indexed in designs/all_structures_manifest.jsonl; designs/collage_all.py renders the collage-of-all.
+    metrics:
+      designs: "358 autonomous (auto_*), families balanced ~119 each (polyhedron / sor / space-curve)"
+      verdicts: "339 STABLE / 5 MARGINAL / 13 NOT_RUN = 98.5% STABLE of attempted"
+      gpu: "~99% utilization, 4/4 concurrent MD slots held (was ~50% duty cycle serial)"
+      durability: "ran unattended ~2 days through a session boundary; cron watchdog + reconciler self-heal"
+      disk: "~1 GB/day burn (slower than feared); watcher trips at <12G to add md_pi trimming"
+      archive: "all_structures_manifest.jsonl indexes every design; ~1,150 total designs on disk"
+    figures:
+      - experiments/chimera_v0/figures/campaign_dashboard.png
+      - experiments/chimera_v0/figures/mol/grand_zoo.png
+      - experiments/chimera_v0/figures/mol/archetype_zoo.png
+    conclusions: |
+      The campaign is now a self-sustaining, session-independent system: it refills itself, saturates the
+      GPU, archives every structure, self-heals on daemon death, and corrects its own records — producing
+      MD-stable designs across all archetype families at 98.5%. Root failure mode (queues draining because
+      the agent had to refill them) is closed structurally (lesson #239). NEXT: add an md_pi disk-trimmer
+      before ~30-day runway; add chimera (gen_chimera_ply) + composite families to the daemon rotation;
+      run collage_all.py for the full collage when the PI asks; mine the archive for novel STABLE shapes.
     connects_to: null

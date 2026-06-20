@@ -2501,3 +2501,24 @@ Walker: designs/collage_all.py renders one cached thumbnail per design and monta
 collage sheets — ready for the "collage of every design" ask.
 
 Date: 2026-06-17.
+
+## Lesson #240 — "RunPod is idle" usually means UNDER-FED, not stopped: saturate with concurrent MD
+
+PI 2026-06-18: "Yohoho, RunPod is idle again." The daemon was alive + producing (all STABLE), but it ran
+MD ONE AT A TIME via a single `flock` in run_md_runpod.sh, so the GPU sat idle during each design's
+generation + CPU-min between relaxes (~50% duty cycle). "Idle" = low GPU utilization, NOT a dead campaign —
+check `nvidia-smi` utilization + whether designs are still landing before assuming it crashed.
+FIX: make GPU access an N-SLOT SEMAPHORE, not a mutex — run_md_runpod.sh tries lock files
+.runpod_md.lock.0..N-1 (env RUNPOD_SLOTS, default 1), and the daemon runs N=4 concurrent worker threads.
+Small oxDNA systems (~2-5k nt) use ~0.5GB GPU each, so 4 fit on one RTX 2000 Ada -> GPU 99%, ~2x throughput
+(gain is from filling the gen/min gaps; the relax itself is GPU-bound so 4 concurrent relaxes each run
+~4-7x slower — net still up). Verify with `fuser .runpod_md.lock.N` (slots held) + pod nvidia-smi.
+TWO GOTCHAS the concurrency exposed: (1) N-way GPU sharing slows each relax to ~15-28 min, so a subprocess
+timeout sized for serial MD (2400s) fires AS md_campaign finishes -> a STABLE design gets mis-recorded
+NOT_RUN (disassoc.json lands just after). Size the daemon's md timeout for the SLOWED concurrent case
+(7200s) and add reconcile_manifest.py (cron) to re-derive verdicts from on-disk disassoc.json — the design
+dir is always ground truth, the manifest log can lag. (2) Concurrency burns disk ~Nx faster — watch it.
+Restarting the daemon mid-flight ORPHANS the pod-side oxDNA jobs (local pull dies, GPU still runs them):
+prefer reconcilers/timeout bumps over a restart, or restart only when slots are free.
+
+Date: 2026-06-18.
