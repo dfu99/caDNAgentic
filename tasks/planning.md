@@ -41,6 +41,25 @@ conda + turns=4; SoR conda; space-curve modes arc/scurve/wave/helix/coil — NO 
      **topological** (coarse) families to the daemon rotation for true breadth.
   3. **Mine the archive** for novel/edge STABLE shapes; run `collage_all.py` for the full collage on request.
 
+## RECENTLY COMPLETED (2026-06-24)
+- **Campaign paused on disk limit → experiments symlink-archived to WD_BLACK + RunPod scratch cleaned.**
+  PI Slack: "campaign paused (disk full)… assemble a collage of 50 random + 50 most novel structures
+  (molecular model only)… also clean out RunPod data into the new experiments folder archived to WD_BLACK."
+  - `experiments/` is now a symlink → `/media/dan/WD_BLACK/caDNAgentic/experiments/` (2.1 TB free).
+  - `experiments/chimera_v0/trim_runpod_scratch.py`: generalizes `trim_md_pi.py` (which only touched
+    `auto_*` settled dirs) to the WHOLE archive — drops reproducible RunPod/routing scratch
+    (traj_*.dat, `chimera.conf` dup, energy/log/input/intermediate confs, DNAxiS `*.pickle/.cndo/
+    hemisphere.*`), KEEPS design (`chimera.oxdna/top`) + verdict (`disassoc.json`) + provenance `*.png`.
+    Cleaned **76,419 files / 22 GB logical → ~90 GB real** (1 MB cluster slack on WD_BLACK). Idempotent,
+    dry-run default, `--exclude-list` to protect in-flight dirs. ROOT CAUSE of the trimmer gap: old
+    trimmer globbed only `auto_*` AND required a settled `disassoc.json`, so the paused campaign's
+    orphaned trajectories never got cleaned.
+  - Collage: `scripts/collage_select.py` (50 random + 50 most-novel by shape-signature rarity; novel set
+    = 50 freq-1 distinct shapes, all MD-STABLE, 6.7k–90k nt) + `scripts/collage_render.py` (oat→PDB→
+    ChimeraX nucleic tube cartoon, matplotlib backbone fallback). Output: `figures/mol/collage_{novel,random}50.png`.
+  - Population insight: 14,792 / 15,554 renderable structures are saturated `auto_#` platonic solids;
+    real diversity = ~762 named structures across ~257 distinct shape signatures (169 unique).
+
 ## RECENTLY COMPLETED (2026-06-17)
 - **Curved multi-helix bundle — MagicDNA CURVED principle, MD-STABLE (O68).** PI Slack: the twist
   composite was twist-only, not curved — "use MagicDNA curved design principles, simulate on the pod."
