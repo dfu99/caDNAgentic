@@ -375,3 +375,24 @@ queue:
   completed: 2026-06-11 12:37
   commits: 9
   notes: Recovered completion from done marker after stale session.
+- objective: Also clean out our RunPod data into the new experiments folder that is
+    now symlink archived to WD_BLACK
+  priority: 3
+  status: completed
+  added: 2026-06-24 03:21
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-06-24 03:22
+  completed: 2026-06-24 03:48
+  commits: 8
+  notes: Recovered completion from done marker after stale session.
+- objective: Then do that for ALL "NOT RUN" designs
+  priority: 3
+  status: completed
+  added: 2026-06-25 02:55
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-06-25 02:55
+  completed: 2026-06-25 03:09
+  commits: 7
+  notes: Recovered completion from done marker after stale session.

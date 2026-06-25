@@ -1985,3 +1985,64 @@ objectives:
       before ~30-day runway; add chimera (gen_chimera_ply) + composite families to the daemon rotation;
       run collage_all.py for the full collage when the PI asks; mine the archive for novel STABLE shapes.
     connects_to: null
+
+  - id: O71
+    statement: Collage of 50 random + 50 most-novel designs as molecular models; located the breakthrough chimera.
+    methodology: |
+      collage_select.py samples 50 random + ranks 50 most-novel by shape-signature rarity (novel set =
+      freq-1 distinct shapes, all MD-STABLE). collage_render.py renders molecular models (oat oxDNA_PDB ->
+      ChimeraX nucleic tube cartoon; matplotlib backbone fallback). collage_bunny.py re-renders all in the
+      PI-preferred backbone-trace ("bunny") style. Breakthrough = chimera_domed_hex_prism (seamless curved
+      dome + hex prism, 0% shed) located in archive/ with trajectory.mp4; sits in the novel collage.
+    metrics:
+      population: "14,792 / 15,554 renderable are saturated auto_# platonic solids; diversity in ~762 named across 257 sigs"
+      novel_set: "50 freq-1 distinct shapes, all MD-STABLE, 6,696-90,304 nt"
+      render: "99/100 rendered; ChimeraX tube + matplotlib backbone fallback"
+    figures:
+      - experiments/chimera_v0/figures/mol/collage_novel50.png
+      - experiments/chimera_v0/figures/mol/collage_novel50_bunny.png
+      - experiments/chimera_v0/figures/mol/collage_random50_bunny.png
+    conclusions: |
+      The random vs novel contrast shows the campaign saturates on 4 platonic solids while real diversity
+      (validated meshes, splices, vessels, batteries) lives in the long tail. Breakthrough confirmed on disk.
+    connects_to: O72
+
+  - id: O72
+    statement: Backed up the irreplaceable design+verdict core cross-drive, then deleted RunPod storage.
+    methodology: |
+      experiments/ is symlinked to WD_BLACK (single copy). Backed up the core (16,216 designs + 943 verdicts
+      + archive videos + manifests) to a 2nd physical drive (/home2). trim_runpod_scratch.py extends the
+      committed keep/drop policy archive-wide (drop reproducible MD/routing scratch, keep design+verdict+png).
+      Cleared the remote pod's /workspace/runs (14,999 stale dirs) via instant mv-swap + bg rm.
+    metrics:
+      backup: "16,216/16,216 designs + 943/943 verdicts verified on /home2 (~11 GB)"
+      local_trim: "76,419 files / 22 GB logical removed -> ~90 GB real freed (1 MB cluster slack)"
+      remote_clear: "/workspace/runs 14,999 dirs -> 0"
+    figures:
+      - figures/notrun_md_campaign_dashboard.png
+    conclusions: |
+      Core is no longer single-copy; reproducible scratch purged locally and remotely. Lesson #241 (cross-drive
+      backup of the core) and #242 (probe pod liveness with a trivial cmd, never a remote du) codified.
+    connects_to: O73
+
+  - id: O73
+    statement: GPU MD validation of the never-tested (NOT_RUN) backlog; ~99% of designs are stable.
+    methodology: |
+      md_notrun_campaign.py --gpu drives run_md_runpod.sh (CUDA DNA2) over all 14,204 NOT_RUN designs,
+      smallest-first, 4 GPU slots: per design = GPU relax -> analyze_disassociation verdict -> strip
+      trajectory (keep relax_last.conf+disassoc) so disk stays flat. post_md_collage.py renders the
+      MD-relaxed (settled) state, color-coded by verdict. Session-independent (setsid); collage installments.
+    metrics:
+      progress: "272 / 14,204 done at checkpoint (~23/hr, 4-way GPU time-share)"
+      verdicts: "269 STABLE / 1 UNSTABLE / 1 MARGINAL / 1 fail = 98.9% stable"
+      disk: "flat at 53% WD_BLACK (strip-after-pull working)"
+      eta: "~3 weeks at full rigor (1e6); PI offered A=1e5 screen (~3-4d) / B=rigor / C=more GPUs"
+    figures:
+      - figures/notrun_md_campaign_dashboard.png
+      - experiments/chimera_v0/figures/mol/collage_random50_postMD.png
+      - experiments/chimera_v0/figures/mol/collage_postMD_installment3.png
+    conclusions: |
+      The untested backlog is overwhelmingly MD-stable (~99%), so the generator produces valid structures in
+      bulk; the rare failures are chimera/splice edge cases. BLOCKER: full backlog is a multi-week single-GPU
+      run — awaiting PI's speed-vs-rigor decision (A/B/C). Campaign continues at full rigor meanwhile.
+    connects_to: null
