@@ -19,6 +19,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ITER = os.path.join(ROOT, "experiments", "chimera_v0", "iterations")
 RUNNER = os.path.join(ROOT, "experiments", "chimera_v0", "run_pi_md.sh")
+GPU_RUNNER = os.path.join(ROOT, "experiments", "chimera_v0", "run_md_runpod.sh")
+GPU = "--gpu" in sys.argv  # use the RunPod CUDA launcher instead of local CPU
 PROG = os.path.join(ROOT, "experiments", "chimera_v0", "md_notrun_progress.jsonl")
 
 
@@ -55,6 +57,17 @@ def run_one(name):
     if os.path.exists(out_conf) and os.path.getsize(out_conf) > 1000:
         return name, "cached", 0.0
     t0 = time.time()
+    if GPU:
+        # RunPod CUDA launcher: pushes design, runs min+CUDA-MD, pulls md_pi/ back
+        # into the design dir. Its built-in RUNPOD_SLOTS semaphore serializes GPU access.
+        try:
+            subprocess.run(["bash", GPU_RUNNER, d, STEPS, "80", "1e4"],
+                           capture_output=True, text=True, timeout=5400)
+        except Exception as e:
+            return name, "gpu_err:%s" % type(e).__name__, time.time() - t0
+        if os.path.exists(out_conf) and os.path.getsize(out_conf) > 1000:
+            return name, "ok", time.time() - t0
+        return name, "md_fail", time.time() - t0
     w = tempfile.mkdtemp(prefix="mdnr_", dir="/tmp")
     try:
         shutil.copy(conf, os.path.join(w, "chimera.oxdna"))
