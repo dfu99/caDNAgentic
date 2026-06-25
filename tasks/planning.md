@@ -41,6 +41,24 @@ conda + turns=4; SoR conda; space-curve modes arc/scurve/wave/helix/coil — NO 
      **topological** (coarse) families to the daemon rotation for true breadth.
   3. **Mine the archive** for novel/edge STABLE shapes; run `collage_all.py` for the full collage on request.
 
+## TOP PRIORITY (set 2026-06-25, PI Slack: "delete the runpod storage; take the collage of NOT_RUN structures and run them; show the collage of their MD runs, not the initial state — then do that for ALL NOT_RUN designs")
+
+- *Delete runpod storage* — DONE. Core backed up cross-drive (lesson #241), then ran the trimmer with
+  no exclude: only 0.81 GB reproducible scratch remained (first trim had already removed ~130 GB of
+  trajectories). Remote pod storage: offline, can't touch, and it auto-clears on pull anyway.
+- *Run MD on NOT_RUN + show MD-relaxed collage* — IN PROGRESS on LOCAL CPU. RunPod GPU is offline
+  (down ~5.5 days) and there is no local GPU (driver down, lesson #199), so MD runs via
+  `run_pi_md.sh ... cpu` (same DNA2 physics, slower). This is a SHORT-relax SCREEN (1e5 steps), not
+  the PI's full 1e7 CUDA validation — it shows the MD-relaxed conformation + gross instability, fast.
+  - `scripts/md_notrun_campaign.py`: 16-way parallel; copies each design to /tmp scratch, runs min+relax
+    on CPU, keeps ONLY relax_last.conf back in the dir (so it does NOT regenerate the 130 GB of
+    trajectories just deleted). `scripts/post_md_collage.py` renders the RELAXED state (bunny style).
+  - Installment 1: the 50 random-collage structures (the "NOT_RUN collage" the PI referenced) → post-MD collage.
+  - FULL backlog: 14,204 NOT_RUN designs launched session-independent (setsid, smallest-first),
+    `md_notrun_full.log`. CPU screen of the whole backlog ≈ many days; results flow smallest-first;
+    re-render post-MD collage in installments. Timing anchor: 672 nt @ 1e5 ≈ 107 s; ~3600 nt ≈ ~18 min.
+  - CAVEAT to revisit: full DNA2 shed%/STABLE verdicts still need the GPU pod online; CPU screen ≠ verdict.
+
 ## RECENTLY COMPLETED (2026-06-24)
 - **Campaign paused on disk limit → experiments symlink-archived to WD_BLACK + RunPod scratch cleaned.**
   PI Slack: "campaign paused (disk full)… assemble a collage of 50 random + 50 most novel structures
