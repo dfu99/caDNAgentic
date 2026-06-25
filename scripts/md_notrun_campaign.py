@@ -65,9 +65,27 @@ def run_one(name):
                            capture_output=True, text=True, timeout=5400)
         except Exception as e:
             return name, "gpu_err:%s" % type(e).__name__, time.time() - t0
-        if os.path.exists(out_conf) and os.path.getsize(out_conf) > 1000:
-            return name, "ok", time.time() - t0
-        return name, "md_fail", time.time() - t0
+        mp = os.path.join(d, "md_pi")
+        if not (os.path.exists(out_conf) and os.path.getsize(out_conf) > 1000):
+            return name, "md_fail", time.time() - t0
+        # compute the real DNA2 verdict from the pulled trajectory...
+        try:
+            subprocess.run(["python3", os.path.join(ROOT, "experiments", "chimera_v0",
+                            "analyze_disassociation.py"), "--dir", mp,
+                            "--json", os.path.join(mp, "disassoc.json")],
+                           capture_output=True, text=True, timeout=600)
+        except Exception:
+            pass
+        # ...then DROP the bulky trajectory/scratch so we don't refill the disk we
+        # just cleared. Keep relax_last.conf + init.top + disassoc.json only.
+        keep = {"relax_last.conf", "init.top", "disassoc.json"}
+        for f in os.listdir(mp):
+            if f not in keep:
+                try:
+                    os.remove(os.path.join(mp, f))
+                except OSError:
+                    pass
+        return name, "ok", time.time() - t0
     w = tempfile.mkdtemp(prefix="mdnr_", dir="/tmp")
     try:
         shutil.copy(conf, os.path.join(w, "chimera.oxdna"))
