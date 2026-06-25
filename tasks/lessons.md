@@ -2522,3 +2522,27 @@ Restarting the daemon mid-flight ORPHANS the pod-side oxDNA jobs (local pull die
 prefer reconcilers/timeout bumps over a restart, or restart only when slots are free.
 
 Date: 2026-06-18.
+
+## Lesson #241 — The WD_BLACK experiments archive is single-copy; back up the design+verdict CORE cross-drive, skip trajectories
+
+PI 2026-06-24 ("Did you backup the runpod disk yet?"). State of play:
+- `experiments/` is a symlink → `/media/dan/WD_BLACK/caDNAgentic/experiments/`. That drive is the ONLY
+  copy of all RunPod-generated data. A WD_BLACK failure = total loss. WD_BLACK→WD_BLACK is not a backup.
+- The remote RunPod pod is ephemeral and usually OFFLINE between runs (SSH to the registry host/port
+  times out). There is nothing to "back up" remotely — `run_md_runpod.sh` auto-drops pod scratch after
+  each pull (lesson #210), so the pod never holds anything not already local.
+- The IRREPLACEABLE core is small (~11 GB / 16k designs + 943 verdicts): per-design `chimera.oxdna`,
+  `chimera.top`, `md_pi/disassoc.json`, plus `archive/` (curated designs + trajectory.mp4), `figures/`,
+  `designs/*.jsonl`. The ~130 GB of `traj_*.dat` MD trajectories are REGENERABLE scratch — never back them up.
+- WD_BLACK's 1 MB cluster size inflates logical ~11 GB of small files to 141 GB on disk; a full
+  byte-for-byte copy won't fit any internal drive (~100 GB free each) and isn't worth it.
+
+ACTION (idempotent, dated, keep last 5 per proactive-backup): rsync the core to a DIFFERENT physical
+drive. Working recipe (`/home2` is a separate disk):
+  DEST=/home2/backups/caDNAgentic/$(date +%F)_runpod_core
+  rsync -a --prune-empty-dirs --include='*/' --include='chimera.oxdna' --include='chimera.top' \
+    --include='disassoc.json' --exclude='*' experiments/chimera_v0/iterations/ "$DEST/iterations/"
+  rsync -a experiments/chimera_v0/{archive,figures}/ ...; rsync -a designs/ "$DEST/designs/"
+Verify by counting chimera.oxdna + disassoc.json src-vs-dest before declaring done.
+
+Date: 2026-06-24.
