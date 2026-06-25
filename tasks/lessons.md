@@ -2568,3 +2568,26 @@ run dirs that fill the quota), NOT local trajectories. Clear it with an instant 
 available immediately: `cd /workspace && mv runs runs_OLD && mkdir runs && setsid rm -rf runs_OLD &`.
 
 Date: 2026-06-25.
+
+## Lesson #243 — 3-stage collage (blueprint -> initial DNA -> MD-relaxed) + GPU 4-wide concurrency gotchas
+
+PI 2026-06-25 wants designs shown as 3 stages: (1) BLUEPRINT = the target .ply mesh
+(scripts/render_blueprint.py, shaded Poly3DCollection); (2) INITIAL = as-built DNA in
+the bunny backbone-trace style (strands visible, NOT the fat ChimeraX tube); (3) MD-RELAXED
+= relax_last.conf in the same bunny style. scripts/render_3stage.py montages the 3 columns,
+one row per structure, verdict-colored. PREFER heterogeneous cross-technique designs (chimera
+splices, composites, topological) — NOT platonic solids/plain hemispheres. Blueprints live in
+experiments/chimera_v0/custom_ply/<name>.ply (chimeras/composites) and .repos/pyDAEDALUS/PLY_Files
+(meshes). 9 picks ran -> all 9 MD-STABLE (figures/mol/collage_3stage_final.png).
+
+GPU CONCURRENCY GOTCHAS (cost ~1h):
+- run_md_runpod.sh's N-slot semaphore reads RUNPOD_SLOTS (default 1). `RUNPOD_SLOTS=4 nohup python ...`
+  did NOT propagate to ProcessPoolExecutor children -> ran 1-wide. FIX: `export RUNPOD_SLOTS` in a
+  real script file, or set it high (12) and control width yourself with `xargs -P 4`.
+- Inline `setsid nohup bash -c '... xargs -I {} bash -lc "...\$d..." ...'` nested quoting silently
+  ran zero jobs. FIX: write a standalone .sh FILE with an exported run_one() function; no inline quoting.
+- /tmp is session-cleaned mid-run; name lists / driver scripts vanished. Put them in the persistent
+  scratchpad dir, not bare /tmp.
+- Big structures (34-60k nt) spend ~30 min in the CPU-min stage before GPU relax even starts; budget for it.
+
+Date: 2026-06-25.
