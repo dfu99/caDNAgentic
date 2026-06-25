@@ -49,6 +49,9 @@ conda + turns=4; SoR conda; space-curve modes arc/scurve/wave/helix/coil — NO 
   (drives run_md_runpod.sh, CUDA DNA2). 672nt @1e6 = ~112s incl transfer. Real shed%/STABLE verdicts.
 - Immediate: 50 random-collage structures on GPU (1e6) -> post-MD collage. Full backlog: 14,204 NOT_RUN
   on GPU, smallest-first, setsid (md_notrun_full_gpu.log), 4 slots; installments as batches land.
+  - DONE installment 1 (2026-06-25): 49/50 ran on GPU; verdicts 47 STABLE / 1 UNSTABLE / 1 MARGINAL
+    (96% stable) -> figures/mol/collage_random50_postMD.png + before_after. Strip-after-pull keeps disk flat.
+    Full 14,204 backlog relaunched on GPU with strip+verdict (md_notrun_full_gpu.log).
 
 ## TOP PRIORITY (set 2026-06-25, PI Slack: "delete the runpod storage; take the collage of NOT_RUN structures and run them; show the collage of their MD runs, not the initial state — then do that for ALL NOT_RUN designs")
 
