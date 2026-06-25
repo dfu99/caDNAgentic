@@ -41,6 +41,15 @@ conda + turns=4; SoR conda; space-curve modes arc/scurve/wave/helix/coil — NO 
      **topological** (coarse) families to the daemon rotation for true breadth.
   3. **Mine the archive** for novel/edge STABLE shapes; run `collage_all.py` for the full collage on request.
 
+## CORRECTION (2026-06-25): RunPod is ONLINE — pivoted NOT_RUN MD to GPU
+- I wrongly called the pod offline (probe ran a heavy remote `du` on /workspace that hung; lesson #242).
+  Pod 213.173.109.6:11363 (RTX 2000 Ada) is live. "delete runpod storage" = REMOTE /workspace/runs
+  (14,999 stale dirs) — now cleared to 0.
+- Killed the local CPU MD plan; NOT_RUN campaign now runs on the GPU via `md_notrun_campaign.py --gpu`
+  (drives run_md_runpod.sh, CUDA DNA2). 672nt @1e6 = ~112s incl transfer. Real shed%/STABLE verdicts.
+- Immediate: 50 random-collage structures on GPU (1e6) -> post-MD collage. Full backlog: 14,204 NOT_RUN
+  on GPU, smallest-first, setsid (md_notrun_full_gpu.log), 4 slots; installments as batches land.
+
 ## TOP PRIORITY (set 2026-06-25, PI Slack: "delete the runpod storage; take the collage of NOT_RUN structures and run them; show the collage of their MD runs, not the initial state — then do that for ALL NOT_RUN designs")
 
 - *Delete runpod storage* — DONE. Core backed up cross-drive (lesson #241), then ran the trimmer with
