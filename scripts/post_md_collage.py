@@ -110,9 +110,20 @@ def main():
             draw.text((x + 8, y + CELL // 2), "no relax conf", fill="gray", font=fs)
         nm = it["name"][:34]
         nt = it.get("n_nt")
+        # real verdict from the freshly computed disassoc.json
+        v = None
+        dj = os.path.join(ITER, it["name"], "md_pi", "disassoc.json")
+        if os.path.exists(dj):
+            try:
+                v = json.load(open(dj)).get("verdict")
+            except Exception:
+                v = None
         draw.text((x + 2, y + CELL + 2), nm, fill="black", font=fs)
-        draw.text((x + 2, y + CELL + 13), "MD-relaxed" + ("  %dnt" % nt if nt else ""),
-                  fill=(20, 90, 160), font=fs)
+        col = {"STABLE": (20, 130, 20), "UNSTABLE": (200, 30, 30),
+               "MARGINAL": (200, 140, 0)}.get(v, (20, 90, 160))
+        lab_txt = (v + " (MD)") if v else "MD-relaxed"
+        draw.text((x + 2, y + CELL + 13), lab_txt + ("  %dnt" % nt if nt else ""),
+                  fill=col, font=fs)
     out = arg("--out", os.path.join(ROOT, "experiments", "chimera_v0", "figures", "mol", "collage_postmd.png"))
     sheet.save(out)
     print("saved", out, "(%dx%d, %d tiles, %d rendered)"
