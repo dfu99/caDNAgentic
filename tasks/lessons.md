@@ -2546,3 +2546,25 @@ drive. Working recipe (`/home2` is a separate disk):
 Verify by counting chimera.oxdna + disassoc.json src-vs-dest before declaring done.
 
 Date: 2026-06-24.
+
+## Lesson #242 — Test pod reachability with a TRIVIAL command, never a heavy remote `du`/`ls` over /workspace
+
+2026-06-25: I declared the RunPod pod OFFLINE and pivoted the whole NOT_RUN MD plan to slow local
+CPU — WRONG, and it cost PI trust ("that's why you're clueless"). The pod (213.173.109.6:11363,
+RTX 2000 Ada) was fully online. ROOT CAUSE: my reachability test ran
+`ssh ... 'echo POD_ALIVE; df -h /workspace; du -sh /workspace/* | head'`. `/workspace` is a networked
+MFS (mfs#euro.runpod.net, 2.3 PB) with ~15k run dirs; the `du -sh /workspace/*` walked all of them and
+blew past the 2-min timeout. ssh `Terminated` looked like a dead connection but was a hung REMOTE
+command on a live SSH session.
+
+RULE: probe liveness with a command that CANNOT hang — `ssh -o BatchMode=yes -o ConnectTimeout=15
+-o StrictHostKeyChecking=accept-new root@HOST -p PORT -i KEY 'echo OK; hostname; nvidia-smi
+--query-gpu=name --format=csv,noheader'`. NEVER `du` or unbounded `ls` on /workspace in a liveness
+probe. If you must size /workspace, use `df -h /workspace` (instant) or `ls /workspace/runs | wc -l`,
+never `du -sh /workspace/*`. A 2-min ssh timeout ≠ offline; isolate connection from command.
+
+Also: "delete the runpod storage" meant the REMOTE pod's `/workspace/runs` (≈15k accumulated per-design
+run dirs that fill the quota), NOT local trajectories. Clear it with an instant swap so a fresh dir is
+available immediately: `cd /workspace && mv runs runs_OLD && mkdir runs && setsid rm -rf runs_OLD &`.
+
+Date: 2026-06-25.
