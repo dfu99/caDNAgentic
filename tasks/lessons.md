@@ -2607,23 +2607,31 @@ RULE: before a cleaner deletes a "reproducible" artifact, check who else reads i
 
 Date: 2026-06-27.
 
-## Lesson #245 — chimera splice designs emit coincident beads that crash oxDNA min; the seam is also the instability locus
+## Lesson #245 — chimera splice crash is NON-CONTIGUOUS STRAND IDS (not coincident beads); the seam is the instability locus
 
 Running the curated heterogeneous batch on GPU, 46/55 designs died in ~13s with
-`munmap_chunk(): invalid pointer` (SIGABRT) in the oxDNA CPU-min stage, BEFORE any
-steps. Cause: the chimera splicer emits EXACT-duplicate nucleotide positions where two
-meshes share a vertex/edge (octa(+)tetra had 27 coincident beads, icosa(+)tetra 63;
-min_dist=0.0000). oxDNA's cell-list build corrupts the heap on zero-distance pairs.
-~89% of the ready heterogeneous designs (313/352) carry this — it is a systematic
-GENERATION bug, not a simulation flake. Box size is irrelevant (box 80 and 200 both crash).
+`munmap_chunk()` (SIGABRT) / SIGSEGV in the oxDNA CPU-min stage, BEFORE any steps.
+TRUE ROOT CAUSE (found via clean local-CPU repro at .repos/oxDNA/build/bin/oxDNA):
+**the spliced topology has NON-CONTIGUOUS strand IDs.** splice_chimera_v12_auto.py
+merges two independently-routed shapes and renumbers strands, leaving GAPS (octa(+)tetra
+has 34 strands but IDs span 1..47). oxDNA allocates/indexes strand arrays by ID; the gaps
+cause out-of-bounds memory access during particle setup. PERFECT correlation: 46/46
+batch-1 crashers were non-contiguous, 9/9 successes contiguous. ~294 of the heterogeneous
+designs carry it.
 
-scripts/dedup_oxdna.py nudges coincident beads apart (~0.2 units), but that is NECESSARY-
-NOT-SUFFICIENT: octa_tetra still crashed after dedup (a second pathology beyond exact
-coincidence — a clean design with beads only 0.005 units apart runs fine, so it is not
-pure min-distance). WORKAROUND that works NOW: pre-screen candidates for 0 exact-dup beads
-and run only the natively-clean ones (they relax fine, like the 9 batch-1 successes). REAL
-FIX (next task): the splicer must weld shared-vertex nucleotides instead of double-placing
-them. That unlocks ~300 polyhedron-splice chimeras.
+RED HERRINGS I burned an hour on first: (1) coincident beads — octa_tetra has 27 exact-
+duplicate positions, but scripts/dedup_oxdna.py separating them did NOT fix the crash;
+(2) over-stretched backbone bonds (some splice bonds are 13 units) — nicking them did NOT
+fix it; (3) orientation-vector degeneracy — none present. The ONLY thing that mattered was
+strand-ID contiguity. LESSON: when oxDNA crashes during init with heap corruption, check
+strand-ID contiguity FIRST (it is the cheapest, most common cause), before geometry.
+
+FIX (trivial, safe, post-hoc): scripts/fix_strand_ids.py renumbers strand IDs to contiguous
+1..N (order-preserving relabel of topology col 0; NO coordinate/bond/base change). Verified:
+octa_tetra/icosa_tetra/gyrobicupola/4-body-chain all relax cleanly after. Applied to 294
+designs (.top.noncontig backup kept) -> unlocked the polyhedron-splice chimeras. Generator
+should also be patched to emit contiguous IDs. ALWAYS run a clean LOCAL oxDNA repro to
+bisect a crash instead of round-tripping the GPU pod (which queues behind the campaign).
 
 SCIENCE: among the runnable splices, the SEAM is where instability lives. Single-manifold
 curved shells (cone/paraboloid/ellipsoid/curvedcap) shed 0% of staples after 1e6 steps;

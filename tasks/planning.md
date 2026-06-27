@@ -15,15 +15,18 @@
   Running at B (full rigor) until answered. Also open: PI sign-off on the 3-stage heterogeneous collage format.
 - **2026-06-27: smallest-first backlog INTENTIONALLY PAUSED** to give the curated HETEROGENEOUS batches all
   4 GPU slots — completed pool was 99.9% small polyhedra (boring); PI wants cross-technique designs first.
-  - Batch 1 (sel_hetero.json, 55): only 9 ran — 46 CRASHED oxDNA min with coincident seam beads (lesson #245).
-  - Batch 2 (sel_hetero2.json, 39 clean-geometry, pre-screened 0 dups): ~24+ ran.
-  - **SENT 2 collages** (batch-1 9-design + combined 33-design): 23 STABLE / 7 MARGINAL / 3 UNSTABLE.
-  - **FINDING (the headline):** curved single-shells (cone/ellipsoid/paraboloid, 21 of them) shed 0% staples;
-    multi-body SPLICES shed 23-32% AT THE SEAM (two-sphere splices = the 3 UNSTABLE @32%). Topology > technique:
-    one continuous manifold is stable, two bodies glued at a seam is not. Confirms the splice-breakthrough thesis.
-- **NEXT real task: fix the chimera splicer to WELD shared-vertex nucleotides** (instead of double-placing them) —
-  unlocks ~300 polyhedron-splice chimeras that currently crash oxDNA. Then resume + finish the 14k backlog.
-- Resume smallest-first (`RUNPOD_SLOTS=4 ... --all-notrun --smallest-first --workers 4`) once batch 2 is 100% done.
+  - Batch 1 (55): only 9 ran — 46 CRASHED oxDNA min. Batch 2 (39 contiguous): 28 ran. SENT 2 collages
+    (9-design + combined 33-design): 23 STABLE / 7 MARGINAL / 3 UNSTABLE.
+  - **CRASH ROOT-CAUSED + FIXED (lesson #245):** the splicer left NON-CONTIGUOUS strand IDs (octa_tetra: 34
+    strands, IDs 1..47) -> oxDNA out-of-bounds memory crash at init. 46/46 crashers non-contiguous, 9/9 ok
+    contiguous. `scripts/fix_strand_ids.py` renumbers to 1..N (safe relabel). Applied to **294 designs** ->
+    unlocked the polyhedron-splice chimeras. (Coincident beads / long bonds were RED HERRINGS.)
+  - **NOW RUNNING: sel_unlocked.json (44 wild splices)** — curved+gyrobicupola/bipyramid/trunc-poly,
+    poly+poly (octa_tetra, icosa_tetra, octa_dodeca), multi-body chains (tetra_octa_octa_octa). Backlog paused.
+  - **FINDING (headline):** curved single-shells shed 0% staples; multi-body SPLICES shed 23-32% AT THE SEAM.
+    Topology > technique: one continuous manifold is stable, two bodies glued at a seam is not.
+- **NEXT:** render+send the unlocked-splices collage when they land; THEN resume + finish the 14k backlog.
+  Also patch splice_chimera_v12_auto.py:247 to emit contiguous strand IDs at generation time.
 
 ## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
