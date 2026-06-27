@@ -13,7 +13,11 @@
 - Collages: `figures/mol/collage_postMD_consolidated.png` (120 newest, MD-relaxed, verdict-colored).
 - **OPEN: PI A/B/C speed decision** — A=1e5 screen (~3-4 d), B=current 1e6 rigor (~3 wk), C=more GPUs.
   Running at B (full rigor) until answered. Also open: PI sign-off on the 3-stage heterogeneous collage format.
-- NEXT: keep campaign full, send periodic installments, apply A/B/C when PI answers.
+- **2026-06-27: smallest-first backlog INTENTIONALLY PAUSED** (killed its python; auto_ children drained)
+  to give the curated 55-design HETEROGENEOUS batch (sel_hetero.json) all 4 GPU slots — the completed
+  pool was 99.9% small polyhedra (boring), PI wants the cross-technique designs first. Resume smallest-first
+  (`RUNPOD_SLOTS=4 ... --all-notrun --smallest-first --workers 4`) once the hetero batch is 100% done.
+- NEXT: render+send the heterogeneous MD-relaxed collage when >=12-16 land, THEN resume the full backlog.
 
 ## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
