@@ -51,6 +51,13 @@ def main():
     if "--selection" in sys.argv:
         items = [{"name": it["name"], "n_nt": it.get("n_nt")}
                  for it in json.load(open(arg("--selection")))]
+        # post-MD collage = relaxed state only; drop selection entries that have not
+        # landed yet (no relax_last.conf) so a partial batch renders without empty tiles.
+        if "--all" not in sys.argv:
+            n0 = len(items)
+            items = [it for it in items if relax_conf(it["name"])[1]]
+            if len(items) < n0:
+                print("filtered selection to %d landed of %d" % (len(items), n0))
     else:  # names from progress log (ok/cached)
         names, seen = [], set()
         prog = os.path.join(ROOT, "experiments", "chimera_v0", "md_notrun_progress.jsonl")
