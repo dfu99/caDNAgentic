@@ -62,6 +62,10 @@ def main():
             if r.get("status") in ("ok", "cached") and r["name"] not in seen:
                 seen.add(r["name"])
                 names.append(r["name"])
+        # keep only designs whose relaxed conf still exists on disk (the 6h disk-
+        # trimmer may have stripped older ones), newest-first so the collage is full.
+        names = [n for n in names if relax_conf(n)[1]]
+        names = names[::-1]
         lim = int(arg("--limit", "0")) or None
         if lim:
             names = names[:lim]

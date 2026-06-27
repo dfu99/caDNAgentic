@@ -1,5 +1,20 @@
 # Planning -- caDNAgentic
 
+## CURRENT STATUS (2026-06-27 checkpoint)
+
+**NOT_RUN GPU MD campaign: 1,364 / 14,204 done, 99.8% STABLE** (1,361 STABLE / 1 UNSTABLE / 1 MARGINAL).
+- Campaign ALIVE: `md_notrun_campaign.py --gpu --all-notrun --smallest-first --steps 1e6 --workers 4`,
+  4 concurrent `run_md_runpod.sh` on pod 213.173.109.6:11363 (RTX 2000 Ada). ~25/hr; ~21 days ETA at 1e6.
+- **Pod is ONLINE** (the 2026-06-25 "offline" diagnosis below was WRONG — heavy remote `du` hung the probe;
+  lesson #242). A GPU probe showing 0% util just caught it between staged MD bursts; the 4 live
+  `run_md_runpod.sh` procs + progress-file updates every few sec are the real liveness signal.
+- Disk healthy: WD_BLACK 54%, home 77%. `trim_md_pi.py` now KEEPS `relax_last.conf` + `init.top` (not just
+  disassoc.json) so post-MD collages render the settled state any time. 935/1,364 have relax confs on disk.
+- Collages: `figures/mol/collage_postMD_consolidated.png` (120 newest, MD-relaxed, verdict-colored).
+- **OPEN: PI A/B/C speed decision** — A=1e5 screen (~3-4 d), B=current 1e6 rigor (~3 wk), C=more GPUs.
+  Running at B (full rigor) until answered. Also open: PI sign-off on the 3-stage heterogeneous collage format.
+- NEXT: keep campaign full, send periodic installments, apply A/B/C when PI answers.
+
 ## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
 **Broaden the active campaign across ALL shape-archetype families — not just space-curve bundles.**
@@ -58,8 +73,11 @@ conda + turns=4; SoR conda; space-curve modes arc/scurve/wave/helix/coil — NO 
 - *Delete runpod storage* — DONE. Core backed up cross-drive (lesson #241), then ran the trimmer with
   no exclude: only 0.81 GB reproducible scratch remained (first trim had already removed ~130 GB of
   trajectories). Remote pod storage: offline, can't touch, and it auto-clears on pull anyway.
-- *Run MD on NOT_RUN + show MD-relaxed collage* — IN PROGRESS on LOCAL CPU. RunPod GPU is offline
-  (down ~5.5 days) and there is no local GPU (driver down, lesson #199), so MD runs via
+- *Run MD on NOT_RUN + show MD-relaxed collage* — **SUPERSEDED: the pod was never offline (lesson #242);
+  this whole CPU plan was abandoned and replaced by the GPU campaign in CURRENT STATUS above.** Historical
+  record of the wrong-turn follows.
+- ~~IN PROGRESS on LOCAL CPU. RunPod GPU is offline
+  (down ~5.5 days) and there is no local GPU (driver down, lesson #199), so MD runs via~~
   `run_pi_md.sh ... cpu` (same DNA2 physics, slower). This is a SHORT-relax SCREEN (1e5 steps), not
   the PI's full 1e7 CUDA validation — it shows the MD-relaxed conformation + gross instability, fast.
   - `scripts/md_notrun_campaign.py`: 16-way parallel; copies each design to /tmp scratch, runs min+relax

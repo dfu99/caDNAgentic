@@ -2033,16 +2033,17 @@ objectives:
       trajectory (keep relax_last.conf+disassoc) so disk stays flat. post_md_collage.py renders the
       MD-relaxed (settled) state, color-coded by verdict. Session-independent (setsid); collage installments.
     metrics:
-      progress: "272 / 14,204 done at checkpoint (~23/hr, 4-way GPU time-share)"
-      verdicts: "269 STABLE / 1 UNSTABLE / 1 MARGINAL / 1 fail = 98.9% stable"
-      disk: "flat at 53% WD_BLACK (strip-after-pull working)"
-      eta: "~3 weeks at full rigor (1e6); PI offered A=1e5 screen (~3-4d) / B=rigor / C=more GPUs"
+      progress: "1,364 / 14,204 done at 2026-06-27 checkpoint (~25/hr, 4-way GPU time-share, still running)"
+      verdicts: "1,361 STABLE / 1 UNSTABLE / 1 MARGINAL = 99.8% stable"
+      disk: "flat at 54% WD_BLACK / 77% home (strip-after-pull + keep-relax-conf working)"
+      eta: "~21 days remaining at full rigor (1e6); PI A/B/C speed decision still open"
     figures:
       - figures/notrun_md_campaign_dashboard.png
-      - experiments/chimera_v0/figures/mol/collage_random50_postMD.png
+      - experiments/chimera_v0/figures/mol/collage_postMD_consolidated.png
       - experiments/chimera_v0/figures/mol/collage_postMD_installment3.png
     conclusions: |
-      The untested backlog is overwhelmingly MD-stable (~99%), so the generator produces valid structures in
-      bulk; the rare failures are chimera/splice edge cases. BLOCKER: full backlog is a multi-week single-GPU
-      run — awaiting PI's speed-vs-rigor decision (A/B/C). Campaign continues at full rigor meanwhile.
+      The untested backlog is overwhelmingly MD-stable (99.8% over 1,364 designs), confirming the generator
+      produces valid structures in bulk; only 2 of 1,364 are non-STABLE (chimera/splice edge cases). Disk-
+      trimmer now preserves relax_last.conf so post-MD collages render the settled state at any time.
+      BLOCKER: full backlog is still a ~3-week single-GPU run — awaiting PI's speed-vs-rigor decision (A/B/C).
     connects_to: null

@@ -2591,3 +2591,18 @@ GPU CONCURRENCY GOTCHAS (cost ~1h):
 - Big structures (34-60k nt) spend ~30 min in the CPU-min stage before GPU relax even starts; budget for it.
 
 Date: 2026-06-25.
+
+## Lesson #244 — a shared-directory cron cleaner can silently starve another tool's input
+
+The 6-hourly `trim_md_pi.py` disk-trimmer kept only `disassoc.json` from each `md_pi/`, deleting
+`relax_last.conf`. But `post_md_collage.py` RENDERS `relax_last.conf` (the settled state). Result: a
+collage over 630 completed designs rendered only ~4 tiles — every design older than 6h had its conf
+trimmed away. Two tools, same directory, one's "settled scratch" was the other's required input.
+FIX: `KEEP_MDPI = {"disassoc.json", "relax_last.conf", "init.top"}` — the relax conf + topology are
+tiny (~180 KB) and are the ONLY way to re-render the MD-relaxed conformation without re-running MD.
+Also made `post_md_collage.py` filter to designs whose conf still exists (`relax_conf(n)[1]`), newest-
+first, so a partially-trimmed archive still yields a full collage instead of a wall of "no relax conf".
+RULE: before a cleaner deletes a "reproducible" artifact, check who else reads it — re-deriving it
+(re-running MD) costs far more than the ~180 KB it saves. Keep the cheapest renderable seed forever.
+
+Date: 2026-06-27.
