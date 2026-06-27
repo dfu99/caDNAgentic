@@ -2606,3 +2606,29 @@ RULE: before a cleaner deletes a "reproducible" artifact, check who else reads i
 (re-running MD) costs far more than the ~180 KB it saves. Keep the cheapest renderable seed forever.
 
 Date: 2026-06-27.
+
+## Lesson #245 — chimera splice designs emit coincident beads that crash oxDNA min; the seam is also the instability locus
+
+Running the curated heterogeneous batch on GPU, 46/55 designs died in ~13s with
+`munmap_chunk(): invalid pointer` (SIGABRT) in the oxDNA CPU-min stage, BEFORE any
+steps. Cause: the chimera splicer emits EXACT-duplicate nucleotide positions where two
+meshes share a vertex/edge (octa(+)tetra had 27 coincident beads, icosa(+)tetra 63;
+min_dist=0.0000). oxDNA's cell-list build corrupts the heap on zero-distance pairs.
+~89% of the ready heterogeneous designs (313/352) carry this — it is a systematic
+GENERATION bug, not a simulation flake. Box size is irrelevant (box 80 and 200 both crash).
+
+scripts/dedup_oxdna.py nudges coincident beads apart (~0.2 units), but that is NECESSARY-
+NOT-SUFFICIENT: octa_tetra still crashed after dedup (a second pathology beyond exact
+coincidence — a clean design with beads only 0.005 units apart runs fine, so it is not
+pure min-distance). WORKAROUND that works NOW: pre-screen candidates for 0 exact-dup beads
+and run only the natively-clean ones (they relax fine, like the 9 batch-1 successes). REAL
+FIX (next task): the splicer must weld shared-vertex nucleotides instead of double-placing
+them. That unlocks ~300 polyhedron-splice chimeras.
+
+SCIENCE: among the runnable splices, the SEAM is where instability lives. Single-manifold
+curved shells (cone/paraboloid/ellipsoid/curvedcap) shed 0% of staples after 1e6 steps;
+two-body splices shed 23-32% AT THE JOIN (reinforced-cube 23%, double-hemisphere 24%,
+two-sphere splice 32% = UNSTABLE). Confirms the splice-breakthrough thesis: gluing two
+manifolds at a seam is the hard part; a true single manifold is what stays stable.
+
+Date: 2026-06-27.
