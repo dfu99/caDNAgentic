@@ -13,11 +13,17 @@
 - Collages: `figures/mol/collage_postMD_consolidated.png` (120 newest, MD-relaxed, verdict-colored).
 - **OPEN: PI A/B/C speed decision** — A=1e5 screen (~3-4 d), B=current 1e6 rigor (~3 wk), C=more GPUs.
   Running at B (full rigor) until answered. Also open: PI sign-off on the 3-stage heterogeneous collage format.
-- **2026-06-27: smallest-first backlog INTENTIONALLY PAUSED** (killed its python; auto_ children drained)
-  to give the curated 55-design HETEROGENEOUS batch (sel_hetero.json) all 4 GPU slots — the completed
-  pool was 99.9% small polyhedra (boring), PI wants the cross-technique designs first. Resume smallest-first
-  (`RUNPOD_SLOTS=4 ... --all-notrun --smallest-first --workers 4`) once the hetero batch is 100% done.
-- NEXT: render+send the heterogeneous MD-relaxed collage when >=12-16 land, THEN resume the full backlog.
+- **2026-06-27: smallest-first backlog INTENTIONALLY PAUSED** to give the curated HETEROGENEOUS batches all
+  4 GPU slots — completed pool was 99.9% small polyhedra (boring); PI wants cross-technique designs first.
+  - Batch 1 (sel_hetero.json, 55): only 9 ran — 46 CRASHED oxDNA min with coincident seam beads (lesson #245).
+  - Batch 2 (sel_hetero2.json, 39 clean-geometry, pre-screened 0 dups): ~24+ ran.
+  - **SENT 2 collages** (batch-1 9-design + combined 33-design): 23 STABLE / 7 MARGINAL / 3 UNSTABLE.
+  - **FINDING (the headline):** curved single-shells (cone/ellipsoid/paraboloid, 21 of them) shed 0% staples;
+    multi-body SPLICES shed 23-32% AT THE SEAM (two-sphere splices = the 3 UNSTABLE @32%). Topology > technique:
+    one continuous manifold is stable, two bodies glued at a seam is not. Confirms the splice-breakthrough thesis.
+- **NEXT real task: fix the chimera splicer to WELD shared-vertex nucleotides** (instead of double-placing them) —
+  unlocks ~300 polyhedron-splice chimeras that currently crash oxDNA. Then resume + finish the 14k backlog.
+- Resume smallest-first (`RUNPOD_SLOTS=4 ... --all-notrun --smallest-first --workers 4`) once batch 2 is 100% done.
 
 ## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
