@@ -27,9 +27,11 @@
   - **FINDING (headline, now mapped across 3 collages):** continuous curved single-manifolds shed 0% (stable);
     every extra body glued at a seam adds shedding. The design RULE for this technique: one manifold = stable,
     multi-body splice = strained/unstable. Rare stable multi-body chains are the exception worth studying.
-- **NEXT:** (1) patch splice_chimera_v12_auto.py:247 to emit contiguous strand IDs at GENERATION (so future
-  splices are born valid — fix_strand_ids.py is only the post-hoc patch). (2) Resume + finish the 14k backlog
-  (auto-resumes when the unlocked batch fully settles). (3) PI A/B/C speed decision still open.
+- **2026-06-27 ~22:00: unlocked batch DONE (44/44 ran — 100% post-fix, vs 9/55 & 28/39 pre-fix). Backlog RESUMED**
+  (1483 unique done, 1424 STABLE / 35 MARGINAL / 23 UNSTABLE overall ~96% stable; non-stable are the hetero splices).
+- **NEXT:** (1) patch the splicer (splice_chimera_v12_auto.py) to emit contiguous strand IDs at GENERATION (so
+  future splices are born valid — fix_strand_ids.py is only the post-hoc patch). (2) Finish the 14k backlog.
+  (3) PI A/B/C speed decision still open.
 
 ## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
