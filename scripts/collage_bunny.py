@@ -20,17 +20,42 @@ CELL = 320
 WORKERS = 6
 
 
+def _chain_order(idx, n3, n5):
+    """Order a strand's particles along the true 3'->5' backbone, not file order.
+    Spliced designs merge two shapes' scaffolds under one strand id, so file order
+    jumps across the structure -> the trace draws spurious long lines (PI 2026-06-27).
+    Following n5 from the 3' terminus draws the real backbone path (consecutive beads
+    are bonded, so no long jumps)."""
+    import numpy as np
+    member = set(int(x) for x in idx)
+    start = None
+    for i in idx:
+        if n3[i] == -1:        # 3' terminus
+            start = int(i); break
+    if start is None:          # circular strand: start anywhere
+        start = int(idx[0])
+    order, seen, cur = [], set(), start
+    while cur != -1 and cur not in seen and cur in member:
+        order.append(cur); seen.add(cur); cur = int(n5[cur])
+    for i in idx:              # append any beads the chain didn't reach (broken topology)
+        if int(i) not in seen:
+            order.append(int(i))
+    return np.array(order)
+
+
 def backbone(top, conf, out, big=False):
     import numpy as np
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    strands = []
+    strands, n3l, n5l = [], [], []
     try:
         for ln in open(top).read().split("\n")[1:]:
             p = ln.split()
-            if len(p) >= 2:
-                strands.append(int(p[0]))
+            if len(p) >= 4:
+                strands.append(int(p[0])); n3l.append(int(p[2])); n5l.append(int(p[3]))
+            elif len(p) >= 2:
+                strands.append(int(p[0])); n3l.append(-1); n5l.append(-1)
     except Exception:
         strands = []
     pos = []
@@ -50,6 +75,8 @@ def backbone(top, conf, out, big=False):
     if not strands or len(strands) != len(pos):
         strands = [0] * len(pos)
     strands = np.array(strands)
+    n3 = np.array(n3l) if len(n3l) == len(pos) else None
+    n5 = np.array(n5l) if len(n5l) == len(pos) else None
     sz = (CELL * 2 if big else CELL) / 100
     fig = plt.figure(figsize=(sz, sz), dpi=100)
     ax = fig.add_subplot(111, projection="3d")
@@ -57,9 +84,11 @@ def backbone(top, conf, out, big=False):
     uniq = np.unique(strands)
     lw = 1.1 if big else 0.7
     for i, s in enumerate(uniq):
-        m = strands == s
+        idx = np.where(strands == s)[0]
+        if n3 is not None and n5 is not None:
+            idx = _chain_order(idx, n3, n5)   # follow true 3'->5' chain, not file order
         c = cmap(i / max(1, len(uniq) - 1))
-        ax.plot(pos[m, 0], pos[m, 1], pos[m, 2], "-", lw=lw, color=c, alpha=0.92)
+        ax.plot(pos[idx, 0], pos[idx, 1], pos[idx, 2], "-", lw=lw, color=c, alpha=0.92)
     ctr = pos.mean(0)
     r = (pos.max(0) - pos.min(0)).max() / 2 or 1
     ax.set_xlim(ctr[0] - r, ctr[0] + r)
