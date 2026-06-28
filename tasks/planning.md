@@ -21,12 +21,15 @@
     strands, IDs 1..47) -> oxDNA out-of-bounds memory crash at init. 46/46 crashers non-contiguous, 9/9 ok
     contiguous. `scripts/fix_strand_ids.py` renumbers to 1..N (safe relabel). Applied to **294 designs** ->
     unlocked the polyhedron-splice chimeras. (Coincident beads / long bonds were RED HERRINGS.)
-  - **NOW RUNNING: sel_unlocked.json (44 wild splices)** — curved+gyrobicupola/bipyramid/trunc-poly,
-    poly+poly (octa_tetra, icosa_tetra, octa_dodeca), multi-body chains (tetra_octa_octa_octa). Backlog paused.
-  - **FINDING (headline):** curved single-shells shed 0% staples; multi-body SPLICES shed 23-32% AT THE SEAM.
-    Topology > technique: one continuous manifold is stable, two bodies glued at a seam is not.
-- **NEXT:** render+send the unlocked-splices collage when they land; THEN resume + finish the 14k backlog.
-  Also patch splice_chimera_v12_auto.py:247 to emit contiguous strand IDs at generation time.
+  - **SENT unlocked-splices collage (3rd collage)** — sel_unlocked.json 44 wild splices, 32 landed:
+    **1 STABLE / 18 MARGINAL / 13 UNSTABLE.** The 1 stable = chimera_tetra_octa_octa (3-body chain, 10% shed).
+    Worst: octa_dodeca 68%, cube_dome 64%, octa_cube 56%. Multi-body splices shed 28-68% AT THE SEAM.
+  - **FINDING (headline, now mapped across 3 collages):** continuous curved single-manifolds shed 0% (stable);
+    every extra body glued at a seam adds shedding. The design RULE for this technique: one manifold = stable,
+    multi-body splice = strained/unstable. Rare stable multi-body chains are the exception worth studying.
+- **NEXT:** (1) patch splice_chimera_v12_auto.py:247 to emit contiguous strand IDs at GENERATION (so future
+  splices are born valid — fix_strand_ids.py is only the post-hoc patch). (2) Resume + finish the 14k backlog
+  (auto-resumes when the unlocked batch fully settles). (3) PI A/B/C speed decision still open.
 
 ## TOP PRIORITY (set 2026-06-17, PI Slack: "Don't just fixate on this single archetype of shape. You have so many different shape archetypes in your memory and history. Populate the campaign with all those branches.")
 
