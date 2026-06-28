@@ -2645,3 +2645,22 @@ two-sphere splice 32% = UNSTABLE). Confirms the splice-breakthrough thesis: glui
 manifolds at a seam is the hard part; a true single manifold is what stays stable.
 
 Date: 2026-06-27.
+
+## Lesson #246 — backbone render must follow 3'->5' chain (not file order); as-built splices have real 21nm bonds that MD resolves
+
+PI 2026-06-27 spotted "a bond stretched very, very far" in the MD model pictures. TWO things:
+(1) RENDER ARTIFACT (collage_bunny.py backbone): it plotted each strand's beads in FILE
+ORDER. The splicer merges two shapes' scaffolds under ONE strand id, so file order jumps
+across the structure at the seam -> the trace drew straight lines up to ~40nm that are NOT
+real bonds. Fix: _chain_order() follows n5 from the 3' terminus so consecutive plotted beads
+are actually bonded. After the fix the long lines vanish; the real relaxed backbone bonds are
+all <=1.5nm (normal ~0.6nm), 0 over 2nm. ALWAYS draw a backbone by topology, never by file row.
+(2) REAL upstream issue: the AS-BUILT (pre-MD) splice genuinely has backbone bonds stretched up
+to ~21nm because the splicer rewires the scaffold across the gap between two separately-routed
+shapes. oxDNA's max_backbone_force pulls them to normal during relax (relaxed is sound), BUT that
+huge initial strain is almost certainly WHY the splices shed staples at the seam (the contracting
+bond yanks the join, popping staples). Proper generator fix: splice spatially-CLOSE nucleotides
+(or insert a short ssDNA linker) so the scaffold path is short from the start -> should also cut
+seam shedding. This is the next splicer improvement beyond the strand-id fix (#245).
+
+Date: 2026-06-27.
