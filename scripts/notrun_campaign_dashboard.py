@@ -76,7 +76,9 @@ for b, v in zip(bars, vs):
     a.text(b.get_x() + b.get_width() / 2, v + max(vs) * 0.01,
            "%d  (%.1f%%)" % (v, 100 * v / tot),
            ha="center", va="bottom", fontsize=10)
-a.set_title("MD verdicts — 99.9% STABLE (real DNA2 shed)", fontweight="bold", pad=12)
+a.set_title("MD verdicts — %.1f%% STABLE (real DNA2 shed)"
+            % (100 * verd.get("STABLE", 0) / max(1, sum(verd.values()))),
+            fontweight="bold", pad=12)
 a.set_ylabel("designs")
 a.set_ylim(0, max(vs) * 1.18)
 
@@ -88,23 +90,29 @@ a.axvline(sum(nts) / len(nts) if nts else 0, color="#c8321e", ls="--",
 a.set_title("Completed-design size (smallest-first → mostly small)", fontweight="bold")
 a.set_xlabel("n_nt"); a.set_ylabel("count"); a.legend()
 
-# 4) heterogeneous batch now running
+# 4) verdicts by design class — single-shape backlog vs cross-technique splices
 a = ax[1, 1]
-sel_path = os.path.join(ROOT, "experiments", "chimera_v0", "figures", "mol", "sel_hetero.json")
-fam = collections.Counter()
-if os.path.exists(sel_path):
-    for it in json.load(open(sel_path)):
-        n = it["name"].lower()
-        for k in ["chimera", "sor", "dnaxis", "torus", "composite", "ellipsoid",
-                  "cone", "paraboloid", "dome", "sphere", "tetra", "cube", "octa"]:
-            if k in n:
-                fam[k] += 1
-                break
-ks = [k for k, _ in fam.most_common()]
-vs = [fam[k] for k in ks]
-a.barh(ks[::-1], vs[::-1], color="#7a4fb5")
-a.set_title("Curated heterogeneous batch now running (55 designs)", fontweight="bold")
-a.set_xlabel("designs (by lead technique)")
+import numpy as _np
+cls = {"backlog\n(single-shape)": collections.Counter(),
+       "cross-technique\nsplices": collections.Counter()}
+for n in done:
+    dj = os.path.join(ITER, n, "md_pi", "disassoc.json")
+    if not os.path.exists(dj):
+        continue
+    try:
+        vv = json.load(open(dj)).get("verdict")
+    except Exception:
+        continue
+    k = "backlog\n(single-shape)" if n.startswith("auto_") else "cross-technique\nsplices"
+    cls[k][vv] += 1
+labels = list(cls.keys())
+x = _np.arange(len(labels)); w = 0.25
+for j, k in enumerate(["STABLE", "MARGINAL", "UNSTABLE"]):
+    a.bar(x + (j - 1) * w, [cls[L].get(k, 0) for L in labels], w, color=cols[k], label=k)
+a.set_xticks(x); a.set_xticklabels(labels, fontsize=9)
+a.set_yscale("log"); a.set_ylabel("designs (log)")
+a.set_title("Verdicts by design class — splices shed, backlog doesn't", fontweight="bold")
+a.legend(fontsize=8)
 
 plt.tight_layout(rect=[0, 0, 1, 0.96])
 out = os.path.join(ROOT, "figures", "notrun_md_campaign_dashboard.png")
