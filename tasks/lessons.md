@@ -2629,9 +2629,14 @@ strand-ID contiguity FIRST (it is the cheapest, most common cause), before geome
 FIX (trivial, safe, post-hoc): scripts/fix_strand_ids.py renumbers strand IDs to contiguous
 1..N (order-preserving relabel of topology col 0; NO coordinate/bond/base change). Verified:
 octa_tetra/icosa_tetra/gyrobicupola/4-body-chain all relax cleanly after. Applied to 294
-designs (.top.noncontig backup kept) -> unlocked the polyhedron-splice chimeras. Generator
-should also be patched to emit contiguous IDs. ALWAYS run a clean LOCAL oxDNA repro to
-bisect a crash instead of round-tripping the GPU pod (which queues behind the campaign).
+designs (.top.noncontig backup kept) -> unlocked the polyhedron-splice chimeras; the unlocked
+batch then ran 44/44 (100%, vs 9/55 & 28/39 pre-fix). GENERATOR ALSO PATCHED: splice_chimera_
+v12_auto.py (~line 261, just before write_top) now renumbers strand IDs contiguous, so future
+splices are born valid (the scaffold-merge `merged_sid` folded two scaffolds into one id and
+skipped the upper's old id -> the gap). NB that file is under the experiments/ symlink so it is
+not git-tracked; fix_strand_ids.py (in scripts/, committed) is the tracked twin. ALWAYS run a
+clean LOCAL oxDNA repro (.repos/oxDNA/build/bin/oxDNA) to bisect a crash instead of round-
+tripping the GPU pod (which queues behind the campaign and gives confounded results).
 
 SCIENCE: among the runnable splices, the SEAM is where instability lives. Single-manifold
 curved shells (cone/paraboloid/ellipsoid/curvedcap) shed 0% of staples after 1e6 steps;
