@@ -7,4 +7,4 @@ All code-style rules live there. This file is a pointer; do not edit it. Edit th
 For **caDNAgentic**, apply:
 
 - All Core Rules from the canonical file.
-- the **research-gpu** overlay (CPU-only by default, PACE SLURM rules, greppable training output, `mc runpod` for RunPod node discovery).
+- the **research-gpu** overlay (CPU-only by default, greppable training output, `mc runpod` for RunPod GPU node discovery). NOTE: PACE/SLURM access was removed 2026-06; RunPod is the GPU compute path now (the canonical overlay's "PACE SLURM rules" no longer apply).

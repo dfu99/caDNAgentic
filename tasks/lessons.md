@@ -1340,7 +1340,7 @@ needs sudo). nvidia-smi keeps working because it only queries the driver.
 Do NOT do sudo driver surgery unattended. Fallback: run DNA2 MD on CPU
 (run_pi_md.sh ... cpu). ~5.3 ms/step for 3110 nt, ~10 ms for 7730 nt on this
 box (20 cores, oxDNA CPU is single-threaded so run several in parallel). For the
-full PI 1e7-step input_relax, use CUDA after a reboot, or PACE.
+full PI 1e7-step input_relax, use CUDA after a reboot, or RunPod (see #200). [Originally read "or PACE"; PACE access removed 2026-06 — RunPod is the GPU path now.]
 
 Date: 2026-05-27.
 
