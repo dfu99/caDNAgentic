@@ -1,5 +1,25 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-06-29
+
+**State:** backlog at **2,467 / 14,204 (17%)**, ~97% stable overall; **backlog-only (auto_*) non-stable = 0.00%**
+— every non-stable verdict is a cross-technique splice, not a backlog shape. Pod 4-wide, disk flat (54%/77%).
+Watcher in QUIET mode (~60 min, silent unless: PI answers speed decision / backlog instability >2% / disk / done).
+
+**Recently completed (this session — see O73/O74/O75):**
+1. Root-caused + fixed the chimera-splice oxDNA crash = **non-contiguous strand IDs** (fix_strand_ids.py on 294
+   designs + generator patch). Yield 9/55 -> 44/44. Diagnosed via clean LOCAL oxDNA bisect.
+2. Ran + sent **3 cross-technique collages** (9, combined-33, unlocked-32 wild polyhedron splices).
+3. **Seam-instability rule** (O74): curved single-shell 0% shed, two-body splice 24%, multi-body splice 32%.
+4. Fixed the **backbone renderer** (file-order -> true 3'->5' chain; PI caught the artifact) + dashboard by-class attribution.
+5. Sent backlog installments at 1900 + 2300 with real ETA (~22 days at full rigor); told PI I'd stop pinging.
+
+**NEXT PRIORITY (when GPU/attention frees or PI redirects):**
+- **Splicer seam-strain fix:** make splice_chimera_v12_auto.py connect spatially-CLOSE nucleotides (or insert a
+  short ssDNA linker) so the scaffold doesn't stretch ~21nm across the seam gap. This is the likely mechanism of
+  seam shedding — fixing it should turn MARGINAL/UNSTABLE splices STABLE. Validate on a re-run of the unlocked batch.
+- **Finish the 14k backlog** (autonomous, ~22 days at full rigor). Apply PI's speed decision (fast-screen 1e5) if/when answered.
+
 ## CURRENT STATUS (2026-06-27 checkpoint)
 
 **NOT_RUN GPU MD campaign: 1,364 / 14,204 done, 99.8% STABLE** (1,361 STABLE / 1 UNSTABLE / 1 MARGINAL).

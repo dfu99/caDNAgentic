@@ -2046,4 +2046,51 @@ objectives:
       produces valid structures in bulk; only 2 of 1,364 are non-STABLE (chimera/splice edge cases). Disk-
       trimmer now preserves relax_last.conf so post-MD collages render the settled state at any time.
       BLOCKER: full backlog is still a ~3-week single-GPU run — awaiting PI's speed-vs-rigor decision (A/B/C).
+    connects_to: O74
+
+  - id: O74
+    date: 2026-06-27
+    statement: Root-caused and fixed the chimera-splice oxDNA crash, unlocking 294 cross-technique designs.
+    methodology: |
+      ~89% of heterogeneous splice designs crashed oxDNA min (SIGSEGV/munmap) at init. Bisected with a clean
+      LOCAL CPU oxDNA repro (not the queued GPU pod): ruled out coincident beads (dedup didn't help), over-
+      stretched bonds (nicking didn't help), orientation degeneracy. TRUE cause = NON-CONTIGUOUS strand IDs
+      from the splicer's scaffold-merge (gaps -> out-of-bounds strand-array access). fix_strand_ids.py renumbers
+      1..N (safe relabel); applied to 294 designs + patched the generator. Then ran 44 unlocked wild splices on GPU.
+    metrics:
+      correlation: "46/46 batch-1 crashers non-contiguous, 9/9 successes contiguous (perfect)"
+      yield: "designs that ran oxDNA min: 9/55 (pre-fix) -> 28/39 (clean-screened) -> 44/44 (strand-ID fixed, 100%)"
+      unlocked_verdicts: "44 wild polyhedron splices: 1 STABLE / 18 MARGINAL / 13 UNSTABLE (+ md_fails); shed 28-68% at seams"
+      seam_rule: "mean staples shed: curved single-shell 0% (n=22), two-body splice 24% (n=25), multi-body splice 32% (n=47)"
+    figures:
+      - figures/strand_id_fix_and_seam_finding.png
+      - experiments/chimera_v0/figures/mol/collage_unlocked_postMD.png
+      - experiments/chimera_v0/figures/mol/collage_hetero_combined.png
+    conclusions: |
+      A one-line-class generation bug (non-contiguous strand IDs) was silently destroying ~89% of the cross-
+      technique design space. Fixed at source + post-hoc, the wild polyhedron splices are now simulatable. The
+      science: TOPOLOGY beats technique — a single continuous manifold is stable (0% shed); every body glued at
+      a seam adds shedding (24% two-body, 32% multi-body). This maps the boundary of viable chimeric DNA origami.
+    connects_to: O75
+
+  - id: O75
+    date: 2026-06-27
+    statement: Fixed a backbone-render artifact (PI-spotted) and attributed campaign instability to splices, not backlog.
+    methodology: |
+      PI spotted "a bond stretched very, very far" in MD model pictures. Diagnosed two things: (1) the bunny
+      backbone renderer plotted each strand in FILE order, so spliced scaffolds (two shapes under one strand id)
+      drew spurious straight lines up to 40nm; fixed collage_bunny.py to follow the true 3'->5' chain. (2) the
+      AS-BUILT splices genuinely have backbone bonds stretched to ~21nm (splicer artifact) that MD relaxes to
+      <=1.5nm. Also fixed the campaign dashboard to attribute non-stable verdicts by design class.
+    metrics:
+      render_fix: "relaxed real bonds all <=1.5nm (0 over 2nm); render-only jumps were up to 40.7nm"
+      asbuilt_strain: "as-built max backbone bond ~21nm -> MD-relaxed ~1.5nm (max_backbone_force pulls them in)"
+      attribution: "backlog-only (auto_*) non-stable fraction = 0.00% over 2,300+ designs; all 58 non-stable are splices"
+    figures:
+      - figures/strand_id_fix_and_seam_finding.png
+    conclusions: |
+      The relaxed structures are physically sound; the scary long lines were a plotting bug (now fixed) and the
+      as-built strain is the splicer rewiring the scaffold across the seam gap — almost certainly the mechanism
+      driving seam shedding. The backlog itself is 100% MD-stable; instability is exclusively a splice-seam problem.
+      NEXT: make the splicer connect spatially-close nucleotides (or add an ssDNA linker) to remove the seam strain.
     connects_to: null
