@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh dashboard for the NOT_RUN GPU MD campaign. Tells the real story:
+"""Fresh dashboard for the Autonomous MD-validation campaign. Tells the real story:
 bulk validation is working (99.8% STABLE) but the completed set is dominated by
 small auto_ polyhedra (smallest-first), which is WHY a curated heterogeneous batch
 was launched. 4 panels: progress, verdicts, completed-size distribution, hetero batch.
@@ -52,7 +52,7 @@ for n in done:
         nts.append(nt)
 
 fig, ax = plt.subplots(2, 2, figsize=(13, 9))
-fig.suptitle("NOT_RUN GPU MD campaign — %d / %d validated (%.1f%% of backlog)"
+fig.suptitle("Autonomous MD-validation campaign — %d / %d validated (%.1f%% of backlog)"
              % (len(done), BACKLOG, 100 * len(done) / BACKLOG),
              fontsize=15, fontweight="bold")
 
