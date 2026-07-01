@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-01
+
+**State:** backlog at **3,611 / 14,204 (25%)**, 98.4% stable overall; **backlog-only (auto_*) = 0.00% non-stable**.
+Pod 4-wide, disk flat (54% / 78%). Quiet keep-alive watcher running (~60 min, silent unless PI decision /
+backlog instability >2% / disk / done).
+
+**Recently completed (since 2026-06-29 — see O76):**
+1. **DNA32 Track B talk deck** (scripts/build_dna32_slides.py) — first drafted science-first, then PI redirected
+   the subject to the METHODOLOGY: reframed to a 12-slide "coding agents formalize & scale DNA design" thesis
+   (chimera science recast as evidence). Sent PDF + speaker notes. Cleaned dashboard's internal "NOT_RUN" label.
+
+**NEXT PRIORITY:**
+- **Iterate the DNA32 deck on PI feedback** — open questions asked: is the framing right, give slide 5 (formalize)
+  two slides?, want a .pptx export? Apply the moment they reply.
+- **Splicer seam-strain fix** (still queued from 2026-06-29): make splice_chimera_v12_auto.py connect spatially-
+  close nucleotides / add ssDNA linkers, to remove the ~21 nm seam bonds that drive shedding.
+- **Finish the 14k backlog** (autonomous). Apply PI's speed decision (fast-screen 1e5) if/when answered.
+
 ## CHECKPOINT 2026-06-29
 
 **State:** backlog at **2,467 / 14,204 (17%)**, ~97% stable overall; **backlog-only (auto_*) non-stable = 0.00%**

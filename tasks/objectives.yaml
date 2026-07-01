@@ -2093,4 +2093,25 @@ objectives:
       as-built strain is the splicer rewiring the scaffold across the seam gap — almost certainly the mechanism
       driving seam shedding. The backlog itself is 100% MD-stable; instability is exclusively a splice-seam problem.
       NEXT: make the splicer connect spatially-close nucleotides (or add an ssDNA linker) to remove the seam strain.
+    connects_to: O76
+
+  - id: O76
+    date: 2026-07-01
+    statement: Built the DNA32 Track B talk — coding agents as a mechanism to formalize & scale DNA design.
+    methodology: |
+      Scripted a 16:9 PDF deck (scripts/build_dna32_slides.py) entirely from real campaign figures.
+      First drafted science-first (14 slides); PI redirected the subject to the METHODOLOGY, so reframed
+      to a 12-slide thesis: problem (design doesn't scale) -> FORMALIZE + SCALE pillars -> the agent loop ->
+      evidence (chimeras, the autonomous strand-ID bug-hunt, the seam rule) -> why coding agents. Cleaned
+      the campaign dashboard's internal "NOT_RUN" label. Sent PDF + speaker notes to the PI via Slack.
+    metrics:
+      deck: "12 slides, ~13 min; 5 real-data figures (3-stage collage, dashboard, gallery, yield, seam bars)"
+      framing: "science recast as evidence/proof-of-capability; formalize claim grounded in actual artifacts (verifier, shed-metric, lessons.md, evals/hooks)"
+      reproducible: "fully script-generated -> one-pass re-cut on feedback"
+    figures:
+      - figures/dna32_deck_contactsheet.png
+    conclusions: |
+      The talk positions caDNAgentic as a mechanism (formalize + scale), not a science result — the chimera
+      work is the evidence. Getting the THESIS from the PI before building would have saved the first draft;
+      codified as a lesson. Awaiting PI feedback on framing/emphasis and a possible .pptx export.
     connects_to: null

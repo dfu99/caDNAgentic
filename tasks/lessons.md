@@ -2664,3 +2664,17 @@ bond yanks the join, popping staples). Proper generator fix: splice spatially-CL
 seam shedding. This is the next splicer improvement beyond the strand-id fix (#245).
 
 Date: 2026-06-27.
+
+## Lesson #247 — for a talk/deliverable, confirm the THESIS before building, not just the topic
+
+Asked to make DNA32 Track B slides, I built a strong science-first deck (chimeras → seam rule). PI:
+"No, the subject is using Coding Agents as a mechanism of formalizing and scaling automated DNA
+nanostructure design." Same material, but the SPINE was wrong — the methodology is the subject and
+the science is *evidence*. Reframing was a full rebuild (thesis slide, formalize/scale pillars, agent-
+loop diagram, "why coding agents"; science demoted to proof-of-capability). LESSON: before building any
+framed deliverable (talk, paper, exec summary), state the ONE-SENTENCE thesis back to the PI and get a
+yes — a 10-word confirmation up front is cheaper than a rebuild. Topic ≠ thesis. Also: the deck is fully
+script-generated (scripts/build_dna32_slides.py), which made the reframe a one-pass rewrite instead of
+hand-editing slides — keep decks as code.
+
+Date: 2026-07-01.
