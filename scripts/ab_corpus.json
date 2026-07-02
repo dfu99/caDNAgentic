@@ -12,7 +12,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_30x40",
@@ -27,7 +29,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_40x60",
@@ -42,7 +46,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_50x50",
@@ -57,7 +63,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_20x80",
@@ -72,7 +80,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_60x90",
@@ -87,22 +97,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
- },
- {
-  "id": "rect_25x45",
-  "prompt": "Make a single-layer flat rectangle, 25 by 45 nm.",
-  "category": "rectangle",
-  "target": {
-   "bbox_nm": [
-    25,
-    45,
-    2
-   ],
-   "genus": 0,
-   "layers": 1
-  },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_35x70",
@@ -117,52 +114,9 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
- },
- {
-  "id": "rect_45x45",
-  "prompt": "Make a single-layer flat rectangle, 45 by 45 nm.",
-  "category": "rectangle",
-  "target": {
-   "bbox_nm": [
-    45,
-    45,
-    2
-   ],
-   "genus": 0,
-   "layers": 1
-  },
-  "difficulty": "easy"
- },
- {
-  "id": "rect_80x20",
-  "prompt": "Make a single-layer flat rectangle, 80 by 20 nm.",
-  "category": "rectangle",
-  "target": {
-   "bbox_nm": [
-    80,
-    20,
-    2
-   ],
-   "genus": 0,
-   "layers": 1
-  },
-  "difficulty": "easy"
- },
- {
-  "id": "rect_30x30",
-  "prompt": "Make a single-layer flat rectangle, 30 by 30 nm.",
-  "category": "rectangle",
-  "target": {
-   "bbox_nm": [
-    30,
-    30,
-    2
-   ],
-   "genus": 0,
-   "layers": 1
-  },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "rect_70x100",
@@ -177,7 +131,60 @@
    "genus": 0,
    "layers": 1
   },
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "sheet_30x40_2L",
+  "prompt": "Make a 2-layer flat rectangular sheet, 30 by 40 nm.",
+  "category": "multilayer_sheet",
+  "target": {
+   "bbox_nm": [
+    30,
+    40,
+    5.0
+   ],
+   "genus": 0,
+   "layers": 2
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "sheet_30x40_4L",
+  "prompt": "Make a 4-layer flat rectangular sheet, 30 by 40 nm.",
+  "category": "multilayer_sheet",
+  "target": {
+   "bbox_nm": [
+    30,
+    40,
+    10.0
+   ],
+   "genus": 0,
+   "layers": 4
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "sheet_30x40_6L",
+  "prompt": "Make a 6-layer flat rectangular sheet, 30 by 40 nm.",
+  "category": "multilayer_sheet",
+  "target": {
+   "bbox_nm": [
+    30,
+    40,
+    15.0
+   ],
+   "genus": 0,
+   "layers": 6
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "block_20x20x10",
@@ -191,21 +198,9 @@
    ],
    "genus": 0
   },
-  "difficulty": "medium"
- },
- {
-  "id": "block_30x20x15",
-  "prompt": "Make a solid block, 30 by 20 by 15 nm.",
-  "category": "block",
-  "target": {
-   "bbox_nm": [
-    30,
-    20,
-    15
-   ],
-   "genus": 0
-  },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "block_40x30x10",
@@ -219,7 +214,9 @@
    ],
    "genus": 0
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "block_25x25x25",
@@ -233,21 +230,327 @@
    ],
    "genus": 0
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
-  "id": "block_20x40x20",
-  "prompt": "Make a solid block, 20 by 40 by 20 nm.",
-  "category": "block",
+  "id": "bundle_6HB_100nm",
+  "prompt": "Make a 6-helix bundle, 100 nm long.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 6,
+   "length_nm": 100,
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "bundle_12HB_100nm",
+  "prompt": "Make a 12-helix bundle, 100 nm long.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 12,
+   "length_nm": 100,
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "bundle_18HB_150nm",
+  "prompt": "Make a 18-helix bundle, 150 nm long.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 18,
+   "length_nm": 150,
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "bundle_24HB_200nm",
+  "prompt": "Make a 24-helix bundle, 200 nm long.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 24,
+   "length_nm": 200,
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "bundle_24HB_100nm",
+  "prompt": "Make a 24-helix bundle, 100 nm long.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 24,
+   "length_nm": 100,
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "cuboid_20x20x20",
+  "prompt": "Make a solid cuboid, 20 by 20 by 20 nm.",
+  "category": "cuboid",
   "target": {
    "bbox_nm": [
     20,
-    40,
+    20,
     20
+   ],
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "cuboid_20x20x40",
+  "prompt": "Make a solid cuboid, 20 by 20 by 40 nm.",
+  "category": "cuboid",
+  "target": {
+   "bbox_nm": [
+    20,
+    20,
+    40
+   ],
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "cuboid_30x30x30",
+  "prompt": "Make a solid cuboid, 30 by 30 by 30 nm.",
+  "category": "cuboid",
+  "target": {
+   "bbox_nm": [
+    30,
+    30,
+    30
+   ],
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "cuboid_10x10x60",
+  "prompt": "Make a solid cuboid, 10 by 10 by 60 nm.",
+  "category": "cuboid",
+  "target": {
+   "bbox_nm": [
+    10,
+    10,
+    60
+   ],
+   "genus": 0,
+   "thick": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "box_hollow_30",
+  "prompt": "Make a closed hollow box, 30 nm on each side, with DNA-origami walls.",
+  "category": "box",
+  "target": {
+   "bbox_nm": [
+    30,
+    30,
+    30
+   ],
+   "hollow": true,
+   "genus": 0
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "box_opentop_30x30x20",
+  "prompt": "Make an open-top box, 30 by 30 by 20 nm.",
+  "category": "box",
+  "target": {
+   "bbox_nm": [
+    30,
+    30,
+    20
+   ],
+   "hollow": true,
+   "open_top": true,
+   "genus": 0
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
+ },
+ {
+  "id": "feat_rect_center_hole",
+  "prompt": "Make a 50 by 50 nm square sheet with a round hole in the middle.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    50,
+    50,
+    2
+   ],
+   "genus": 1
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": [
+   "central_hole"
+  ]
+ },
+ {
+  "id": "feat_rect_two_holes",
+  "prompt": "Make a 40 by 80 nm sheet with two round holes.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    40,
+    80,
+    2
+   ],
+   "genus": 2
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": [
+   "two_holes"
+  ]
+ },
+ {
+  "id": "feat_frame_window",
+  "prompt": "Make a 60 by 60 nm square frame (a window \u2014 a border with a big empty center).",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    60,
+    60,
+    2
+   ],
+   "genus": 1
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": [
+   "window"
+  ]
+ },
+ {
+  "id": "feat_L_shape",
+  "prompt": "Make an L-shaped flat sheet (a 50 by 50 nm square with one 25 by 25 nm corner cut out).",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    50,
+    50,
+    2
    ],
    "genus": 0
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": [
+   "corner_cut"
+  ]
+ },
+ {
+  "id": "feat_plus_shape",
+  "prompt": "Make a plus/cross-shaped flat sheet, ~50 nm across.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    50,
+    50,
+    2
+   ],
+   "genus": 0
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": [
+   "plus"
+  ]
+ },
+ {
+  "id": "feat_T_shape",
+  "prompt": "Make a T-shaped flat sheet, ~50 nm.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    50,
+    50,
+    2
+   ],
+   "genus": 0
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": [
+   "T"
+  ]
+ },
+ {
+  "id": "feat_notch_corner",
+  "prompt": "Make a 40 by 60 nm rectangle with a small triangular notch cut from one corner.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    40,
+    60,
+    2
+   ],
+   "genus": 0
+  },
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": [
+   "notch"
+  ]
+ },
+ {
+  "id": "feat_cuboid_cavity",
+  "prompt": "Make a 30 by 30 by 30 nm cuboid with a hollow cavity in the center.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    30,
+    30,
+    30
+   ],
+   "genus": 0,
+   "cavity": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": [
+   "cavity"
+  ]
  },
  {
   "id": "tube_d10_l50",
@@ -258,7 +561,9 @@
    "length_nm": 50,
    "genus": 1
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "tube_d15_l80",
@@ -269,7 +574,9 @@
    "length_nm": 80,
    "genus": 1
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "tube_d20_l60",
@@ -280,18 +587,9 @@
    "length_nm": 60,
    "genus": 1
   },
-  "difficulty": "medium"
- },
- {
-  "id": "tube_d12_l100",
-  "prompt": "Make a hollow tube, 12 nm diameter, 100 nm long.",
-  "category": "tube",
-  "target": {
-   "diameter_nm": 12,
-   "length_nm": 100,
-   "genus": 1
-  },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "tube_d25_l40",
@@ -302,29 +600,9 @@
    "length_nm": 40,
    "genus": 1
   },
-  "difficulty": "medium"
- },
- {
-  "id": "tube_d8_l120",
-  "prompt": "Make a hollow tube, 8 nm diameter, 120 nm long.",
-  "category": "tube",
-  "target": {
-   "diameter_nm": 8,
-   "length_nm": 120,
-   "genus": 1
-  },
-  "difficulty": "medium"
- },
- {
-  "id": "tube_d30_l50",
-  "prompt": "Make a hollow tube, 30 nm diameter, 50 nm long.",
-  "category": "tube",
-  "target": {
-   "diameter_nm": 30,
-   "length_nm": 50,
-   "genus": 1
-  },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_200bp",
@@ -335,7 +613,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_300bp",
@@ -346,7 +626,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_400bp",
@@ -357,7 +639,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_500bp",
@@ -368,7 +652,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_20nm",
@@ -379,7 +665,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_30nm",
@@ -390,7 +678,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_40nm",
@@ -401,7 +691,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sphere_50nm",
@@ -412,7 +704,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "ellip_40_20_20",
@@ -427,22 +721,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
- },
- {
-  "id": "ellip_20_40_20",
-  "prompt": "Make an ellipsoid with semi-axes 20, 40, 20 nm.",
-  "category": "ellipsoid",
-  "target": {
-   "axes_nm": [
-    20,
-    40,
-    20
-   ],
-   "genus": 0,
-   "curved": true
-  },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "ellip_30_30_50",
@@ -457,22 +738,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
- },
- {
-  "id": "ellip_50_25_25",
-  "prompt": "Make an ellipsoid with semi-axes 50, 25, 25 nm.",
-  "category": "ellipsoid",
-  "target": {
-   "axes_nm": [
-    50,
-    25,
-    25
-   ],
-   "genus": 0,
-   "curved": true
-  },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "ellip_25_25_60",
@@ -487,7 +755,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_tetrahedron",
@@ -499,7 +769,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_cube",
@@ -511,7 +783,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_octahedron",
@@ -523,7 +797,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_dodecahedron",
@@ -535,7 +811,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_icosahedron",
@@ -547,7 +825,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_truncated",
@@ -559,7 +839,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_truncated",
@@ -571,7 +853,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "poly_cuboctahedron",
@@ -583,31 +867,9 @@
    "genus": 0,
    "faceted": true
   },
-  "difficulty": "medium"
- },
- {
-  "id": "poly_pentagonal",
-  "prompt": "Make a wireframe pentagonal bipyramid, ~40 nm across.",
-  "category": "polyhedron",
-  "target": {
-   "shape": "pentagonal bipyramid",
-   "size_nm": 40,
-   "genus": 0,
-   "faceted": true
-  },
-  "difficulty": "medium"
- },
- {
-  "id": "poly_square",
-  "prompt": "Make a wireframe square gyrobicupola (J29), ~40 nm across.",
-  "category": "polyhedron",
-  "target": {
-   "shape": "square gyrobicupola (J29)",
-   "size_nm": 40,
-   "genus": 0,
-   "faceted": true
-  },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sor_hemispherical",
@@ -619,7 +881,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sor_cone",
@@ -631,7 +895,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sor_paraboloid",
@@ -643,7 +909,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sor_vase",
@@ -655,7 +923,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "sor_capsule",
@@ -667,19 +937,9 @@
    "genus": 0,
    "curved": true
   },
-  "difficulty": "hard"
- },
- {
-  "id": "sor_mushroom",
-  "prompt": "Make a mushroom cap, about 40 nm tall.",
-  "category": "curved_shell",
-  "target": {
-   "shape": "mushroom cap",
-   "size_nm": 40,
-   "genus": 0,
-   "curved": true
-  },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "torus_R30_r8",
@@ -691,7 +951,9 @@
    "genus": 1,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "torus_R40_r10",
@@ -703,19 +965,9 @@
    "genus": 1,
    "curved": true
   },
-  "difficulty": "hard"
- },
- {
-  "id": "torus_R25_r6",
-  "prompt": "Make a torus (ring), major radius 25 nm, minor radius 6 nm.",
-  "category": "torus",
-  "target": {
-   "major_nm": 25,
-   "minor_nm": 6,
-   "genus": 1,
-   "curved": true
-  },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "torus_R50_r12",
@@ -727,7 +979,9 @@
    "genus": 1,
    "curved": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "letter_A",
@@ -738,7 +992,9 @@
    "size_nm": 50,
    "genus": 0
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "letter_D",
@@ -749,7 +1005,9 @@
    "size_nm": 50,
    "genus": 0
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "letter_N",
@@ -760,18 +1018,9 @@
    "size_nm": 50,
    "genus": 0
   },
-  "difficulty": "medium"
- },
- {
-  "id": "letter_L",
-  "prompt": "Make a flat DNA-origami letter 'L', ~50 nm tall.",
-  "category": "letter",
-  "target": {
-   "glyph": "L",
-   "size_nm": 50,
-   "genus": 0
-  },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "letter_T",
@@ -782,7 +1031,9 @@
    "size_nm": 50,
    "genus": 0
   },
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "organic_stanford",
@@ -792,17 +1043,9 @@
    "shape": "Stanford bunny",
    "size_nm": 50
   },
-  "difficulty": "hard"
- },
- {
-  "id": "organic_stick-figure",
-  "prompt": "Make a stick-figure person, ~50 nm.",
-  "category": "organic",
-  "target": {
-   "shape": "stick-figure person",
-   "size_nm": 50
-  },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "organic_five-pointed",
@@ -812,7 +1055,9 @@
    "shape": "five-pointed star",
    "size_nm": 50
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "organic_heart",
@@ -822,7 +1067,9 @@
    "shape": "heart shape",
    "size_nm": 50
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "chimera_dome_on_hexprism",
@@ -833,7 +1080,9 @@
    "size_nm": 50,
    "cross_technique": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "chimera_cone_to_tube",
@@ -844,7 +1093,9 @@
    "size_nm": 50,
    "cross_technique": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "chimera_sphere_sphere",
@@ -855,7 +1106,9 @@
    "size_nm": 50,
    "cross_technique": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "chimera_hemi_octahedron",
@@ -866,10 +1119,12 @@
    "size_nm": 50,
    "cross_technique": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
-  "id": "chimera_cube_with_curved_cap",
+  "id": "chimera_cube_curved_cap",
   "prompt": "Make a cube with a curved spherical cap, ~50 nm.",
   "category": "chimera",
   "target": {
@@ -877,18 +1132,9 @@
    "size_nm": 50,
    "cross_technique": true
   },
-  "difficulty": "hard"
- },
- {
-  "id": "chimera_dodeca_dome",
-  "prompt": "Make a dodecahedron topped by a dome, ~50 nm.",
-  "category": "chimera",
-  "target": {
-   "shape": "a dodecahedron topped by a dome",
-   "size_nm": 50,
-   "cross_technique": true
-  },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
   "id": "chimera_twin_hemispheres",
@@ -899,17 +1145,192 @@
    "size_nm": 50,
    "cross_technique": true
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "normal",
+  "features": []
  },
  {
-  "id": "chimera_ellipsoid_faceted",
-  "prompt": "Make an ellipsoid spliced to a faceted polyhedron, ~50 nm.",
-  "category": "chimera",
+  "id": "rect_30x40__terse",
+  "prompt": "Make a 30x40 rectangle.",
+  "category": "rectangle",
   "target": {
-   "shape": "an ellipsoid spliced to a faceted polyhedron",
-   "size_nm": 50,
-   "cross_technique": true
+   "bbox_nm": [
+    30,
+    40,
+    2
+   ],
+   "genus": 0,
+   "curved": false
   },
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "prompt_style": "terse",
+  "features": []
+ },
+ {
+  "id": "rect_30x40__verbose",
+  "prompt": "Design a single-layer flat rectangular DNA-origami sheet, 30 nm by 40 nm (about 88 by 118 bp), scaffold serpentining across the full width on a lattice, kept planar and fully closed.",
+  "category": "rectangle",
+  "target": {
+   "bbox_nm": [
+    30,
+    40,
+    2
+   ],
+   "genus": 0,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "verbose",
+  "features": []
+ },
+ {
+  "id": "sphere_400bp__terse",
+  "prompt": "Make a 400 bp sphere.",
+  "category": "sphere",
+  "target": {
+   "diameter_bp": 400,
+   "genus": 0,
+   "curved": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "terse",
+  "features": []
+ },
+ {
+  "id": "sphere_400bp__verbose",
+  "prompt": "Design a spherical DNA-origami shell whose great-circle circumference is ~400 bp (diameter ~43 nm), built as stacked rings of a surface-of-revolution with inter-ring crossovers, closed at both poles.",
+  "category": "sphere",
+  "target": {
+   "diameter_bp": 400,
+   "genus": 0,
+   "curved": true
+  },
+  "difficulty": "hard",
+  "prompt_style": "verbose",
+  "features": []
+ },
+ {
+  "id": "bundle_24HB__terse",
+  "prompt": "Make a 24-helix bundle, 100 nm.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 24,
+   "length_nm": 100,
+   "thick": true,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "terse",
+  "features": []
+ },
+ {
+  "id": "bundle_24HB__verbose",
+  "prompt": "Design a 24-helix bundle (honeycomb-packed 24 parallel double helices) 100 nm long (~294 bp), a rigid rod-like brick.",
+  "category": "helix_bundle",
+  "target": {
+   "helices": 24,
+   "length_nm": 100,
+   "thick": true,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "verbose",
+  "features": []
+ },
+ {
+  "id": "poly_octahedron__terse",
+  "prompt": "Make an octahedron.",
+  "category": "polyhedron",
+  "target": {
+   "shape": "octahedron",
+   "size_nm": 40,
+   "faceted": true,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "terse",
+  "features": []
+ },
+ {
+  "id": "poly_octahedron__verbose",
+  "prompt": "Design a wireframe DNA-origami octahedron ~40 nm across, each edge a two-helix bundle, routed as a single scaffold with staples closing the 6 vertices.",
+  "category": "polyhedron",
+  "target": {
+   "shape": "octahedron",
+   "size_nm": 40,
+   "faceted": true,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "verbose",
+  "features": []
+ },
+ {
+  "id": "feat_rect_center_hole__terse",
+  "prompt": "Square with a hole.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    50,
+    50,
+    2
+   ],
+   "genus": 1,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "terse",
+  "features": []
+ },
+ {
+  "id": "feat_rect_center_hole__verbose",
+  "prompt": "Design a 50 by 50 nm single-layer square sheet with a centered circular aperture ~15 nm across (genus-1), scaffold routed around the hole.",
+  "category": "featured",
+  "target": {
+   "bbox_nm": [
+    50,
+    50,
+    2
+   ],
+   "genus": 1,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "verbose",
+  "features": []
+ },
+ {
+  "id": "cuboid_20x20x20__terse",
+  "prompt": "Make a 20x20x20 cube.",
+  "category": "cuboid",
+  "target": {
+   "bbox_nm": [
+    20,
+    20,
+    20
+   ],
+   "thick": true,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "terse",
+  "features": []
+ },
+ {
+  "id": "cuboid_20x20x20__verbose",
+  "prompt": "Design a solid 20 by 20 by 20 nm cuboid DNA-origami brick, ~5 helical layers each way, densely crossover-linked.",
+  "category": "cuboid",
+  "target": {
+   "bbox_nm": [
+    20,
+    20,
+    20
+   ],
+   "thick": true,
+   "curved": false
+  },
+  "difficulty": "hard",
+  "prompt_style": "verbose",
+  "features": []
  }
 ]
