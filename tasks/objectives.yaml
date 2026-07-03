@@ -2129,16 +2129,19 @@ objectives:
       shape retention) — verified, not self-reported. Rendered a side-by-side trifecta comparison.
     metrics:
       corpus: "89 shapes / 16 families (8 easy / 28 medium / 53 hard); 8 featured, 13 thick; 6 terse + 6 verbose"
-      pilot: "8/8 agents full_trifecta, 0 errors; 938K subagent tokens, ~45 min wall"
-      score: "mean Fable 91.2 vs Opus 91.2 / 100 — dead heat"
-      per_shape: "rect Opus 95>90 (tighter dims, flat under MD); octahedron 95=95 (both DAEDALUS); cone 95=95; sphere Fable 85>80 (closed scaffold)"
-      behavior: "both rejected wrong tools (pyDAEDALUS can't route a flat sheet) + wrote direct oxDNA emitters; both self-diagnosed the dense-crossover requirement (lesson #4)"
+      rounds: "2 resumable-Workflow rounds, 16/16 agents full_trifecta, 0 errors; ~1.76M subagent tokens total"
+      score: "mean Fable 91.2 vs Opus 91.2 / 100 across 8 shapes — dead heat on structural validity"
+      pilot_per_shape: "rect Opus 95>90; octahedron 95=95 (both DAEDALUS); cone 95=95; sphere Fable 85>80 (closed scaffold)"
+      round2_per_shape: "hole 90=90; 24HB 90=90; box 95=95 (both DAEDALUS); chimera 90=90 (BOTH closed the spliced scaffold)"
+      craft_finding: "24HB bundle: Opus wove 334 inter-helix crossovers (rigid rod, holds under MD); Fable proximity-packed (splays). Same numeric score, visibly different engineering — the structural rubric can't see craft."
+      behavior: "both rejected wrong tools (pyDAEDALUS can't route a flat sheet) + wrote direct oxDNA emitters; both self-diagnosed the dense-crossover requirement (lesson #4); both closed the chimera scaffold"
     figures:
       - figures/ab_pilot_fable_vs_opus.png
+      - figures/ab_round2_hard_families.png
     conclusions: |
-      Fable 5 is fully competitive with Opus 4.8 at orchestrating the DNA-design stack — both pick the right
-      tool, bypass wrong ones, and self-diagnose real origami constraints. The coarse 100-pt rubric ties them;
-      to separate on the full run, sharpen scoring (penalize non-closed scaffolds + free-MD deformation, add a
-      fidelity judge). Round 2 (hole/24HB/box/chimera) launched to de-risk the hard new families before the
-      full 89-shape burn (awaiting PI go on relax length + 89-vs-100 scope).
+      Fable 5 is fully competitive with Opus 4.8 at orchestrating the DNA-design stack: 16/16 valid trifectas
+      across all 16 families incl. the chimera flagship. On structural validity they are TIED; Opus edges on
+      design CRAFT (crossover weaving, dimensional precision, scaffold closure) — a difference the validity
+      rubric can't score. NEXT: add a model-blind fidelity judge (crossover density, feature correctness, MD
+      rigidity) so craft counts, then run the full 89-shape A/B (awaiting PI go on relax length + 89-vs-100).
     connects_to: null

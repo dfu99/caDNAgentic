@@ -2678,3 +2678,24 @@ script-generated (scripts/build_dna32_slides.py), which made the reframe a one-p
 hand-editing slides — keep decks as code.
 
 Date: 2026-07-01.
+
+---
+
+## #248 — A structural-validity rubric ties strong models; design CRAFT needs a fidelity judge
+
+Running the Fable-5-vs-Opus-4.8 A/B, my 100-pt scorer (schematic 30 / design 40 / MD 30) measured
+structural validity from disk — files load, scale vs target, scaffold closure, MD stability/retention.
+Across 8 shapes spanning 16 families it returned an EXACT tie: Fable 91.2 = Opus 91.2. But the tie was
+an artifact of the rubric's resolution, not reality: on the 24-helix bundle, Opus wove **334 inter-helix
+crossovers** (a rigid rod that holds under MD) while Fable left the 24 duplexes proximity-packed (splays
+loose under MD) — same score, visibly different engineering (see figures/ab_round2_hard_families.png,
+24HB row). LESSON: validity rubrics saturate at the top — when two capable models both produce *valid*
+artifacts, "valid" stops discriminating. To separate them you must score CRAFT (crossover density /
+weaving, dimensional precision, feature correctness, free-MD rigidity), which a structural checker can't
+see. Add a **model-blind LLM fidelity judge** as a scoring stage (counterbalance A/B order to kill
+position bias; stage renders+metrics to neutral paths so the dir name doesn't leak the model). Also:
+score the FREE-MD conf for deformation, not the energy-minimized one — minimization hides floppiness.
+Corollary for eval design generally: build the discriminating metric BEFORE the run, or the headline
+number will be a tie that hides the real finding.
+
+Date: 2026-07-02.
