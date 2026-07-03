@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-02 — Fable vs Opus A/B
+
+**State:** backlog ~3,700 / 14,204, ~98% stable, pod 4-wide (unchanged, humming). New track: the PI's
+Fable-5-vs-Opus-4.8 A/B assessment on the DNA-origami trifecta (schematic → design → oxDNA relax).
+
+**Done (see O77):**
+1. **89-shape corpus** (`scripts/ab_build_corpus.py`, reproducible) — 16 families incl. the PI's requested
+   variety: 6/12/18/24-helix bundles, cuboids/boxes, multilayer sheets, featured (holes/cuts/cavities),
+   and a **terse-vs-verbose prompt axis**.
+2. **Resumable Workflow harness** — background Agent calls die on process restart; switched to Workflow
+   (resumeFromRunId) which survives. Pilot = 4 shapes × {Fable, Opus} = 8 trifecta agents, identical
+   prompts, model the only variable.
+3. **Verifying scorer** (`scripts/ab_score.py`) — scores 100 pts/shape (schematic 30 / design 40 / MD 30)
+   by measuring the actual oxDNA files, not self-reports. Comparison figure `figures/ab_pilot_fable_vs_opus.png`.
+4. **Pilot result: dead heat, Fable 91.2 = Opus 91.2.** Both produce valid trifectas; both reject wrong
+   tools + write direct emitters; both self-diagnose the dense-crossover rule. Opus tighter dims on
+   rect/cone; Fable closed the sphere scaffold; octahedron identical.
+
+**NEXT PRIORITY:**
+- **Round 2 running** (`wf_a0faf436-1de`) — hole / 24HB bundle / hollow box / chimera, to de-risk the hard
+  new families before the full burn. Score + report when it lands.
+- **Sharpen the rubric** before the full run: penalize non-closed scaffolds + free-MD deformation, add a
+  fidelity judge, weight by difficulty — so subtle wins separate the models.
+- **Full 89-shape A/B** on PI go — awaiting confirm on relax length (short 1e5 vs longer) + 89 vs pad-to-100.
+- (Carried) DNA32 deck iteration on PI feedback; splicer seam-strain fix; finish the 14k backlog.
+
 ## CHECKPOINT 2026-07-01
 
 **State:** backlog at **3,611 / 14,204 (25%)**, 98.4% stable overall; **backlog-only (auto_*) = 0.00% non-stable**.

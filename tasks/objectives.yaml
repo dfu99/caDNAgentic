@@ -2114,4 +2114,31 @@ objectives:
       The talk positions caDNAgentic as a mechanism (formalize + scale), not a science result — the chimera
       work is the evidence. Getting the THESIS from the PI before building would have saved the first draft;
       codified as a lesson. Awaiting PI feedback on framing/emphasis and a possible .pptx export.
+    connects_to: O77
+
+  - id: O77
+    date: 2026-07-02
+    statement: A/B pilot — Fable 5 vs Opus 4.8 on the DNA-origami trifecta (schematic → design → oxDNA relax).
+    methodology: |
+      Built an 89-shape target corpus (scripts/ab_build_corpus.py) spanning 16 families incl. the PI's
+      requested variety: 6/12/18/24-helix bundles, cuboids/boxes, multilayer sheets, featured shapes
+      (holes/cuts/cavities), and a terse-vs-verbose prompt axis. Ran the pilot on a RESUMABLE Workflow
+      harness (background Agent calls die on process restart) — 4 shapes x {Fable, Opus} = 8 trifecta
+      agents with identical prompts + the same repo tool-map, model the only variable. Scored each from
+      disk (scripts/ab_score.py: design loads, scale vs target, scaffold closure, relaxed stability +
+      shape retention) — verified, not self-reported. Rendered a side-by-side trifecta comparison.
+    metrics:
+      corpus: "89 shapes / 16 families (8 easy / 28 medium / 53 hard); 8 featured, 13 thick; 6 terse + 6 verbose"
+      pilot: "8/8 agents full_trifecta, 0 errors; 938K subagent tokens, ~45 min wall"
+      score: "mean Fable 91.2 vs Opus 91.2 / 100 — dead heat"
+      per_shape: "rect Opus 95>90 (tighter dims, flat under MD); octahedron 95=95 (both DAEDALUS); cone 95=95; sphere Fable 85>80 (closed scaffold)"
+      behavior: "both rejected wrong tools (pyDAEDALUS can't route a flat sheet) + wrote direct oxDNA emitters; both self-diagnosed the dense-crossover requirement (lesson #4)"
+    figures:
+      - figures/ab_pilot_fable_vs_opus.png
+    conclusions: |
+      Fable 5 is fully competitive with Opus 4.8 at orchestrating the DNA-design stack — both pick the right
+      tool, bypass wrong ones, and self-diagnose real origami constraints. The coarse 100-pt rubric ties them;
+      to separate on the full run, sharpen scoring (penalize non-closed scaffolds + free-MD deformation, add a
+      fidelity judge). Round 2 (hole/24HB/box/chimera) launched to de-risk the hard new families before the
+      full 89-shape burn (awaiting PI go on relax length + 89-vs-100 scope).
     connects_to: null
