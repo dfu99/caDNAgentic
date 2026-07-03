@@ -21,9 +21,9 @@ committed the 07-01/02 changelogs.
   (near-parity: Fable 91.2 = Opus 91.2 structural; Opus +2.2 on the deterministic craft tiebreaker).
 - **Open rubric work (not gated):** add a model-blind LLM feature-fidelity judge (genus/topology/feature
   correctness) that the deterministic craft metric can't score — build it before the full run.
-- **Backlog** finishes autonomously (~auto_05880 of 14,204). **Data debt:** 1 malformed JSONL line in the
-  manifest to fix. **PI decision:** formalize the `experiments/` symlink with `.gitignore` (needs sign-off —
-  it IS the 8039-deletion commit).
+- **Backlog** finishes autonomously (~auto_05880 of 14,204). **PI decision:** formalize the `experiments/`
+  symlink with `.gitignore` (needs sign-off — it IS the 8039-deletion commit). (Manifest's 1 malformed
+  line was found + repaired this checkpoint — index is clean JSONL now.)
 
 ## CHECKPOINT 2026-07-02 — Fable vs Opus A/B
 

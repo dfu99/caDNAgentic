@@ -15870,4 +15870,4 @@
 {"i": 14937, "name": "auto_14937", "desc": "polyhedron:tetrahedron", "n_nt": 1116, "verdict": "STABLE", "frac": 0.0, "ts": "2026-06-22T11:12:21", "dir": "experiments/chimera_v0/iterations/auto_14937", "reconciled": true}
 {"i": 14938, "name": "auto_14938", "desc": "sor:sphere_R14_a1.6", "n_nt": 0, "verdict": "NOT_RUN", "frac": null, "ts": "2026-06-22T11:12:22", "dir": "experiments/chimera_v0/iterations/auto_14938"}
 {"i": 14939, "name": "auto_14939", "desc": "spacecurve:mode_coil_bend-deg_180_twist-deg_120", "n_nt": 0, "verdict": "NOT_RUN", "frac": null, "ts": "2026-06-22T11:12:22", "dir": "experiments/chimera_v0/iterations/auto_14939"}
-{"i": 14932, "name": "auto_14932", "desc": "sor:capsule_R16_a2.4", "n_nt": 0, "ve
+{"i": 14932, "name": "auto_14932", "desc": "sor:capsule_R16_a2.4", "n_nt": 0, "verdict": "NOT_RUN", "frac": null, "ts": "2026-06-24T03:43:09", "dir": "experiments/chimera_v0/iterations/auto_14932"}

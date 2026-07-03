@@ -2165,16 +2165,17 @@ objectives:
     metrics:
       indexed: "15,873 structures across 7 families (other 15,031 · chimera 510 · mesh 115 · sor 106 · dnaxis 100 · letter 7 · composite 3)"
       md_run: "5,523 MD-run: 5,379 STABLE / 59 MARGINAL / 85 UNSTABLE = 97.4% stable"
-      backlog: "9,768 NOT_RUN in this snapshot; live md_notrun_campaign (4 GPU workers, since 06-27) now at ~auto_05880"
+      backlog: "9,769 NOT_RUN in this snapshot; live md_notrun_campaign (4 GPU workers, since 06-27) now at ~auto_05880"
       size: "n_nt median 4,032 · range 672–103,552 (n=15,554); most under the 16k scaffold guard"
-      data_quality: "1 malformed JSONL line found in the manifest (skipped by the reader) — flagged to fix"
+      data_quality: "1 malformed JSONL line (truncated final record) found AND repaired — reconstructed from the truncated fields + real dir mtime; manifest now 15,873 records / 0 malformed, aligned with registry"
     figures:
       - figures/designs_library_census_2026-07-03.png
     conclusions: |
       The project's whole output is now a single queryable index: ~15.9k structures, 97.4% MD-stable of
       those run, dominated by the auto_* backlog ('other'). The library is broad but shallow in labeled
       families — only ~840 structures carry a real family tag (chimera/mesh/sor/dnaxis/…), the rest are the
-      unlabeled auto backlog. One malformed manifest line is a small data-quality debt to fix. The 8039
+      unlabeled auto backlog. The one malformed manifest line (a truncated final record) was repaired in
+      this same checkpoint, so the committed index is now clean JSONL. The 8039
       'experiments/' deletions git shows are NOT real — that tree is a symlink to WD_BLACK (lesson #249);
       committed only the real designs/settings/changelog work.
     connects_to: null
