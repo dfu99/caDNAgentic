@@ -2709,3 +2709,20 @@ the structural tie with a REPRODUCIBLE, verifiable number — no LLM-judge subje
 or rigidity. (An LLM judge is still the right tool for FEATURE correctness — genus/topology/does-it-look-
 like-the-target — which geometry alone can't score.) Deterministic-first for eval metrics: cheaper, and
 it doesn't drift between runs.
+
+## #249 — `experiments/` is a symlink to WD_BLACK: git shows 8039 phantom "deletions" — NEVER `git add -A`
+
+`experiments/` is a **symbolic link** to `/media/dan/WD_BLACK/caDNAgentic/experiments/` (created
+2026-06-23), so the big trajectory/iteration tree lives on the external drive, not in the repo. Git still
+has the old ~8039 files in its index, so `git status` permanently shows them as **deleted** plus
+`?? experiments` (untracked symlink). This is a data-offload, NOT real deletion — the files are safe on
+WD_BLACK and reachable through the symlink. THE FOOTGUN: a blind `git add -A` / `git commit -a` (e.g. a
+checkpoint that "commits all work") would stage all 8039 deletions and wipe them from HEAD. Every commit
+since 2026-06-23 has deliberately avoided them by staging **specific paths only**. RULE: at checkpoints,
+commit surgically — `git add designs/ tasks/ .claude/ figures/ scripts/ …`, never `-A`/`-a`. Tell a
+symlink offload from a real deletion: `git check-ignore <path>` says "beyond a symbolic link", or
+`ls -ld experiments` shows the `->` target. (Open question for the PI: formalize with
+`git rm -r --cached experiments && echo experiments/ >> .gitignore` to stop the phantom diff — but that
+IS the 8039-deletion commit, so it needs explicit sign-off, not an autonomous decision.)
+
+Date: 2026-07-03.

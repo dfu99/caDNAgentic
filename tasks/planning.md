@@ -1,5 +1,30 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-03 — library census + housekeeping
+
+**State:** committed the standing designs-library consolidation (uncommitted since ~06-24): one
+`designs/all_structures_manifest.jsonl` = **15,873 structures indexed** across 7 families, plus registry
+expansion + CATALOG regen. Census (O78, `figures/designs_library_census_2026-07-03.png`): **5,523 MD-run,
+97.4% STABLE** (5,379 / 59 MARG / 85 UNST); 9,768 NOT_RUN in this snapshot; n_nt median 4,032 (672–103,552).
+Also reverted `.claude/settings.json` model fable-5 → **opus-4-8** (Fable unavailable since 06-16) and
+committed the 07-01/02 changelogs.
+
+**Live campaign:** `md_notrun_campaign.py` (4 GPU workers, since 06-27) is ALIVE, now at ~auto_05880 — the
+14k backlog is self-sustaining, do not restart it.
+
+**⚠️ Repo footgun (lesson #249):** `experiments/` is a **symlink to WD_BLACK**; git shows 8039 phantom
+"deletions". NEVER `git add -A` / `git commit -a` — stage specific paths only. Data is safe on the drive.
+
+**NEXT PRIORITY (unchanged — Fable vs Opus A/B, O77/O78):**
+- **Full 89-shape A/B** is the top task but **PI-GATED** — awaiting go on relax length (short 1e5 vs longer)
+  + 89 vs pad-to-100. Do NOT launch the multi-M-token burn without confirmation. Pilot + round 2 are DONE
+  (near-parity: Fable 91.2 = Opus 91.2 structural; Opus +2.2 on the deterministic craft tiebreaker).
+- **Open rubric work (not gated):** add a model-blind LLM feature-fidelity judge (genus/topology/feature
+  correctness) that the deterministic craft metric can't score — build it before the full run.
+- **Backlog** finishes autonomously (~auto_05880 of 14,204). **Data debt:** 1 malformed JSONL line in the
+  manifest to fix. **PI decision:** formalize the `experiments/` symlink with `.gitignore` (needs sign-off —
+  it IS the 8039-deletion commit).
+
 ## CHECKPOINT 2026-07-02 — Fable vs Opus A/B
 
 **State:** backlog ~3,700 / 14,204, ~98% stable, pod 4-wide (unchanged, humming). New track: the PI's

@@ -2148,4 +2148,33 @@ objectives:
       curved shapes (cone, sphere). Verdict: near-parity, Opus slightly ahead on multi-helix engineering.
       NEXT: run the full 89-shape A/B (awaiting PI go on relax length + 89-vs-100); an LLM feature-fidelity
       judge would still add feature-correctness scoring the deterministic metric can't (e.g. genus/topology).
+    connects_to: O78
+
+  - id: O78
+    date: 2026-07-03
+    statement: Consolidated + censused the full designs library — one 15,873-structure manifest.
+    methodology: |
+      Committed the standing (uncommitted since ~2026-06-24) library rescan: a single
+      designs/all_structures_manifest.jsonl indexing every structure across the project (name, family,
+      n_nt, verdict, shed-frac, dir, source), plus the matching registry.jsonl expansion and CATALOG.md
+      regen. Wrote a census reader that parses the manifest and produces a 4-panel figure (MD verdict
+      census, stability donut, family distribution, size histogram). Verdict counts measured from disk,
+      not self-reported. Also reverted .claude/settings.json model fable-5 -> opus-4-8 (Fable went
+      unavailable 2026-06-16; --fallback-model doesn't rescue an unavailable model) to keep the project
+      running, and committed the 2026-07-01/02 changelogs.
+    metrics:
+      indexed: "15,873 structures across 7 families (other 15,031 · chimera 510 · mesh 115 · sor 106 · dnaxis 100 · letter 7 · composite 3)"
+      md_run: "5,523 MD-run: 5,379 STABLE / 59 MARGINAL / 85 UNSTABLE = 97.4% stable"
+      backlog: "9,768 NOT_RUN in this snapshot; live md_notrun_campaign (4 GPU workers, since 06-27) now at ~auto_05880"
+      size: "n_nt median 4,032 · range 672–103,552 (n=15,554); most under the 16k scaffold guard"
+      data_quality: "1 malformed JSONL line found in the manifest (skipped by the reader) — flagged to fix"
+    figures:
+      - figures/designs_library_census_2026-07-03.png
+    conclusions: |
+      The project's whole output is now a single queryable index: ~15.9k structures, 97.4% MD-stable of
+      those run, dominated by the auto_* backlog ('other'). The library is broad but shallow in labeled
+      families — only ~840 structures carry a real family tag (chimera/mesh/sor/dnaxis/…), the rest are the
+      unlabeled auto backlog. One malformed manifest line is a small data-quality debt to fix. The 8039
+      'experiments/' deletions git shows are NOT real — that tree is a symlink to WD_BLACK (lesson #249);
+      committed only the real designs/settings/changelog work.
     connects_to: null

@@ -1,6 +1,6 @@
 {
-  "model": "claude-fable-5",
-  "_comment": "Project-level hooks for caDNAgentic. Inherits global hooks from ~/.claude/settings.json. The PostToolUse hook below codifies lesson #100 (internucleotide distance eval) so the validator is never skipped when a chimera structure is generated. The `model` key above pins this project to Claude Fable (set by PI request 2026-06-09); the swarm launcher passes no --model flag, so this settings value is authoritative.",
+  "model": "claude-opus-4-8",
+  "_comment": "Project-level hooks for caDNAgentic. Inherits global hooks from ~/.claude/settings.json. The PostToolUse hook below codifies lesson #100 (internucleotide distance eval) so the validator is never skipped when a chimera structure is generated. MODEL NOTE: PI requested claude-fable-5 (2026-06-09) and it worked through 06-15, but Claude Fable 5 went UNAVAILABLE on the account by 06-16 ('Claude Fable 5 is currently unavailable'); --fallback-model does NOT rescue an unavailable (vs overloaded) model, so every turn failed with 'Worked for 0s' and the project went dark. Reverted to claude-opus-4-8 on 2026-06-16 to restore function. Re-pin to claude-fable-5 when Fable access returns. bin/claude-session.sh reads this `model` key and passes it as --model (the swarm always launches --continue, and a resumed session keeps its prior model, so an explicit --model is required to switch).",
   "hooks": {
     "PostToolUse": [
       {
