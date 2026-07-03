@@ -2133,15 +2133,19 @@ objectives:
       score: "mean Fable 91.2 vs Opus 91.2 / 100 across 8 shapes — dead heat on structural validity"
       pilot_per_shape: "rect Opus 95>90; octahedron 95=95 (both DAEDALUS); cone 95=95; sphere Fable 85>80 (closed scaffold)"
       round2_per_shape: "hole 90=90; 24HB 90=90; box 95=95 (both DAEDALUS); chimera 90=90 (BOTH closed the spliced scaffold)"
-      craft_finding: "24HB bundle: Opus wove 334 inter-helix crossovers (rigid rod, holds under MD); Fable proximity-packed (splays). Same numeric score, visibly different engineering — the structural rubric can't see craft."
+      craft_finding: "24HB bundle: Opus wove 334 inter-helix crossovers (668 backbone bonds; rigid rod, holds under MD); Fable proximity-packed (0 crossovers, splays). Same STRUCTURAL score, different engineering."
+      craft_tiebreaker: "Added a DETERMINISTIC craft score (0-20 = crossover-density-per-knt + free-MD volume retention) to ab_score.py. Combined (/120): Fable 102.5 vs Opus 104.8 — Opus +2.2. Opus wins craft on rect(+17) & 24HB(+10); Fable wins cone(+4) & sphere(+5); 4 ties. A marginal Opus edge, close race."
       behavior: "both rejected wrong tools (pyDAEDALUS can't route a flat sheet) + wrote direct oxDNA emitters; both self-diagnosed the dense-crossover requirement (lesson #4); both closed the chimera scaffold"
     figures:
       - figures/ab_pilot_fable_vs_opus.png
       - figures/ab_round2_hard_families.png
+      - figures/ab_craft_tiebreaker.png
     conclusions: |
       Fable 5 is fully competitive with Opus 4.8 at orchestrating the DNA-design stack: 16/16 valid trifectas
-      across all 16 families incl. the chimera flagship. On structural validity they are TIED; Opus edges on
-      design CRAFT (crossover weaving, dimensional precision, scaffold closure) — a difference the validity
-      rubric can't score. NEXT: add a model-blind fidelity judge (crossover density, feature correctness, MD
-      rigidity) so craft counts, then run the full 89-shape A/B (awaiting PI go on relax length + 89-vs-100).
+      across all 16 families incl. the chimera flagship. On structural validity they are TIED (91.2 each); a
+      deterministic craft tiebreaker (crossover density + free-MD rigidity) gives Opus a marginal edge
+      (104.8 vs 102.5 /120), driven by weaving the 24HB bundle + rect serpentine — but Fable wins craft on
+      curved shapes (cone, sphere). Verdict: near-parity, Opus slightly ahead on multi-helix engineering.
+      NEXT: run the full 89-shape A/B (awaiting PI go on relax length + 89-vs-100); an LLM feature-fidelity
+      judge would still add feature-correctness scoring the deterministic metric can't (e.g. genus/topology).
     connects_to: null

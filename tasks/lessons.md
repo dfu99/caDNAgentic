@@ -2699,3 +2699,13 @@ Corollary for eval design generally: build the discriminating metric BEFORE the 
 number will be a tie that hides the real finding.
 
 Date: 2026-07-02.
+
+FOLLOW-UP (2026-07-02): built the discriminating metric deterministically instead of via an LLM judge.
+Crossover density = count backbone bonds in 0.9-2.2 nm (intra-helix rise is 0.3-0.7 nm, so a bond in that
+window is an inter-helix crossover). Validated: 24HB bundle scored fable=0 vs opus=668 backbone-bond
+crossovers — exactly the woven-vs-loose difference. Added craft (0-20) = crossover-density-per-knt +
+free-MD volume retention to ab_score.py. Combined /120: Fable 102.5 vs Opus 104.8 (Opus +2.2). Resolved
+the structural tie with a REPRODUCIBLE, verifiable number — no LLM-judge subjectivity needed for weaving
+or rigidity. (An LLM judge is still the right tool for FEATURE correctness — genus/topology/does-it-look-
+like-the-target — which geometry alone can't score.) Deterministic-first for eval metrics: cheaper, and
+it doesn't drift between runs.

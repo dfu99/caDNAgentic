@@ -52,6 +52,26 @@ def max_backbone_bond_nm(top, pos):
             mx = max(mx, d)
     return mx
 
+def xover_count(top, pos):
+    """Inter-helix crossovers = backbone bonds in 0.9-2.2 nm (intra-helix rise is ~0.3-0.7 nm).
+    A deterministic proxy for design CRAFT (weaving) — rigidifies multi-helix structures."""
+    if not top or not pos or len(top) != len(pos):
+        return 0
+    n = 0
+    for i, r in enumerate(top):
+        n5 = int(r[3])
+        if n5 != -1 and n5 < len(pos):
+            d = math.dist(pos[i], pos[n5]) * NM
+            if 0.9 <= d <= 2.2:
+                n += 1
+    return n
+
+def bbox_vol(pos):
+    if not pos:
+        return None
+    xs = [p[0] for p in pos]; ys = [p[1] for p in pos]; zs = [p[2] for p in pos]
+    return ((max(xs)-min(xs)) * (max(ys)-min(ys)) * (max(zs)-min(zs))) * (NM ** 3)
+
 def target_max_dim(shp):
     t = CORPUS.get(shp, {}).get("target", {})
     if "bbox_nm" in t:
@@ -125,26 +145,45 @@ def score_one(model, shp):
     else:
         s["notes"].append("no relaxed conf")
     s["total"] = s["schematic"] + s["design"] + s["md"]
+    # ---- CRAFT (0-20): deterministic tiebreaker the validity rubric can't see ----
+    # weave (0-10): inter-helix crossover density (per 1000 nt) — rewards woven, rigid designs
+    craft_weave = 0; xd = 0.0
+    if dpos and dtop and len(dpos) == len(dtop):
+        xo = xover_count(dtop, dpos); s["xovers"] = xo
+        nt = max(1, len(dtop)); xd = 1000.0 * xo / nt; s["xover_per_knt"] = round(xd, 1)
+        craft_weave = 10 if xd >= 40 else 7 if xd >= 15 else 4 if xd >= 5 else 2 if xd >= 1 else 0
+    # rigidity (0-10): free-MD volume retention — rewards designs that hold shape under physics
+    craft_rigid = 0
+    if os.path.exists(rc):
+        rp = read_conf_pos(rc); dv = bbox_vol(dpos); rv = bbox_vol(rp)
+        if dv and rv and dv > 0:
+            g = rv / dv; s["vol_growth"] = round(g, 2)
+            craft_rigid = 10 if 0.6 <= g <= 1.8 else 6 if 0.35 <= g <= 3.0 else 3 if 0.15 <= g <= 6 else 0
+    s["craft"] = craft_weave + craft_rigid
+    s["combined"] = s["total"] + s["craft"]
     return s
 
 def main():
     shapes = sorted(set(os.path.basename(p) for m in ["fable", "opus"]
                         for p in glob.glob(os.path.join(AB, m, "*")) if os.path.isdir(p)))
     out = []
-    print("%-16s | %-28s | %-28s" % ("shape", "FABLE  sch/des/md = tot", "OPUS   sch/des/md = tot"))
-    print("-" * 80)
-    agg = {"fable": 0, "opus": 0, "n": 0}
+    print("%-24s | %-32s | %-32s" % ("shape", "FABLE  struct+craft=comb (xo/knt)", "OPUS   struct+craft=comb (xo/knt)"))
+    print("-" * 96)
+    agg = {"fable": 0, "opus": 0, "cf": 0, "co": 0, "n": 0}
     for shp in shapes:
         f = score_one("fable", shp); o = score_one("opus", shp)
         out += [f, o]
-        agg["fable"] += f["total"]; agg["opus"] += o["total"]; agg["n"] += 1
-        print("%-16s | %2d/%2d/%2d = %3d  %-8s| %2d/%2d/%2d = %3d  %s" % (
-            shp, f["schematic"], f["design"], f["md"], f["total"], "",
-            o["schematic"], o["design"], o["md"], o["total"], ""))
-    print("-" * 80)
+        agg["fable"] += f["total"]; agg["opus"] += o["total"]
+        agg["cf"] += f["combined"]; agg["co"] += o["combined"]; agg["n"] += 1
+        print("%-24s | %3d + %2d = %3d  (xo %4.0f)      | %3d + %2d = %3d  (xo %4.0f)" % (
+            shp, f["total"], f["craft"], f["combined"], f.get("xover_per_knt", 0),
+            o["total"], o["craft"], o["combined"], o.get("xover_per_knt", 0)))
+    print("-" * 96)
     n = max(1, agg["n"])
-    print("MEAN / shape:      FABLE %.1f      OPUS %.1f   (of 100)" % (agg["fable"]/n, agg["opus"]/n))
-    json.dump({"scores": out, "mean_fable": agg["fable"]/n, "mean_opus": agg["opus"]/n, "n": agg["n"]},
+    print("MEAN struct(/100):  FABLE %.1f   OPUS %.1f" % (agg["fable"]/n, agg["opus"]/n))
+    print("MEAN combined(/120):FABLE %.1f   OPUS %.1f   <- craft tiebreaker separates them" % (agg["cf"]/n, agg["co"]/n))
+    json.dump({"scores": out, "mean_fable": agg["fable"]/n, "mean_opus": agg["opus"]/n,
+               "mean_combined_fable": agg["cf"]/n, "mean_combined_opus": agg["co"]/n, "n": agg["n"]},
               open(os.path.join(AB, "ab_scores.json"), "w"), indent=1)
     print("saved", os.path.join(AB, "ab_scores.json"))
 
