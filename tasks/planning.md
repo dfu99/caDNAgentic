@@ -1,17 +1,20 @@
 # Planning -- caDNAgentic
 
-## UPDATE 2026-07-04 — A/B full run RELAUNCHED (had stalled at 27/89)
+## UPDATE 2026-07-04 (18:43) — A/B full run at 51/89 paired, LIVE
 
-PI asked "are you also running the Fable vs Opus test?" — it had stalled at 27/89 shapes done-both
-(the launching session ended; background Workflow stopped). **Relaunched** the regenerated
-`scripts/ab_fullrun_workflow.js` (auto-skips done shapes) as Workflow **`wf_11793b90-632`** (task
-`wpgw7afzi`), 62 remaining shapes × 2 = 124 agents, easy→hard, LOCAL CPU (off the GPU pod + A5000).
-Confirmed alive (fresh dirs landing). Fixed `scripts/ab_score.py` KeyError-on-partial-shapes so it
-tallies mid-run. **Current standing (28 paired shapes): structural TIE (Fable 90.5 / Opus 90.0 /100);
-Opus edges craft-combined 105.3 vs 103.5 /120, 12 wins to 6 (10 ties)** — same story as the pilot.
-Figure `figures/ab_scoreboard_2026-07-04.png`. **When it lands:** re-score all 89, render final
-comparison, log the objective, report to PI. Also confirmed the MD backlog pod (RTX 2000 Ada,
-109.6:11363) is saturated 4-wide, backlog 99.8% stable (see lessons #250/#251 for the A5000 guardrail).
+PI asked "how is the A/B going?" (3×). Re-scored from disk: **51 of 89 shapes now paired** (climbing:
+27 → 48 → 51 across resumes). Run is **live** — 16 `experiments/ab_test/` dirs touched in the last 15
+min, currently draining the hard tail (helix bundles 6/12/18/24-HB; organic meshes: heart, Stanford
+bunny, five-pointed star). **Current standing (51 paired): structural DEAD HEAT (Fable 89.3 / Opus 89.4
+/100); Opus edges craft-combined 103.9 vs 102.1 /120, 22 wins to 12 (17 ties)** — same story as the
+pilot, now on ~5× the shapes. Character split holds: Fable stronger on organic/curved (heart, vase, cone,
+tetra), Opus steadier on rectilinear + scale (rects, sheets, cuboids, tubes). Figure
+`figures/ab_scoreboard_2026-07-04.png` (51-shape snapshot). Slack reply delivered (dedup state confirms;
+`/tmp/mc-slack-delivered.json` caDNAgentic sent_at 1783204844). **Durability:** A/B agents ARE the models
+under test → can't be OS-detached like the MD campaign → they die on session cycle; in-session cron
+backstop `9312d29f` auto-resumes on stall + self-finalizes (score all 89 + final report) on completion.
+**When it lands:** re-score all 89, render final comparison, log the objective, report to PI. MD backlog
+pod (RTX 2000 Ada, 109.6:11363) saturated 4-wide, backlog ~99.8% stable (lessons #250/#251 = A5000 guardrail).
 
 ## CHECKPOINT 2026-07-03 — library census + housekeeping
 
