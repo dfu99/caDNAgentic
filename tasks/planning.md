@@ -15,10 +15,14 @@ committed the 07-01/02 changelogs.
 **⚠️ Repo footgun (lesson #249):** `experiments/` is a **symlink to WD_BLACK**; git shows 8039 phantom
 "deletions". NEVER `git add -A` / `git commit -a` — stage specific paths only. Data is safe on the drive.
 
-**NEXT PRIORITY (unchanged — Fable vs Opus A/B, O77/O78):**
-- **Full 89-shape A/B** is the top task but **PI-GATED** — awaiting go on relax length (short 1e5 vs longer)
-  + 89 vs pad-to-100. Do NOT launch the multi-M-token burn without confirmation. Pilot + round 2 are DONE
-  (near-parity: Fable 91.2 = Opus 91.2 structural; Opus +2.2 on the deterministic craft tiebreaker).
+**NEXT PRIORITY — Fable vs Opus A/B full run is LAUNCHED (PI said "yes, do it" 2026-07-03):**
+- **Full run RUNNING** — Workflow `wf_786a4ae9-720` (task wehjln99p), background. 69 shapes × 2 models =
+  **138 agents**, easy→hard, resuming past the ~20 already-complete shapes (generator now auto-detects
+  done-from-disk instead of the stale hardcoded 8). Params I chose (PI said "yes" without specifying):
+  relax = SHORT (1e4 min + 3e4 relax, ~12 min/agent cap, LOCAL CPU — GPU pod stays with the MD backlog);
+  corpus = the 89-shape set (not pad-to-100). **When it lands:** run scripts/ab_score.py over
+  experiments/ab_test/{fable,opus}, render the full-corpus comparison, log the objective, report to PI.
+- Pilot + round 2 were near-parity: Fable 91.2 = Opus 91.2 structural; Opus +2.2 on the craft tiebreaker.
 - **Open rubric work (not gated):** add a model-blind LLM feature-fidelity judge (genus/topology/feature
   correctness) that the deterministic craft metric can't score — build it before the full run.
 - **Backlog** finishes autonomously (~auto_05880 of 14,204). **PI decision:** formalize the `experiments/`

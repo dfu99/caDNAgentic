@@ -5,8 +5,29 @@ Writes the workflow .js to the session scratchpad; launch it with Workflow({scri
 """
 import json, os
 corpus = json.load(open(os.path.join(os.path.dirname(__file__), "ab_corpus.json")))
-done = {'rect_30x40', 'poly_octahedron', 'sor_cone', 'sphere_400bp',
-        'feat_rect_center_hole', 'bundle_24HB_100nm', 'box_hollow_30', 'chimera_dome_on_hexprism'}
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _full_trifecta(d):
+    """A shape dir is 'done' iff it has a design + a relaxed/last conf on disk."""
+    if not os.path.isdir(d):
+        return False
+    files = os.listdir(d)
+    has_design = "design.oxdna" in files or "design.top" in files
+    has_relax = any(("relax" in f) or ("last" in f) or f.endswith(".conf") for f in files)
+    return has_design and has_relax
+
+
+def _done_both(sid):
+    """Skip a shape only when BOTH models already produced a full trifecta (resumable)."""
+    return (_full_trifecta(os.path.join(_REPO, "experiments/ab_test/fable", sid))
+            and _full_trifecta(os.path.join(_REPO, "experiments/ab_test/opus", sid)))
+
+
+# Auto-detect completed shapes from disk (was a hardcoded 8-pilot set that went stale after a
+# partial full-run got ~20 done — re-running them would waste agents). Partial-for-either-model
+# shapes are re-run for both, so the A/B stays paired.
+done = {c["id"] for c in corpus if _done_both(c["id"])}
 HINT = {
  'rectangle': 'direct oxDNA raster emitter (parallel duplexes + periodic inter-helix crossovers so it stays flat); bypass DAEDALUS for thin sheets (lesson #57)',
  'multilayer_sheet': 'direct oxDNA emitter: stack N duplex layers with inter-layer crossovers',
@@ -36,8 +57,8 @@ SHAPES_JS = json.dumps(shapes, indent=0)
 
 JS = '''export const meta = {
   name: 'ab-fable-vs-opus-fullrun',
-  description: 'Full A/B: Fable vs Opus produce the DNA-origami trifecta for the remaining 81 corpus shapes',
-  phases: [{ title: 'Trifecta', detail: '81 shapes x fable/opus = 162 agents, easy->hard' }],
+  description: 'Full A/B: Fable vs Opus produce the DNA-origami trifecta for the remaining corpus shapes',
+  phases: [{ title: 'Trifecta', detail: 'remaining shapes x fable/opus (2 agents/shape), easy->hard' }],
 }
 
 const SCHEMA = {
@@ -87,13 +108,11 @@ log(`full run done: ${clean.length}/${tasks.length} agents returned`);
 return { fullrun: clean };
 '''
 
-out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   "..", "..", ".claude", "projects", "-home-dan-Documents-code-caDNAgentic",
-                   "fa4d093e-5ff4-43da-a592-7e536ed50ae3", "scratchpad", "ab_fullrun_workflow.js")
+# Output path: honor $AB_WORKFLOW_OUT if set, else fall back to a repo-local scratch file that
+# always exists (the caller launches it with Workflow({scriptPath})).
+out = os.environ.get("AB_WORKFLOW_OUT") or os.path.join(_REPO, "scripts", "ab_fullrun_workflow.js")
 out = os.path.abspath(out)
-# fall back to scratchpad if that path is odd
-if not os.path.isdir(os.path.dirname(out)):
-    out = "/tmp/claude-1000/-home-dan-Documents-code-caDNAgentic/fa4d093e-5ff4-43da-a592-7e536ed50ae3/scratchpad/ab_fullrun_workflow.js"
+os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w").write(JS)
 print("wrote", out)
 print("shapes:", len(shapes), "agents:", len(shapes) * 2)
