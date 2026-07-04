@@ -1,5 +1,18 @@
 # Planning -- caDNAgentic
 
+## UPDATE 2026-07-04 — A/B full run RELAUNCHED (had stalled at 27/89)
+
+PI asked "are you also running the Fable vs Opus test?" — it had stalled at 27/89 shapes done-both
+(the launching session ended; background Workflow stopped). **Relaunched** the regenerated
+`scripts/ab_fullrun_workflow.js` (auto-skips done shapes) as Workflow **`wf_11793b90-632`** (task
+`wpgw7afzi`), 62 remaining shapes × 2 = 124 agents, easy→hard, LOCAL CPU (off the GPU pod + A5000).
+Confirmed alive (fresh dirs landing). Fixed `scripts/ab_score.py` KeyError-on-partial-shapes so it
+tallies mid-run. **Current standing (28 paired shapes): structural TIE (Fable 90.5 / Opus 90.0 /100);
+Opus edges craft-combined 105.3 vs 103.5 /120, 12 wins to 6 (10 ties)** — same story as the pilot.
+Figure `figures/ab_scoreboard_2026-07-04.png`. **When it lands:** re-score all 89, render final
+comparison, log the objective, report to PI. Also confirmed the MD backlog pod (RTX 2000 Ada,
+109.6:11363) is saturated 4-wide, backlog 99.8% stable (see lessons #250/#251 for the A5000 guardrail).
+
 ## CHECKPOINT 2026-07-03 — library census + housekeeping
 
 **State:** committed the standing designs-library consolidation (uncommitted since ~06-24): one
