@@ -2726,3 +2726,31 @@ symlink offload from a real deletion: `git check-ignore <path>` says "beyond a s
 IS the 8039-deletion commit, so it needs explicit sign-off, not an autonomous decision.)
 
 Date: 2026-07-03.
+
+## Lesson #250 — oxDNA on the RunPod pod lives in `/workspace/oxDNA`, NOT `~/oxDNA` or `/root/oxDNA`
+
+A liveness probe that checks `~/oxDNA` / `/root/oxDNA` and finds nothing will FALSELY conclude "the pod is
+fresh / oxDNA not installed" and tempt a needless CUDA rebuild. The built binary is
+`/workspace/oxDNA/build/bin/oxDNA`; the run scratch is `/workspace/runs/<name>/`; the remote protocol is
+`/workspace/run_md.sh` (see `run_md_runpod.sh`). `/workspace` is the persistent RunPod volume, so it
+survives pod restarts while `/root` and `~` can look bare. Sibling to #242: prefer the RIGHT probe —
+`nvidia-smi --query-compute-apps` (shows the live `/workspace/oxDNA/build/bin/oxDNA` jobs) and
+`find /workspace -name oxDNA` — over guessing from home dirs. Also: the local driver liveness is
+`pgrep -af md_notrun_campaign` + `pgrep -af run_md_runpod`; the 4 remote GPU jobs are orphans if the local
+driver is dead, so check the driver, not just the pod.
+
+Date: 2026-07-04.
+
+## Lesson #251 — HARD GUARDRAIL: the A5000 pod (`69.30.85.240:22076`) belongs to a DIFFERENT project — never touch it
+
+PI 2026-07-04: caDNAgentic's assigned pod is the RTX 2000 Ada at `213.173.109.6:11363`. The A5000 at
+`69.30.85.240:22076` is for a SEPARATE project (the rare-event / FFS run, `FIND-SNP`). caDNAgentic must
+NEVER `mc runpod register` it, ssh MD jobs to it, or point the runpod registry
+(`development/status/runpod-active.json`) at it. Before launching any GPU batch, confirm
+`mc runpod active` shows `...109.6:11363`. The runner resolves its host from that registry, so the registry
+IS the leak surface — if it ever flips to `...240`, every job leaks. Verified clean this session: the repo
+has zero references to `...240`; the only process on this workstation reaching the A5000 is FIND-SNP's, its
+rightful owner. Isolation is by convention (shared workstation, shared ssh key), so it is the agent's job
+to keep it — do not assume tooling enforces it.
+
+Date: 2026-07-04.
