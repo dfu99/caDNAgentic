@@ -90,7 +90,8 @@ def target_max_dim(shp):
 
 def score_one(model, shp):
     d = os.path.join(AB, model, shp)
-    s = {"model": model, "shape_id": shp, "schematic": 0, "design": 0, "md": 0, "notes": []}
+    s = {"model": model, "shape_id": shp, "schematic": 0, "design": 0, "md": 0, "notes": [],
+         "total": 0, "craft": 0, "combined": 0}
     if not os.path.isdir(d):
         s["notes"].append("no dir"); return s
     # SCHEMATIC (30)
