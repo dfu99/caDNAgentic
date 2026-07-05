@@ -115,10 +115,10 @@ axC.legend(fontsize=8.2, frameon=False, ncol=3, loc="upper center", bbox_to_anch
 for s in ("top","right","left"): axC.spines[s].set_visible(False)
 axC.tick_params(left=False)
 
-fig.suptitle("Fable-5 vs Opus-4.8  —  DNA-origami design A/B  ·  81 / 89 shapes",
+fig.suptitle(f"Fable-5 vs Opus-4.8  —  DNA-origami design A/B  ·  {len(paired)} / 89 shapes (complete)",
              fontsize=14.5, fontweight="bold", x=0.065, ha="left", y=0.965)
-fig.text(0.065, 0.925, "Structural dead heat; Opus edges the craft tiebreaker (crossover density + MD rigidity). "
-                       "Fable favors organic/chimeric; Opus favors scale/rectilinear.",
+fig.text(0.065, 0.925, "Opus edges ahead: +1.0 structural, +2.5 craft-combined, and 28-20 head-to-head on structure. "
+                       "Fable keeps the edge on curved/organic/chimeric shapes.",
          fontsize=9.5, color="#5f6368", ha="left")
 
 out = "figures/ab_scoreboard_2026-07-05.png"

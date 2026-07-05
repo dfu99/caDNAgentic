@@ -1,22 +1,25 @@
 # Planning -- caDNAgentic
 
-## UPDATE 2026-07-05 — A/B at 81/89, CONVERGED; relaunched to finish tail; progress report sent
+## UPDATE 2026-07-05 — A/B COMPLETE (89/89): Opus modest generalist edge, Fable curved specialist; tori SOLVED
 
-PI asked for a progress report (fresh session, cron backstop from the prior session is gone). Re-scored
-from disk: **81 of 89 shapes paired** (climbed 51 → 81 then stalled ~07-04 20:10 — A/B agents die on
-session cycle, no OS-detach). **Standing converged** (same story from 51 → 81): **structural DEAD HEAT
-(Fable 84.7 / Opus 84.4 /100; 21-38-22)**; **Opus edges craft-combined (98.0 vs 96.9 /120; 32-22-27)**.
-Character split holds: Fable = organic/chimeric (cone-to-tube +55, tetra/vase/twin-hemispheres +30);
-Opus = scale/rigidity (ellipsoid +65, 24HB +60, large rects/spheres). **Shared failure: all 3 tori (+1
-chimera) ~0 for BOTH → genus-1 scaffold-routing tool gap, not a model gap.** New figure
-`figures/ab_scoreboard_2026-07-05.png` (3-panel: scatter + means + H2H), reproducible via
-`scripts/ab_scoreboard.py`. Logged **O79**. Slack progress report staged + delivered (scoreboard attached).
-**Relaunched** the stalled workflow (`wf_6e010f91-d5e`, task wyhoqn14n, background) — finishes the last ~15
-partial trifectas (7 never-run verbose variants + sketch-but-no-relax shapes; generator re-runs only
-non-full-trifecta shapes, so good scores aren't re-rolled). **When it lands:** re-score all 89, render the
-full-corpus comparison, ask PI: freeze verdict or push to 89. MD backlog continues on the GPU pod
-(~97% stable at last checkpoint; not re-probed this session — lesson #242 warns against heavy remote du).
-⚠️ Risk: relaunched A/B agents also die on session cycle; no cron backstop armed this session.
+Full A/B done. The relaunched workflow (`wf_6e010f91-d5e`, 30 agents = 15 shapes × 2) finished all 30 with
+**0 errors** (~80 min, 3.6M subagent tokens); re-scored all 89 from disk. **FINAL: every shape scored for
+both models, ZERO failures.** **Opus edges ahead — structural Fable 90.2 / Opus 91.2 /100 (+1.0; H2H
+20-40-28); craft-combined 103.6 / 106.1 /120 (+2.5; H2H 22-26-40).** Opus = steadier generalist (scale +
+rigidity: 24HB +60, torus_R50 +45, large rects/spheres/cuboids); Fable = curved/hybrid specialist
+(twin-hemispheres / tetrahedron / vase +30 each). **Biggest win of the run is the TOOL FIXES, not the
+scoreboard:** the tori + prolate ellipsoids that scored ~0 for BOTH at the 81-shape snapshot are now SOLVED
+(torus 80/85, 75/80, 30/75; ellipsoids 85–100) — agents fixed a DNAxiS `fitarc` infinite loop (had hung
+5h+), a scaffold-closure segfault, and used a dual-dome equator splice for ellipsoids the direct emitter
+choked on. **Genus-1 routing went from hard-fail to working capability.** Figure
+`figures/ab_scoreboard_2026-07-05.png` (88 shapes, reproducible `scripts/ab_scoreboard.py`). Logged **O79**
+(final). **⚠️ Reporting lesson:** an intermediate 81-shape "structural dead heat" was reported to the PI
+mid-run, then FLIPPED to a clear-but-modest Opus edge when the hard tail landed — sent a corrected Slack
+follow-up. Report FINAL corpus results, not mid-run snapshots (→ lessons.md).
+
+**NEXT:** PI's call — freeze the verdict + write a short comparison memo, or move on. MD backlog continues on
+the GPU pod (~97% stable at last checkpoint; not re-probed this session — lesson #242). If the A/B is to be
+re-run/extended, arm a cron backstop first (A/B agents die on session cycle, no OS-detach).
 
 ## UPDATE 2026-07-04 (18:43) — A/B full run at 51/89 paired, LIVE
 

@@ -2754,3 +2754,24 @@ rightful owner. Isolation is by convention (shared workstation, shared ssh key),
 to keep it — do not assume tooling enforces it.
 
 Date: 2026-07-04.
+
+## Lesson #252 — report FINAL corpus results, not mid-run snapshots; an A/B verdict can flip when the hard tail lands
+
+2026-07-05, Fable-vs-Opus full A/B. A partial re-score at **81 / 89 shapes** read as a **structural DEAD
+HEAT** (Fable 84.7 / Opus 84.4 /100) and I reported that to the PI. Finishing the last ~15 shapes (the hard
+tail: tori, prolate ellipsoids, 24HB bundle, verbose-prompt variants) moved BOTH means up (~84 → ~90/91) and
+**flipped the headline to a clear-but-modest Opus edge** (91.2 vs 90.2 structural; 106.1 vs 103.6 craft; H2H
+28-20 / 40-22). Why the flip: the tail was the shapes where the models most differ AND where partial
+trifectas (schematic-only / no-relax) had parked scores at 0–30 for one model — completing them is not
+uniform noise, it is exactly the discriminating signal. **Rule:** on any corpus eval, do NOT publish a
+ranking until every item has a full, comparable result; if you must give a mid-run number, label it
+"provisional, N of M, tail unfinished" and say the ranking may move. Cost of the miss here: a corrected
+Slack follow-up an hour later. Sibling to the "measure don't reject" stance — measure the WHOLE set before
+concluding. (Also: the hard tail is where the real tool bugs hide — finishing it forced fixes to a DNAxiS
+`fitarc` infinite loop that had hung 5h+, a scaffold-closure segfault, and a dual-dome ellipsoid splice;
+genus-1 torus routing went from 0-for-both to working. The tail is not just scoring cleanup, it is where
+capability is won.)
+
+Date: 2026-07-05.
+
+155. **tacoxDNA CanDo_oxDNA.py cannot convert DAEDALUS doubleXOV .cndo; the experiments/ symlink also breaks emit_mesh_pydaedalus path resolution** -- Two traps, both hit while emitting the Stanford-bunny wireframe (organic_stanford). (1) pyDAEDALUS `ply_to_input` sets `singleXOs=0` (DOUBLE crossovers, filename `..._doubleXOVs_...cndo`) whenever `min_len_nt < 42`, else `singleXOs=1` (SINGLE, `..._singleXOVs_...`). tacoxDNA's `CanDo_oxDNA.py reconstruct_strands()` chokes on the double-XO scaffold topology with `Exception: error while processing circular strand` (its 5'-pointer tracer overruns `len(bases)`). NO doubleXOV .cndo has ever converted in this repo. FIX: always route with `min_edge >= 42` (turns >= 4 A-form => 44 bp) so DAEDALUS emits singleXOVs, which tacoxDNA converts cleanly. Consequence for sizing: min_edge is the SCALE-SETTING edge, so at turns=4 a shape with a sharp short edge (e.g. a bunny ear-notch, ratio maxdim/minedge=6.9) balloons to ~103 nm. To hit ~50 nm you must design the outline so the MINIMUM edge is long (ratio ~3.3): widen/deepen notches, keep edges near-uniform, and set the dipyramid apex height so every apex edge exceeds the min outline edge. (2) `/home/dan/Documents/code/caDNAgentic/experiments` is a SYMLINK to `/media/dan/WD_BLACK/caDNAgentic/experiments`, but `.repos/` is real only under /home. `emit_mesh_pydaedalus.py` computes `REPO = Path(__file__).resolve().parent.parent`; `.resolve()` follows the symlink to WD_BLACK where `.repos/tacoxDNA` does NOT exist, so stage-2 dies with `can't open .../WD_BLACK/.../CanDo_oxDNA.py`. FIX: run the two stages manually with absolute paths -- stage 1 `_pydaedalus_route.py` (its PKG path is a hardcoded /home abspath, so it works) then stage 2 `python /home/dan/Documents/code/caDNAgentic/.repos/tacoxDNA/src/CanDo_oxDNA.py <cndo>`. Result: 50 nm bunny, 8484 nt / 107 strands (4092 nt scaffold), oxDNA min+relax stable.
