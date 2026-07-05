@@ -1,5 +1,23 @@
 # Planning -- caDNAgentic
 
+## UPDATE 2026-07-05 — A/B at 81/89, CONVERGED; relaunched to finish tail; progress report sent
+
+PI asked for a progress report (fresh session, cron backstop from the prior session is gone). Re-scored
+from disk: **81 of 89 shapes paired** (climbed 51 → 81 then stalled ~07-04 20:10 — A/B agents die on
+session cycle, no OS-detach). **Standing converged** (same story from 51 → 81): **structural DEAD HEAT
+(Fable 84.7 / Opus 84.4 /100; 21-38-22)**; **Opus edges craft-combined (98.0 vs 96.9 /120; 32-22-27)**.
+Character split holds: Fable = organic/chimeric (cone-to-tube +55, tetra/vase/twin-hemispheres +30);
+Opus = scale/rigidity (ellipsoid +65, 24HB +60, large rects/spheres). **Shared failure: all 3 tori (+1
+chimera) ~0 for BOTH → genus-1 scaffold-routing tool gap, not a model gap.** New figure
+`figures/ab_scoreboard_2026-07-05.png` (3-panel: scatter + means + H2H), reproducible via
+`scripts/ab_scoreboard.py`. Logged **O79**. Slack progress report staged + delivered (scoreboard attached).
+**Relaunched** the stalled workflow (`wf_6e010f91-d5e`, task wyhoqn14n, background) — finishes the last ~15
+partial trifectas (7 never-run verbose variants + sketch-but-no-relax shapes; generator re-runs only
+non-full-trifecta shapes, so good scores aren't re-rolled). **When it lands:** re-score all 89, render the
+full-corpus comparison, ask PI: freeze verdict or push to 89. MD backlog continues on the GPU pod
+(~97% stable at last checkpoint; not re-probed this session — lesson #242 warns against heavy remote du).
+⚠️ Risk: relaunched A/B agents also die on session cycle; no cron backstop armed this session.
+
 ## UPDATE 2026-07-04 (18:43) — A/B full run at 51/89 paired, LIVE
 
 PI asked "how is the A/B going?" (3×). Re-scored from disk: **51 of 89 shapes now paired** (climbing:

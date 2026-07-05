@@ -2178,4 +2178,34 @@ objectives:
       this same checkpoint, so the committed index is now clean JSONL. The 8039
       'experiments/' deletions git shows are NOT real — that tree is a symlink to WD_BLACK (lesson #249);
       committed only the real designs/settings/changelog work.
+    connects_to: O79
+
+  - id: O79
+    date: 2026-07-05
+    statement: Fable-5 vs Opus-4.8 full A/B reached 81/89 shapes — structural dead heat, Opus edges the craft tiebreaker.
+    methodology: |
+      Re-scored the full-run A/B from disk (scripts/ab_score.py measures the actual oxDNA design/relax
+      files, not model self-reports) after the background run climbed 51 -> 81 paired shapes and then
+      stalled overnight (the A/B agents ARE the models under test, so they can't be OS-detached and die on
+      session cycle). Tallied per-shape wins on both the structural score (/100) and the craft-combined
+      score (/120 = structural + crossover-density + MD-rigidity tiebreaker), rendered a fresh 3-panel
+      scoreboard (scripts/ab_scoreboard.py: per-shape scatter + mean bars + head-to-head record), and
+      relaunched the stalled workflow to finish the last ~15 partial trifectas (7 never-run verbose-prompt
+      variants + shapes that emitted a sketch/design but no relax pass; the generator re-runs only shapes
+      lacking a full trifecta on disk, so good scores are not re-rolled).
+    metrics:
+      paired: "81 of 89 corpus shapes scored for both models"
+      structural: "mean Fable 84.7 vs Opus 84.4 /100 — dead heat; head-to-head 21 Fable / 22 Opus / 38 ties"
+      craft_combined: "mean Fable 96.9 vs Opus 98.0 /120 — Opus edge; head-to-head 22 Fable / 32 Opus / 27 ties"
+      character_split: "Fable wins organic/chimeric (cone-to-tube +55, tetrahedron/vase/twin-hemispheres +30); Opus wins scale/rigidity (ellipsoid +65, 24HB bundle +60, large rects/spheres +15)"
+      shared_failures: "all 3 tori score ~0 for BOTH models + 1 chimera (hemi-octahedron) — a scaffold-routing tool gap, not a model gap"
+    figures:
+      - figures/ab_scoreboard_2026-07-05.png
+    conclusions: |
+      The picture converged: across 51 -> 81 shapes the story never changed. On 'can it produce a valid
+      DNA-origami design' the two models are interchangeable; Opus holds a slight edge on structural
+      soundness/craft (denser crossovers, stiffer relaxed bodies), Fable has better taste on hard
+      curved/hybrid geometry. The shared torus failures point the next tool-building effort at genus-1
+      scaffold routing rather than at either model. Relaunched run self-scores on completion; when it
+      lands, re-render the full-89 comparison and give the PI the call: freeze the verdict or push to 89.
     connects_to: null
