@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-06 — per-shape A/B infographic delivered; both campaigns triaged
+
+**Recently completed (this session — see O80, O81; details in UPDATE (a)/(b)/(c) below):**
+1. **Per-shape A/B infographic** (PI request, then upgraded) — 15-page PDF (`ab_infographic.py`): per shape =
+   label · prompt · shared TARGET render · Fable & Opus each with scaffold-only nt + produced + relaxed renders.
+   Plus the earlier dumbbell + color-coded table + CSV (`ab_per_shape_compare.py`). All reproducible; sent to PI.
+2. **Campaign triage** — found BOTH background campaigns dead. Restarted the backlog validator (pod GPU 0%→65%,
+   10 oxDNA jobs, 9,379 NOT_RUN left). Fixed the generative daemon's ~2-week silent counter-crash (self-healing
+   `_resume_index`). Purged 16 nt=0 daemon-churn entries from the manifest (back to 15,873 clean).
+3. Logged O80 + O81, lessons #156–#159, figure `figures/campaign_recovery_2026-07-06.png`.
+
+**NEXT PRIORITY:**
+1. **⚠️ Re-enable the "never stops" generative campaign** (currently PAUSED). One env fix: repoint `emit_*.py`'s
+   `.repos/dnaxis` at the /home abspath — it currently resolves through the `experiments/` symlink to WD_BLACK
+   where `.repos` is absent (lessons #155/#159). Then verify ONE real generation produces nt>0, then uncomment
+   the `daemon_watchdog` cron line (backup: `/tmp/cron_backup_2026-07-06.txt`). This is the only blocker.
+2. **Backlog validator** drains autonomously (~9.4k NOT_RUN). Monitor by REAL progress (md_notrun_progress.jsonl
+   growth), not heartbeat (#156). Re-probe pod each session (#242) — don't assume "continues on the pod".
+3. **(PI's call)** freeze the A/B verdict + a short comparison memo, or pivot to new shape families / a different
+   cut of the infographic (one-shape-per-page print, single tall PNG).
+
 ## UPDATE 2026-07-06 (c) — PI upgraded the ask to a full per-shape INFOGRAPHIC — DELIVERED
 
 PI: "the list needs to be an infographic … label, prompt, then the 4-tuple for both Fable and Opus:

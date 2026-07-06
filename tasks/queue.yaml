@@ -396,3 +396,28 @@ queue:
   completed: 2026-06-25 03:09
   commits: 7
   notes: Recovered completion from done marker after stale session.
+- objective: How is our A/B between Fable and opus going?
+  priority: 3
+  status: completed
+  added: 2026-07-04 18:28
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-07-04 18:33
+  completed: 2026-07-04 18:40
+  notes: Recovered completion from staged Slack response after stale session.
+- objective: Give me a thorough list and table as a line-by-line comparison graphic
+    of each shapes
+  priority: 3
+  status: completed
+  added: 2026-07-06 01:36
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-07-06 01:37
+  completed: 2026-07-06 01:48
+  commits: 1
+  notes: 'Per-shape Fable-vs-Opus comparison delivered (all 88 shapes): dumbbell graphic
+    + color-coded table + CSV (scripts/ab_per_shape_compare.py, reproducible). Struct
+    F90.2/O91.2, craft F103.6/O106.1, craft H2H F22-O40-26T. Staged to Slack. Also:
+    restarted the dead backlog validator, fixed the 2-week counter-crash in the generative
+    daemon, flagged its dnaxis-path generation bug (watchdog paused). See tasks/planning.md
+    2026-07-06 (a)/(b).'

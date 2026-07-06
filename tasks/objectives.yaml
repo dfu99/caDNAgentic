@@ -2213,3 +2213,59 @@ objectives:
       working capabilities for the whole toolkit. Lesson: report FINAL corpus results, not mid-run snapshots
       — the 81-shape "dead heat" flipped to a clear-but-modest Opus edge once the hard tail landed.
     connects_to: null
+
+  - id: O80
+    date: 2026-07-06
+    statement: Found both background campaigns dead; restarted the validator, fixed a 2-week daemon counter-crash, flagged a generation-path bug.
+    methodology: |
+      Re-probed the GPU pod (don't-assume-liveness lesson) instead of trusting the last checkpoint. BOTH
+      campaigns were down: the backlog validator (md_notrun_campaign.py) had died ~2 days earlier on a session
+      cycle, and the generative "never stops" daemon (campaign_daemon.py) had a heartbeat stale for ~2 WEEKS.
+      Root-caused the daemon: daemon_counter.txt was empty -> int('') ValueError at startup, BEFORE the first
+      heartbeat write, so the 30-min cron watchdog (which only checks heartbeat AGE, not exit status) kept
+      "relaunching" a daemon that never lived. Fixed with a self-healing _resume_index() (empty/corrupt counter
+      -> resume from max existing auto_NNNNN, never 0) + seeded the counter. Restarted the validator detached
+      (nohup, RUNPOD_SLOTS=4). Fixing the crash EXPOSED a 2nd bug: generation writes nt=0 empty designs because
+      emit_*.py points at /media/dan/WD_BLACK/.../.repos/dnaxis which no longer exists (real repo is local;
+      WD_BLACK is exfat = no symlink). Paused the watchdog cron (reversible, backed up) rather than churn empties,
+      and surgically purged the 16 nt=0 churn entries the daemon wrote to the manifest before I stopped it.
+    metrics:
+      daemon_down: "generative daemon heartbeat stale 2026-06-22 -> 07-06 (~14 days); watchdog relaunched every 30 min, all crashed pre-heartbeat"
+      validator_down: "~48 h (last progress 2026-07-04 03:03 EDT, auto_07350)"
+      pod_recovery: "GPU util 0% -> 65% after restart; 10 oxDNA jobs on the pod; 9,379 NOT_RUN designs left"
+      cleanup: "purged 16 nt=0 daemon-churn entries (auto_14940-14962) from the manifest; back to 15,873 clean records"
+    figures:
+      - figures/campaign_recovery_2026-07-06.png
+    conclusions: |
+      The validator (real backlog work) is restored and the pod is busy again. The generative daemon needs one
+      env fix (repoint emit_*.py's dnaxis path to the local repo) before re-enabling its watchdog. The durable
+      lesson is a monitoring gap: a heartbeat-age watchdog is BLIND to a process that crashes before its first
+      heartbeat — it will "relaunch" forever and report healthy-looking churn. Verify liveness by exit status /
+      real output, not just heartbeat freshness.
+    connects_to: O81
+
+  - id: O81
+    date: 2026-07-06
+    statement: Delivered per-shape Fable-vs-Opus A/B artifacts on PI request — a comparison graphic + table + CSV, then a full infographic.
+    methodology: |
+      PI asked for a line-by-line per-shape comparison, then upgraded the ask to an infographic. Built two
+      reproducible tools. (1) scripts/ab_per_shape_compare.py: a 2-panel dumbbell (structural /100 + craft /120,
+      Fable vs Opus, sorted by craft margin) + a winner-tinted color-coded table + a thorough CSV, all from
+      ab_scores.json. (2) scripts/ab_infographic.py: for all 88 shapes, renders target (schematic.ply, via a new
+      edge/face-aware _render_target since prismatic targets are edge-based PLYs), produced (design.oxdna) and
+      relaxed (relaxed.conf) via collage_bunny.backbone -- cached + parallel (8 workers, ~440 panels) -- then
+      assembles a 15-page landscape PDF: per shape = label, prompt, category/difficulty, winner, shared target,
+      and for BOTH models scaffold-only nt (ab_scores 'scaffold_len', not the 2x dsDNA count) + produced + relaxed.
+    metrics:
+      corpus: "88 shapes, both models; structural mean Fable 90.2 / Opus 91.2 (/100), craft 103.6 / 106.1 (/120), craft H2H Fable 22 / Opus 40 / 26 ties"
+      infographic: "15-page PDF, 5.7 MB, ~440 render panels, 7 honest n/a (model never produced a completed relaxed conf)"
+      insight_examples: "scaffold routing is model-specific -- block 25nm cube: Fable 1,138 nt vs Opus 7,600 nt; Fable n/a on largest torus while Opus built+relaxed a clean ring"
+    figures:
+      - figures/ab_per_shape_infographic_2026-07-06.pdf
+      - figures/ab_per_shape_dumbbell_2026-07-06.png
+      - figures/ab_per_shape_table_2026-07-06.png
+    conclusions: |
+      The infographic surfaces what the aggregate scoreboard could not: per-shape scaffold routing differences
+      (economical vs brute-force), and visible relaxation damage / outright failures shown side by side. It is
+      the PI-facing artifact for the A/B result and is fully reproducible from the committed scripts.
+    connects_to: null
