@@ -1,5 +1,19 @@
 # Planning -- caDNAgentic
 
+## UPDATE 2026-07-06 (c) — PI upgraded the ask to a full per-shape INFOGRAPHIC — DELIVERED
+
+PI: "the list needs to be an infographic … label, prompt, then the 4-tuple for both Fable and Opus:
+scaffold length (nt, scaffold-only NOT 2× dsDNA), target render, produced design, oxDNA-relaxed design."
+Built `scripts/ab_infographic.py` (reproducible): renders target (edge/face-aware `_render_target` from
+`schematic.ply`) + produced (`design.oxdna`) + relaxed (`relaxed.conf`) via `collage_bunny.backbone`, cached +
+parallel (8 workers, ~440 panels), then assembles a **15-page landscape PDF** —
+`figures/ab_per_shape_infographic_2026-07-06.pdf` (5.7 MB). One block/shape: label · prompt · category/diff ·
+winner · shared TARGET · Fable(scaffold-nt, produced, relaxed) · Opus(same). Scaffold-nt from
+`ab_scores.json` `scaffold_len` (per model). 7/440 cells are honest n/a (model never produced a completed
+relaxed conf, e.g. Fable on torus_R50_r12). Fix that made it work: prismatic targets (block/rect/bundle/tube)
+are **edge-based** PLYs (`element edge`), which the faces-only `render_blueprint` rendered blank —
+`_render_target` draws edges (Line3DCollection). Sent PDF to PI (Slack).
+
 ## UPDATE 2026-07-06 (b) — PI asked for a line-by-line per-shape A/B comparison graphic — DELIVERED
 
 PI pivoted mid-session: "thorough list and table as a line-by-line comparison graphic of each shape."
