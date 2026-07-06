@@ -12,10 +12,16 @@
 3. Logged O80 + O81, lessons #156–#159, figure `figures/campaign_recovery_2026-07-06.png`.
 
 **NEXT PRIORITY:**
-1. **⚠️ Re-enable the "never stops" generative campaign** (currently PAUSED). One env fix: repoint `emit_*.py`'s
-   `.repos/dnaxis` at the /home abspath — it currently resolves through the `experiments/` symlink to WD_BLACK
-   where `.repos` is absent (lessons #155/#159). Then verify ONE real generation produces nt>0, then uncomment
-   the `daemon_watchdog` cron line (backup: `/tmp/cron_backup_2026-07-06.txt`). This is the only blocker.
+1. **Generation is now FIXED + VERIFIED** ✅ (this checkpoint). Added a `/home`-repo fallback to
+   `emit_hemisphere_dnaxis.py` (line ~187) and `emit_mesh_pydaedalus.py` (line ~26) so `.repos` resolves to the
+   real /home path instead of the WD_BLACK symlink target (lessons #155/#159). All THREE daemon families now
+   emit nt>0: SoR 1,092 · polyhedron 2,232 · spacecurve 5,586 nt. **Re-enabling the daemon is now a 1-command
+   action** (uncomment `daemon_watchdog` in crontab; backup `/tmp/cron_backup_2026-07-06.txt`). ⚠️ **PI DECISION
+   (why not auto-done): re-enabling starts a 24/7 GPU-MD campaign that COMPETES with the running backlog
+   validator for the single RTX 2000 Ada** (both want RUNPOD_SLOTS=4 → oversubscription). Choose pod owner:
+   (a) switch pod to the never-stops generator (mandate; stop validator), or (b) keep draining the 9,379 backlog
+   (validator) and re-enable the generator later. Left paused pending this call (rule #5: ongoing compute spend).
+   NOTE: emit_*.py fixes live on WD_BLACK (experiments/ symlink) — NOT git-committed (lesson #249).
 2. **Backlog validator** drains autonomously (~9.4k NOT_RUN). Monitor by REAL progress (md_notrun_progress.jsonl
    growth), not heartbeat (#156). Re-probe pod each session (#242) — don't assume "continues on the pod".
 3. **(PI's call)** freeze the A/B verdict + a short comparison memo, or pivot to new shape families / a different
