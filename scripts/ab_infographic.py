@@ -28,7 +28,10 @@ WORKERS = int(arg("--workers", "8"))
 
 # ---------- data ----------
 corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
-scores = json.load(open(os.path.join(AB, "ab_scores.json")))["scores"]
+_scores_src = os.path.join(AB, "ab_scores.json")
+if not os.path.exists(_scores_src):   # committed snapshot fallback (WD_BLACK symlink may be offline)
+    _scores_src = os.path.join(ROOT, "data", "ab_test", "ab_scores.json")
+scores = json.load(open(_scores_src))["scores"]
 sc = {}
 for s in scores:
     sc[(s["shape_id"], s["model"])] = s

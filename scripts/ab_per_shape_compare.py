@@ -20,6 +20,8 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "experiments", "ab_test", "ab_scores.json")
+if not os.path.exists(SRC):   # committed snapshot fallback (WD_BLACK symlink may be offline)
+    SRC = os.path.join(ROOT, "data", "ab_test", "ab_scores.json")
 FIGDIR = os.path.join(ROOT, "figures"); os.makedirs(FIGDIR, exist_ok=True)
 
 FAB = "#E69F00"   # Fable  — orange (Okabe-Ito, colorblind-safe)
