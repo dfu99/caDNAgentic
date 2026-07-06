@@ -1,5 +1,36 @@
 # Planning -- caDNAgentic
 
+## UPDATE 2026-07-06 (b) — PI asked for a line-by-line per-shape A/B comparison graphic — DELIVERED
+
+PI pivoted mid-session: "thorough list and table as a line-by-line comparison graphic of each shape."
+Built `scripts/ab_per_shape_compare.py` (reproducible; reads `experiments/ab_test/ab_scores.json`). Emits, one
+row per shape (all 88):
+- `figures/ab_per_shape_dumbbell_2026-07-06.png` — 2-panel dumbbell (structural /100 + craft /120), Fable
+  orange vs Opus blue, sorted by craft margin (Fable-favored top → Opus-favored bottom).
+- `figures/ab_per_shape_table_2026-07-06.png` — color-coded table, winner-tinted rows, every sub-score.
+- `experiments/ab_test/ab_per_shape_compare.csv` — thorough list incl. crossover density.
+Numbers reproduce O79 exactly: struct F 90.2 / O 91.2; craft F 103.6 / O 106.1; craft H2H F22–O40–26T. The
+curved-specialist(Fable)/scale-generalist(Opus) split reads straight down the sorted page. Sent to PI (Slack).
+
+## UPDATE 2026-07-06 (a) — campaign forensics: BOTH campaigns were down; validator restarted, generator flagged
+
+Re-probed the pod (lesson #242): **BOTH background campaigns were dead.**
+1. **Backlog validator** (`md_notrun_campaign.py`, drains NOT_RUN via `run_md_runpod --gpu`) died 07-04 03:03
+   EDT on a session cycle (last entry auto_07350). **Restarted** detached (nohup, PID re-launched, RUNPOD_SLOTS=4,
+   9,379 NOT_RUN left) — verified real (oxDNA procs on the pod). This is the useful pod work now.
+2. **Generative daemon** (`campaign_daemon.py`, the PI "never stops" campaign) had a heartbeat **stale since
+   2026-06-22 (~2 wks)**. Root cause: `daemon_counter.txt` was EMPTY → `int('')` ValueError at startup, BEFORE
+   the heartbeat write, so the 30-min watchdog kept "relaunching" a daemon that never lived (it only checks
+   heartbeat age, not exit status). **Fixed** `campaign_daemon.py` with a self-healing `_resume_index()`
+   (empty/corrupt counter → resume from max existing auto_NNNNN, never 0) + seeded the counter. BUT fixing the
+   crash exposed a 2nd bug: generation writes **nt=0 empty** designs because `emit_*.py` points at
+   `/media/dan/WD_BLACK/caDNAgentic/.repos/dnaxis` which **doesn't exist** (real repo is at
+   `~/Documents/code/caDNAgentic/.repos/dnaxis`; WD_BLACK is exfat = no symlink fix). So I **paused the
+   daemon_watchdog cron** (commented, reversible; backup `/tmp/cron_backup_2026-07-06.txt`) rather than let it
+   churn empty designs into the manifest. **⚠️ NEXT: point emit_*.py's dnaxis path at the local repo (env var or
+   edit), then uncomment the watchdog cron.** Counter fix is on WD_BLACK (experiments/ symlink) — NOT git-committed
+   (lesson #249); documented here.
+
 ## UPDATE 2026-07-06 — MD backlog campaign was DEAD ~2 days; RESTARTED (verified) + PI progress report
 
 **Found the GPU pod idle.** `md_notrun_campaign.py` (the local driver that pushes to the pod via
