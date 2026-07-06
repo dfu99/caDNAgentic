@@ -1,5 +1,22 @@
 # Planning -- caDNAgentic
 
+## UPDATE 2026-07-06 — MD backlog campaign was DEAD ~2 days; RESTARTED (verified) + PI progress report
+
+**Found the GPU pod idle.** `md_notrun_campaign.py` (the local driver that pushes to the pod via
+`run_md_runpod.sh --gpu`) died **2026-07-04 03:03 EDT** on a session cycle — last progress entry `auto_07350`,
+GPU 0% since. NOT a crash: pod disk fine (73% of the 2.3P netFS), oxDNA binary intact, same pod
+(`213.173.109.6:11363`, RTX 2000 Ada, unchanged host/port so no pod restart). The driver just wasn't detached.
+**Restarted verified-working:** cleared 4 stale slot-locks, relaunched `nohup … --gpu --all-notrun
+--smallest-first --workers 4 --steps 1e5` (PID 3130293, RUNPOD_SLOTS=4, explicit pod env). Confirmed real: 8
+local push/pull procs, **6 oxDNA procs on the pod** (GPU 0% only because first jobs are in the CPU-min phase).
+**9,379 NOT_RUN designs left** (manifest labels 9,525; ~97% stable of all MD-run to date). Detached this time so
+it survives session cycle. Log: `logs/md_campaign_restart_2026-07-06.log`. **Lesson reinforced (#242 / keep-pod-full):**
+the driver must be nohup+disown'd — subagent/session processes die on cycle; re-probe pod liveness each session,
+don't assume "continues on the pod."
+
+**Progress report sent to PI** (Slack): A/B DONE (below) + pod restarted. **Open PI call:** freeze the A/B verdict
++ write a 1-page comparison memo, or move on. Backlog now drains autonomously again.
+
 ## UPDATE 2026-07-05 — A/B COMPLETE (89/89): Opus modest generalist edge, Fable curved specialist; tori SOLVED
 
 Full A/B done. The relaunched workflow (`wf_6e010f91-d5e`, 30 agents = 15 shapes × 2) finished all 30 with
