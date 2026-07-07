@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caddna-harness"
+version = "0.1.0"
+description = "Agentic DNA-origami generation with token-cost metering and oxDNA/PDB export"
+readme = "caddna_harness/README.md"
+requires-python = ">=3.9"
+dependencies = ["anthropic>=0.40"]
+
+[project.scripts]
+caddna-gen = "caddna_harness.cli:main"
+
+[tool.setuptools]
+packages = ["caddna_harness"]
+
+[tool.setuptools.package-data]
+caddna_harness = ["pricing.json", "README.md"]
