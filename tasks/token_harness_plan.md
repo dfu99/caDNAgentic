@@ -32,6 +32,22 @@ Headline = variance: sphere burned ~30× the capsule for the same task class. `b
 OUTPUT tokens (the dominant cost, $25/1M vs $5/1M input on Opus); exact input/cache is what a key adds.
 => the full study runs on the subscription, no key. Next: add a `backend="workflow"` metered route + run it.
 
+## UPDATE 2026-07-07 (b) — FULL STUDY RUN on the subscription (100 gens) — DONE
+
+`dna-repeatability-robustness-study` workflow (wf_418fb6f3-f2e), 100 agents, 0 errors, 2.5 min,
+2.15M subagent tokens. Post-processed by `scripts/study_report.py` (joins journal identity +
+per-agent transcript tokens; prices via CostMeter). Figure `figures/study_table_2026-07-07.png`;
+raw `data/ab_test/study_results.csv`. **Findings (10 curved shapes × [5 trials + 5 permutations]):**
+- **Token cost:** generation output ≈552 tok/structure (uniform); ~$0.26/structure Opus-eq ($25.58/100),
+  DOMINATED by the fixed ~36k Claude-Code sub-agent context (system prompt+tools), NOT the shape. Lean API ≈2k.
+- **Repeatability:** unambiguous shapes perfectly repeatable (sphere_30/45 CV=0 — model always maps nm/3→radius);
+  ambiguous shapes vary run-to-run (capsule_40 scaffold CV=0.44, cone_40 0.36 — "40 nm long" underdetermines radius).
+- **Robustness:** mostly stable to rewording (CV<0.03); exception capsule_60 (CV=0.59, 2/5 phrasings valid).
+- **Reproducible failures (capability floor):** sphere_24, cone_25 fail 5/5 (too small — nick_scaffold can't place a
+  nick); ellipsoids fail the direct path (need dual-dome). 63/100 valid.
+- **Lesson:** budget.spent() is a SHARED pool (contaminated my first proof's per-agent numbers); per-agent
+  transcripts are ground truth. Metering CC sub-agents measures CC overhead, not intrinsic gen cost (output tok is clean).
+
 ## Blocker (SDK path only) for exact input/cache accounting
 
 **No `anthropic` SDK + no `ANTHROPIC_API_KEY` in this environment.** The SDK backend (the
