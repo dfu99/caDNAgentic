@@ -19,7 +19,20 @@ then, for **10–20 structures**, test **repeatability** (same prompt × 5 trial
 Demonstrated without an API key: cost meter (Opus $0.026 / 2k tok; Fable 2×), permutations,
 local sphere generation (scaffold 777 nt in 4.5 s), oxDNA + PDB export.
 
-## Blocker for the live token measurement
+## UPDATE 2026-07-07 — metering ON THE SUBSCRIPTION works (no API key)
+
+PI pushback: "you can't meter on subscription?" — correct, I over-stated the key requirement.
+Claude Code IS a metered env; a workflow reads `budget.spent()` (output-token) deltas per agent.
+Live proof (`meter-on-subscription` workflow, wf_1fa1d4bc-ddf, 3 structures, 42 s, subscription):
+- sphere 36 nm → 14,299 output tok, scaffold 777 nt ✓
+- capsule ~40 nm → 377 output tok, scaffold 3,171 nt ✓
+- ellipsoid 40×20×20 → 481 output tok, FAILED (local ellipsoid path needs the dual-dome route)
+- total 15,157 output tok; 63,697 total incl. ~16k/agent fixed Claude-Code overhead (input).
+Headline = variance: sphere burned ~30× the capsule for the same task class. `budget.spent()` exposes
+OUTPUT tokens (the dominant cost, $25/1M vs $5/1M input on Opus); exact input/cache is what a key adds.
+=> the full study runs on the subscription, no key. Next: add a `backend="workflow"` metered route + run it.
+
+## Blocker (SDK path only) for exact input/cache accounting
 
 **No `anthropic` SDK + no `ANTHROPIC_API_KEY` in this environment.** The SDK backend (the
 one that measures real token cost) can't run here. Generation in the A/B ran through the
