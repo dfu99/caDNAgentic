@@ -1,5 +1,27 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-08 — token-cost harness + subscription-metered reliability study shipped
+
+**Recently completed (this session — see O82, lessons #160–162; details in UPDATE 2026-07-07 (a)/(b) + token_harness_plan.md):**
+1. **`caddna_harness`** — installable pkg (prompt→structure with token cost metered, oxDNA/PDB export, CLI
+   `caddna-gen`). Committed; a per-shape A/B infographic + pipeline were preserved (git-pushed offsite + WD_BLACK).
+2. **Generation FIXED** — `/home`-repo fallback in `emit_hemisphere_dnaxis.py` + `emit_mesh_pydaedalus.py`;
+   all 3 families emit nt>0 (lessons #155/#159).
+3. **Metering on the SUBSCRIPTION proven** (no API key) via per-agent transcripts; **full study run** — 100 gens
+   (10 curved shapes × [5 trials + 5 diction-permutations]), table + side-by-side infographic (renders +
+   phrasings + per-trial token cost). Key result: unambiguous shapes perfectly repeatable (CV=0), ambiguous
+   ones vary run-to-run (CV≤0.44); output ~552 tok/structure; failures reproducible.
+
+**NEXT PRIORITY (PI's call):**
+1. **Extend / deepen the study** (options, PI to steer): (a) add polyhedra/rects/bundles (slower emitters) for
+   breadth; (b) measure the INTRINSIC per-token cost via the harness `backend="sdk"` API path (needs a key on
+   the box) or the full code-writing regime (~$120); (c) pin ambiguous dims to test whether that removes the
+   run-to-run variance (lesson #162).
+2. **⚠️ Still open from 07-06: the "never-stops" generative campaign is PAUSED** (watchdog off). Generation is
+   fixed; re-enabling is a pod-allocation decision (competes with the backlog validator for the single GPU).
+   Backlog validator status not re-probed this session (lesson #242) — re-probe before assuming it's still draining.
+3. Otherwise: caddna_harness productization (real cadnano/scadnano export for lattice-native designs; package + publish).
+
 ## CHECKPOINT 2026-07-06 — per-shape A/B infographic delivered; both campaigns triaged
 
 **Recently completed (this session — see O80, O81; details in UPDATE (a)/(b)/(c) below):**

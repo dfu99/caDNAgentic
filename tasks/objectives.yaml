@@ -2269,3 +2269,37 @@ objectives:
       (economical vs brute-force), and visible relaxation damage / outright failures shown side by side. It is
       the PI-facing artifact for the A/B result and is fully reproducible from the committed scripts.
     connects_to: null
+
+  - id: O82
+    date: 2026-07-08
+    statement: Built an installable token-cost DNA-generation harness; ran a subscription-metered repeatability + prompt-robustness study over 100 generations.
+    methodology: |
+      Built caddna_harness (installable pkg): CostMeter (token->USD from anthropic response.usage +
+      committed pricing), pluggable generation backends (Anthropic tool-use SDK = shippable metered path;
+      no-LLM local = testable at $0), oxDNA+PDB export (cadnano flagged n/a for curved/wireframe), a
+      diction-permutation generator, a repeatability+robustness study runner, and a CLI (caddna-gen).
+      Proved metering works ON THE SUBSCRIPTION (no API key): a Claude Code workflow spawns one generation
+      agent per structure and the per-agent TRANSCRIPTS (agent-*.jsonl usage) give ground-truth tokens
+      (budget.spent() is a shared pool and was contaminated — corrected). Ran the full study: 10 curved
+      shapes x [5 identical trials + 5 diction-permutations] = 100 agents, each choosing emitter params
+      from the NL prompt; joined workflow journal (identity) + transcripts (tokens); priced via CostMeter.
+      Emitted a color-coded table + a side-by-side infographic (5 repeat + 5 permute renders/shape, each
+      captioned with chosen radius, scaffold nt, and per-trial token cost; permute cells print the reworded prompt).
+    metrics:
+      run: "100 generations, 0 agent errors, 2.5 min, 2.15M subagent tokens; 63/100 valid"
+      token_cost: "generation OUTPUT ~552 tok/structure (clean); ~$0.26/structure Opus-eq ($25.58/100), dominated by the fixed ~33-40k Claude-Code sub-agent context (system prompt+tools), NOT the shape; lean API ~2k"
+      repeatability: "unambiguous shapes perfectly repeatable (sphere_30/45 scaffold CV=0 — model always maps nm/3->radius); ambiguous shapes vary run-to-run (capsule_40 CV=0.44, cone_40 0.36 — 'N nm long' underdetermines radius)"
+      robustness: "mostly stable to rewording (scaffold CV<0.03); exception capsule_60 (CV=0.59, only 2/5 phrasings valid)"
+      failures: "reproducible capability floor — sphere_24, cone_25 fail 5/5 (too small for a scaffold nick), ellipsoids fail the direct path (need dual-dome)"
+    figures:
+      - figures/study_table_2026-07-07.png
+      - figures/study_infographic_2026-07-07.pdf
+      - figures/harness_overview_2026-07-07.png
+    conclusions: |
+      Agentic DNA generation is perfectly repeatable when the prompt fully determines the design and
+      stochastic when it underdetermines a parameter (radius) — a concrete, measurable reliability result,
+      now visualized. Rewording rarely changes the output; failures are a reproducible capability floor.
+      Metering on the subscription works (transcript-accurate) but mostly measures Claude-Code sub-agent
+      overhead; the intrinsic generation is ~550 output tokens, so the lean-API backend is the right
+      instrument for true per-token cost. The harness is installable and the study is fully reproducible.
+    connects_to: null
