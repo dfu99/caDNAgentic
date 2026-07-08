@@ -19,7 +19,8 @@
    run-to-run variance (lesson #162).
 2. **⚠️ Still open from 07-06: the "never-stops" generative campaign is PAUSED** (watchdog off). Generation is
    fixed; re-enabling is a pod-allocation decision (competes with the backlog validator for the single GPU).
-   Backlog validator status not re-probed this session (lesson #242) — re-probe before assuming it's still draining.
+   Backlog validator CONFIRMED healthy 2026-07-08 03:11 (PID 3162615, draining, pod 53% GPU / 5 oxDNA procs) —
+   the 07-06 detached restart survived. So the pod IS busy with the validator; re-enabling the generator would contend.
 3. Otherwise: caddna_harness productization (real cadnano/scadnano export for lattice-native designs; package + publish).
 
 ## CHECKPOINT 2026-07-06 — per-shape A/B infographic delivered; both campaigns triaged
