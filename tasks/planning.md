@@ -20,6 +20,12 @@
 2. Alternatively (PI's call): swap the study's default render to the solid renderer everywhere; extend the study
    to polyhedra/rects; or the still-open items below (re-enable paused generator; harness productization).
 
+**Infra state (re-probed 2026-07-10, lesson #242):** the backlog validator **COMPLETED** — `DONE: 2801/9379
+relaxed in 5118 min`, drained the entire NOT_RUN backlog; the driver is no longer running (backlog work is
+finished, not stalled). The GPU pod is now running a **different project (RL-Arm training)** at 100% GPU. So
+re-enabling the paused DNA generative daemon would now contend with RL-Arm, not the validator — that pod-
+allocation call is between DNA generation and RL-Arm. Generative daemon remains paused (watchdog off).
+
 ## CHECKPOINT 2026-07-08 — token-cost harness + subscription-metered reliability study shipped
 
 **Recently completed (this session — see O82, lessons #160–162; details in UPDATE 2026-07-07 (a)/(b) + token_harness_plan.md):**
