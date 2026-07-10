@@ -1,5 +1,25 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-10 — shape-fidelity investigation (PI catch): render fixed, emitter conflation root-caused
+
+**Recently completed (this session — see O83, lessons #163/#164):**
+1. **Geometry + fidelity investigation** (PI: "sphere≈paraboloid; sphere isn't a sphere, it's 3 circles").
+   Parsed the study oxDNA coords → radial profiles (`scripts/geometry_check.py`) + built a **solid SoR
+   renderer** (`scripts/fidelity_render.py`). Findings: the "3 circles" was a bare-backbone RENDER artifact
+   (the sphere IS a coarse sphere, solid-rendered); but 3 of 5 families (sphere/paraboloid/cone) are
+   **conflated** — the emitter builds a truncated half-dome that DNAxiS mirrors into a symmetric shell,
+   symmetrizing every wide-base taper. Only capsule (true cylinder) is distinct. Corrected targets rendered.
+   Key separation: the O82 study measured PROCESS-repeatability, NOT shape fidelity.
+
+**NEXT PRIORITY (asked PI; awaiting go):**
+1. **Emitter fidelity surgery** — build the FULL asymmetric SoR profile WITHOUT the mirror so paraboloid=open
+   bowl (r 0→R) and cone=funnel (r R→0); verify with `geometry_check.py`; then re-render the whole study with
+   the solid renderer. ⚠️ Real change to a pipeline whose DNA routing is validated — do carefully, verify each
+   shape's geometry + that origami is still valid (nt>0, scaffold closed). NOT rushed. Emitter is on WD_BLACK
+   (experiments/ symlink) — fix persists on disk, document (not git-committable, lesson #249).
+2. Alternatively (PI's call): swap the study's default render to the solid renderer everywhere; extend the study
+   to polyhedra/rects; or the still-open items below (re-enable paused generator; harness productization).
+
 ## CHECKPOINT 2026-07-08 — token-cost harness + subscription-metered reliability study shipped
 
 **Recently completed (this session — see O82, lessons #160–162; details in UPDATE 2026-07-07 (a)/(b) + token_harness_plan.md):**

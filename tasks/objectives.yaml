@@ -2303,3 +2303,31 @@ objectives:
       overhead; the intrinsic generation is ~550 output tokens, so the lean-API backend is the right
       instrument for true per-token cost. The harness is installable and the study is fully reproducible.
     connects_to: null
+
+  - id: O83
+    date: 2026-07-10
+    statement: Investigated shape fidelity (PI catch) — renders misleading; DNAxiS mirror conflates sphere/paraboloid/cone; study measures process, not fidelity.
+    methodology: |
+      PI observed the study renders looked wrong ("sphere and paraboloid look the same; sphere isn't a
+      sphere, it's 3 circles / a cylinder"). Parsed the generated oxDNA coordinates (scripts/geometry_check.py)
+      into radial profiles r(z) along the surface-of-revolution axis: the "sphere" IS a correct sqrt(R^2-z^2)
+      bulge (3->9->3, a coarse sphere), but "paraboloid" comes out as the SAME symmetric bulge, not a one-sided
+      bowl. Built a solid surface-of-revolution renderer (scripts/fidelity_render.py, revolving r(z)) — the
+      "3 circles" was a bare-backbone-trace artifact; the solid render shows a real (coarse) sphere. Root-caused
+      the conflation: the emitter builds a truncated half-dome (z=0->z_max, cut at min_r=max(8,R/2)) which the
+      DNAxiS routing mirrors into a closed symmetric shell, symmetrizing every wide-base taper. Rendered
+      as-generated vs corrected-target profiles (bowl / funnel / sphere) side by side.
+    metrics:
+      conflation: "3 of 5 shape families collapse to the same bulge (sphere/paraboloid/cone); only capsule stays distinct (true constant-radius cylinder)"
+      sphere_is_ok: "sphere_30 radial profile 3->9->3 over 21 rings = a genuine (coarse) sphere; the misleading picture was the render, not the geometry"
+      corrected_spec: "paraboloid should be an open bowl (r 0->R base->rim), cone a funnel (r R->0), rendered as the fix target"
+    figures:
+      - figures/geometry_check_2026-07-08.png
+      - figures/fidelity_solid_2026-07-09.png
+    conclusions: |
+      The repeatability/robustness study (O82) measured PROCESS-repeatability (same prompt -> same output — still
+      valid), NOT shape fidelity. The render was misleading (fixed: always solid-render DNA SoR structures, not
+      backbone traces). The emitter only faithfully makes spheres/ellipsoids/capsules; paraboloid and cone need a
+      non-mirroring full-range build — scoped but NOT applied, since it risks breaking the validated DNAxiS
+      routing. Durable separation: "reliable generation" != "correct geometry"; verify both, separately.
+    connects_to: null
