@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-13 — design-report format codified as the `design-infographic` skill; all 3 reports rerun
+
+**Recently completed (this session — see O84, lesson #250):**
+1. **`design-infographic` skill** (`.claude/skills/design-infographic/SKILL.md` + `scripts/design_infographic.py`).
+   PI: *"write a skill so you remember the format better than memory."* One parametrized builder (manifest →
+   collision-free HTML `<table>` → Chrome PDF, base64 images) + 3 adapters. Fixed **7-column** schema in the PI's
+   exact order: **Trial·notes | Prompt | Token cost | bp(scaffold only) | Schematic | Design | Relaxed**.
+2. **All three reports rerun, one consistent format** (montage `figures/report_consistency_2026-07-13.png`):
+   `report_ab_2026-07-13.pdf` (176 rows / 54 pp), `report_permute_2026-07-13.pdf` (50 rows / 13 pp),
+   `report_fidelity_2026-07-13.pdf` (5 rows / 2 pp — the fidelity targets now in the infographic style too).
+3. **bp rule enforced** (PI): bp = scaffold strand only; dsDNA total demoted to a sub-note. **Honest columns:**
+   token cost metered for permute, `n/a` for A/B (pre-harness) + fidelity (deterministic); relaxed populated for
+   A/B (~94%), explicit "MD not run" for permute/fidelity (no oxDNA locally, pod on RL-Arm).
+
+**NEXT PRIORITY (PI's call — unchanged from 07-10, still awaiting go):**
+1. **Emitter fidelity surgery** — full asymmetric SoR profile WITHOUT the DNAxiS mirror so cone=funnel /
+   paraboloid=open bowl actually build (the fidelity report's one CONFLATED row). Real change to validated DNA
+   routing — do carefully, verify geometry + valid origami. Would let the fidelity report's cone/paraboloid rows
+   show a faithful design, and (with GPU) fill the "MD not run" relaxed column for permute/fidelity.
+2. Alternatively: re-enable the paused generative daemon (contends with RL-Arm for the pod); harness productization.
+
 ## CHECKPOINT 2026-07-10 — shape-fidelity investigation (PI catch): render fixed, emitter conflation root-caused
 
 **Recently completed (this session — see O83, lessons #163/#164):**

@@ -2793,3 +2793,22 @@ Date: 2026-07-05.
 163. **The DNAxiS SoR emitter conflates shape families — "sphere" and "paraboloid" produce the SAME symmetric bulge (PI 2026-07-08).** Parsed the study structures' oxDNA coordinates (`scripts/geometry_check.py`): radius-vs-axis profile of sphere_30 is a proper √(R²−z²) bulge (3→9→3, so it IS a coarse sphere, NOT a cylinder), but "paraboloid" comes out as the same symmetric bulge instead of a one-sided BOWL (r=0 at the base, wide at the rim). So `paraboloid_profile`/`make_profile` don't yield distinct geometry vs sphere. The `capsule` IS a true cylinder (constant radius). The bare `collage_bunny` backbone render of a short scaffold over ~21 thin rings reads as "stacked circles / cylinder", underselling the actual (coarse) sphere. IMPLICATION: the repeatability/robustness study is valid (same prompt → same output) but **shape FIDELITY is not validated** — the shape labels are only as good as the emitter. Before any shape-fidelity claim: (a) fix paraboloid/cone/ellipsoid profiles to be genuinely distinct, (b) sanity-check the nm→DNAxiS-radius mapping (these are small), (c) render filled surfaces, not bare backbones. Figure `figures/geometry_check_2026-07-08.png`. Date: 2026-07-08.
 
 164. **Fidelity pass (PI 2026-07-09): the "sphere looks like 3 circles" was a RENDER artifact; the real bug is the DNAxiS mirror conflating 3 of 5 shapes.** Solid surface-of-revolution renders (`scripts/fidelity_render.py`, revolving the oxDNA r(z)) show the "sphere" IS a coarse ring-banded SPHERE — the bare `collage_bunny` backbone trace of a short scaffold just read as stacked circles. But the emitter/DNAxiS pipeline builds a truncated half-dome (z=0→z_max, cut at min_r=max(8,R/2)) and mirrors it into a closed symmetric shell, so EVERY wide-base taper — sphere, paraboloid, cone — collapses to the same symmetric bulge. Only capsule (constant-radius cylinder) stays distinct. FIX (scoped, not yet applied — needs care not to break the validated DNAxiS routing): build the FULL asymmetric profile without the mirror so paraboloid=open bowl (r 0→R) and cone=funnel (r R→0); and use the solid renderer for legibility. TAKEAWAYS: (1) always solid-render DNA SoR structures, not backbone traces, before judging shape; (2) a symmetrizing build step silently destroys asymmetric-shape fidelity; (3) the repeatability study measured process-repeatability, NOT shape fidelity — keep those claims separate. Figure `figures/fidelity_solid_2026-07-09.png`. Date: 2026-07-09.
+
+## #250 — Design reports have ONE codified format: the `design-infographic` skill (don't rebuild from memory)
+
+PI (2026-07-13): *"write a skill so you remember the format better than it was in memory."* The canonical
+per-trial DNA-origami report is now `.claude/skills/design-infographic/SKILL.md` + `scripts/design_infographic.py`.
+Fixed **7-column** row schema, same for every experiment: **Trial·notes | Prompt | Token cost | bp(scaffold
+only) | Schematic(goal) | DNA-origami design | Relaxed(oxDNA MD)**. Hard rules baked in:
+- **bp = scaffold strand ONLY** (single longest strand via `scaffold_len_from_top`). Staples hybridize to form
+  dsDNA but are the SAME base pairs — the doubled total is a grey sub-note, NEVER the headline number.
+- **Token cost is metered or honestly `n/a`** — never a reconstructed/guessed number in the cell (lesson #160).
+  Metered source = per-agent transcripts summed + CostMeter (`scripts/study_report.py`); `budget.spent()` is a
+  contaminated shared pool, do not use it. A/B predates the harness → `n/a`; fidelity is deterministic → `n/a`.
+- **Collision-free layout = HTML `<table>` → headless-Chrome PDF**, base64-embedded images. Do NOT hand-place
+  text/objects in matplotlib for these (that is where it collided; PI: "you're bad at collisions").
+- **Always eyeball page 1** (`pdftoppm -png -f1 -l1` then Read the PNG) before shipping.
+To report a NEW batch: write `adapter_<name>()` returning `(manifest, (title, subtitle, caveats, stem))` with
+`ROW_KEYS`, register in `ADAPTERS`. Reuse `render_structure` / `render_ideal` / `scaffold_len_from_top`.
+Relaxed renders live at `experiments/ab_test/{model}/<shape>/relaxed.conf`; permute/fidelity have none yet
+(no oxDNA locally, pod on RL-Arm) → shown as explicit "MD not run", not blank.

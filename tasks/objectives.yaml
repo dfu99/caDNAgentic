@@ -2331,3 +2331,34 @@ objectives:
       non-mirroring full-range build — scoped but NOT applied, since it risks breaking the validated DNAxiS
       routing. Durable separation: "reliable generation" != "correct geometry"; verify both, separately.
     connects_to: null
+
+  - id: O84
+    date: 2026-07-13
+    statement: Codified the per-trial infographic report as a reusable skill; ran it consistently on all three experiments (A/B, fidelity, permutation).
+    methodology: |
+      PI asked to (a) capture the infographic format in a SKILL so it stops living in memory, (b) extend the
+      style to the shape-fidelity targets, and (c) rerun it on the Fable/Opus A/B test, the shape-fidelity pass,
+      and the prompt-permutation 5x trials so all reports come out consistently. Built scripts/design_infographic.py:
+      one parametrized builder (manifest -> collision-free HTML table -> PDF via headless Chrome, CSS auto-layout,
+      base64-embedded images) plus three data adapters. Fixed 7-column row schema in the PI's exact order:
+      Trial/notes | Prompt | Token cost | bp(scaffold only) | Schematic(goal) | DNA-origami design | Relaxed(oxDNA MD).
+      Enforced the bp rule: scaffold = single longest strand (scaffold_len_from_top parses the .top); the doubled
+      dsDNA count is shown only as a grey sub-note, never the headline. Wrote .claude/skills/design-infographic/SKILL.md
+      documenting schema, data sources, render conventions, token-cost ground truth, and how to add an experiment.
+    metrics:
+      reports: "3 PDFs, one format: report_ab (176 rows / 54 pp / 16.5 MB), report_permute (50 rows / 13 pp), report_fidelity (5 rows / 2 pp)"
+      columns: "7 fixed columns identical across all three reports (consistency was the deliverable)"
+      bp_rule: "bp = scaffold strand only (e.g. block_20x20x10: Fable 1273 nt vs Opus 576 nt scaffold); dsDNA total demoted to sub-note"
+      token_cost: "metered for permute (per-agent transcripts, e.g. 615 tok/$0.34); honest n/a for A/B (predates harness) and fidelity (deterministic regen)"
+      relaxed: "populated for A/B (~94% via relaxed.conf); explicit 'MD not run' for permute+fidelity (no oxDNA locally; pod on RL-Arm)"
+    figures:
+      - figures/report_consistency_2026-07-13.png
+      - figures/report_ab_2026-07-13.pdf
+      - figures/report_permute_2026-07-13.pdf
+      - figures/report_fidelity_2026-07-13.pdf
+    conclusions: |
+      The report format is now a codified skill (design-infographic), not a memory — any future batch renders
+      identically by writing a small adapter. All three reports are visually verified collision-free (HTML/CSS,
+      not hand-placed matplotlib). Honest data boundaries preserved: token cost and relaxed-model columns are
+      filled where the data exists and explicitly marked where it does not, rather than faked for uniformity.
+    connects_to: null

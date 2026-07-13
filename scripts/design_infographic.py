@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""design-infographic — the CANONICAL per-trial DNA-origami infographic report.
+
+Codifies the report format the PI wants (2026-07-13) so it is reproducible instead of
+living in memory. ONE row per trial; columns in this FIXED order:
+
+  1. Trial / notes  — trial name + free notes  ("shape fidelity pass · sphere · trial 1")
+  2. Prompt         — the verbatim natural-language request
+  3. Token cost     — LLM generation cost (output tok · $ Opus-equiv), or an honest N/A
+  4. bp (scaffold)  — SCAFFOLD strand length in nt ONLY (the single longest strand);
+                      never the doubled dsDNA nt count formed once staples hybridize
+  5. Schematic      — the target/goal shape (ideal surface-of-revolution or target mesh)
+  6. Design model   — the as-designed DNA origami, rendered from its oxDNA coordinates
+  7. Relaxed model  — the oxDNA-relaxed DNA origami (or an explicit "MD not run")
+
+Rendered as a COLLISION-FREE HTML table -> PDF via headless Chrome (CSS auto-layout — no
+hand-placed text/objects, which is where matplotlib assembly went wrong). Images are embedded
+as base64 data URIs so each PDF is self-contained.
+
+Run:
+  python scripts/design_infographic.py --experiment ab        # Fable vs Opus A/B (88 shapes x 2 models)
+  python scripts/design_infographic.py --experiment fidelity  # shape-fidelity pass (5 corrected refs)
+  python scripts/design_infographic.py --experiment permute   # prompt-permutation 5x (10 shapes x 5)
+  python scripts/design_infographic.py --experiment all
+Writes figures/report_<experiment>_<date>.{html,pdf}.
+
+To report a NEW experiment: write an adapter that returns a manifest (list of row dicts with
+the keys in ROW_KEYS) plus a title/subtitle/caveats, then call build_report(). See the three
+adapters below (adapter_ab / adapter_fidelity / adapter_permute) for the pattern.
+"""
+import os, sys, csv, glob, json, base64, subprocess, datetime, textwrap
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.join(ROOT, "scripts")
+FIG = os.path.join(ROOT, "figures")
+CACHE = os.path.join(FIG, "report_cache"); os.makedirs(CACHE, exist_ok=True)
+AB = os.path.join(ROOT, "experiments", "ab_test")
+sys.path.insert(0, SCRIPTS); sys.path.insert(0, ROOT)
+TODAY = datetime.date.today().isoformat()
+
+ROW_KEYS = ("group", "trial", "notes", "prompt", "token_cost",
+            "scaffold_nt", "n_nt", "schematic", "design", "relaxed")
+
+# ----------------------------------------------------------------------------- primitives
+def scaffold_len_from_top(top):
+    """bp size the PI asked for: the SINGLE longest strand (the scaffold), in nt — NOT the
+    doubled dsDNA count. oxDNA .top: line1 = '<N> <n_strands>'; each row = '<strand> <base>..'."""
+    try:
+        counts, total = {}, None
+        with open(top) as f:
+            hdr = f.readline().split()
+            total = int(hdr[0]) if hdr else None
+            for line in f:
+                p = line.split()
+                if p:
+                    counts[p[0]] = counts.get(p[0], 0) + 1
+        return (max(counts.values()) if counts else None), total
+    except Exception:
+        return None, None
+
+def _b64(path, maxw=220):
+    """Embed a PNG as a data URI, downsampled to maxw px (cells display <=150px, so full-res
+    renders just bloat the PDF). Falls back to the raw bytes if Pillow is unavailable."""
+    if not path or not os.path.exists(path) or os.path.getsize(path) < 200:
+        return None
+    data = open(path, "rb").read()
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(data))
+        if im.width > maxw:
+            h = max(1, int(im.height * maxw / im.width))
+            im = im.convert("RGB").resize((maxw, h), Image.LANCZOS)
+            buf = io.BytesIO(); im.save(buf, format="PNG", optimize=True); data = buf.getvalue()
+    except Exception:
+        pass
+    return "data:image/png;base64," + base64.b64encode(data).decode()
+
+def render_structure(top, conf, out):
+    """As-designed / relaxed oxDNA render (reuses the project's collage_bunny.backbone)."""
+    if os.path.exists(out) and os.path.getsize(out) > 2500:
+        return out
+    if not (top and conf and os.path.exists(top) and os.path.exists(conf)):
+        return None
+    try:
+        from collage_bunny import backbone
+        backbone(top, conf, out)
+        return out if os.path.exists(out) and os.path.getsize(out) > 2500 else None
+    except Exception as e:
+        print("  render_structure FAIL %s: %s" % (os.path.basename(out), type(e).__name__))
+        return None
+
+def ideal_profile(shape, R=10.0):
+    """Ideal surface-of-revolution profile r(z) for the SCHEMATIC (goal-shape) column."""
+    import numpy as np
+    s = shape.lower()
+    if "ellip" in s:
+        a = 2.0; z = np.linspace(-a*R, a*R, 48); r = R*np.sqrt(np.maximum(1-(z/(a*R))**2, 0))
+    elif "capsule" in s:
+        L = 1.4*R; z = np.linspace(-L-R, L+R, 64)
+        r = np.where(np.abs(z) <= L, R, np.sqrt(np.maximum(R*R-(np.abs(z)-L)**2, 0)))
+    elif "cyl" in s or "tube" in s:
+        L = 2.0*R; z = np.linspace(-L, L, 40); r = np.full_like(z, R)
+    elif "cone" in s:
+        H = 2.2*R; z = np.linspace(0, H, 44); r = R*np.maximum(1-z/H, 0)
+    elif "parab" in s:
+        H = 2.0*R; z = np.linspace(0, H, 44); r = R*np.sqrt(np.maximum(z/H, 0))   # OPEN bowl
+    else:  # sphere (default)
+        z = np.linspace(-R, R, 44); r = np.sqrt(np.maximum(R*R-z*z, 0))
+    return z, r
+
+def render_ideal(shape, out, color="#7fb3ff"):
+    """Solid-revolved ideal schematic for curved shapes (matches fidelity_render style)."""
+    if os.path.exists(out) and os.path.getsize(out) > 2500:
+        return out
+    import numpy as np, matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt  # noqa
+    z, r = ideal_profile(shape)
+    th = np.linspace(0, 2*np.pi, 60); Z, T = np.meshgrid(z, th); Rr = np.tile(r, (len(th), 1))
+    fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111, projection="3d")
+    ax.plot_surface(Rr*np.cos(T), Rr*np.sin(T), Z, color=color, alpha=0.92, linewidth=0, shade=True)
+    m = max(abs(z).max(), r.max()) or 1
+    ax.set_xlim(-m, m); ax.set_ylim(-m, m); ax.set_zlim(z.min(), z.max())
+    ax.set_box_aspect((1, 1, (z.max()-z.min())/(2*m)+0.01)); ax.axis("off"); ax.view_init(elev=12, azim=35)
+    fig.subplots_adjust(0, 0, 1, 1); fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+    return out if os.path.exists(out) else None
+
+def _pick(*cands):
+    for c in cands:
+        if c and os.path.exists(c) and os.path.getsize(c) > 40:
+            return c
+    return None
+
+# ----------------------------------------------------------------------------- HTML report
+def build_report(manifest, title, subtitle, caveats, out_stem):
+    """manifest: list of dicts with ROW_KEYS. Emits collision-free HTML -> PDF (Chrome)."""
+    def imgcell(path, na):
+        u = _b64(path)
+        return ('<img src="%s">' % u) if u else ('<span class="na">%s</span>' % na)
+
+    body = []
+    last_group = None
+    for row in manifest:
+        g = row.get("group")
+        if g and g != last_group:
+            body.append('<tr class="grouprow"><td colspan="7">%s</td></tr>' % g)
+            last_group = g
+        scaf = row.get("scaffold_nt"); nnt = row.get("n_nt")
+        bp = ("<b>%s</b> nt" % scaf) if scaf else "&mdash;"
+        bp_sub = ("<span class='sub'>ds ~%s nt total</span>" % nnt) if nnt else ""
+        notes = row.get("notes") or ""
+        body.append(
+            "<tr>"
+            '<td class="trial"><b>%s</b>%s</td>'
+            '<td class="prompt">%s</td>'
+            '<td class="tok">%s</td>'
+            '<td class="bp">%s%s</td>'
+            '<td class="img">%s</td>'
+            '<td class="img">%s</td>'
+            '<td class="img">%s</td>'
+            "</tr>" % (
+                row.get("trial", ""),
+                ("<br><span class='notes'>%s</span>" % notes) if notes else "",
+                row.get("prompt", "") or "<span class='na'>&mdash;</span>",
+                row.get("token_cost", "") or "<span class='na'>&mdash;</span>",
+                bp, ("<br>" + bp_sub) if bp_sub else "",
+                imgcell(row.get("schematic"), "n/a"),
+                imgcell(row.get("design"), "no design"),
+                imgcell(row.get("relaxed"), "MD not run"),
+            ))
+
+    cav = "".join("<li>" + c + "</li>" for c in caveats)
+    CSS = """<style>
+ @page { size: A4 landscape; margin: 10mm 8mm 12mm; }
+ * { box-sizing: border-box; }
+ body { font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; color:#1a1a1a; margin:0; font-size:10px; }
+ h1 { font-size:19px; color:#12335c; margin:0 0 2px; }
+ .sub2 { color:#555; font-size:11px; margin:0 0 6px; }
+ .caveat { background:#eef3fb; border-left:4px solid #12335c; padding:7px 12px; border-radius:4px; margin:6px 0 10px; font-size:10px; }
+ .caveat ul { margin:3px 0 0; padding-left:18px; } .caveat li { margin:1px 0; }
+ table { border-collapse:collapse; width:100%; table-layout:fixed; }
+ col.c-trial{width:14%} col.c-prompt{width:15%} col.c-tok{width:8%} col.c-bp{width:7%}
+ col.c-img{width:18.66%}
+ thead th { background:#12335c; color:#fff; text-align:left; padding:5px 6px; font-size:9.5px; }
+ td { border:1px solid #dde3ec; padding:5px 6px; vertical-align:top; }
+ tr { break-inside:avoid; page-break-inside:avoid; }
+ td.trial { font-size:9.6px; color:#12335c; }
+ td.prompt { font-size:9.4px; color:#233; font-style:italic; }
+ td.tok { font-size:9.4px; font-weight:600; color:#7a4d00; }
+ td.bp { font-size:10px; color:#1a5b34; text-align:center; }
+ td.img { text-align:center; padding:3px; }
+ td.img img { max-width:100%; max-height:150px; border:1px solid #e2e7ee; border-radius:4px; }
+ .na { color:#b33; font-size:9px; font-style:italic; }
+ .notes { color:#666; font-size:9px; font-style:normal; }
+ .sub { color:#888; font-size:8px; }
+ tr.grouprow td { background:#dce6f5; color:#12335c; font-weight:700; font-size:11px; padding:5px 8px; }
+ .foot { color:#888; font-size:8.5px; margin-top:10px; }
+</style>"""
+    THEAD = ('<table><colgroup><col class="c-trial"><col class="c-prompt"><col class="c-tok">'
+             '<col class="c-bp"><col class="c-img"><col class="c-img"><col class="c-img"></colgroup>'
+             '<thead><tr><th>Trial &middot; notes</th><th>Prompt</th><th>Token cost</th>'
+             '<th>bp (scaffold&nbsp;only)</th><th>Schematic (goal)</th><th>DNA-origami design</th>'
+             '<th>Relaxed (oxDNA MD)</th></tr></thead><tbody>')
+    html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + title + '</title>'
+            + CSS + '</head><body>'
+            + '<h1>' + title + '</h1>'
+            + '<p class="sub2">' + subtitle + '</p>'
+            + '<div class="caveat"><b>How to read every row</b> &mdash; columns are fixed across all '
+              'caDNAgentic reports:<ul>' + cav + '</ul></div>'
+            + THEAD + "".join(body) + '</tbody></table>'
+            + '<p class="foot">caDNAgentic &middot; design-infographic skill &middot; ' + TODAY
+            + ' &middot; bp = single scaffold strand (staple-hybridized dsDNA NOT double-counted). '
+              'Reproducible: <code>python scripts/design_infographic.py</code></p>'
+            + '</body></html>')
+
+    out_html = os.path.join(FIG, out_stem + ".html")
+    open(out_html, "w").write(html)
+    out_pdf = os.path.join(FIG, out_stem + ".pdf")
+    cmd = ["google-chrome", "--headless", "--disable-gpu", "--no-sandbox",
+           "--no-pdf-header-footer", "--print-to-pdf=" + out_pdf, "file://" + out_html]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    ok = os.path.exists(out_pdf) and os.path.getsize(out_pdf) > 3000
+    print("  wrote %s (%d KB html) -> pdf %s (%d KB)" % (
+        os.path.basename(out_html), len(html)//1024, "OK" if ok else "FAIL",
+        (os.path.getsize(out_pdf)//1024) if ok else 0))
+    if not ok:
+        print("  chrome stderr:", (r.stderr or "")[-300:])
+    return out_pdf if ok else None
+
+# ----------------------------------------------------------------------------- adapters
+BP_RULE = "<b>bp (scaffold only)</b>: the single longest strand in nt. Staples that hybridize to the scaffold form dsDNA but are the SAME base pairs &mdash; not double-counted."
+COLS_DOC = [
+    "<b>Trial &middot; notes</b>: experiment &middot; shape &middot; trial, plus a one-line note (verdict / model choice).",
+    "<b>Prompt</b>: the verbatim natural-language request that produced the design.",
+    "<b>Token cost</b>: LLM output tokens &middot; Opus-equivalent $ for generating this design (where metered).",
+    BP_RULE,
+    "<b>Schematic</b>: the goal shape (ideal surface-of-revolution or target mesh) &mdash; what was asked for.",
+    "<b>DNA-origami design</b>: the as-designed structure rendered from its oxDNA coordinates.",
+    "<b>Relaxed</b>: the same structure after oxDNA molecular-dynamics relaxation (or 'MD not run').",
+]
+
+def adapter_ab():
+    corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
+    sp = _pick(os.path.join(AB, "ab_scores.json"), os.path.join(ROOT, "data", "ab_test", "ab_scores.json"))
+    scores = {(s["shape_id"], s["model"]): s for s in json.load(open(sp))["scores"]}
+    abcache = os.path.join(FIG, "ab_infographic_cache")
+    shapes = sorted({sid for (sid, m) in scores})
+    MODLAB = {"fable": "Fable-5", "opus": "Opus-4.8"}
+    manifest = []
+    for sid in shapes:
+        meta = corpus.get(sid, {})
+        for model in ("fable", "opus"):
+            s = scores.get((sid, model))
+            if not s:
+                continue
+            d = os.path.join(AB, model, sid)
+            tgt = _pick(os.path.join(abcache, "%s__target.png" % sid))
+            prod = _pick(os.path.join(abcache, "%s__%s_prod.png" % (sid, model)))
+            relax = _pick(os.path.join(abcache, "%s__%s_relax.png" % (sid, model)))
+            # fall back to live render off the WD_BLACK design/relaxed files if cache missing
+            if not prod:
+                prod = render_structure(_pick(os.path.join(d, "design.top")),
+                                        _pick(os.path.join(d, "design.oxdna")),
+                                        os.path.join(CACHE, "ab_%s_%s_prod.png" % (sid, model)))
+            f, o = scores.get((sid, "fable")), scores.get((sid, "opus"))
+            win = ""
+            if f and o and f.get("combined") is not None and o.get("combined") is not None:
+                win = ("Fable wins" if f["combined"] > o["combined"]
+                       else "Opus wins" if o["combined"] > f["combined"] else "tie")
+            note = "%s &middot; %s &middot; combined %s/120%s" % (
+                meta.get("category", ""), meta.get("difficulty", ""), s.get("combined", "?"),
+                (" &middot; " + win) if win else "")
+            manifest.append({
+                "group": "%s  &mdash;  %s" % (sid, meta.get("prompt", "")),
+                "trial": "A/B &middot; %s &middot; %s" % (MODLAB[model], sid),
+                "notes": note,
+                "prompt": meta.get("prompt", ""),
+                "token_cost": "not metered<br><span class='sub'>(A/B predates the token harness)</span>",
+                "scaffold_nt": s.get("scaffold_len"), "n_nt": s.get("n_nt"),
+                "schematic": tgt, "design": prod, "relaxed": relax,
+            })
+    cav = COLS_DOC + ["<b>This report</b>: 88 shapes &times; 2 models. Relaxed = oxDNA <code>relaxed.conf</code> (~94% of trials). "
+                      "Token cost was not recorded for the A/B run (it predates the metering harness); it is reconstructable from per-agent transcripts but not shown to avoid unverified numbers."]
+    return manifest, ("Fable-5 vs Opus-4.8 &mdash; per-shape DNA-origami A/B infographic",
+                      "Every shape, both models: prompt &rarr; schematic &rarr; as-designed &rarr; oxDNA-relaxed, with scaffold bp. caDNAgentic %s." % TODAY,
+                      cav, "report_ab_%s" % TODAY)
+
+def _perms_for(sid, base):
+    from caddna_harness import permute
+    return permute(base, 5, include_original=False)
+
+def adapter_permute():
+    PROMPTS = {
+        "sphere_30": "Make a sphere with a diameter of 30 nm.", "sphere_45": "Make a sphere with a diameter of 45 nm.",
+        "sphere_24": "Make a small sphere, 24 nm in diameter.", "ellipsoid_40": "Make an ellipsoid, roughly 40 by 20 by 20 nm.",
+        "ellipsoid_50": "Make a prolate ellipsoid, about 50 nm long and 25 nm wide.", "capsule_40": "Make a capsule, about 40 nm long.",
+        "capsule_60": "Make a capsule (rounded cylinder), roughly 60 nm long.", "cone_40": "Make a cone, about 40 nm tall.",
+        "cone_25": "Make a small cone, ~25 nm tall.", "paraboloid_40": "Make a paraboloid dish, about 40 nm across."}
+    ORDER = ["sphere_30", "sphere_45", "paraboloid_40", "cone_40", "capsule_40", "capsule_60",
+             "ellipsoid_50", "ellipsoid_40", "sphere_24", "cone_25"]
+    rows = {}
+    with open(os.path.join(ROOT, "data", "ab_test", "study_results.csv")) as f:
+        for r in csv.DictReader(f):
+            rows[(r["shape_id"], r["mode"], int(r["trial"]))] = r
+    scache = os.path.join(FIG, "study_render_cache")
+    manifest = []
+    for sid in ORDER:
+        base = PROMPTS[sid]
+        perms = _perms_for(sid, base)
+        family = sid.split("_")[0]
+        sch = render_ideal(family, os.path.join(CACHE, "ideal_%s.png" % family))
+        for t in range(5):
+            r = rows.get((sid, "permute", t))
+            valid = bool(r) and str((r or {}).get("ok")) in ("True", "true", "1")
+            design = _pick(os.path.join(scache, "%s_permute_%d.png" % (sid, t)))
+            if valid and r:
+                out = r.get("output_tokens") or "?"
+                try: cost = "$%.2f" % float(r.get("cost_usd"))
+                except Exception: cost = ""
+                tok = "%s tok<br><span class='sub'>%s</span>" % (out, cost)
+                note = "chose %s R%s" % (r.get("chosen_shape", "?"), r.get("chosen_radius", "?"))
+                scaf, nnt = (int(r["scaffold_nt"]) if r.get("scaffold_nt") else None,
+                             int(r["n_nt"]) if r.get("n_nt") else None)
+            else:
+                out = (r or {}).get("output_tokens") or "?"
+                tok = "%s tok<br><span class='sub'>(failed)</span>" % out
+                note = "FAILED (no design produced)"; scaf = nnt = None; design = None
+            manifest.append({
+                "group": "%s  &mdash;  &ldquo;%s&rdquo;" % (sid, base),
+                "trial": "permute &middot; %s &middot; v%d" % (sid, t+1),
+                "notes": note, "prompt": perms[t], "token_cost": tok,
+                "scaffold_nt": scaf, "n_nt": nnt,
+                "schematic": sch, "design": design, "relaxed": None,
+            })
+    cav = COLS_DOC + ["<b>This report</b>: 10 curved shapes &times; 5 diction-permutations of the same request (robustness). "
+                      "Token cost IS metered here (per-agent transcripts, Opus-equivalent $). MD relaxation was out of scope for this run, so Relaxed = 'MD not run'."]
+    return manifest, ("Prompt-permutation robustness &mdash; 5&times; per shape",
+                      "Same meaning, 5 rewordings each: does the pipeline produce the same design? With per-trial token cost. caDNAgentic %s." % TODAY,
+                      cav, "report_permute_%s" % TODAY)
+
+def adapter_fidelity():
+    # corrected reference set regenerated by regen_fidelity.py (deterministic emitter call)
+    REF = [("sphere", "Make a sphere, 30 nm in diameter.", "#0072B2",
+            "faithful &mdash; symmetric radial bulge, closed shell"),
+           ("ellipsoid", "Make a prolate ellipsoid, ~50 nm long, 24 nm wide.", "#3a9fd6",
+            "faithful &mdash; long-axis / short-axis matches the aspect ratio"),
+           ("capsule", "Make a capsule (rounded cylinder), ~60 nm long.", "#8e44ad",
+            "faithful &mdash; constant-radius body with rounded caps"),
+           ("cylinder", "Make an open tube, ~24 nm across.", "#16a085",
+            "faithful &mdash; constant radius, open ends"),
+           ("cone", "Make a cone, ~40 nm tall.", "#2ca02c",
+            "CONFLATED &mdash; closed-shell router mirrors the taper into a symmetric bulge; needs a mesh emitter")]
+    manifest = []
+    for i, (shape, prompt, col, verdict) in enumerate(REF):
+        d = os.path.join("/tmp", "fidelity_ref", shape)
+        top = _pick(os.path.join(d, "chimera.top"))
+        conf = _pick(os.path.join(d, "chimera.oxdna"))
+        scaf, nnt = scaffold_len_from_top(top) if top else (None, None)
+        sch = render_ideal(shape, os.path.join(CACHE, "ideal_%s.png" % shape), color=col)
+        design = render_structure(top, conf, os.path.join(CACHE, "fid_%s_design.png" % shape))
+        manifest.append({
+            "group": "%s%s" % (shape, "  (see note: needs a different emitter)" if shape == "cone" else ""),
+            "trial": "shape-fidelity &middot; %s &middot; trial 1" % shape,
+            "notes": verdict, "prompt": prompt,
+            "token_cost": "n/a<br><span class='sub'>(deterministic regen; see permute report for LLM cost)</span>",
+            "scaffold_nt": scaf, "n_nt": nnt,
+            "schematic": sch, "design": design, "relaxed": None,
+        })
+    cav = COLS_DOC + ["<b>This report</b>: the corrected shape-fidelity reference set (fidelity pass). Schematic = the TRUE goal profile "
+                      "(a real cone is a funnel, not a bulge). These are regenerated deterministically by the emitter, so there is no per-design LLM token cost; "
+                      "the equivalent LLM-driven cost is in the permutation report. MD relaxation not run for this set."]
+    return manifest, ("Shape-fidelity targets &mdash; corrected reference set",
+                      "What each shape name means as a measurable target vs. what the emitter builds. caDNAgentic %s." % TODAY,
+                      cav, "report_fidelity_%s" % TODAY)
+
+# ----------------------------------------------------------------------------- CLI
+ADAPTERS = {"ab": adapter_ab, "fidelity": adapter_fidelity, "permute": adapter_permute}
+
+def run(which):
+    print("== building %s report ==" % which)
+    manifest, (title, subtitle, cav, stem) = ADAPTERS[which]()
+    print("  %d rows" % len(manifest))
+    return build_report(manifest, title, subtitle, cav, stem)
+
+if __name__ == "__main__":
+    exp = sys.argv[sys.argv.index("--experiment")+1] if "--experiment" in sys.argv else "all"
+    todo = list(ADAPTERS) if exp == "all" else [exp]
+    made = [run(w) for w in todo]
+    print("done:", [os.path.basename(m) for m in made if m])
