@@ -2812,3 +2812,26 @@ To report a NEW batch: write `adapter_<name>()` returning `(manifest, (title, su
 `ROW_KEYS`, register in `ADAPTERS`. Reuse `render_structure` / `render_ideal` / `scaffold_len_from_top`.
 Relaxed renders live at `experiments/ab_test/{model}/<shape>/relaxed.conf`; permute/fidelity have none yet
 (no oxDNA locally, pod on RL-Arm) → shown as explicit "MD not run", not blank.
+
+## #251 — SoR designs were HALF-DOMES (not "mirrored shells"); --full fixes 4/5; cone apex is un-routable
+
+PI (2026-07-13) caught that every SoR design except the cylinder was the wrong shape and gave the fix method:
+project to 2D, convex-hull, compare to target, retry. Ground truth (`scripts/hull_fidelity.py`, shape-IoU vs
+the WHOLE intended shape): before sphere 0.43 / ellipsoid 0.43 / cone 0.30 (all WRONG), cylinder 0.97 (OK).
+ROOT CAUSE: `emit_hemisphere_dnaxis.build_surface_rings` stacks rings from the equator z=0 **UPWARD ONLY** =
+a half-dome. A constant-radius **cylinder is the ONLY shape that survives z-truncation**, which is exactly why
+only it looked right. My earlier O83 claim "DNAxiS mirrors the half-dome into a closed shell" was FALSE —
+nothing mirrored it. FIX: opt-in `--full` (`full_profile` + `build_full_rings`) builds the whole object,
+marching outward from the equator both ways and self-truncating each pole where the inter-ring 3D jump would
+exceed the crossover distance (`conn_thresh`). Results: sphere 0.81, ellipsoid 0.89, capsule 0.92, cylinder
+0.86 — 4/5 now correct whole shapes. Keep the half-dome default (the chimera splicer depends on it).
+GOTCHAS: (1) DNAxiS **asymmetric** scaffold routing HANGS beyond ~6 rings and on the tiny apex ring — symmetric
+shapes route fine at 13+ rings, so keep prolate/asymmetric shapes SMALL (R<=12, aspect modest) or it times out.
+(2) A DNA **cone stays a truncated frustum** (IoU ~0.60) — a sharp apex needs sub-42-bp rings that can't route;
+this is a real DNA-origami limit, report it, don't fake it. (3) The hull metric must compare to the WHOLE
+intended shape at its intended aspect (not a template fixed-aspect, which false-fails short cylinders; not one
+fitted to the truncated design, which hides the half-dome). (4) `conda run` buffers stdout — to watch a slow
+DNAxiS routing live, call `/home/dan/anaconda3/envs/cn24-agentic/bin/python -u` directly. (5) NEVER `pkill -f`
+a pattern that also matches the command you're about to launch — it self-kills (burned twice this session);
+kill orphans by explicit PID. The emitter lives on WD_BLACK (untrackable); committed mirror at
+`scripts/emit_hemisphere_dnaxis.reference.py`.

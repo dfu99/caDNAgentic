@@ -2362,3 +2362,34 @@ objectives:
       not hand-placed matplotlib). Honest data boundaries preserved: token cost and relaxed-model columns are
       filled where the data exists and explicitly marked where it does not, rather than faked for uniformity.
     connects_to: null
+
+  - id: O85
+    date: 2026-07-13
+    statement: PI convex-hull catch — the designs (except the cylinder) were half-domes; added --full whole-object build; 4/5 shapes now correct, verified by hull IoU.
+    methodology: |
+      PI: "everything other than the cylinder is wrong — project to 2D, run a convex hull, see it's not
+      even close, and try again." Implemented exactly that (scripts/hull_fidelity.py): project each design's
+      oxDNA coordinates to a 2D meridian silhouette, convex-hull it, and compute shape-IoU vs the WHOLE
+      intended shape at its intended aspect (proportion-fair; a cylinder of any length still matches a
+      rectangle). Root cause found in emit_hemisphere_dnaxis.build_surface_rings: it stacks rings from the
+      equator z=0 UPWARD only -> a half-dome; a constant-radius cylinder is the only shape that survives that
+      truncation (which is exactly why only the cylinder looked right). Fix: added an opt-in --full mode
+      (full_profile + build_full_rings) that builds the WHOLE object, marching outward from the equator in
+      both directions and self-truncating each pole where the inter-ring jump would exceed the crossover
+      distance. Regenerated the 5 shapes and re-ran the hull check before vs after.
+    metrics:
+      sphere: "hull-IoU 0.43 -> 0.81 (half-dome -> whole ball)"
+      ellipsoid: "0.43 -> 0.89"
+      capsule: "0.83 -> 0.92 (was a one-capped bullet -> both caps)"
+      cylinder: "0.97 -> 0.86 (already correct; constant radius survives truncation)"
+      cone: "0.58 -> 0.60 only — DNA cannot route a sharp apex and DNAxiS asymmetric routing hangs beyond ~6 rings, so a cone stays a truncated frustum"
+    figures:
+      - figures/hull_before_after_2026-07-13.png
+      - figures/report_fidelity_2026-07-13.pdf
+    conclusions: |
+      The PI was right and the render was not a lie — the shapes really were half-built. The convex-hull test
+      is now a permanent, cheap fidelity gate. Four of five families (sphere, ellipsoid, capsule, cylinder)
+      are now genuinely correct whole shapes; the cone is an honest hard limit of DNA origami + the DNAxiS
+      router (un-routable sharp apex), reported as such rather than faked. Earlier O83's "DNAxiS mirrors the
+      half-dome into a closed shell" was WRONG — nothing mirrored it; the emitter simply built half.
+    connects_to: null

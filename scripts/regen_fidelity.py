@@ -9,19 +9,20 @@ import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMIT = os.path.join(ROOT, "experiments", "chimera_v0")
 CONDA = "/home/dan/anaconda3/envs/cn24-agentic/bin/python"
-OUT = "/tmp/fidelity_ref"; os.makedirs(OUT, exist_ok=True)
+OUT = "/tmp/fidelity_full"; os.makedirs(OUT, exist_ok=True)
 
-# (shape, radius, aspect, label) — the closed/tube families the SoR pipeline makes distinctly
-REF = [("sphere",15,1.0,"sphere (R15)"), ("ellipsoid",12,2.2,"ellipsoid (R12, a2.2)"),
-       ("capsule",12,3.0,"capsule (R12, cyl3R)"), ("cylinder",12,4.0,"cylinder/tube (R12, 4R)"),
-       ("cone",12,2.0,"cone (R12, a2 — SEE report)")]
+# (shape, radius, aspect, label) — CORRECTED full-object build (--full): whole shapes, not half-domes.
+# Radii kept modest so DNAxiS routing stays tractable (tall prolate shapes route very slowly).
+REF = [("sphere",12,1.0,"sphere (R12, full)"), ("ellipsoid",10,1.8,"ellipsoid (R10, a1.8, full)"),
+       ("capsule",10,2.0,"capsule (R10, a2, full)"), ("cylinder",10,3.0,"cylinder/tube (R10, a3)"),
+       ("cone",10,1.8,"cone (R10, a1.8, full)")]
 
 def gen(shape, R, a):
     d = os.path.join(OUT, shape); os.makedirs(d, exist_ok=True)
     if os.path.exists(os.path.join(d, "chimera.top")) and os.path.getsize(os.path.join(d, "chimera.top")) > 100:
         return d, "cached"
     r = subprocess.run([CONDA, "emit_hemisphere_dnaxis.py", "--shape", shape, "--radius", str(R),
-                        "--aspect", str(a), "--out", d, "--scaf", "p8064"], cwd=EMIT,
+                        "--aspect", str(a), "--full", "--out", d, "--scaf", "p8064"], cwd=EMIT,
                        capture_output=True, text=True, timeout=600)
     for e in ("top", "oxdna"):
         s = os.path.join(d, "hemisphere.%s" % e); t = os.path.join(d, "chimera.%s" % e)

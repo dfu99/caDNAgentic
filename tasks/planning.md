@@ -1,5 +1,26 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-13 (b) — PI convex-hull catch: designs were HALF-DOMES; `--full` build fixes 4/5 shapes
+
+**Recently completed (see O85, lesson #251):**
+1. **PI was right — the designs (except the cylinder) were the wrong shape.** Implemented the PI's method
+   (`scripts/hull_fidelity.py`): project each design's oxDNA coords to a 2D silhouette, convex-hull, IoU vs the
+   whole intended shape. Before: sphere 0.43 / ellipsoid 0.43 / cone 0.30 WRONG, cylinder 0.97 OK.
+2. **Root cause**: `emit_hemisphere_dnaxis.build_surface_rings` stacks rings from the equator UP only = a
+   half-dome; only a constant-radius cylinder survives that (why only it looked right). Earlier O83's "DNAxiS
+   mirrors it into a shell" was FALSE.
+3. **Fix**: opt-in `--full` whole-object build (`full_profile` + `build_full_rings`, marches both ways from the
+   equator, self-truncates poles at the crossover distance). After: sphere 0.81, ellipsoid 0.89, capsule 0.92,
+   cylinder 0.86 — **4/5 correct**. Before/after proof: `figures/hull_before_after_2026-07-13.png`; corrected
+   `figures/report_fidelity_2026-07-13.pdf`. Emitter mirror committed at `scripts/emit_hemisphere_dnaxis.reference.py`.
+
+**NEXT PRIORITY:**
+1. **Cone (the one hard case)** — DNA can't route a sharp apex and DNAxiS asymmetric routing hangs beyond ~6
+   rings, so a cone is a truncated frustum (IoU ~0.60). A faithful pointed cone needs a different router (mesh /
+   capped-apex). Open for PI's call on whether it's worth it.
+2. With `--full` fixed, optionally re-run the A/B & permutation *generations* (they used the half-dome emitter)
+   — but those experiments measured model behaviour / robustness, not fidelity, so not urgent.
+
 ## CHECKPOINT 2026-07-13 — design-report format codified as the `design-infographic` skill; all 3 reports rerun
 
 **Recently completed (this session — see O84, lesson #250):**
