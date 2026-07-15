@@ -28,7 +28,7 @@ To report a NEW experiment: write an adapter that returns a manifest (list of ro
 the keys in ROW_KEYS) plus a title/subtitle/caveats, then call build_report(). See the three
 adapters below (adapter_ab / adapter_fidelity / adapter_permute) for the pattern.
 """
-import os, sys, csv, glob, json, base64, subprocess, datetime, textwrap
+import os, sys, csv, glob, json, base64, subprocess, datetime, textwrap, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
@@ -392,35 +392,47 @@ def _find_fidelity_wf():
             pass
     return best
 
+_ABF_PATH_RE = re.compile(r"ab_test_fidelity/(fable|opus)/([A-Za-z0-9_]+)")
+
 def workflow_results(wf_dir):
     """{(shape_id, model): result-dict + out_tokens + cost_usd} from a workflow transcript dir.
-    Token cost = per-agent transcript usage summed, priced at THAT agent's model (ground truth)."""
+
+    Identity (shape_id, model) comes from the OUTPUT PATH baked into each agent's prompt
+    (experiments/ab_test_fidelity/{model}/{shape}/) — the authoritative A/B arm. We do NOT trust
+    the journal 'result' record's `model` (it is None: added post-hoc in the JS `.then()`, so it is
+    never recorded) nor the transcript `message.model` (always the parent session model, an
+    artifact — verified across 1911 subagent messages, all opus). Token cost = that agent's
+    transcript usage summed, priced at the arm's model."""
     from caddna_harness import CostMeter, Usage
-    ident, res_by_aid = {}, {}
+    res_by_aid = {}
     for l in open(os.path.join(wf_dir, "journal.jsonl")):
         try: r = json.loads(l)
         except Exception: continue
         if r.get("type") == "result":
             res = r.get("result") or {}; aid = r.get("agentId") or res.get("agentId")
-            if aid and res.get("shape_id") and res.get("model"):
-                ident[aid] = (res["shape_id"], res["model"]); res_by_aid[aid] = res
+            if aid: res_by_aid[aid] = res
     out = {}
     for f in glob.glob(os.path.join(wf_dir, "agent-*.jsonl")):
         aid = os.path.basename(f)[6:-6]
-        if aid not in ident: continue
-        sid, model = ident[aid]
-        mk = "claude-opus-4-8" if model == "opus" else "claude-fable-5"
-        m = CostMeter(mk); ot = 0
+        model = sid = None; usages = []; ot = 0
         for l in open(f):
+            if model is None:
+                mo = _ABF_PATH_RE.search(l.replace("\\/", "/"))
+                if mo: model, sid = mo.group(1), mo.group(2)
             try: mm = json.loads(l)
             except Exception: continue
             u = (mm.get("message") or {}).get("usage") or mm.get("usage")
             if u:
-                m.add(Usage(input_tokens=u.get("input_tokens", 0) or 0, output_tokens=u.get("output_tokens", 0) or 0,
-                            cache_creation_input_tokens=u.get("cache_creation_input_tokens", 0) or 0,
-                            cache_read_input_tokens=u.get("cache_read_input_tokens", 0) or 0))
-                ot += u.get("output_tokens", 0) or 0
-        d = dict(res_by_aid[aid]); d["out_tokens"] = ot; d["cost_usd"] = m.cost_usd
+                usages.append(u); ot += u.get("output_tokens", 0) or 0
+        if not (model and sid):
+            continue
+        mk = "claude-opus-4-8" if model == "opus" else "claude-fable-5"
+        m = CostMeter(mk)
+        for u in usages:
+            m.add(Usage(input_tokens=u.get("input_tokens", 0) or 0, output_tokens=u.get("output_tokens", 0) or 0,
+                        cache_creation_input_tokens=u.get("cache_creation_input_tokens", 0) or 0,
+                        cache_read_input_tokens=u.get("cache_read_input_tokens", 0) or 0))
+        d = dict(res_by_aid.get(aid, {})); d["out_tokens"] = ot; d["cost_usd"] = m.cost_usd
         out[(sid, model)] = d
     return out
 

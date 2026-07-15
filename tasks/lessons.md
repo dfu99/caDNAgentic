@@ -2835,3 +2835,25 @@ DNAxiS routing live, call `/home/dan/anaconda3/envs/cn24-agentic/bin/python -u` 
 a pattern that also matches the command you're about to launch — it self-kills (burned twice this session);
 kill orphans by explicit PID. The emitter lives on WD_BLACK (untrackable); committed mirror at
 `scripts/emit_hemisphere_dnaxis.reference.py`.
+
+## #252 — Per-agent model/cost attribution in a Workflow A/B: use the OUTPUT PATH, not the model fields
+
+When a Workflow runs a per-model A/B via `agent(prompt, {model})`, there is NO reliable model tag in the
+logs, so you cannot join token cost to the right arm by any `model` field:
+- The journal `result` record's `model` is **None** — in the JS it is added post-hoc in `.then(r => ({...r,
+  model}))`, AFTER the structured result is recorded, so it never reaches disk. (My first `workflow_results`
+  required `res.get("model")` truthy → joined **0 rows**.)
+- The subagent transcript `message.model` is an **artifact**: it is ALWAYS the parent session's model. Verified
+  across 1911 subagent assistant messages spanning 4 workflow runs (incl. fable-intended agents) — every single
+  one reads `claude-opus-4-8`, never `claude-fable-5`. Do NOT conclude "everything ran on opus" from this — it
+  carries zero info about the override. (A `claude-fable-5` string does appear in fable transcripts, but only
+  inside message *content*, not a model field.)
+FIX: bake the arm into the agent's OUTPUT PATH (`experiments/ab_test_fidelity/{model}/{shape}/`) and recover
+identity by regexing that path out of the transcript (`_ABF_PATH_RE` in `scripts/design_infographic.py`). The
+path is authoritative — it is literally where the design gets written. Confirm the override actually served the
+requested model by BEHAVIORAL divergence between arms (e.g. on the un-routable 50 nm sphere, fable bailed in
+7–28 output tokens while opus spent 890+), not by any log field.
+COST: `pricing.json` is a coherent sourced ladder (haiku $1 < sonnet $3 < opus $5 < **fable $10** input, all at
+1:5 in:out) — Fable-5 is the PREMIUM tier at 2× Opus/token, NOT a cheap model and NOT a placeholder. Agent cost
+is dominated by **cache_read** (context re-read each turn: a design agent reading oxDNA files racks up 2M+
+cache-read tokens → $2–6/agent). Report total $ per the table + show output tokens as the visible work measure.
