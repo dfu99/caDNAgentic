@@ -1,5 +1,31 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-15 — Fable-vs-Opus A/B RERUN with the shape-fidelity `--full` fix integrated (PI request)
+
+**PI request:** *"With improved shape fidelity methodologies, rerun the Fable vs Opus A/B. Make sure these
+results do NOT overwrite the previous ... Complete it according to the required columns ... make sure our
+improvements to shape fidelity are integrated into the pipeline."*
+
+**In progress (this session):**
+1. **New isolated run** — `experiments/ab_test_fidelity/{model}/{shape}/` (original `experiments/ab_test/`
+   untouched/preserved). Scope = the CURVED (surface-of-revolution) corpus (~25 shapes × Fable/Opus), the only
+   family the `--full` fix touches; flat/polyhedral stay in the original A/B. Generator:
+   `scripts/ab_fidelity_gen_workflow.py` → `scripts/ab_fidelity_workflow.js` (workflow `wf_a7a61823-d4b`).
+2. **Fidelity fix baked into the agent prompt**: `--full` for whole SoR shapes, NO `--full` for domes/cones,
+   DNAxiS ring-count routing limit, and a convex-hull silhouette self-check. **Verified firing in the real run**:
+   spheres hull-IoU **0.83–0.88** (full balls, not the old ~0.43 half-domes), tubes 0.99, capsules 0.87–0.92.
+3. **MD decoupled from the agents** (lesson: workflows die on session teardown). Agents do schematic+design+
+   fidelity only (~5 min each, `md_ran=false`); oxDNA min+relax runs afterward as an idempotent batch
+   `scripts/relax_ab_fidelity.sh` (proven original-A/B protocol) to fill the Relaxed column.
+4. **Report**: `python scripts/design_infographic.py --experiment ab_fidelity` →
+   `figures/report_ab_fidelity_2026-07-15.pdf` — same fixed 7 columns, PLUS an **objective hull-IoU** in the
+   notes (the PI's convex-hull method, colour-coded). Per-agent **token cost IS metered** (path-based model
+   attribution — journal `result.model` is null and transcript `message.model` is a parent-model artifact;
+   attribute by the output path baked into each prompt — lesson #252). Fable-5 = premium tier (2× Opus/token).
+
+**NEXT (this session, once agents finish):** run `bash scripts/relax_ab_fidelity.sh 6` (box free after agents),
+rebuild the report to fill Relaxed, commit (force-add the PDF), deliver to Slack (report + a trajectory video).
+
 ## CHECKPOINT 2026-07-13 (b) — PI convex-hull catch: designs were HALF-DOMES; `--full` build fixes 4/5 shapes
 
 **Recently completed (see O85, lesson #251):**
