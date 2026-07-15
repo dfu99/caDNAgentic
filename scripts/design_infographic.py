@@ -436,6 +436,45 @@ def workflow_results(wf_dir):
         out[(sid, model)] = d
     return out
 
+def _hull_iou(design_dir, shape_id, target):
+    """Objective shape-fidelity via the PI's convex-hull method (scripts/hull_fidelity.py): project the
+    design's oxDNA coords to a 2D meridian silhouette, convex-hull it, IoU vs the ideal outline.
+    Sphere/ellipsoid/capsule use the REQUESTED proportions (a squished 'sphere' MUST fail — this is
+    how the half-dome bug shows up); tube/cone use the design's MEASURED aspect (any length is a valid
+    cylinder / apex-truncated frustum). Dome/paraboloid/vase/torus have no clean SoR target -> None.
+    Returns (iou, topbot_sym) or None; never raises."""
+    ox = os.path.join(design_dir, "design.oxdna")
+    if not os.path.isfile(ox):
+        return None
+    try:
+        if SCRIPTS not in sys.path: sys.path.insert(0, SCRIPTS)
+        import hull_fidelity as hf
+        s = shape_id.lower()
+        if s.startswith("sphere"):
+            shape, aspect, measure = "sphere", 1.0, False
+        elif s.startswith("ellip"):
+            ax = (target or {}).get("axes_nm") or []
+            aspect = (max(ax) / min(ax)) if (ax and min(ax) > 0) else 2.0
+            shape, measure = "ellipsoid", False
+        elif s.startswith("tube"):
+            shape, aspect, measure = "cylinder", None, True
+        elif "capsule" in s:
+            shape, aspect, measure = "capsule", 1.0, False
+        elif "cone" in s:
+            shape, aspect, measure = "cone", None, True
+        else:
+            return None
+        P = hf.load(ox)
+        if len(P) < 20:
+            return None
+        d = hf.design_norm(hf.side_silhouette(P))
+        if measure:
+            aspect = max((d[:, 1].max() - d[:, 1].min()) / (abs(d[:, 0]).max() or 1.0), 0.5)
+        t = hf.target_unit(shape, aspect, base_sign=-1)
+        return hf.iou_sym(hf.hull_poly(d), hf.hull_poly(t))
+    except Exception:
+        return None
+
 def adapter_ab_fidelity():
     corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
     root = os.path.join(ROOT, "experiments", "ab_test_fidelity")
@@ -465,10 +504,16 @@ def adapter_ab_fidelity():
             else:
                 tok = "not recorded"
             full = res.get("used_full_flag"); sil = res.get("silhouette_matches_target"); lvl = res.get("success_level", "?")
-            note = "%s &middot; %s &middot; %s%s%s" % (
+            hi = _hull_iou(d, sid, meta.get("target", {})) if (dt and dc) else None
+            iou_tag = ""
+            if hi is not None:
+                col = "#1a7f37" if hi[0] >= 0.75 else ("#9a6700" if hi[0] >= 0.6 else "#b3261e")
+                iou_tag = " &middot; <b style='color:%s'>hull-IoU %.2f</b>" % (col, hi[0])
+            note = "%s &middot; %s &middot; %s%s%s%s" % (
                 MODLAB[model], meta.get("difficulty", ""), lvl,
                 (" &middot; --full" if full else (" &middot; NO --full" if full is False else "")),
-                (" &middot; silhouette&#10003;" if sil else (" &middot; silhouette&#10007;" if sil is False else "")))
+                (" &middot; silhouette&#10003;" if sil else (" &middot; silhouette&#10007;" if sil is False else "")),
+                iou_tag)
             if res.get("shape_fidelity_note"):
                 note += "<br><span class='sub'>%s</span>" % str(res["shape_fidelity_note"])[:120]
             manifest.append({
@@ -477,10 +522,20 @@ def adapter_ab_fidelity():
                 "notes": note, "prompt": meta.get("prompt", ""), "token_cost": tok,
                 "scaffold_nt": scaf, "n_nt": nnt, "schematic": sch, "design": design, "relaxed": relax,
             })
-    cav = COLS_DOC + ["<b>This report</b>: the Fable-vs-Opus A/B RERUN on the 25 curved shapes with the whole-object "
-                      "<code>--full</code> fidelity fix integrated into the pipeline (2026-07-15). Separate from the original A/B "
-                      "(<code>experiments/ab_test/</code>, preserved). Token cost IS metered here (per-agent transcripts). "
-                      "Flat &amp; polyhedral shapes are unaffected by the fix and remain in the original A/B."]
+    cav = COLS_DOC + ["<b>This report</b>: the Fable-vs-Opus A/B RERUN on the curved (surface-of-revolution) shapes with the "
+                      "whole-object <code>--full</code> fidelity fix integrated into the pipeline (2026-07-15). Separate from the "
+                      "original A/B (<code>experiments/ab_test/</code>, preserved). Token cost IS metered here (per-agent "
+                      "transcripts; Fable-5 is the premium tier at 2&times; Opus/token, so equal work costs Fable ~2&times;). "
+                      "Flat &amp; polyhedral shapes are unaffected by the fix and remain in the original A/B.",
+                      "<b>hull-IoU</b> (in Trial&middot;notes) is the OBJECTIVE shape-fidelity score from the PI's convex-hull "
+                      "method (<code>scripts/hull_fidelity.py</code>): the design's 3D coords projected to a 2D meridian "
+                      "silhouette, convex-hulled, IoU vs the ideal outline. Sphere/ellipsoid/capsule are scored at their "
+                      "REQUESTED proportions (so the old half-dome would score ~0.43 vs a full ball's ~0.83); tube/cone use the "
+                      "design's own aspect (any length is a valid cylinder / apex-truncated frustum). "
+                      "<span style='color:#1a7f37'>green &ge;0.75</span>, "
+                      "<span style='color:#9a6700'>amber 0.60&ndash;0.75</span>, "
+                      "<span style='color:#b3261e'>red &lt;0.60</span>. Dome/paraboloid/vase/torus have no clean SoR target &rarr; "
+                      "agent self-report only."]
     return manifest, ("Fable-5 vs Opus-4.8 &mdash; shape-fidelity A/B (curved shapes, --full fix)",
                       "Rerun of the curved A/B with the whole-object emitter fix integrated. Original A/B preserved separately. caDNAgentic %s." % TODAY,
                       cav, "report_ab_fidelity_%s" % TODAY)
