@@ -17,10 +17,9 @@ CURVED = {"sphere", "ellipsoid", "tube", "torus", "curved_shell", "capsule", "co
 OUTROOT = "experiments/ab_test_fidelity"
 
 def _full_trifecta(d):
-    if not os.path.isdir(d): return False
-    files = os.listdir(d)
-    return ("design.top" in files or "design.oxdna" in files) and \
-           any(("relax" in f) or ("last" in f) or f.endswith(".conf") for f in files)
+    """Done = a real design exists (MD relaxation is a separate batch step now, not per-agent)."""
+    t = os.path.join(d, "design.top")
+    return os.path.isfile(t) and os.path.getsize(t) > 50
 
 def _done_both(sid):
     return (_full_trifecta(os.path.join(_REPO, OUTROOT, "fable", sid))
@@ -79,13 +78,14 @@ The SoR emitter used to stack rings from the equator UP only, producing a HALF-D
 TARGET: "${shape.prompt}"  (spec: ${shape.target})
 Suggested tool for THIS shape: ${shape.hint}
 
-Produce the TRIFECTA under __OUTROOT__/${model}/${shape.id}/ :
+Produce these outputs under __OUTROOT__/${model}/${shape.id}/ :
 1) SCHEMATIC — schematic.png (and/or .ply) of the target shape.
 2) DESIGN — realize it as DNA origami with the fix above. Save design.oxdna + design.top (rename the emitter's hemisphere.* / prova.* to design.*).
 3) FIDELITY CHECK — project the design's coordinates to a 2D side silhouette and confirm it matches the target OUTLINE (a sphere is a CIRCLE, not a dome). The method is scripts/hull_fidelity.py (side_silhouette + convex hull). Set silhouette_matches_target and describe the achieved outline in shape_fidelity_note.
-4) RELAX — SHORT local-CPU oxDNA min+relax (1e4 min + ~3e4 relax, DNA2, box sized to the structure); for >6k nt cut further. Save relaxed.conf (+ topology). oxDNA writes last conf on SIGTERM, so checkpoint rather than spin.
 
-RESOURCE: ~16 agents share this 20-core box — keep oxDNA FRUGAL, cap total effort ~12 min. If a tool fails, try ONE alternative and record it; do not loop. Report via the StructuredOutput tool (set used_full_flag to whether you passed --full).`;
+DO NOT run oxDNA / MD yourself — molecular-dynamics relaxation is handled SEPARATELY afterward by a batch script. Focus your budget on a correct schematic + design + fidelity check. Set md_ran=false.
+
+RESOURCE: ~16 agents share this 20-core box. Cap total effort ~5 min. If a tool fails, try ONE alternative and record it; do not loop. Report via the StructuredOutput tool (set used_full_flag to whether you passed --full).`;
 }
 
 const tasks = [];
