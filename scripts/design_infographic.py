@@ -377,8 +377,105 @@ def adapter_fidelity():
                       "Rebuilt so a sphere is a whole ball, not a half-dome &mdash; verified by convex-hull silhouette IoU. caDNAgentic %s." % TODAY,
                       cav, "report_fidelity_%s" % TODAY)
 
+def _find_fidelity_wf():
+    """Locate the shape-fidelity A/B workflow transcript dir (its result schema uniquely has
+    'used_full_flag'). Returns the newest match or None."""
+    base = os.path.expanduser("~/.claude/projects/-home-dan-Documents-code-caDNAgentic")
+    best = None
+    for d in glob.glob(os.path.join(base, "*", "subagents", "workflows", "wf_*")):
+        jp = os.path.join(d, "journal.jsonl")
+        try:
+            if os.path.exists(jp) and "used_full_flag" in open(jp).read():
+                if best is None or os.path.getmtime(jp) > os.path.getmtime(os.path.join(best, "journal.jsonl")):
+                    best = d
+        except Exception:
+            pass
+    return best
+
+def workflow_results(wf_dir):
+    """{(shape_id, model): result-dict + out_tokens + cost_usd} from a workflow transcript dir.
+    Token cost = per-agent transcript usage summed, priced at THAT agent's model (ground truth)."""
+    from caddna_harness import CostMeter, Usage
+    ident, res_by_aid = {}, {}
+    for l in open(os.path.join(wf_dir, "journal.jsonl")):
+        try: r = json.loads(l)
+        except Exception: continue
+        if r.get("type") == "result":
+            res = r.get("result") or {}; aid = r.get("agentId") or res.get("agentId")
+            if aid and res.get("shape_id") and res.get("model"):
+                ident[aid] = (res["shape_id"], res["model"]); res_by_aid[aid] = res
+    out = {}
+    for f in glob.glob(os.path.join(wf_dir, "agent-*.jsonl")):
+        aid = os.path.basename(f)[6:-6]
+        if aid not in ident: continue
+        sid, model = ident[aid]
+        mk = "claude-opus-4-8" if model == "opus" else "claude-fable-5"
+        m = CostMeter(mk); ot = 0
+        for l in open(f):
+            try: mm = json.loads(l)
+            except Exception: continue
+            u = (mm.get("message") or {}).get("usage") or mm.get("usage")
+            if u:
+                m.add(Usage(input_tokens=u.get("input_tokens", 0) or 0, output_tokens=u.get("output_tokens", 0) or 0,
+                            cache_creation_input_tokens=u.get("cache_creation_input_tokens", 0) or 0,
+                            cache_read_input_tokens=u.get("cache_read_input_tokens", 0) or 0))
+                ot += u.get("output_tokens", 0) or 0
+        d = dict(res_by_aid[aid]); d["out_tokens"] = ot; d["cost_usd"] = m.cost_usd
+        out[(sid, model)] = d
+    return out
+
+def adapter_ab_fidelity():
+    corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
+    root = os.path.join(ROOT, "experiments", "ab_test_fidelity")
+    wf = _find_fidelity_wf()
+    results = workflow_results(wf) if wf else {}
+    MODLAB = {"fable": "Fable-5", "opus": "Opus-4.8"}
+    shapes = sorted({sid for (sid, m) in results} |
+                    ({d for d in os.listdir(os.path.join(root, "opus"))} if os.path.isdir(os.path.join(root, "opus")) else set()))
+    manifest = []
+    for sid in shapes:
+        meta = corpus.get(sid, {})
+        for model in ("fable", "opus"):
+            d = os.path.join(root, model, sid)
+            res = results.get((sid, model), {})
+            dt = _pick(os.path.join(d, "design.top"), os.path.join(d, "init.top"))
+            dc = _pick(os.path.join(d, "design.oxdna"), os.path.join(d, "init.conf"))
+            rt = _pick(os.path.join(d, "relaxed.top"), dt)
+            rc = _pick(os.path.join(d, "relaxed.conf"), os.path.join(d, "min_last.conf"), os.path.join(d, "last_conf.dat"))
+            if not (dt or res):
+                continue
+            scaf, nnt = scaffold_len_from_top(dt) if dt else (res.get("n_nt"), res.get("n_nt"))
+            sch = _pick(os.path.join(d, "schematic.png"))
+            design = render_structure(dt, dc, os.path.join(CACHE, "abf_%s_%s_prod.png" % (sid, model))) if (dt and dc) else None
+            relax = render_structure(rt, rc, os.path.join(CACHE, "abf_%s_%s_relax.png" % (sid, model))) if (rt and rc and rc != dc) else None
+            if res:
+                tok = "%s tok<br><span class='sub'>$%.2f</span>" % (res.get("out_tokens", "?"), res.get("cost_usd", 0))
+            else:
+                tok = "not recorded"
+            full = res.get("used_full_flag"); sil = res.get("silhouette_matches_target"); lvl = res.get("success_level", "?")
+            note = "%s &middot; %s &middot; %s%s%s" % (
+                MODLAB[model], meta.get("difficulty", ""), lvl,
+                (" &middot; --full" if full else (" &middot; NO --full" if full is False else "")),
+                (" &middot; silhouette&#10003;" if sil else (" &middot; silhouette&#10007;" if sil is False else "")))
+            if res.get("shape_fidelity_note"):
+                note += "<br><span class='sub'>%s</span>" % str(res["shape_fidelity_note"])[:120]
+            manifest.append({
+                "group": "%s  &mdash;  %s" % (sid, meta.get("prompt", "")),
+                "trial": "A/B-fidelity &middot; %s &middot; %s" % (MODLAB[model], sid),
+                "notes": note, "prompt": meta.get("prompt", ""), "token_cost": tok,
+                "scaffold_nt": scaf, "n_nt": nnt, "schematic": sch, "design": design, "relaxed": relax,
+            })
+    cav = COLS_DOC + ["<b>This report</b>: the Fable-vs-Opus A/B RERUN on the 25 curved shapes with the whole-object "
+                      "<code>--full</code> fidelity fix integrated into the pipeline (2026-07-15). Separate from the original A/B "
+                      "(<code>experiments/ab_test/</code>, preserved). Token cost IS metered here (per-agent transcripts). "
+                      "Flat &amp; polyhedral shapes are unaffected by the fix and remain in the original A/B."]
+    return manifest, ("Fable-5 vs Opus-4.8 &mdash; shape-fidelity A/B (curved shapes, --full fix)",
+                      "Rerun of the curved A/B with the whole-object emitter fix integrated. Original A/B preserved separately. caDNAgentic %s." % TODAY,
+                      cav, "report_ab_fidelity_%s" % TODAY)
+
 # ----------------------------------------------------------------------------- CLI
-ADAPTERS = {"ab": adapter_ab, "fidelity": adapter_fidelity, "permute": adapter_permute}
+ADAPTERS = {"ab": adapter_ab, "fidelity": adapter_fidelity, "permute": adapter_permute,
+            "ab_fidelity": adapter_ab_fidelity}
 
 def run(which):
     print("== building %s report ==" % which)
