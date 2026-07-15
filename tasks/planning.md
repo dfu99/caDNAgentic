@@ -6,7 +6,17 @@
 results do NOT overwrite the previous ... Complete it according to the required columns ... make sure our
 improvements to shape fidelity are integrated into the pipeline."*
 
-**In progress (this session):**
+**DONE & DELIVERED (see O86).** 50 agents ran (0 errors), 45 curved designs built, **45/45 relaxed**
+(oxDNA min+relax batch). Report `figures/report_ab_fidelity_2026-07-15.pdf` (15 pp, 7 columns + objective
+hull-IoU), verdict figure `figures/ab_fidelity_summary_2026-07-15.png`, sphere MD video
+`figures/traj_fable_sphere_30nm.mp4` — all staged to Slack. **Verdict: fidelity TIED** (Fable 0.888 / Opus
+0.896) **but Opus HALF the cost** ($4.76 vs $10.30/design; Fable = 2×/token premium tier). Fix verified in
+the real run (spheres 0.83–0.88 full balls; hold their shape under MD 0.83→0.87). Both models share the
+same DNAxiS routing ceiling (big spheres/ellipsoids/torus/vase). Original A/B preserved.
+
+**Still PI-gated:** faithful pointed cone (new apex-capping router) vs accept the truncated frustum — asked.
+
+**Was in progress (now complete):**
 1. **New isolated run** — `experiments/ab_test_fidelity/{model}/{shape}/` (original `experiments/ab_test/`
    untouched/preserved). Scope = the CURVED (surface-of-revolution) corpus (~25 shapes × Fable/Opus), the only
    family the `--full` fix touches; flat/polyhedral stay in the original A/B. Generator:
