@@ -2392,4 +2392,36 @@ objectives:
       are now genuinely correct whole shapes; the cone is an honest hard limit of DNA origami + the DNAxiS
       router (un-routable sharp apex), reported as such rather than faked. Earlier O83's "DNAxiS mirrors the
       half-dome into a closed shell" was WRONG — nothing mirrored it; the emitter simply built half.
+    connects_to: O86
+
+  - id: O86
+    date: 2026-07-15
+    statement: Reran the Fable-5 vs Opus-4.8 A/B with the --full shape-fidelity fix integrated into the pipeline; with fidelity fixed the models tie on shape quality but Opus costs half.
+    methodology: |
+      PI: "with improved shape fidelity methodologies, rerun the Fable vs Opus A/B ... do not overwrite the
+      previous results ... make sure our improvements to shape fidelity are integrated into the pipeline."
+      Built a NEW isolated run (experiments/ab_test_fidelity/, original ab_test/ preserved) over the curved
+      surface-of-revolution corpus (25 shapes x Fable/Opus, the only family the fix touches). The --full
+      whole-object build and a convex-hull silhouette self-check are baked into every agent's prompt. MD was
+      decoupled from the agents (they die on session teardown) into an idempotent oxDNA batch
+      (scripts/relax_ab_fidelity.sh, proven original-A/B protocol). Per-agent token cost is metered by
+      PATH-BASED attribution (the journal result.model is null and transcript message.model is a parent-model
+      artifact — attribute by the output path baked into each prompt; lesson #252). Each design gets an
+      objective hull-IoU (the PI's method) in the report and a paired Fable-vs-Opus verdict figure.
+    metrics:
+      fix_verified_in_run: "spheres hull-IoU 0.83-0.88 (full balls, not the old ~0.43 half-domes); tubes 0.99; capsules 0.87-0.92 — the --full fix fires in a real capability run, not just an isolated test"
+      designs_built: "Fable 22/25, Opus 23/25 (both hit the same DNAxiS routing walls on big spheres/ellipsoids/torus/vase)"
+      mean_hull_iou: "Fable 0.888 vs Opus 0.896 (TIE); head-to-head Fable 3 / Opus 6 / tie 6"
+      cost: "total metered Fable $254 vs Opus $119; per design $10.14 vs $4.76; cost-per-IoU-point $11.41 vs $5.31 (Fable is the 2x/token premium tier)"
+      md_stability: "hull-IoU design->relaxed: sphere HOLDS 0.83->0.87, capsule holds 0.87->0.90, tube curls 0.999->0.78 (long thin tube bends)"
+    figures:
+      - figures/ab_fidelity_summary_2026-07-15.png
+      - figures/report_ab_fidelity_2026-07-15.pdf
+      - figures/traj_fable_sphere_30nm.mp4
+    conclusions: |
+      With the shape-fidelity fix genuinely in the pipeline, the two models produce EQUALLY faithful curved
+      shapes — Fable's 2x/token premium buys no better geometry, so Opus is the clear value winner here. The
+      remaining failures are a shared, honest tool ceiling (DNAxiS asymmetric/large-ring routing), not a model
+      gap. The sphere both builds as a full ball AND holds it under MD (0.83->0.87), which is exactly the
+      convex-hull metric vindicating the fix the PI asked for. Original A/B untouched for future comparison.
     connects_to: null
