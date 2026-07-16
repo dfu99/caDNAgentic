@@ -21,8 +21,7 @@ ROOTF = os.path.join(ROOT, "experiments", "ab_test_fidelity")
 
 def gather():
     corpus = {c["id"]: c for c in json.load(open(os.path.join(di.SCRIPTS, "ab_corpus.json")))}
-    wf = di._find_fidelity_wf()
-    results = di.workflow_results(wf) if wf else {}
+    results = di.workflow_results_merged()
     ids = set(k[0] for k in results)
     for m in ("fable", "opus"):
         p = os.path.join(ROOTF, m)

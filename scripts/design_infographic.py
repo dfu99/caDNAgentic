@@ -377,20 +377,40 @@ def adapter_fidelity():
                       "Rebuilt so a sphere is a whole ball, not a half-dome &mdash; verified by convex-hull silhouette IoU. caDNAgentic %s." % TODAY,
                       cav, "report_fidelity_%s" % TODAY)
 
-def _find_fidelity_wf():
-    """Locate the shape-fidelity A/B workflow transcript dir (its result schema uniquely has
-    'used_full_flag'). Returns the newest match or None."""
+def _fidelity_wf_dirs():
+    """ALL workflow transcript dirs that fed experiments/ab_test_fidelity/ — the original fidelity
+    A/B (schema has 'used_full_flag') AND the benchmark-completion run (schema has 'strategy_used').
+    A dir is relevant iff any agent transcript references the ab_test_fidelity output path. Returned
+    oldest->newest so a later run's (shape,model) overrides an earlier one on merge."""
     base = os.path.expanduser("~/.claude/projects/-home-dan-Documents-code-caDNAgentic")
-    best = None
+    dirs = []
     for d in glob.glob(os.path.join(base, "*", "subagents", "workflows", "wf_*")):
-        jp = os.path.join(d, "journal.jsonl")
+        hit = False
+        for f in sorted(glob.glob(os.path.join(d, "agent-*.jsonl")))[:2]:
+            try:
+                if "ab_test_fidelity" in open(f).read().replace("\\/", "/"):
+                    hit = True; break
+            except Exception:
+                pass
+        if hit:
+            dirs.append(d)
+    return sorted(dirs, key=lambda d: os.path.getmtime(os.path.join(d, "journal.jsonl")))
+
+def _find_fidelity_wf():
+    """Newest single fidelity/benchmark workflow dir (back-compat); prefer _fidelity_wf_dirs()."""
+    ds = _fidelity_wf_dirs()
+    return ds[-1] if ds else None
+
+def workflow_results_merged():
+    """Merge workflow_results across ALL workflows that fed ab_test_fidelity (fidelity + benchmark),
+    later runs overriding earlier for the same (shape, model)."""
+    out = {}
+    for d in _fidelity_wf_dirs():
         try:
-            if os.path.exists(jp) and "used_full_flag" in open(jp).read():
-                if best is None or os.path.getmtime(jp) > os.path.getmtime(os.path.join(best, "journal.jsonl")):
-                    best = d
+            out.update(workflow_results(d))
         except Exception:
             pass
-    return best
+    return out
 
 _ABF_PATH_RE = re.compile(r"ab_test_fidelity/(fable|opus)/([A-Za-z0-9_]+)")
 
@@ -478,8 +498,7 @@ def _hull_iou(design_dir, shape_id, target):
 def adapter_ab_fidelity():
     corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
     root = os.path.join(ROOT, "experiments", "ab_test_fidelity")
-    wf = _find_fidelity_wf()
-    results = workflow_results(wf) if wf else {}
+    results = workflow_results_merged()
     MODLAB = {"fable": "Fable-5", "opus": "Opus-4.8"}
     shapes = sorted({sid for (sid, m) in results} |
                     ({d for d in os.listdir(os.path.join(root, "opus"))} if os.path.isdir(os.path.join(root, "opus")) else set()))
