@@ -1,5 +1,37 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-16 — BENCHMARK formalized + completion A/B run IN FLIGHT (PI request)
+
+**PI request (Slack):** *"Fix the ones that produced No Design. Plus a lot of shape classes from the
+previous A/B (helix bundles, square vs helix lattice blocks, cubes, cuboid polyhedra, rectilinear
+variations, chimeras with straight/polyhedral/curved sections...). Diff the previous A/B against the
+most recent one, append what was missing. Formalize the list of shapes and prompts as a benchmark, like
+we did the report format. Make alternative renderings (e.g. an ellipsoid as a polyhedral mesh) prompt-able
+— formalize those in harness routines, not just memory."*
+
+**DONE — formalization** (the durable deliverable): `benchmark/corpus.json` (89 shapes / 16 classes,
+versioned) + `benchmark/strategies.json` (4 strategies) + harness routine `scripts/benchmark.py`
+(`resolve`/`missing`/`build-corpus`) + generator `scripts/benchmark_gen_workflow.py` + skill
+**caddna-benchmark** + memory `reference_design_benchmark`. Matrix figure
+`figures/benchmark_strategy_matrix_2026-07-16.png`. Polyhedral-ellipsoid is now
+`benchmark.py resolve ellip_40_20_20 --strategy mesh_daedalus`. No-Design fixes recorded as each shape's
+`fix` (cone + 2 prolate ellipsoids + small sphere → `mesh_daedalus`).
+
+**IN FLIGHT — completion A/B run** into `experiments/ab_test_fidelity/{model}/{shape}/` (previous A/B
+`experiments/ab_test/` = 88 shapes, the baseline being diffed; PRESERVED). Workflow `wf_bf93e1d9-b07`
+(102 agents = 51 missing shapes × Fable/Opus). As of 23:34: ~47 Fable / ~45 Opus of 89 built.
+Cost-join pre-validated (merged finder returns all rows priced). MD is DECOUPLED (agents `md_ran=false`).
+
+**RECOVERY IF THE SESSION TEARS DOWN** (the workflow dies with the session; re-launch is idempotent —
+`missing()` recomputes from disk so banked designs are skipped):
+1. `python scripts/benchmark.py missing experiments/ab_test_fidelity` — see the gap.
+2. `python scripts/benchmark_gen_workflow.py` — regenerate the workflow for what's still missing.
+3. Launch `scripts/benchmark_workflow.js` via the Workflow tool; re-arm a disk-count Monitor.
+4. When `missing 0`: `bash scripts/relax_ab_fidelity.sh 8` (idempotent; skips the already-relaxed 45).
+5. Report: `python scripts/design_infographic.py --experiment ab_fidelity` (merged cost-join — validated).
+6. Verdict figure: `python scripts/ab_fidelity_summary.py`.
+7. Deliver the finished report + verdict figure to Slack; log the objective; update this checkpoint.
+
 ## CHECKPOINT 2026-07-15 — Fable-vs-Opus A/B RERUN with the shape-fidelity `--full` fix integrated (PI request)
 
 **PI request:** *"With improved shape fidelity methodologies, rerun the Fable vs Opus A/B. Make sure these
