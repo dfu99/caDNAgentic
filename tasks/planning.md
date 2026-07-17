@@ -1,5 +1,36 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-17 — SDK harness brought to FULL pipeline parity + A/B completion RE-LAUNCHED (PI request)
+
+**PI request (Slack):** *"Do two things in parallel: (1) Continue the thorough Fable/Opus A/B test.
+(2) Don't just prototype a thin SDK harness — bring it up to run the EXACT same pipelines: A/B tests,
+token usage measurements, shape fidelity evaluations, oxDNA submissions, visualization, reports."*
+
+**(2) DONE & VERIFIED — `caddna_harness` v0.2** (commits 46f9518, 6548a81). The thin prototype (metered
+param-picking gen + export + study) now runs EVERY stage the benchmark runs, as installable software:
+- `agent.py` — the **parity backend**: a headless `claude -p` code-writing agent (Bash/Write/Read, same
+  regime as scripts/benchmark_workflow.js) with EXACT cost from the CLI result JSON (`total_cost_usd` +
+  per-model `modelUsage`). Runs on the **SUBSCRIPTION, no ANTHROPIC_API_KEY**. Closes the old blocker
+  ("no SDK/key in this env"): the CLI headless path is the vehicle, and its accounting is *better* than
+  the path-based attribution the workflow had to reconstruct (lesson #252).
+- `generate.py` `backend="agent"` (new default); `fidelity.py` (hull-IoU, ↺hull_fidelity.py); `oxdna.py`
+  (min+relax single/batch, ↺relax_ab_fidelity.sh, local CPU); `viz.py` (still+traj video); `report.py`
+  (7-col infographic + verdict fig); `ab.py` (the A/B as software — faithful Python port of the workflow
+  taskPrompt, driven by scripts/benchmark.py); `pipeline.py` (one shape end-to-end); `cli.py` (10 cmds).
+- **Reuse over rewrite**: validated DNA routing untouched; the harness modules wrap the proven scripts.
+- **Verified end-to-end**: `caddna-gen pipeline "a sphere, 30 nm diameter" --model opus` → agent chose
+  DNAxiS `--full`, 2163 bp scaffold, hull-IoU **0.834 OK** (matches A/B sphere 0.83–0.88), still rendered,
+  **44 s / $0.294 billed**. Figure: `figures/harness_parity_2026-07-17.png`.
+
+**(1) IN FLIGHT — A/B completion re-launched** (workflow wf_d8851226-707, 48 agents = 24 missing shapes
+× fable/opus). Prior session's workflow died on teardown (expected); re-launch is idempotent (`missing()`
+recomputes from disk, banked designs skipped). Progress: 24→21 shapes missing — easy/medium done, hard
+tail (helix bundles ×7, organic ×3, chimera ×4) in flight. RECOVERY procedure unchanged (07-16 below):
+on completion → `bash scripts/relax_ab_fidelity.sh 8` → `caddna-gen report --experiment ab_fidelity
+--verdict` (or the scripts directly) → deliver + log objective.
+
+**NEXT (this session):** let wf_d8851226-707 finish → relax batch → build report + verdict → Slack + objective.
+
 ## CHECKPOINT 2026-07-16 — BENCHMARK formalized + completion A/B run IN FLIGHT (PI request)
 
 **PI request (Slack):** *"Fix the ones that produced No Design. Plus a lot of shape classes from the
