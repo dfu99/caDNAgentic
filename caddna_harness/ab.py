@@ -30,6 +30,7 @@ DEFAULT_OUT = "experiments/ab_test_fidelity"
 def task_prompt(shape, model, out_root=DEFAULT_OUT):
     """Faithful Python port of taskPrompt() in scripts/benchmark_gen_workflow.py.
     `shape` is a resolved dict (id, prompt, category, target, strategy, agent_hint, fidelity_gate)."""
+    sid = shape.get("id") or shape["shape_id"]   # resolve() returns 'shape_id', get_shape() 'id'
     target = shape.get("target", {})
     tgt = json.dumps(target) if not isinstance(target, str) else target
     gate = shape.get("fidelity_gate") or ("project the design to a 2D silhouette, convex-hull it, and "
@@ -46,7 +47,7 @@ FIDELITY GATE: {gate}
 
 TARGET: "{shape['prompt']}"  (spec: {tgt}; class: {shape['category']})
 
-Produce under {out_root}/{model}/{shape['id']}/ :
+Produce under {out_root}/{model}/{sid}/ :
 1) SCHEMATIC — schematic.png (and/or .ply) of the target shape.
 2) DESIGN — realize it as DNA origami with the STRATEGY above. Save design.oxdna + design.top (rename the tool's output to design.*). If you splice a chimera, RUN scripts/fix_strand_ids.py on the .top (or oxDNA SIGSEGVs). For multi-helix solids (blocks, bundles, sheets) ADD inter-helix crossovers — WEAVE it; a loose duplex array is poor craft.
 3) FIDELITY CHECK — 2D silhouette / convex-hull vs the target outline; describe it briefly.
