@@ -4,11 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "caddna-harness"
-version = "0.1.0"
-description = "Agentic DNA-origami generation with token-cost metering and oxDNA/PDB export"
+version = "0.2.0"
+description = "Agentic DNA-origami generation + evaluation: metered code-writing-agent design, hull fidelity, oxDNA relax, reports"
 readme = "caddna_harness/README.md"
 requires-python = ">=3.9"
-dependencies = ["anthropic>=0.40"]
+# default `agent` backend drives the Claude CLI (subscription, no pip dep); fidelity/render need these.
+dependencies = ["numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+sdk = ["anthropic>=0.40"]   # only the thin API-key tool-use backend needs the SDK
 
 [project.scripts]
 caddna-gen = "caddna_harness.cli:main"

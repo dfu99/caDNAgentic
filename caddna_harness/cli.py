@@ -1,9 +1,20 @@
 """caddna-gen — command-line front-end for the DNA-origami generation harness.
 
-  caddna-gen gen "Make a sphere, 40 nm diameter" --export oxdna,pdb
-  caddna-gen repeat "Make an octahedron ~50 nm" --trials 5
-  caddna-gen study --prompts-file shapes.txt --trials 5 --perms 5
-  caddna-gen cost --model claude-opus-4-8 --in 1200 --out 800   # price a usage
+Generation:
+  caddna-gen gen "Make a sphere, 40 nm diameter"            # metered agent (subscription, no key)
+  caddna-gen gen "..." --backend local                      # no-LLM keyword router (cost 0)
+Full A/B pipeline (the exact one the benchmark runs), as installable software:
+  caddna-gen ab --shapes sphere_30nm,poly_octahedron --models fable,opus
+  caddna-gen ab --only-missing                              # fill the gaps in the A/B tree
+  caddna-gen pipeline "a 30 nm sphere" --relax --video      # one shape end-to-end
+Evaluation / MD / viz / reports:
+  caddna-gen fidelity <design_dir> --shape sphere           # objective hull-IoU
+  caddna-gen relax <design_dir>        |  caddna-gen relax --batch
+  caddna-gen render <design_dir>       |  caddna-gen render <design_dir> --video
+  caddna-gen report --experiment ab_fidelity --verdict
+Study / cost:
+  caddna-gen repeat "..." --trials 5   |  caddna-gen study --prompts-file shapes.txt
+  caddna-gen cost --model claude-opus-4-8 --in 1200 --out 800
 """
 import argparse, json, os, sys
 from .core import CostMeter, Usage
@@ -13,30 +24,54 @@ from . import study as study_mod
 
 
 def _print(obj):
-    print(json.dumps(obj, indent=2))
+    print(json.dumps(obj, indent=2, default=str))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="caddna-gen", description="Generate DNA-origami structures from prompts, metering token cost.")
+    ap = argparse.ArgumentParser(prog="caddna-gen", description="Generate + evaluate DNA-origami structures from prompts, metering token cost.")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    BK = ["agent", "local", "sdk"]
 
     g = sub.add_parser("gen", help="generate one structure from a prompt")
     g.add_argument("prompt")
-    g.add_argument("--backend", default="sdk", choices=["sdk", "local"])
-    g.add_argument("--model", default="claude-opus-4-8")
+    g.add_argument("--backend", default="agent", choices=BK)
+    g.add_argument("--model", default="opus")
     g.add_argument("--out", default=None)
     g.add_argument("--export", default="oxdna", help="comma list: oxdna,pdb,cadnano")
 
+    p = sub.add_parser("pipeline", help="one shape end-to-end: gen -> fidelity -> (relax) -> render")
+    p.add_argument("prompt"); p.add_argument("--model", default="opus"); p.add_argument("--out", default=None)
+    p.add_argument("--shape", default="sphere"); p.add_argument("--aspect", type=float, default=2.0)
+    p.add_argument("--relax", action="store_true"); p.add_argument("--video", action="store_true")
+
+    ab = sub.add_parser("ab", help="Fable-vs-Opus A/B over benchmark shapes (the full pipeline)")
+    ab.add_argument("--shapes", default=None, help="comma list of shape ids (default: benchmark corpus)")
+    ab.add_argument("--models", default="fable,opus")
+    ab.add_argument("--out-root", default="experiments/ab_test_fidelity")
+    ab.add_argument("--only-missing", action="store_true", help="only build gaps in out-root")
+    ab.add_argument("--workers", type=int, default=4); ab.add_argument("--timeout", type=int, default=900)
+
+    fi = sub.add_parser("fidelity", help="objective hull-IoU fidelity of a design dir")
+    fi.add_argument("design_dir"); fi.add_argument("--shape", default="sphere"); fi.add_argument("--aspect", type=float, default=2.0)
+
+    rx = sub.add_parser("relax", help="oxDNA min+relax a design dir (or --batch the whole tree)")
+    rx.add_argument("design_dir", nargs="?"); rx.add_argument("--batch", action="store_true"); rx.add_argument("--parallel", type=int, default=6)
+
+    rd = sub.add_parser("render", help="render a design (still, or --video for MD trajectory)")
+    rd.add_argument("design_dir"); rd.add_argument("--video", action="store_true"); rd.add_argument("--fps", type=int, default=3)
+
+    rp = sub.add_parser("report", help="build the design-infographic report (+ --verdict figure)")
+    rp.add_argument("--experiment", default="ab_fidelity", choices=["ab", "ab_fidelity", "fidelity", "permute", "all"])
+    rp.add_argument("--verdict", action="store_true")
+
     r = sub.add_parser("repeat", help="repeatability: N trials of the same prompt")
     r.add_argument("prompt"); r.add_argument("--trials", type=int, default=5)
-    r.add_argument("--backend", default="sdk", choices=["sdk", "local"]); r.add_argument("--model", default="claude-opus-4-8")
-    r.add_argument("--out", default="repeat_out")
+    r.add_argument("--backend", default="agent", choices=BK); r.add_argument("--model", default="opus"); r.add_argument("--out", default="repeat_out")
 
     s = sub.add_parser("study", help="repeatability + robustness over many shapes")
     s.add_argument("--prompts-file", required=True)
     s.add_argument("--trials", type=int, default=5); s.add_argument("--perms", type=int, default=5)
-    s.add_argument("--backend", default="sdk", choices=["sdk", "local"]); s.add_argument("--model", default="claude-opus-4-8")
-    s.add_argument("--out", default="study_out")
+    s.add_argument("--backend", default="agent", choices=BK); s.add_argument("--model", default="opus"); s.add_argument("--out", default="study_out")
 
     c = sub.add_parser("cost", help="price a token usage with the committed pricing table")
     c.add_argument("--model", default="claude-opus-4-8")
@@ -50,6 +85,30 @@ def main(argv=None):
         if res.ok and a.export:
             res.exports = export(res.design_dir, os.path.join(res.design_dir, "export"), formats=a.export.split(","))
         _print(res.row() | {"exports": res.exports})
+    elif a.cmd == "pipeline":
+        from . import pipeline
+        _print(pipeline.run(a.prompt, model=a.model, out_dir=a.out, shape=a.shape, aspect=a.aspect, relax=a.relax, video=a.video))
+    elif a.cmd == "ab":
+        from . import ab as ab_mod
+        shapes = a.shapes.split(",") if a.shapes else None
+        _print(ab_mod.run_ab(shape_ids=shapes, models=tuple(a.models.split(",")), out_root=a.out_root,
+                             only_missing=a.only_missing, timeout=a.timeout, max_workers=a.workers))
+    elif a.cmd == "fidelity":
+        from . import fidelity as fid
+        _print(fid.evaluate(a.design_dir, shape=a.shape, aspect=a.aspect))
+    elif a.cmd == "relax":
+        from . import oxdna
+        _print(oxdna.relax_batch(n_parallel=a.parallel) if a.batch else oxdna.relax(a.design_dir))
+    elif a.cmd == "render":
+        from . import viz
+        _print(viz.trajectory_video(a.design_dir, fps=a.fps) if a.video
+               else {"png": viz.render_design_dir(a.design_dir)})
+    elif a.cmd == "report":
+        from . import report
+        out = {"infographic": report.infographic(a.experiment)}
+        if a.verdict:
+            out["verdict"] = report.verdict_figure()
+        _print(out)
     elif a.cmd == "repeat":
         _print(study_mod.repeatability(a.prompt, n_trials=a.trials, backend=a.backend, model=a.model, workdir=a.out))
     elif a.cmd == "study":

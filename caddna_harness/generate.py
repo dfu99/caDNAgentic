@@ -200,7 +200,64 @@ def generate_sdk(prompt, model=MODEL_DEFAULT, out_dir=None, effort="low", max_to
                      notes="sdk " + result_meta.get("note", ""), wall_s=time.time()-t0)
 
 
-def generate(prompt, backend="sdk", model=MODEL_DEFAULT, out_dir=None, **kw):
+# ---------------- agent backend: headless `claude -p` code-writing agent (parity path) ----------------
+_AGENT_PROMPT = """You are an autonomous DNA-origami design agent (caDNAgentic repo).
+
+ENVIRONMENT: {repo}. Run `conda activate cn24-agentic` for tools that need it. Verified emitters live in
+experiments/chimera_v0/ (emit_hemisphere_dnaxis.py for curved surfaces-of-revolution: sphere/ellipsoid/
+capsule/cone/paraboloid — use --full for a WHOLE closed object; emit_mesh_pydaedalus.py for faceted
+polyhedra/meshes from a .ply). Helper scripts in scripts/ (fix_strand_ids.py, hull_fidelity.py). 1 oxDNA
+length unit = 0.8518 nm; ~0.34 nm/bp.
+
+TARGET: "{prompt}"
+
+Produce, under {out_dir}/ :
+  design.oxdna + design.top   (rename the emitter's output to design.*)
+Pick the emitter + parameters that best match the target geometry and size, write and run the code, and
+if it fails try ONE alternative before giving up. If you splice a chimera, run scripts/fix_strand_ids.py on
+the .top or oxDNA will SIGSEGV. DO NOT run oxDNA/MD yourself — relaxation is a separate batch step. When the
+files exist, reply with one short sentence naming the shape you built and its scaffold length.
+Wrap any emitter call in `timeout 180`; cap total effort ~6 min."""
+
+def generate_agent(prompt, model="opus", out_dir=None, timeout=1800, task_prompt=None):
+    """Real code-writing-agent generation via a headless `claude -p` run (no API key, on the
+    subscription). The agent writes design.oxdna/.top itself; we read them back as ground truth
+    and attach the run's EXACT token cost. This is the same regime as the A/B workflow."""
+    from .agent import run_agent
+    t0 = time.time()
+    out_dir = out_dir or tempfile.mkdtemp(prefix="caddna_")
+    os.makedirs(out_dir, exist_ok=True)
+    tp = task_prompt or _AGENT_PROMPT.format(repo=REPO, prompt=prompt, out_dir=out_dir)
+    run = run_agent(tp, model=model, timeout=timeout, capture_dir=out_dir)
+    top = os.path.join(out_dir, "design.top")
+    nt = _nt(top)
+    ok = nt > 0 and os.path.exists(os.path.join(out_dir, "design.oxdna"))
+    note = "agent " + (run.result_text or run.error or "")[:200]
+    return GenResult(prompt=prompt, model=run.model, ok=ok,
+                     scaffold_nt=_scaffold_nt_design(out_dir), n_nt=nt, design_dir=out_dir,
+                     cost=run.cost, notes=note if ok else ("agent NO DESIGN: " + (run.error or run.result_text)[:200]),
+                     wall_s=time.time() - t0)
+
+
+def _scaffold_nt_design(design_dir):
+    """Longest strand in design.top (the scaffold). Mirror of _scaffold_nt for design.* filenames."""
+    top = os.path.join(design_dir, "design.top")
+    if not os.path.exists(top):
+        return _scaffold_nt(design_dir)   # fall back to chimera.top
+    counts = {}
+    with open(top) as f:
+        next(f, None)
+        for line in f:
+            p = line.split()
+            if len(p) >= 2:
+                counts[p[0]] = counts.get(p[0], 0) + 1
+    return max(counts.values()) if counts else None
+
+
+def generate(prompt, backend="agent", model=MODEL_DEFAULT, out_dir=None, **kw):
     if backend == "local":
         return generate_local(prompt, model=model, out_dir=out_dir)
+    if backend == "agent":
+        return generate_agent(prompt, model=model, out_dir=out_dir,
+                              timeout=kw.get("timeout", 1800), task_prompt=kw.get("task_prompt"))
     return generate_sdk(prompt, model=model, out_dir=out_dir, **kw)
