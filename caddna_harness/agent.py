@@ -102,8 +102,14 @@ def run_agent(prompt, model="opus", cwd=REPO, schema=None, allowed_tools=None,
     try:
         proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
+        # The agent was killed mid-run, so `claude -p` never emitted its result JSON and the
+        # token cost is UNRECOVERABLE on this path (see agent.py note: stream-json can salvage
+        # partial usage — the documented enhancement). Fail honestly: flag cost as unmetered
+        # rather than returning a silent $0/null that would corrupt an A/B cost comparison. Any
+        # design the agent wrote to disk before the kill is still read back by the caller.
         return AgentRun(ok=False, model=full_model, is_error=True,
-                        error="timeout after %ss" % timeout)
+                        error="timeout after %ss (cost NOT captured; raise timeout or reduce CPU contention)" % timeout,
+                        cost={"cost_usd": None, "billed": False, "timed_out": True})
 
     out = proc.stdout.strip()
     if capture_dir:

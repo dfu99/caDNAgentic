@@ -68,8 +68,13 @@ def _aspect_of(target):
     return 2.0
 
 
-def build_one(shape_id, model, out_root=DEFAULT_OUT, timeout=900, do_fidelity=True):
-    """Generate one (shape, model) design end-to-end (gen -> read -> fidelity). Returns a row dict."""
+def build_one(shape_id, model, out_root=DEFAULT_OUT, timeout=1200, do_fidelity=True):
+    """Generate one (shape, model) design end-to-end (gen -> read -> fidelity). Returns a row dict.
+
+    timeout defaults to 1200s: an agent finishes in ~1-3 min on a free box, but under heavy
+    concurrency (a full A/B fleet saturating the cores) each step is slower — too short a cap
+    kills the agent before it emits its cost JSON (metering lost). Scale it with n_workers.
+    """
     r = B.resolve(shape_id)
     out_dir = os.path.join(REPO, out_root, model, shape_id)
     os.makedirs(out_dir, exist_ok=True)
@@ -78,12 +83,16 @@ def build_one(shape_id, model, out_root=DEFAULT_OUT, timeout=900, do_fidelity=Tr
     top = os.path.join(out_dir, "design.top")
     conf = os.path.join(out_dir, "design.oxdna")
     design_ok = os.path.exists(top) and os.path.exists(conf) and os.path.getsize(top) > 0
+    timed_out = bool(run.cost.get("timed_out"))
     row = {
         "shape_id": shape_id, "model": run.model, "category": r["category"],
         "strategy": r["strategy"], "design_ok": design_ok, "design_dir": out_dir,
         "cost_usd": run.cost.get("cost_usd"), "total_tokens": run.cost.get("total_tokens"),
         "output_tokens": run.cost.get("output_tokens"), "num_turns": run.cost.get("num_turns"),
-        "agent_ok": run.ok, "wall_s": round(time.time() - t0, 1),
+        # cost_metered: False when the agent timed out -> cost is null-because-unknown, not $0.
+        # Downstream cost stats must EXCLUDE unmetered rows, never treat them as zero.
+        "cost_metered": (run.cost.get("cost_usd") is not None) and not timed_out,
+        "timed_out": timed_out, "agent_ok": run.ok, "wall_s": round(time.time() - t0, 1),
         "result": (run.result_text or run.error)[:240],
     }
     if design_ok and do_fidelity:

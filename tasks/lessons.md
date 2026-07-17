@@ -2857,3 +2857,28 @@ COST: `pricing.json` is a coherent sourced ladder (haiku $1 < sonnet $3 < opus $
 1:5 in:out) — Fable-5 is the PREMIUM tier at 2× Opus/token, NOT a cheap model and NOT a placeholder. Agent cost
 is dominated by **cache_read** (context re-read each turn: a design agent reading oxDNA files racks up 2M+
 cache-read tokens → $2–6/agent). Report total $ per the table + show output tokens as the visible work measure.
+
+## #253 — Metering the code-writing agent as installable software: `claude -p` result JSON, and the timeout cost-loss trap
+
+To run the A/B generation regime OUTSIDE the in-session Workflow tool (PI: "bring the harness up to run the
+exact same pipelines"), drive a headless `claude -p "<task>" --model <id> --output-format json
+--dangerously-skip-permissions` subprocess (`caddna_harness/agent.py`). This runs a FULL code-writing agent
+(Bash/Write/Read) on the Claude **subscription — no ANTHROPIC_API_KEY** — and its result JSON carries EXACT
+accounting: `total_cost_usd` (what the tokens would bill on the API, cache multipliers included) + a per-model
+`modelUsage{inputTokens,outputTokens,cacheReadInputTokens,cacheCreationInputTokens,costUSD}`. This is strictly
+BETTER than the path-based attribution the Workflow post-processing had to reconstruct (lesson #252): the CLI
+reports the arm's own model + cost directly. Verified: `pipeline "a sphere, 30 nm diameter" --model opus` →
+agent chose DNAxiS `--full`, 2163 bp, hull-IoU 0.834, 44 s, **$0.294 billed** (opus: 1033 output tok + 147k
+cache-read of the CC context; a helper haiku call adds $0.001). Model aliases: fable→claude-fable-5,
+opus→claude-opus-4-8.
+TIMEOUT COST-LOSS TRAP: if `subprocess.run(timeout=)` kills the agent, `claude -p` NEVER emits its result JSON,
+so the token cost is **unrecoverable** on the `--output-format json` path. Do NOT return a silent $0/null — that
+corrupts an A/B cost comparison. `agent.py` flags it `{cost_usd:None, billed:False, timed_out:True}` and
+`ab.build_one` sets `cost_metered:False`; downstream cost stats must EXCLUDE unmetered rows, never treat them as
+zero. The design the agent already wrote to disk is still read back (design_ok can be True even on timeout —
+seen on a poly_octahedron that built 4344 nt then got killed).
+CONTENTION: agents finish in ~1–3 min on a free box (sphere 44 s), but running the harness A/B CONCURRENTLY with
+the in-session Workflow A/B saturates the cores (load 21 on 20 cores) and starves each step — a 600 s cap then
+kills agents mid-run. Scale the timeout with concurrency (harness default 1200–1800 s) OR run the harness A/B
+when the box is free. FUTURE FIX for cost-on-timeout: `--output-format stream-json` streams per-turn `usage`
+events, so a Popen line-reader with a deadline can salvage the partial cost even when the agent is killed.
