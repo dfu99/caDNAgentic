@@ -22,14 +22,22 @@ param-picking gen + export + study) now runs EVERY stage the benchmark runs, as 
   DNAxiS `--full`, 2163 bp scaffold, hull-IoU **0.834 OK** (matches A/B sphere 0.83–0.88), still rendered,
   **44 s / $0.294 billed**. Figure: `figures/harness_parity_2026-07-17.png`.
 
-**(1) IN FLIGHT — A/B completion re-launched** (workflow wf_d8851226-707, 48 agents = 24 missing shapes
-× fable/opus). Prior session's workflow died on teardown (expected); re-launch is idempotent (`missing()`
-recomputes from disk, banked designs skipped). Progress: 24→21 shapes missing — easy/medium done, hard
-tail (helix bundles ×7, organic ×3, chimera ×4) in flight. RECOVERY procedure unchanged (07-16 below):
-on completion → `bash scripts/relax_ab_fidelity.sh 8` → `caddna-gen report --experiment ab_fidelity
---verdict` (or the scripts directly) → deliver + log objective.
+**(1) IN FLIGHT — A/B completion now DOGFOODED through the harness, DETACHED.** After two session
+teardowns killed the in-session Workflow (expected — the Workflow tool dies with the session), the A/B
+is now finished by the harness itself running as a `setsid`-detached process: `python -m
+caddna_harness.cli ab --only-missing --workers 6 --timeout 1500`. This survives teardown and is
+idempotent (`missing()` recomputes from disk; banked designs skipped). Progress: 8 slots → **5 shapes
+missing** (sphere_20nm, chimera_cone_to_tube, rect_30x40 ×2, poly_octahedron), 6 agents building live.
+RECOVERY unchanged: on completion → `bash scripts/relax_ab_fidelity.sh 8` → `caddna-gen report
+--experiment ab_fidelity --verdict` (or scripts directly) → deliver + log objective.
 
-**NEXT (this session):** let wf_d8851226-707 finish → relax batch → build report + verdict → Slack + objective.
+**DURABILITY (PI asked "where is ALL of this getting pushed?"):** Closed a real gap — this session's
+entire harness build was committed locally but *never pushed*; both teardowns left it on this box only.
+Now pushed; local == remote, 0 unpushed. Code → GitHub. Design/sim data → WD_BLACK external drive (via
+`experiments/` symlink, 2.1 TB free) — **single copy**; HDD_Projects not currently mounted, so no mirror
+exists right now. Offered PI: snapshot to a second drive when mounted, or compress + push off-machine.
+
+**NEXT (this session):** let detached A/B finish 5 shapes → relax batch → report + verdict → Slack + objective.
 
 ## CHECKPOINT 2026-07-16 — BENCHMARK formalized + completion A/B run IN FLIGHT (PI request)
 
