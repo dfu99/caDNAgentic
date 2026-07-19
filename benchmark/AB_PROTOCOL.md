@@ -15,7 +15,7 @@ for all models, harnesses, and agents"*).
 
 | Piece | Single source of truth | Notes |
 |-------|------------------------|-------|
-| **Shapes + prompts** | `benchmark/corpus.json` (v1.0) | 89 shapes, 16 classes; each has `prompt`, `target`, `category`, `primary_strategy`, `alt_strategies`, optional `fix`. |
+| **Shapes + prompts** | `benchmark/corpus.json` (v1.0) | **88 distinct shapes** (89 rows — `poly_truncated` is duplicated; dedupe on `id`), 16 classes; each has `prompt`, `target`, `category`, `primary_strategy`, `alt_strategies`, optional `fix`. |
 | **Strategy catalog** (how to build each) | `benchmark/strategies.json` (v1.0) | `sor_dnaxis` / `mesh_daedalus` / `raster_oxdna` / `chimera_splice`. |
 | **Prompt template** (the agent instruction) | `caddna_harness/ab.py::task_prompt()` | Line-for-line port of `scripts/benchmark_gen_workflow.py::taskPrompt()`. **Do not fork it** — both the harness and the Workflow issue byte-identical instructions. |
 | **Strategy resolver** | `scripts/benchmark.py::resolve(shape_id)` | `(shape, strategy) → concrete command + agent_hint + fidelity_gate`. |
