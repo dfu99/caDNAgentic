@@ -10,6 +10,7 @@ instructions not just in memory, but in harness routines"*).
 
 | File | What |
 |------|------|
+| `AB_PROTOCOL.md` | **The repeatable A/B evaluation protocol** — the prompt contract, results-row schema, and model/harness/agent-agnostic run recipe. Read this to evaluate *any* model on the benchmark. |
 | `corpus.json` | Canonical benchmark: 89 shapes, 16 classes, each with `prompt`, `target`, `difficulty`, `primary_strategy`, `alt_strategies`, and (for the fixed cases) a `fix`. Supersedes `scripts/ab_corpus.json`. |
 | `strategies.json` | The 4 design strategies (how to build), each with its tool routine, what it's best for, what it *can also* build, and its limits. |
 | `../scripts/benchmark.py` | The harness routine. Resolves `(shape, strategy) → concrete command + agent hint`, diffs a run for missing shapes, (re)builds the corpus. |
