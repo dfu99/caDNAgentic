@@ -86,6 +86,16 @@ data + text, not by our code. Any driver reproduces it by:
 That is the whole eval. "Demonstrating these structures" = same prompt contract + same corpus +
 same results schema + same fidelity gate, whoever the agent is.
 
+**By a LOCAL model (reference implementation).** `caddna_harness.ollama_agent.run_ollama_agent`
+drives a local Ollama model (e.g. `qwen3:4b`) through a bounded tool loop on the *same*
+`task_prompt` — the portable contract above, with a local backend. Hard-capped (turns, wall-clock,
+per-command timeout) + a destructive-command guard so it never hangs the box. Driver:
+`scripts/run_ollama_bench.py [shape_id ...]` (default: 3 easy shapes). Records wall-clock + turns
+instead of `$` (local compute is free); rows land in `ollama_results.jsonl` (kept separate from the
+frontier `ab_results.jsonl` so cost stats stay clean). First run (2026-07-19): qwen3:4b produced
+**0/3 designs, 0 tool calls** — it narrates instead of acting, though it tool-calls fine on a
+trivial control task. A decisive frontier-vs-local capability gap, not a harness bug.
+
 **By memory (a human or agent with no harness).** Read this file + `benchmark/README.md`; the
 prompt skeleton and schema above are enough to run a cell by hand and log a comparable row.
 
