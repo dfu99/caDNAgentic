@@ -132,19 +132,23 @@ def _pick(*cands):
     return None
 
 # ----------------------------------------------------------------------------- HTML report
-def build_report(manifest, title, subtitle, caveats, out_stem):
-    """manifest: list of dicts with ROW_KEYS. Emits collision-free HTML -> PDF (Chrome)."""
+def build_report(manifest, title, subtitle, caveats, out_stem, page_break_group=False):
+    """manifest: list of dicts with ROW_KEYS. Emits collision-free HTML -> PDF (Chrome).
+    page_break_group=True starts every shape group on a fresh page (PI rule for the itemized report)."""
     def imgcell(path, na):
         u = _b64(path)
         return ('<img src="%s">' % u) if u else ('<span class="na">%s</span>' % na)
 
     body = []
     last_group = None
+    first_group = True
     for row in manifest:
         g = row.get("group")
         if g and g != last_group:
-            body.append('<tr class="grouprow"><td colspan="7">%s</td></tr>' % g)
+            cls = "grouprow" + (" firstgroup" if first_group else "")
+            body.append('<tr class="%s"><td colspan="7">%s</td></tr>' % (cls, g))
             last_group = g
+            first_group = False
         scaf = row.get("scaffold_nt"); nnt = row.get("n_nt")
         bp = ("<b>%s</b> nt" % scaf) if scaf else "&mdash;"
         bp_sub = ("<span class='sub'>ds ~%s nt total</span>" % nnt) if nnt else ""
@@ -201,8 +205,10 @@ def build_report(manifest, title, subtitle, caveats, out_stem):
              '<thead><tr><th>Trial &middot; notes</th><th>Prompt</th><th>Token cost</th>'
              '<th>bp (scaffold&nbsp;only)</th><th>Schematic (goal)</th><th>DNA-origami design</th>'
              '<th>Relaxed (oxDNA MD)</th></tr></thead><tbody>')
+    pb_css = ("<style> tr.grouprow{page-break-before:always;} tr.grouprow.firstgroup{page-break-before:avoid;}</style>"
+              if page_break_group else "")
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + title + '</title>'
-            + CSS + '</head><body>'
+            + CSS + pb_css + '</head><body>'
             + '<h1>' + title + '</h1>'
             + '<p class="sub2">' + subtitle + '</p>'
             + '<div class="caveat"><b>How to read every row</b> &mdash; columns are fixed across all '
@@ -578,86 +584,134 @@ def _sonnet_costs():
     return out
 
 
-def adapter_3way():
-    """The full itemized report: every corpus shape built by ALL THREE models (Opus/Fable/Sonnet),
-    one row per (shape, model), the 7 fixed columns. Design column is a real oxDNA render for every
-    built design (no 'no design' gaps); relaxed column shows MD where the batch has run."""
+def _qwen_results():
+    """{shape_id: row} for the local Qwen run (ollama_results.jsonl), last-wins."""
+    p = os.path.join(ROOT, "experiments", "ab_test_fidelity", "ollama_results.jsonl")
+    out = {}
+    if os.path.exists(p):
+        for l in open(p):
+            l = l.strip()
+            if not l:
+                continue
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            if r.get("model_tag") == "ollama_qwen3_4b" and r.get("shape_id"):
+                out[r["shape_id"]] = r
+    return out
+
+
+_VTAG = {"PASS": "<b style='color:#1a7f37'>size&#10003;</b>",
+         "SIZE_OFF": "<b style='color:#9a6700'>size-off</b>",
+         "FAIL": "<b style='color:#b3261e'>fail</b>"}
+
+
+def _model_row(sid, meta, model, mlab, root, wf, scost, qcost, scores):
+    """One (shape, model) row for the itemized report. Design is a real oxDNA render where a design
+    exists; relaxed where the MD batch has run. Cost source depends on the model's run regime."""
+    d = os.path.join(root, model, sid)
+    dt = _pick(os.path.join(d, "design.top"))
+    dc = _pick(os.path.join(d, "design.oxdna"))
+    rt = _pick(os.path.join(d, "relaxed.top"), dt)
+    rc = _pick(os.path.join(d, "relaxed.conf"), os.path.join(d, "min_last.conf"))
+    scaf, nnt = scaffold_len_from_top(dt) if dt else (None, None)
+    sch = _pick(os.path.join(d, "schematic.png"))
+    design = render_structure(dt, dc, os.path.join(CACHE, "abf_%s_%s_prod.png" % (sid, model))) if (dt and dc) else None
+    relax = render_structure(rt, rc, os.path.join(CACHE, "abf_%s_%s_relax.png" % (sid, model))) if (rt and rc and rc != dc) else None
+    extra = ""
+    if model == "sonnet":
+        r = scost.get(sid, {})
+        tok = ("%s tok<br><span class='sub'>$%.3f &middot; headless</span>" % (r.get("output_tokens", "?"), r.get("cost_usd") or 0)) if r.get("cost_metered") else "<span class='na'>n/a</span>"
+    elif model == "ollama_qwen3_4b":
+        r = qcost.get(sid, {})
+        if r:
+            tok = "local &middot; free<br><span class='sub'>%s turns &middot; %ss</span>" % (r.get("turns", "?"), int(r.get("wall_s", 0) or 0))
+            extra = " &middot; %s" % ("built a design" if r.get("design_ok") else "%d tool calls, narrated" % (r.get("tool_calls", 0) or 0))
+        else:
+            tok = "<span class='na'>local &middot; pending</span>"
+    else:
+        r = wf.get((sid, model), {})
+        tok = ("%s tok<br><span class='sub'>$%.2f &middot; Workflow</span>" % (r.get("out_tokens", "?"), r.get("cost_usd") or 0)) if r else "<span class='na'>n/a</span>"
+    sc = scores.get(sid, {}).get(model, {})
+    iou = sc.get("iou")
+    ioutag = ""
+    if iou is not None:
+        col = "#1a7f37" if iou >= 0.75 else ("#9a6700" if iou >= 0.6 else "#b3261e")
+        ioutag = " &middot; <b style='color:%s'>hull-IoU %.2f</b>" % (col, iou)
+    note = "%s &middot; %s &middot; %s%s%s" % (mlab, meta.get("difficulty", ""),
+                                               _VTAG.get(sc.get("struct_verdict"), ""), ioutag, extra)
+    return {"group": "%s  &mdash;  %s" % (sid, meta.get("prompt", "")),
+            "trial": "%s &middot; %s" % (mlab, sid),
+            "notes": note, "prompt": meta.get("prompt", ""), "token_cost": tok,
+            "scaffold_nt": scaf, "n_nt": nnt, "schematic": sch, "design": design, "relaxed": relax}
+
+
+def _itemized(MODELS, stem, title, subtitle, extra_cav):
+    """Parameterized itemized report over MODELS = [(dir_key, label), ...], one row per (shape, model)."""
     corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
     root = os.path.join(ROOT, "experiments", "ab_test_fidelity")
-    wf = workflow_results_merged()                 # opus/fable cost, reconstructed from transcripts
-    scost = _sonnet_costs()                          # sonnet cost, headless-metered
+    wf = workflow_results_merged()
+    scost = _sonnet_costs()
+    qcost = _qwen_results()
     try:
         scores = json.load(open(os.path.join(root, "score_3way.json")))["results"]
     except Exception:
         scores = {}
-    MODELS = [("opus", "Opus-4.8"), ("fable", "Fable-5"), ("sonnet", "Sonnet-5")]
-    dirs = {m: set(os.listdir(os.path.join(root, m))) for m, _ in MODELS if os.path.isdir(os.path.join(root, m))}
+    # shape set = intersection of the FRONTIER model dirs (qwen may lag / never build a given shape)
+    frontier = [m for m, _ in MODELS if m in ("opus", "fable", "sonnet")]
+    dirs = {m: set(os.listdir(os.path.join(root, m))) for m in frontier if os.path.isdir(os.path.join(root, m))}
     shapes = sorted(set.intersection(*dirs.values())) if dirs else []
     shapes = [s for s in shapes if s in corpus]
-    VTAG = {"PASS": "<b style='color:#1a7f37'>size&#10003;</b>",
-            "SIZE_OFF": "<b style='color:#9a6700'>size-off</b>",
-            "FAIL": "<b style='color:#b3261e'>fail</b>"}
     manifest = []
     for sid in shapes:
         meta = corpus.get(sid, {})
         for model, mlab in MODELS:
-            d = os.path.join(root, model, sid)
-            dt = _pick(os.path.join(d, "design.top"))
-            dc = _pick(os.path.join(d, "design.oxdna"))
-            rt = _pick(os.path.join(d, "relaxed.top"), dt)
-            rc = _pick(os.path.join(d, "relaxed.conf"), os.path.join(d, "min_last.conf"))
-            scaf, nnt = scaffold_len_from_top(dt) if dt else (None, None)
-            sch = _pick(os.path.join(d, "schematic.png"))
-            design = render_structure(dt, dc, os.path.join(CACHE, "abf_%s_%s_prod.png" % (sid, model))) if (dt and dc) else None
-            relax = render_structure(rt, rc, os.path.join(CACHE, "abf_%s_%s_relax.png" % (sid, model))) if (rt and rc and rc != dc) else None
-            if model == "sonnet":
-                r = scost.get(sid, {})
-                tok = ("%s tok<br><span class='sub'>$%.3f &middot; headless</span>" % (r.get("output_tokens", "?"), r.get("cost_usd") or 0)) if r.get("cost_metered") else "<span class='na'>n/a</span>"
-            else:
-                r = wf.get((sid, model), {})
-                tok = ("%s tok<br><span class='sub'>$%.2f &middot; Workflow</span>" % (r.get("out_tokens", "?"), r.get("cost_usd") or 0)) if r else "<span class='na'>n/a</span>"
-            sc = scores.get(sid, {}).get(model, {})
-            iou = sc.get("iou")
-            ioutag = ""
-            if iou is not None:
-                col = "#1a7f37" if iou >= 0.75 else ("#9a6700" if iou >= 0.6 else "#b3261e")
-                ioutag = " &middot; <b style='color:%s'>hull-IoU %.2f</b>" % (col, iou)
-            note = "%s &middot; %s &middot; %s%s" % (mlab, meta.get("difficulty", ""),
-                                                     VTAG.get(sc.get("struct_verdict"), ""), ioutag)
-            manifest.append({
-                "group": "%s  &mdash;  %s" % (sid, meta.get("prompt", "")),
-                "trial": "3-way &middot; %s &middot; %s" % (mlab, sid),
-                "notes": note, "prompt": meta.get("prompt", ""), "token_cost": tok,
-                "scaffold_nt": scaf, "n_nt": nnt, "schematic": sch, "design": design, "relaxed": relax,
-            })
-    cav = COLS_DOC + [
-        "<b>This report</b>: the full 88-shape corpus built by ALL THREE models &mdash; Opus-4.8, Fable-5, "
-        "Sonnet-5 &mdash; one row per (shape, model). Every DNA-origami-design cell is a REAL oxDNA render "
-        "(no empty cells); the only gaps are Sonnet's 4 hard curved/chimera shapes it could not route.",
-        "<b>Token-cost regimes differ &mdash; do NOT compare $ across them.</b> Opus/Fable were the in-session "
-        "run (cost reconstructed from per-agent transcripts, tagged <i>Workflow</i>, ~$5&ndash;10/design); Sonnet "
-        "was the headless runner (metered $, tagged <i>headless</i>, ~$0.3&ndash;0.5/design). The regime, not the "
-        "model, drives the absolute dollars.",
-        "<b>Relaxed</b>: Opus/Fable show the oxDNA-relaxed structure where the MD batch has run (55/88 each); "
-        "Sonnet was just generated so its MD batch is pending &rarr; 'MD not run'. MD is a decoupled step.",
-        "<b>hull-IoU</b> (in Trial&middot;notes) is the objective convex-hull shape-fidelity score for the "
-        "surface-of-revolution shapes (<code>scripts/hull_fidelity.py</code>): "
-        "<span style='color:#1a7f37'>green &ge;0.75</span>, <span style='color:#9a6700'>amber 0.60&ndash;0.75</span>, "
-        "<span style='color:#b3261e'>red &lt;0.60</span>. n/a for mesh/raster/chimera classes.",
-    ]
-    return manifest, ("Opus-4.8 vs Fable-5 vs Sonnet-5 &mdash; full itemized design report (88 shapes &times; 3 models)",
-                      "Every shape, every model, the 7 fixed columns. Companion to the three-way scorecard. caDNAgentic %s." % TODAY,
-                      cav, "report_3way_%s" % TODAY)
+            manifest.append(_model_row(sid, meta, model, mlab, root, wf, scost, qcost, scores))
+    return manifest, (title, subtitle, COLS_DOC + extra_cav, stem)
+
+
+_CAV_COST = ("<b>Token-cost regimes differ &mdash; do NOT compare $ across them.</b> Opus/Fable were the in-session "
+             "run (cost reconstructed from per-agent transcripts, tagged <i>Workflow</i>, ~$5&ndash;10/design); Sonnet "
+             "was the headless runner (metered $, tagged <i>headless</i>, ~$0.3&ndash;0.5/design); Qwen3-4b ran LOCALLY "
+             "(no $ &mdash; wall-clock + turns shown instead). The regime, not the model, drives the absolute dollars.")
+_CAV_IOU = ("<b>hull-IoU</b> (in Trial&middot;notes) is the objective convex-hull shape-fidelity score for the "
+            "surface-of-revolution shapes (<code>scripts/hull_fidelity.py</code>): "
+            "<span style='color:#1a7f37'>green &ge;0.75</span>, <span style='color:#9a6700'>amber 0.60&ndash;0.75</span>, "
+            "<span style='color:#b3261e'>red &lt;0.60</span>. n/a for mesh/raster/chimera classes.")
+
+
+def adapter_3way():
+    return _itemized(
+        [("opus", "Opus-4.8"), ("fable", "Fable-5"), ("sonnet", "Sonnet-5")],
+        "report_3way_%s" % TODAY,
+        "Opus-4.8 vs Fable-5 vs Sonnet-5 &mdash; full itemized design report (88 shapes &times; 3 models)",
+        "Every shape, every model, the 7 fixed columns. Companion to the three-way scorecard. caDNAgentic %s." % TODAY,
+        ["<b>This report</b>: the full 88-shape corpus built by all three models, one row per (shape, model); "
+         "every DNA-origami-design cell is a real oxDNA render.", _CAV_COST, _CAV_IOU])
+
+
+def adapter_4way():
+    return _itemized(
+        [("opus", "Opus-4.8"), ("fable", "Fable-5"), ("sonnet", "Sonnet-5"), ("ollama_qwen3_4b", "Qwen3-4b (local)")],
+        "report_4way_%s" % TODAY,
+        "Opus-4.8 vs Fable-5 vs Sonnet-5 vs Qwen3-4b &mdash; full itemized design report (88 shapes &times; 4 models)",
+        "Every shape, every model INCLUDING a local 4B model, the 7 fixed columns. One shape per page. caDNAgentic %s." % TODAY,
+        ["<b>This report</b>: the full 88-shape corpus across four models &mdash; three frontier agents plus a LOCAL "
+         "qwen3:4b run through the same harness. A 'no design' Qwen cell is the honest result (the 4B model narrates "
+         "instead of calling tools); its notes show tool-calls + wall-clock. MD is run for every built design.",
+         _CAV_COST, _CAV_IOU])
 
 
 ADAPTERS = {"ab": adapter_ab, "fidelity": adapter_fidelity, "permute": adapter_permute,
-            "ab_fidelity": adapter_ab_fidelity, "3way": adapter_3way}
+            "ab_fidelity": adapter_ab_fidelity, "3way": adapter_3way, "4way": adapter_4way}
 
 def run(which):
     print("== building %s report ==" % which)
     manifest, (title, subtitle, cav, stem) = ADAPTERS[which]()
     print("  %d rows" % len(manifest))
-    return build_report(manifest, title, subtitle, cav, stem)
+    # PI rule: the itemized reports start each shape on a fresh page.
+    return build_report(manifest, title, subtitle, cav, stem, page_break_group=(which in ("3way", "4way")))
 
 if __name__ == "__main__":
     exp = sys.argv[sys.argv.index("--experiment")+1] if "--experiment" in sys.argv else "all"

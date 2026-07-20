@@ -23,7 +23,13 @@ DEFAULT_SHAPES = ["rect_20x30", "sphere_50nm", "cuboid_20x20x20"]
 
 
 def main():
-    shapes = sys.argv[1:] or DEFAULT_SHAPES
+    args = sys.argv[1:]
+    if args == ["all"]:
+        # thorough 1:1 run: the SAME 88 benchmark shapes the frontier arms ran (opus dir is the set).
+        opusdir = os.path.join(OUT_ROOT, "opus")
+        shapes = sorted(d for d in os.listdir(opusdir) if os.path.isdir(os.path.join(opusdir, d))) if os.path.isdir(opusdir) else DEFAULT_SHAPES
+    else:
+        shapes = args or DEFAULT_SHAPES
     results_path = os.path.join(OUT_ROOT, "ollama_results.jsonl")
     print("OLLAMA BENCH: model=%s  shapes=%s" % (MODEL, shapes), flush=True)
     for sid in shapes:
