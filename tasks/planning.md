@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-20 — 3-way benchmark (Opus/Fable/Sonnet) + local-model probe + itemized report; corpus grown to v1.1
+
+**PI requests (Slack, this session):** (1) the verdict on the re-run 176 test cases; (2) grow the
+benchmark with creative shapes in a dedicated worktree; (3) highlight where models diverge VERY
+differently; (4) start including Sonnet; (5) a few test cases via a local Ollama model (qwen3:4b)
+without hanging the GPU. Then follow-ups: (6) the earlier dashboard came through empty; (7) deliver the
+ITEMIZED report (columns + models), not just the scorecard.
+
+**ALL DELIVERED:**
+- **176 verdict** (Opus vs Fable, scored from disk): both build 88/88; Opus 78 PASS / 10 SIZE_OFF,
+  Fable 81 / 7; only 3 verdict flips. `scripts/score_176.py` → `score_176.json`; `scripts/ab_verdict_176.py`
+  → `figures/ab_verdict_176_2026-07-19.png`.
+- **Divergence** (where they behave VERY differently): organic_heart 7.6x (Opus 73676 vs Fable 9672 nt),
+  ellip_40_20_20 4.3x (+ hull-IoU Fable 0.73 vs Opus 0.98), letters ~2x. `scripts/ab_divergence.py`
+  → `figures/ab_divergence_2026-07-19.png`.
+- **Corpus v1.1** in worktree `caDNAgentic-benchmark` (branch `benchmark-growth`, commit 15e1ff8):
+  88 → 108 shapes, +20 divergence-driving (container/topological/functional classes). NOT yet merged to main.
+- **Sonnet 3rd arm COMPLETE**: 84/88 built (bails on 4 hard curved/chimera), 81 PASS / 3 off, IoU 0.656,
+  ~$0.48/design (headless regime). `scripts/ab_3way_scorecard.py` → `figures/ab_3way_scorecard_2026-07-19.png`.
+  Genuine tradeoff, no single winner (ellip_40_20_20 splits all three 11x).
+- **Local Ollama probe**: `caddna_harness/ollama_agent.py` + `scripts/run_ollama_bench.py` — qwen3:4b
+  0/3 designs, 0 tool calls (narrates, doesn't act; tool-calls fine on a trivial control). CPU ~135 s/shape,
+  no GPU hang. `figures/ollama_qwen3_probe_2026-07-19.png`.
+- **Itemized 3-way report** (fixes the "empty dashboard" = pre-build "no design"/"MD not run" cells):
+  `adapter_3way()` in `scripts/design_infographic.py` → `report_3way_2026-07-20.pdf` — 264 rows (88 × 3),
+  71 pp, 0 empty renders, cost cells regime-labeled. `python scripts/design_infographic.py --experiment 3way`.
+
+Commits (main): 903a0a9, 28e0f27, e36b3b7, + this checkpoint. Worktree: 15e1ff8. Lessons #254–#256. Objectives O87–O91.
+
+**NEXT PRIORITY (awaiting PI go-ahead — decision, not a blocker I can resolve):** run the 20 new v1.1
+creative shapes through Opus/Fable/Sonnet to SEE the divergence they were designed for. NOT auto-launched:
+it is real subscription spend AND several shapes (Möbius, trefoil, genus-2 double torus, 400 nm needle)
+carry known emitter-hang risk (cf. cone_tube pinned a core ~21 h), and the PI flagged resource-hang
+sensitivity. Offered in Slack ("say the word"). Secondary, safe/optional: relax Sonnet's 88 designs (MD
+batch) to fill the Sonnet Relaxed column in the itemized report; merge `benchmark-growth` → main.
+
+---
+
 ## CHECKPOINT 2026-07-17 — SDK harness brought to FULL pipeline parity + A/B completion RE-LAUNCHED (PI request)
 
 **PI request (Slack):** *"Do two things in parallel: (1) Continue the thorough Fable/Opus A/B test.

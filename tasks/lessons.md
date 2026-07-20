@@ -2882,3 +2882,34 @@ the in-session Workflow A/B saturates the cores (load 21 on 20 cores) and starve
 kills agents mid-run. Scale the timeout with concurrency (harness default 1200–1800 s) OR run the harness A/B
 when the box is free. FUTURE FIX for cost-on-timeout: `--output-format stream-json` streams per-turn `usage`
 events, so a Popen line-reader with a deadline can salvage the partial cost even when the agent is killed.
+
+## Lesson #254 — two token-cost REGIMES exist in the A/B; never compare $ across them
+Cost comes from two non-comparable sources. (1) The in-session **Workflow** regime
+(`scripts/benchmark_workflow.js`): each agent is a full Claude Code session carrying a large cached context;
+cost is RECONSTRUCTED from per-agent transcripts (`design_infographic.workflow_results_merged`, priced by
+`CostMeter`), ~$5–10/design. The 176 Fable/Opus run is this regime (Fable $904 vs Opus $413, 2.2x). (2) The
+lean **headless** regime (`caddna_harness.agent` → `claude -p`): minimal context, metered by the CLI result
+JSON, ~$0.3–0.9/design. Sonnet's run is this regime (~$0.48/design). So `ab_divergence.py`'s absolute $ are
+Workflow-reconstructed and are NOT comparable to Sonnet's headless $. ALWAYS label the regime in reports
+(`report_3way` tags each cost cell "Workflow"/"headless") and never headline a cross-regime dollar comparison —
+it reads as a model difference but is a harness difference. I nearly mis-reported "$904 vs $413" as a plain
+model-cost fact; verifying the source (only 5/88 on-disk `agent_result.json` vs 88/88 transcript-reconstructed)
+caught it.
+
+## Lesson #255 — an "empty" report (columns/axes but no data) means the design wasn't built yet, NOT a broken renderer
+When the design-infographic shows "no design" / "MD not run" in the design/relaxed image columns, the cause is
+almost always that the report was generated BEFORE that (shape, model) build landed: `render_structure` returns
+None for a missing `design.top`/`design.oxdna` and `build_report` prints the placeholder. The renderer is fine —
+verified 0 empty renders across 264 designs incl. all Sonnet + non-curved. FIX = regenerate AFTER all builds
+exist (`benchmark.missing()` first), and eyeball page 1 (skill invariant) before shipping. Don't chase the
+renderer. (Also: the agents' `schematic.png` are busy multi-panel matplotlib and can *look* sparse at thumbnail
+size while still holding data.)
+
+## Lesson #256 — a local 4B model (qwen3:4b via Ollama) tool-calls trivially but NARRATES instead of acting on the design task
+Driving qwen3:4b through a bounded tool loop (`caddna_harness/ollama_agent.py`) on the benchmark `task_prompt`:
+0/3 designs, **0 tool calls** — it emits a reasoning plan ("Okay, let's see...") into `content` instead of
+calling run_bash/write_file. But on a trivial control (`add 15+27`) it DOES emit a correct `tool_call`. So Ollama
+tool-calling works; the multi-step design workflow overwhelms a 4B model. `think:false` does NOT fully suppress
+qwen3's reasoning leak into content. CPU ~135 s/shape (no GPU hang). Keep the destructive-command guard + hard
+turn/wall caps for any unsupervised local model. This IS the frontier-vs-local benchmark data point — report it
+as a capability gap, not a bug.
