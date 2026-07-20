@@ -560,8 +560,98 @@ def adapter_ab_fidelity():
                       cav, "report_ab_fidelity_%s" % TODAY)
 
 # ----------------------------------------------------------------------------- CLI
+def _sonnet_costs():
+    """{shape_id: row} for Sonnet from the lean headless runner (ab_results.jsonl), last-wins."""
+    p = os.path.join(ROOT, "experiments", "ab_test_fidelity", "ab_results.jsonl")
+    out = {}
+    if os.path.exists(p):
+        for l in open(p):
+            l = l.strip()
+            if not l:
+                continue
+            try:
+                r = json.loads(l)
+            except Exception:
+                continue
+            if r.get("model") == "claude-sonnet-5" and r.get("shape_id"):
+                out[r["shape_id"]] = r
+    return out
+
+
+def adapter_3way():
+    """The full itemized report: every corpus shape built by ALL THREE models (Opus/Fable/Sonnet),
+    one row per (shape, model), the 7 fixed columns. Design column is a real oxDNA render for every
+    built design (no 'no design' gaps); relaxed column shows MD where the batch has run."""
+    corpus = {c["id"]: c for c in json.load(open(os.path.join(SCRIPTS, "ab_corpus.json")))}
+    root = os.path.join(ROOT, "experiments", "ab_test_fidelity")
+    wf = workflow_results_merged()                 # opus/fable cost, reconstructed from transcripts
+    scost = _sonnet_costs()                          # sonnet cost, headless-metered
+    try:
+        scores = json.load(open(os.path.join(root, "score_3way.json")))["results"]
+    except Exception:
+        scores = {}
+    MODELS = [("opus", "Opus-4.8"), ("fable", "Fable-5"), ("sonnet", "Sonnet-5")]
+    dirs = {m: set(os.listdir(os.path.join(root, m))) for m, _ in MODELS if os.path.isdir(os.path.join(root, m))}
+    shapes = sorted(set.intersection(*dirs.values())) if dirs else []
+    shapes = [s for s in shapes if s in corpus]
+    VTAG = {"PASS": "<b style='color:#1a7f37'>size&#10003;</b>",
+            "SIZE_OFF": "<b style='color:#9a6700'>size-off</b>",
+            "FAIL": "<b style='color:#b3261e'>fail</b>"}
+    manifest = []
+    for sid in shapes:
+        meta = corpus.get(sid, {})
+        for model, mlab in MODELS:
+            d = os.path.join(root, model, sid)
+            dt = _pick(os.path.join(d, "design.top"))
+            dc = _pick(os.path.join(d, "design.oxdna"))
+            rt = _pick(os.path.join(d, "relaxed.top"), dt)
+            rc = _pick(os.path.join(d, "relaxed.conf"), os.path.join(d, "min_last.conf"))
+            scaf, nnt = scaffold_len_from_top(dt) if dt else (None, None)
+            sch = _pick(os.path.join(d, "schematic.png"))
+            design = render_structure(dt, dc, os.path.join(CACHE, "abf_%s_%s_prod.png" % (sid, model))) if (dt and dc) else None
+            relax = render_structure(rt, rc, os.path.join(CACHE, "abf_%s_%s_relax.png" % (sid, model))) if (rt and rc and rc != dc) else None
+            if model == "sonnet":
+                r = scost.get(sid, {})
+                tok = ("%s tok<br><span class='sub'>$%.3f &middot; headless</span>" % (r.get("output_tokens", "?"), r.get("cost_usd") or 0)) if r.get("cost_metered") else "<span class='na'>n/a</span>"
+            else:
+                r = wf.get((sid, model), {})
+                tok = ("%s tok<br><span class='sub'>$%.2f &middot; Workflow</span>" % (r.get("out_tokens", "?"), r.get("cost_usd") or 0)) if r else "<span class='na'>n/a</span>"
+            sc = scores.get(sid, {}).get(model, {})
+            iou = sc.get("iou")
+            ioutag = ""
+            if iou is not None:
+                col = "#1a7f37" if iou >= 0.75 else ("#9a6700" if iou >= 0.6 else "#b3261e")
+                ioutag = " &middot; <b style='color:%s'>hull-IoU %.2f</b>" % (col, iou)
+            note = "%s &middot; %s &middot; %s%s" % (mlab, meta.get("difficulty", ""),
+                                                     VTAG.get(sc.get("struct_verdict"), ""), ioutag)
+            manifest.append({
+                "group": "%s  &mdash;  %s" % (sid, meta.get("prompt", "")),
+                "trial": "3-way &middot; %s &middot; %s" % (mlab, sid),
+                "notes": note, "prompt": meta.get("prompt", ""), "token_cost": tok,
+                "scaffold_nt": scaf, "n_nt": nnt, "schematic": sch, "design": design, "relaxed": relax,
+            })
+    cav = COLS_DOC + [
+        "<b>This report</b>: the full 88-shape corpus built by ALL THREE models &mdash; Opus-4.8, Fable-5, "
+        "Sonnet-5 &mdash; one row per (shape, model). Every DNA-origami-design cell is a REAL oxDNA render "
+        "(no empty cells); the only gaps are Sonnet's 4 hard curved/chimera shapes it could not route.",
+        "<b>Token-cost regimes differ &mdash; do NOT compare $ across them.</b> Opus/Fable were the in-session "
+        "run (cost reconstructed from per-agent transcripts, tagged <i>Workflow</i>, ~$5&ndash;10/design); Sonnet "
+        "was the headless runner (metered $, tagged <i>headless</i>, ~$0.3&ndash;0.5/design). The regime, not the "
+        "model, drives the absolute dollars.",
+        "<b>Relaxed</b>: Opus/Fable show the oxDNA-relaxed structure where the MD batch has run (55/88 each); "
+        "Sonnet was just generated so its MD batch is pending &rarr; 'MD not run'. MD is a decoupled step.",
+        "<b>hull-IoU</b> (in Trial&middot;notes) is the objective convex-hull shape-fidelity score for the "
+        "surface-of-revolution shapes (<code>scripts/hull_fidelity.py</code>): "
+        "<span style='color:#1a7f37'>green &ge;0.75</span>, <span style='color:#9a6700'>amber 0.60&ndash;0.75</span>, "
+        "<span style='color:#b3261e'>red &lt;0.60</span>. n/a for mesh/raster/chimera classes.",
+    ]
+    return manifest, ("Opus-4.8 vs Fable-5 vs Sonnet-5 &mdash; full itemized design report (88 shapes &times; 3 models)",
+                      "Every shape, every model, the 7 fixed columns. Companion to the three-way scorecard. caDNAgentic %s." % TODAY,
+                      cav, "report_3way_%s" % TODAY)
+
+
 ADAPTERS = {"ab": adapter_ab, "fidelity": adapter_fidelity, "permute": adapter_permute,
-            "ab_fidelity": adapter_ab_fidelity}
+            "ab_fidelity": adapter_ab_fidelity, "3way": adapter_3way}
 
 def run(which):
     print("== building %s report ==" % which)
