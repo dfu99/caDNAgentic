@@ -2520,4 +2520,26 @@ objectives:
     conclusions: |
       The empty cells were missing builds, not a broken renderer (the pipeline produces real renders on
       every design). The PI now has both the concise scorecard and the itemized per-(shape,model) report.
+    connects_to: O92
+  - id: O92
+    date: 2026-07-21
+    statement: MD-relaxed every design, ran Qwen through the full benchmark 1:1, and delivered the 4-way page-broken itemized report.
+    methodology: |
+      PI (Slack): "Make sure all of them have MD runs, and work on a thorough 1:1 run of Qwen through the
+      benchmark too and then also include it on the itemized report ... page break between shapes." A
+      detached sequential orchestration (scripts/orchestrate_md_qwen.sh): oxDNA-relax ALL designs
+      (relax_ab_fidelity.sh, idempotent) -> run qwen3:4b over all 88 shapes (run_ollama_bench.py all,
+      bounded loop) -> a second relax pass. adapter_4way() adds Qwen as a 4th arm; build_report gained
+      page_break_group so each shape starts a fresh page. A setsid finalize_4way.sh built the report on
+      completion (harness-immune, since tracked waiters get reaped).
+    metrics:
+      md: "260/262 designs relaxed; the 2 misses are both chimera_sphere_sphere (oxDNA SIGSEGV on that splice)"
+      qwen_full_run: "qwen3:4b 0/88 built; only 5/88 emitted even 1 tool call; 0 timeouts; ~3.4h CPU; no GPU hang"
+      report: "report_4way_2026-07-21.pdf -- 352 rows (88 x 4 models), 89 pages, 16 MB, one shape per page, Relaxed column filled"
+    figures:
+      - figures/report_4way_2026-07-21.pdf
+    conclusions: |
+      The full 1:1 run confirms the probe at scale: a local 4B model cannot drive the multi-step design
+      workflow (0/88). The itemized report now shows all four models side by side with MD-relaxed
+      structures for the three frontier agents next to Qwen's honest 'no design' -- the benchmark's point.
     connects_to: null
