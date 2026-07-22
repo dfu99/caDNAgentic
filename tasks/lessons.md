@@ -2913,3 +2913,21 @@ tool-calling works; the multi-step design workflow overwhelms a 4B model. `think
 qwen3's reasoning leak into content. CPU ~135 s/shape (no GPU hang). Keep the destructive-command guard + hard
 turn/wall caps for any unsupervised local model. This IS the frontier-vs-local benchmark data point — report it
 as a capability gap, not a bug.
+
+## Lesson #257 — "distributable" means BUILT + VERIFIED, not just cloned; GPU is a build-choice (local) or run-target (remote)
+Auditing the fresh-clone install path found the repo was only *almost* runnable: the old `setup.sh`
+cloned repos but (a) **3 of the 8 pinned tools — PERDIX, autobreak, TALOS — were never actually being
+cloned**, and (b) oxDNA was cloned but **never compiled**, so MD would silently fail on a fresh box.
+Fix: `setup.sh` now builds oxDNA, creates the env from a pinned `environment.yml` (deps were unversioned),
+pip-installs the harness, wires both model backends (Claude CLI + Ollama), and runs `scripts/smoke_test.sh`
+— a no-API-key end-to-end proof (resolver → emitter → oxDNA design → loader → compiled binary → routing
+tools, 5/5). Rule: an installer isn't done until a smoke test proves the pipeline RUNS, not until the
+files are present.
+GPU: **local GPU = a build-time choice** — compile oxDNA `-DCUDA=1 -DCMAKE_CUDA_ARCHITECTURES=<cap>`
+(auto-detect the cap from `nvidia-smi --query-gpu=compute_cap`, e.g. `86` for an RTX 3060), plus the
+`-DCMAKE_POLICY_VERSION_MINIMUM=3.5` policy fix. **Remote GPU = a run-time target** (RunPod,
+`scripts/run_md_runpod.sh`), NOT something `setup.sh` compiles. Wired both via `CADDNA_GPU`
+(cpu|local|remote). The CUDA build is fast on modern consumer cards — RTX 3060 (sm_86) built + linked
+`libcudart.so.12` in ~76 s here (the old "8–12 min" note was the sm_89 pod build dominated by
+`MD_CUDAMixedBackend.cu`). Reproducibility target is the PIPELINE (same instruction → same
+strategy/emitter/MD), never the coordinates (LLM + emitter tolerance make structures vary — that's fine).

@@ -1,5 +1,32 @@
 # Planning -- caDNAgentic
 
+## CHECKPOINT 2026-07-22 — full distribution/reproducibility + GPU selection
+
+**PI asks (Slack):** (1) "don't make it *almost* everything in the repo — the same pipelines should run for
+the same instruction (structures can differ)"; (2) "does the setup script let us pick a remote or local GPU?"
+
+**DONE — the repo is now genuinely, completely self-installing (one command: `bash setup.sh`):**
+- `setup.sh` rewritten into a complete idempotent installer: clone all 8 pinned tools (**fixed: 3 —
+  PERDIX/autobreak/TALOS — were never being cloned**), BUILD oxDNA, conda env from pinned `environment.yml`,
+  pip install the harness, wire both model backends (Claude CLI + Ollama, auto-pull qwen3:4b), run smoke test.
+  Bugs it exposed: oxDNA was cloned but never compiled (MD would silently fail); python deps unpinned.
+- `scripts/smoke_test.sh` — no-API-key end-to-end pipeline proof, **5/5 PASS** (resolver → emitter → oxDNA
+  design → loader → compiled binary → routing tools).
+- `README.md` — the reproduction contract: same instruction → same pipeline → valid structure (coords vary).
+- **GPU selection** via `CADDNA_GPU` / `--gpu` (cpu | local | remote): local = CUDA build vs the local GPU
+  (arch auto-detected; **verified on an RTX 3060**, libcudart-linked, ~76 s); remote = RunPod path
+  (`run_md_runpod.sh`). Figure: `figures/repro_flow_2026-07-22.png`.
+
+Commits: 5601667 (environment.yml), 534ca36 (installer+smoke+README), 0216c52 (GPU select). Objective O93. Lesson #257.
+
+**NEXT PRIORITY** — all explicit distribution asks are done. Follow-ups (awaiting PI direction):
+(a) unify the two model backends onto ONE loop (an Anthropic-format proxy, e.g. LiteLLM, in front of Ollama)
+so Claude vs local is apples-to-apples — the true model-agnostic harness; (b) run the 20 new v1.1 creative
+shapes through the models (still pending: real subscription spend + emitter-hang risk on Möbius/trefoil/needle);
+(c) ship the small score/result JSONs (~300 KB) in-repo so the benchmark *verdicts* replicate with the code.
+
+---
+
 ## CHECKPOINT 2026-07-20 — 3-way benchmark (Opus/Fable/Sonnet) + local-model probe + itemized report; corpus grown to v1.1
 
 **PI requests (Slack, this session):** (1) the verdict on the re-run 176 test cases; (2) grow the

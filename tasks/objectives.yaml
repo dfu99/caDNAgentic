@@ -2542,4 +2542,25 @@ objectives:
       The full 1:1 run confirms the probe at scale: a local 4B model cannot drive the multi-step design
       workflow (0/88). The itemized report now shows all four models side by side with MD-relaxed
       structures for the three frontier agents next to Qwen's honest 'no design' -- the benchmark's point.
+    connects_to: O93
+  - id: O93
+    date: 2026-07-22
+    statement: Made the repo fully self-installing (one-command setup + smoke test) and added CPU / local-GPU / remote-GPU selection.
+    methodology: |
+      PI: "don't make it 'almost' everything in the repo ... the same pipelines should run" + "does the
+      setup script let us pick a remote or local GPU?". Rewrote setup.sh into a complete idempotent
+      installer (clone all 8 pinned tools, BUILD oxDNA, create conda env from a pinned environment.yml,
+      pip install the harness, wire both model backends -- Claude CLI + Ollama, auto-pull qwen3:4b -- and
+      run a smoke test). Added scripts/smoke_test.sh (no-API-key end-to-end pipeline proof) and a
+      top-level README (the reproduction contract). Added CADDNA_GPU / --gpu (cpu | local | remote) to the
+      oxDNA build and verified the local-CUDA path on this box.
+    metrics:
+      gaps_fixed: "3 of 8 pinned tools (PERDIX/autobreak/TALOS) were NEVER being cloned; oxDNA was cloned but never compiled; python deps were unpinned"
+      smoke_test: "5/5 pass (resolver, emitter->oxDNA design, loader, compiled binary, routing tools); runs with no API key"
+      gpu: "CADDNA_GPU=local builds CUDA oxDNA vs the local GPU -- VERIFIED on an RTX 3060 (compute 8.6, libcudart.so.12 linked, ~76 s build); remote=RunPod (run_md_runpod.sh)"
+    figures:
+      - figures/repro_flow_2026-07-22.png
+    conclusions: |
+      A fresh clone now reproduces the full PIPELINE with one command (same instruction -> same pipeline),
+      verified by the smoke test; local vs remote GPU is a first-class, documented choice.
     connects_to: null
