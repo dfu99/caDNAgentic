@@ -31,13 +31,33 @@ bash setup.sh            # idempotent; safe to re-run
 
 1. **Clones the 8 external tools at pinned commits** into `.repos/` (cadnano2, oxDNA, tacoxDNA,
    pyOrigamiBreak, pyDAEDALUS, PERDIX, dnaxis, TALOS).
-2. **Builds oxDNA** (CPU-only, `cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5`) → `.repos/oxDNA/build/bin/oxDNA`.
+2. **Builds oxDNA** → `.repos/oxDNA/build/bin/oxDNA`. CPU by default; pick a GPU with
+   `CADDNA_GPU=local bash setup.sh` (or `bash setup.sh --gpu local`) to compile with CUDA against
+   the local NVIDIA GPU (arch auto-detected). See **GPU selection** below.
 3. **Creates the conda env** `cn24-agentic` from the pinned `environment.yml` and `pip install -e .`
    (puts `caddna-gen` on PATH).
 4. **Wires both model backends** (see below).
 5. **Runs `scripts/smoke_test.sh`** to confirm the pipeline actually runs.
 
 Prerequisites the script will flag if missing: `git`, `cmake`/`make`, `conda`, and the model backends.
+
+### GPU selection
+
+`setup.sh` picks how oxDNA (the MD relaxation engine) is built/run via `CADDNA_GPU` (or `--gpu`):
+
+| Mode | What it does |
+|------|--------------|
+| `cpu` *(default)* | CPU-only oxDNA. Portable, no CUDA needed, fine for relaxation of the benchmark structures. |
+| `local` / `cuda` / `gpu` | Compiles oxDNA with CUDA against the local NVIDIA GPU (compute arch auto-detected from `nvidia-smi`; falls back to CPU if no GPU/nvcc). Much faster MD on large structures. |
+| `remote` | Builds CPU oxDNA locally for design/format work; heavy MD is submitted to a remote **RunPod** GPU pod via `scripts/run_md_runpod.sh` (a separate execution path, not compiled by `setup.sh`). |
+
+```bash
+CADDNA_GPU=local bash setup.sh          # or: bash setup.sh --gpu local
+# switching modes later: rm -rf .repos/oxDNA/build && CADDNA_GPU=local bash setup.sh
+```
+
+So: **local GPU is a build-time choice** (CUDA-compiled binary), **remote GPU is a run-time target**
+(RunPod). The design + emitter pipeline is CPU either way — only the MD stage uses the GPU.
 
 ## Model backends (two today — not yet one unified harness)
 

@@ -7,7 +7,15 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"; cd "$ROOT"
 REPO_DIR=".repos"
 
-echo "=== caDNAgentic setup ==="
+# GPU selection for the oxDNA (MD) build:
+#   cpu    (default) — CPU-only oxDNA; portable, enough for relaxation.
+#   local | cuda | gpu — build oxDNA with CUDA against the local NVIDIA GPU (auto-detects arch).
+#   remote — build CPU locally; run heavy MD on a remote RunPod GPU (scripts/run_md_runpod.sh).
+# Set via env (CADDNA_GPU=local bash setup.sh) or flag (bash setup.sh --gpu local).
+CADDNA_GPU="${CADDNA_GPU:-cpu}"
+[ "${1:-}" = "--gpu" ] && CADDNA_GPU="${2:-cpu}"
+
+echo "=== caDNAgentic setup (GPU mode: $CADDNA_GPU) ==="
 
 # 1) External dependencies — pinned repos (url + commit) proven to work together.
 declare -A REPOS=(
@@ -35,18 +43,31 @@ for name in "${!REPOS[@]}"; do
   fi
 done
 
-# 2) Build oxDNA (CPU-only). CUDA is finicky with modern cmake/nvcc; CPU is enough for relax.
-echo ""; echo "[2/5] oxDNA (CPU build)"
+# 2) Build oxDNA. CPU by default; local CUDA if requested and a GPU is present; remote = RunPod.
+echo ""; echo "[2/5] oxDNA build ($CADDNA_GPU)"
 OX="$REPO_DIR/oxDNA/build/bin/oxDNA"
+CMAKE_GPU_FLAGS=""       # empty => CPU build
+if [ "$CADDNA_GPU" = "local" ] || [ "$CADDNA_GPU" = "cuda" ] || [ "$CADDNA_GPU" = "gpu" ]; then
+  if command -v nvcc >/dev/null 2>&1 && command -v nvidia-smi >/dev/null 2>&1; then
+    ARCH="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | head -1 | tr -d '. ')"
+    [ -z "$ARCH" ] && ARCH=86
+    CMAKE_GPU_FLAGS="-DCUDA=1 -DCMAKE_CUDA_ARCHITECTURES=$ARCH"
+    echo "  [gpu] local CUDA build for compute capability $ARCH ($(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1))"
+  else
+    echo "  [!!] --gpu local requested but nvcc/nvidia-smi not found — falling back to CPU build"
+  fi
+elif [ "$CADDNA_GPU" = "remote" ]; then
+  echo "  [note] remote GPU = RunPod path (scripts/run_md_runpod.sh); building CPU oxDNA locally for design/format work"
+fi
 if [ -x "$OX" ]; then
-  echo "  [skip] already built ($OX)"
+  echo "  [skip] already built ($OX) — 'rm -rf $REPO_DIR/oxDNA/build' to rebuild for a different GPU mode"
 elif command -v cmake >/dev/null 2>&1 && command -v make >/dev/null 2>&1; then
   echo "  [build] compiling oxDNA (~5-12 min) ..."
   mkdir -p "$REPO_DIR/oxDNA/build"
   ( cd "$REPO_DIR/oxDNA/build" \
-      && cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5 >/dev/null 2>&1 \
+      && cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5 $CMAKE_GPU_FLAGS >/dev/null 2>&1 \
       && make -j"$(nproc 2>/dev/null || echo 4)" oxDNA >/dev/null 2>&1 )
-  [ -x "$OX" ] && echo "  [ok] built $OX" || echo "  [!!] build failed — inspect $REPO_DIR/oxDNA/build (MD relax needs this binary)"
+  [ -x "$OX" ] && echo "  [ok] built $OX" || echo "  [!!] build failed — inspect $REPO_DIR/oxDNA/build (CUDA build is finicky; retry with CADDNA_GPU=cpu)"
 else
   echo "  [!!] cmake/make not found — install build tools, then re-run setup.sh to build oxDNA"
 fi
