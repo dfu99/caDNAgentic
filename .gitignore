@@ -43,3 +43,6 @@ experiments/chimera_v0/iterations/auto_*/
 
 # design-infographic: large regenerable HTML intermediates (PDFs are committed)
 figures/report_*.html
+
+# pip install -e . build artifact (created by setup.sh)
+*.egg-info/
