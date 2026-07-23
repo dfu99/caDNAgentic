@@ -1,0 +1,56 @@
+# Generated outputs (reproduce with tools/)
+results/
+figures/
+renders/
+logs/
+experiments/*/sweep_results/
+
+# oxDNA trajectories — large and deterministically reproducible (fixed seed in
+# input). PI policy 2026-06-01: keep videos + verdicts, reproduce on demand.
+# Prune leftovers with experiments/chimera_v0/prune_trajectories.py
+traj*.dat
+*_traj.dat
+
+# User-sent files (Slack inbox)
+inbox/
+
+# Cloned external repos (pulled by setup.sh)
+.repos
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+experiments/chimera_v0/archive/**/*.mp4
+experiments/chimera_v0/archive/**/*.gif
+
+# generalized explore queue — high-churn runtime state (regenerated each generation)
+experiments/chimera_v0/explore_state.json
+experiments/chimera_v0/explore_proposals.json
+experiments/chimera_v0/explore_daemon.log
+experiments/chimera_v0/explore_daemon.stop
+experiments/chimera_v0/.explore_*.lock
+experiments/chimera_v0/.mapelites_daemon.lock
+experiments/chimera_v0/mapelites_daemon.log
+experiments/chimera_v0/mapelites_daemon.stop
+
+# design registry: binary query cache (rebuild via design_registry.py build)
+designs/registry.sqlite
+experiments/chimera_v0/iterations/auto_*/
+
+# design-infographic: large regenerable HTML intermediates (PDFs are committed)
+figures/report_*.html
+
+# pip install -e . build artifact (created by setup.sh)
+*.egg-info/
+
+# distro: pipeline outputs are regenerable — keep only code in the tree
+experiments/ab_test_fidelity/
+experiments/**/*.oxdna
+experiments/**/*.top
+experiments/**/*.conf
+experiments/**/*.dat
+experiments/**/*.mp4
