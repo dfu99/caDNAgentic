@@ -1,5 +1,19 @@
 # Planning -- caDNAgentic
 
+## 2026-07-24 — conventions/skills/settings ported (portability, part 2)
+
+**PI (Slack):** "make sure formatting, style guides, skills that are used are ported; if there are global
+settings in use, a local copy should also be adapted and ported." **Done:** (1) report PDF render was
+hardcoded to `google-chrome` → `find_browser()` probes Chrome/Chromium/Edge + macOS `.app`, `$CADDNA_CHROME`
+override; (2) vendored the 3 global skills the workflow uses (`slack-respond`, `visualize`,
+`graphic-proofreader`) into `.claude/skills/` as adapted copies, next to the project-native
+`design-infographic` + `caddna-benchmark`; (3) de-hardcoded `.claude/settings.json` hooks — lesson-#100
+validator paths ← `$CLAUDE_PROJECT_DIR`/`python3`, external eval tripwire no-ops gracefully off the dev box;
+(4) `.claude/CONVENTIONS.md` index + README section. All pushed (origin f45e53a). Objective O95, lesson #259,
+figure `figures/conventions_ported_2026-07-24.png`.
+
+---
+
 ## 2026-07-24 — portability concern CLOSED (and actually pushed)
 
 **PI (Slack):** "Have you addressed the previous concern yet?" (the install couldn't turn a prompt into a

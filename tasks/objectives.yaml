@@ -2585,4 +2585,29 @@ objectives:
     conclusions: |
       The concern is now genuinely closed: the same instruction runs the same pipeline on any clone, and
       the fix is actually reachable off this box because it is pushed. "Committed" was not enough.
+    connects_to: O95
+  - id: O95
+    date: 2026-07-24
+    statement: Ported the project's conventions — skills, style guides, report formatting, and hook settings — into the repo.
+    methodology: |
+      PI (Slack) follow-up: "make sure formatting, style guides, skills that are used are ported; if there
+      are global settings in use, a local copy should also be adapted and ported." (1) Report PDF render:
+      design_infographic.py hardcoded `google-chrome`; added find_browser() that probes the Chromium
+      family (chrome/chromium/edge) + macOS .app bundles, overridable by $CADDNA_CHROME. (2) Vendored the
+      3 global skills the workflow uses -- slack-respond, visualize, graphic-proofreader -- into
+      .claude/skills/ as adapted local copies (design-infographic + caddna-benchmark were already
+      project-native there). (3) De-hardcoded .claude/settings.json hooks: the lesson-#100 validator now
+      resolves paths from $CLAUDE_PROJECT_DIR / python3, and the external eval tripwire no-ops gracefully
+      where Mission Control is absent (adapted, not removed, per PI policy). (4) Added .claude/CONVENTIONS.md
+      (single index) and a README section.
+    metrics:
+      skills_vendored: "5 in .claude/skills (2 native + 3 adapted-from-global); frontmatter valid"
+      settings_json: "valid JSON; 0 hardcoded /home/dan; hooks tested (no-op clean + tripwire graceful)"
+      browser_resolver: "find_browser() -> /usr/bin/google-chrome here; falls back across Linux+macOS"
+      hardcoded_paths_shipped: "0 (only 4 intentional box-local items remain, all flagged)"
+    figures:
+      - figures/conventions_ported_2026-07-24.png
+    conclusions: |
+      Portability now covers the whole working surface, not just code: a clone reproduces the report
+      format, figure standards, Slack style, and hook behavior without anyone's ~/.claude. All pushed.
     connects_to: null

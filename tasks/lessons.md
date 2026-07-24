@@ -2945,3 +2945,19 @@ reproducibility concern is not answerable YES until `git rev-list --count @{u}..
 pushed state before claiming a portability/durability fix is done. Legit exceptions to leave box-specific:
 dev-only automation with external deps (`afk_watchdog.sh` needs `mc`), frozen `*.reference.py` snapshots,
 and scratchpads — flag these in a comment rather than silently assuming them.
+
+### #259 — Portability is more than code paths: skills, style guides, report formatting, and HOOKS travel too
+When the PI asks "is it ported?", the answer covers the whole working surface, not just importable code:
+(1) **Report/figure formatting** — `design_infographic.py` hardcoded `google-chrome`; the render breaks
+on macOS and on chromium-only Linux. Fix: a `find_browser()` that probes `google-chrome`,
+`google-chrome-stable`, `chromium`, `chromium-browser`, `chrome`, `microsoft-edge`, plus the macOS
+`/Applications/*.app/Contents/MacOS/*` bundles, overridable by `$CADDNA_CHROME`; on none-found, write the
+HTML and fail loudly (never a silent empty PDF). (2) **Skills** — the global skills the workflow relies on
+(`slack-respond`, `visualize`, `graphic-proofreader`) live in `~/.claude/skills/` and DON'T clone. Vendor
+adapted local copies into the repo's `.claude/skills/` (project-native ones like `design-infographic`,
+`caddna-benchmark` already are). (3) **Hooks / settings.json** — project `.claude/settings.json` hooks
+hardcoded `/home/dan/anaconda3/bin/python3` and the repo path; hooks get `$CLAUDE_PROJECT_DIR` from Claude
+Code, so use `${CLAUDE_PROJECT_DIR:-$(pwd)}` and `python3`. External dev-infra hooks (the Mission Control
+eval tripwire) must DEGRADE GRACEFULLY off the dev box (`TW=...; [ -x "$TW" ] && "$TW" || true`) rather
+than error — adapt, don't remove (PI policy). Always `jq . .claude/settings.json` after editing hook JSON
+(the echo-escaping is delicate). Index it all in `.claude/CONVENTIONS.md` so a collaborator finds it.
