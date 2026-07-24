@@ -1,6 +1,6 @@
 # Design Catalog (auto-generated — do not hand-edit)
 
-Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-07-10 07:00Z.
+Rebuilt from on-disk artifacts by `design_registry.py build` on 2026-07-24 18:45Z.
 This file is a CACHE; the source of truth is the iteration dirs. Query with `python design_registry.py query ...` (see `--help`).
 
 *Total designs indexed: 15897*  (8603 MD-validated)

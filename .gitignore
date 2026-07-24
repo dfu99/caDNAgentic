@@ -46,3 +46,7 @@ figures/report_*.html
 
 # pip install -e . build artifact (created by setup.sh)
 *.egg-info/
+
+# local scratch — machine-specific, not meant to travel
+_localrun/
+scratchpad_*.py

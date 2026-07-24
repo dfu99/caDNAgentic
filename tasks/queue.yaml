@@ -421,3 +421,21 @@ queue:
     restarted the dead backlog validator, fixed the 2-week counter-crash in the generative
     daemon, flagged its dnaxis-path generation bug (watchdog paused). See tasks/planning.md
     2026-07-06 (a)/(b).'
+- objective: Where is ALL of this getting pushed?
+  priority: 3
+  status: completed
+  added: 2026-07-18 04:43
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-07-18 04:49
+  completed: 2026-07-18 04:52
+  notes: Auto-completed via assistant_response.
+- objective: Push your findings and plans as a checkpoint. This machine has to be
+    shut down for a small bit, so this project is going to be continued on another
+    machine
+  priority: 3
+  status: in_progress
+  added: 2026-07-24 14:35
+  source: slack
+  channel_id: C0ARPB7LP1N
+  started: 2026-07-24 14:45

@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'TW=\"$HOME/Documents/code/development/bin/project-eval-tripwire.sh\"; [ -x \"$TW\" ] && \"$TW\" || true'"
+            "command": "bash -c 'exec \"${MC_HOME:-$HOME/Documents/code/development}/bin/project-eval-tripwire.sh\" \"$@\"' --"
           }
         ]
       }
