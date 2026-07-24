@@ -28,7 +28,7 @@ To report a NEW experiment: write an adapter that returns a manifest (list of ro
 the keys in ROW_KEYS) plus a title/subtitle/caveats, then call build_report(). See the three
 adapters below (adapter_ab / adapter_fidelity / adapter_permute) for the pattern.
 """
-import os, sys, csv, glob, json, base64, subprocess, datetime, textwrap, re
+import os, sys, csv, glob, json, base64, subprocess, datetime, textwrap, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
@@ -37,6 +37,26 @@ CACHE = os.path.join(FIG, "report_cache"); os.makedirs(CACHE, exist_ok=True)
 AB = os.path.join(ROOT, "experiments", "ab_test")
 sys.path.insert(0, SCRIPTS); sys.path.insert(0, ROOT)
 TODAY = datetime.date.today().isoformat()
+
+def find_browser():
+    """Locate a Chromium-family browser for the headless HTML->PDF render, portably.
+    Override with $CADDNA_CHROME; otherwise probe the common binary names and the macOS
+    .app bundles so reports render on Linux and macOS clones alike (not just this dev box,
+    where it was hardcoded to `google-chrome`). Returns a path/name or None."""
+    override = os.environ.get("CADDNA_CHROME")
+    if override:
+        return override
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+                 "chrome", "microsoft-edge", "microsoft-edge-stable"):
+        p = shutil.which(name)
+        if p:
+            return p
+    for app in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                "/Applications/Chromium.app/Contents/MacOS/Chromium",
+                "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"):
+        if os.path.exists(app):
+            return app
+    return None
 
 ROW_KEYS = ("group", "trial", "notes", "prompt", "token_cost",
             "scaffold_nt", "n_nt", "schematic", "design", "relaxed")
@@ -222,7 +242,12 @@ def build_report(manifest, title, subtitle, caveats, out_stem, page_break_group=
     out_html = os.path.join(FIG, out_stem + ".html")
     open(out_html, "w").write(html)
     out_pdf = os.path.join(FIG, out_stem + ".pdf")
-    cmd = ["google-chrome", "--headless", "--disable-gpu", "--no-sandbox",
+    browser = find_browser()
+    if not browser:
+        print("  [FAIL] no Chromium-family browser found for PDF render — install "
+              "Chrome/Chromium/Edge or set $CADDNA_CHROME. HTML is still written: " + out_html)
+        return None
+    cmd = [browser, "--headless", "--disable-gpu", "--no-sandbox",
            "--no-pdf-header-footer", "--print-to-pdf=" + out_pdf, "file://" + out_html]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     ok = os.path.exists(out_pdf) and os.path.getsize(out_pdf) > 3000

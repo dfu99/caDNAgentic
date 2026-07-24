@@ -8,7 +8,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'INPUT=$(cat); FILE=$(echo \"$INPUT\" | jq -r \".tool_input.file_path // empty\"); if echo \"$FILE\" | grep -qE \"chimera\\.(top|conf|oxdna)$\"; then DIR=$(dirname \"$FILE\"); RES=$(/home/dan/anaconda3/bin/python3 /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/validate_internucleotide.py \"$DIR\" 2>&1); RC=$?; if [ $RC -ne 0 ]; then echo \"{\\\"additionalContext\\\": \\\"EVAL FAILED: validate_internucleotide on $DIR (lesson #100). Inter-nucleotide bonds > 1 nm detected \u2014 splice is geometrically infeasible. Output:\\\\n$RES\\\"}\"; fi; fi'"
+            "command": "bash -c 'INPUT=$(cat); FILE=$(echo \"$INPUT\" | jq -r \".tool_input.file_path // empty\"); if echo \"$FILE\" | grep -qE \"chimera\\.(top|conf|oxdna)$\"; then DIR=$(dirname \"$FILE\"); RES=$(python3 ${CLAUDE_PROJECT_DIR:-$(pwd)}/experiments/chimera_v0/validate_internucleotide.py \"$DIR\" 2>&1); RC=$?; if [ $RC -ne 0 ]; then echo \"{\\\"additionalContext\\\": \\\"EVAL FAILED: validate_internucleotide on $DIR (lesson #100). Inter-nucleotide bonds > 1 nm detected \u2014 splice is geometrically infeasible. Output:\\\\n$RES\\\"}\"; fi; fi'"
           }
         ]
       },
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r \".tool_input.command // empty\"); if echo \"$CMD\" | grep -qE \"chimera\\.(top|conf|oxdna)|splice|generate_chimera|build_chimera|tacox\"; then PROJ=/home/dan/Documents/code/caDNAgentic; LAST=$(find $PROJ/experiments/chimera_v0/iterations -maxdepth 2 -name chimera.top -newer /tmp -mmin -5 2>/dev/null | head -3); if [ -n \"$LAST\" ]; then while IFS= read -r TOP; do DIR=$(dirname \"$TOP\"); RES=$(/home/dan/anaconda3/bin/python3 $PROJ/experiments/chimera_v0/validate_internucleotide.py \"$DIR\" 2>&1); RC=$?; if [ $RC -ne 0 ]; then echo \"{\\\"additionalContext\\\": \\\"EVAL FAILED: validate_internucleotide on $DIR after Bash-generated structure (lesson #100). Output:\\\\n$RES\\\"}\"; fi; done <<< \"$LAST\"; fi; fi'"
+            "command": "bash -c 'INPUT=$(cat); CMD=$(echo \"$INPUT\" | jq -r \".tool_input.command // empty\"); if echo \"$CMD\" | grep -qE \"chimera\\.(top|conf|oxdna)|splice|generate_chimera|build_chimera|tacox\"; then PROJ=${CLAUDE_PROJECT_DIR:-$(pwd)}; LAST=$(find $PROJ/experiments/chimera_v0/iterations -maxdepth 2 -name chimera.top -newer /tmp -mmin -5 2>/dev/null | head -3); if [ -n \"$LAST\" ]; then while IFS= read -r TOP; do DIR=$(dirname \"$TOP\"); RES=$(python3 $PROJ/experiments/chimera_v0/validate_internucleotide.py \"$DIR\" 2>&1); RC=$?; if [ $RC -ne 0 ]; then echo \"{\\\"additionalContext\\\": \\\"EVAL FAILED: validate_internucleotide on $DIR after Bash-generated structure (lesson #100). Output:\\\\n$RES\\\"}\"; fi; done <<< \"$LAST\"; fi; fi'"
           }
         ]
       }
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/dan/Documents/code/development/bin/project-eval-tripwire.sh"
+            "command": "bash -c 'TW=\"$HOME/Documents/code/development/bin/project-eval-tripwire.sh\"; [ -x \"$TW\" ] && \"$TW\" || true'"
           }
         ]
       }

@@ -99,8 +99,23 @@ python experiments/chimera_v0/emit_hemisphere_dnaxis.py --shape sphere --radius 
 bash scripts/smoke_test.sh
 ```
 
-Exercises the resolver, the emitter→oxDNA-design path, the oxDNA loader, the compiled binary, and the
-pinned routing tools. Exit 0 = the same pipeline will run for any user on the same instruction.
+Exercises the resolver, the emitter→oxDNA-design path, the full `caddna-gen` prompt→design stage, the
+oxDNA loader, the compiled binary, and the pinned routing tools. Exit 0 = the same pipeline will run
+for any user on the same instruction.
+
+## Conventions, style guides & skills (also ported)
+
+Not just the pipeline — the project's **formatting, style guides, skills, and hook behavior** travel
+with the clone too. See `.claude/CONVENTIONS.md`. In short:
+
+- **Skills** (`.claude/skills/`): `design-infographic` + `caddna-benchmark` (project-native) and
+  `slack-respond` + `visualize` + `graphic-proofreader` (adapted local copies of the global skills),
+  so report format, figure standards, and Slack style are all in-repo.
+- **Hooks** (`.claude/settings.json`): the lesson-#100 structure validator now resolves its paths from
+  `$CLAUDE_PROJECT_DIR` and `python3` (not a dev-box absolute), and the external eval tripwire no-ops
+  gracefully where Mission Control isn't installed.
+- **Path overrides** (all optional): `$CADDNA_REPO`, `$CADDNA_PYTHON`, `$CADDNA_CLAUDE`,
+  `$CADDNA_CHROME` (the report-PDF browser — Chrome/Chromium/Edge, Linux or macOS).
 
 ## What is NOT in the repo (and why)
 
