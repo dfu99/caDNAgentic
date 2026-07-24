@@ -8,7 +8,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMIT = os.path.join(ROOT, "experiments", "chimera_v0")
-CONDA = "/home/dan/anaconda3/envs/cn24-agentic/bin/python"
+CONDA = os.environ.get("CADDNA_PYTHON") or sys.executable
 OUT = "/tmp/fidelity_full"; os.makedirs(OUT, exist_ok=True)
 
 # (shape, radius, aspect, label) — CORRECTED full-object build (--full): whole shapes, not half-domes.

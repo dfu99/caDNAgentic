@@ -11,7 +11,7 @@ highlight where the two models chose very different designs for the same prompt.
 Outputs: experiments/ab_test_fidelity/score_176.json
 """
 import os, sys, json, math
-REPO = "/home/dan/Documents/code/caDNAgentic"
+REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 sys.path.insert(0, os.path.join(REPO))
 U = 0.8518  # nm per oxDNA length unit

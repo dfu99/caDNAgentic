@@ -3,7 +3,7 @@
 # report autonomously and drop a REPORT_READY marker. Runs under setsid (harness-immune) so the
 # final report gets built even if the notifier waiter is reaped. Idempotent-ish: safe to relaunch.
 set -u
-ROOT=/home/dan/Documents/code/caDNAgentic
+ROOT="${CADDNA_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 LOG=$ROOT/experiments/ab_test_fidelity/orchestrate.log
 MARK=$ROOT/experiments/ab_test_fidelity/REPORT_READY
 cd "$ROOT" || exit 1

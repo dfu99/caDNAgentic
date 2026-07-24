@@ -5,7 +5,7 @@
 # dir that already has relaxed.conf, so it is safe to re-run after an interruption.
 #   usage: bash scripts/relax_ab_fidelity.sh [N_PARALLEL]   (default 4)
 set -u
-ROOT=/home/dan/Documents/code/caDNAgentic
+ROOT="${CADDNA_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 OXDNA="$ROOT/.repos/oxDNA/build/bin/oxDNA"
 TMPL="$ROOT/experiments/ab_test/opus/block_20x20x10"     # proven min/relax inputs
 LOG="$ROOT/experiments/ab_test_fidelity/relax.log"

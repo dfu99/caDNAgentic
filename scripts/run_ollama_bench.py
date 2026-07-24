@@ -9,7 +9,7 @@ Usage: python scripts/run_ollama_bench.py [shape_id ...]   (default: rect_20x30 
 Writes experiments/ab_test_fidelity/<model_tag>/<shape>/ and .../ollama_results.jsonl
 """
 import os, sys, json, time
-REPO = "/home/dan/Documents/code/caDNAgentic"
+REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 import benchmark as B

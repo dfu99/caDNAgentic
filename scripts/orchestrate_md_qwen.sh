@@ -7,7 +7,7 @@
 # hang-sensitivity). Progress markers land in orchestrate.log; a watcher regenerates the 4-way
 # report on ORCHESTRATION_COMPLETE.
 set -u
-ROOT=/home/dan/Documents/code/caDNAgentic
+ROOT="${CADDNA_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 LOG=$ROOT/experiments/ab_test_fidelity/orchestrate.log
 cd "$ROOT" || exit 1
 source ~/miniconda3/etc/profile.d/conda.sh 2>/dev/null || source ~/anaconda3/etc/profile.d/conda.sh 2>/dev/null
