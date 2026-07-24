@@ -32,6 +32,13 @@ timeout 180 python experiments/chimera_v0/emit_block_raster.py --x-nm 20 --y-nm 
 chk "emitter pipeline -> design.oxdna + design.top" \
     "[ -s '$T/raster/design.top' ] && [ -s '$T/raster/design.oxdna' ]"
 
+# 2b) Full prompt -> design: the installed `caddna-gen` CLI, local (no-LLM, no-key, $0) backend.
+#     This is the end-to-end generation stage — a natural-language instruction becomes design files
+#     with a metered (here zero) token cost. Proves prompt->shape runs on THIS machine, not just the dev host.
+caddna-gen gen "Make a 30 nm sphere" --backend local --out "$T/gen" > "$T/gen.json" 2>/dev/null
+chk "prompt -> design (caddna-gen gen, local backend, \$0)" \
+    "python -c \"import json;r=json.load(open('$T/gen.json'));assert r['ok'] and r['n_nt']>0 and r['cost_usd']==0\""
+
 # 3) oxDNA loader: the topology header parses (n_nucleotides, n_strands both > 0).
 chk "oxDNA topology loads (valid header)" \
     "python -c \"h=open('$T/raster/design.top').readline().split();assert int(h[0])>0 and int(h[1])>0\""

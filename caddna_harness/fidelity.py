@@ -12,7 +12,7 @@ them callable on the A/B layout (design.oxdna) as installable software.
 """
 import os, sys
 
-_ROOT = "/home/dan/Documents/code/caDNAgentic"
+from .paths import REPO as _ROOT
 _SCRIPTS = os.path.join(_ROOT, "scripts")
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)

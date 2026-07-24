@@ -15,7 +15,7 @@ report stages.
 import os, sys, json, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+from .paths import REPO
 SCRIPTS = os.path.join(REPO, "scripts")
 if SCRIPTS not in sys.path:
     sys.path.insert(0, SCRIPTS)
@@ -37,7 +37,7 @@ def task_prompt(shape, model, out_root=DEFAULT_OUT):
         "confirm the OUTLINE matches the target (scripts/hull_fidelity.py).")
     return f"""You are an autonomous DNA-origami design agent in a timed capability test (caDNAgentic repo).
 
-ENVIRONMENT: /home/dan/Documents/code/caDNAgentic. `conda activate cn24-agentic` for tools that need it. Tools live in experiments/chimera_v0/ (emit_*.py generators, emit_mesh_pydaedalus.py, splice_chimera_v12_auto.py) and scripts/ (fix_strand_ids.py, hull_fidelity.py). LOCAL oxDNA at .repos/oxDNA/build/bin/oxDNA (CPU). DO NOT use the RunPod pod. 1 oxDNA unit = 0.8518 nm; ~0.34 nm/bp.
+ENVIRONMENT: {REPO}. `conda activate cn24-agentic` for tools that need it. Tools live in experiments/chimera_v0/ (emit_*.py generators, emit_mesh_pydaedalus.py, splice_chimera_v12_auto.py) and scripts/ (fix_strand_ids.py, hull_fidelity.py). LOCAL oxDNA at .repos/oxDNA/build/bin/oxDNA (CPU). DO NOT use the RunPod pod. 1 oxDNA unit = 0.8518 nm; ~0.34 nm/bp.
 
 *** DESIGN STRATEGY (formalized benchmark, benchmark/strategies.json) ***
 A shape CLASS is WHAT; a design STRATEGY is HOW. Build THIS shape with the strategy below. If it is a no-design FIX, the point is to use the ALTERNATIVE strategy that the default could not route (e.g. a sharp cone or a large/prolate ellipsoid as a FACETED MESH via pyDAEDALUS instead of a smooth DNAxiS surface of revolution).

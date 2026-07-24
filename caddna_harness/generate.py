@@ -18,10 +18,8 @@ experiments/chimera_v0/ (emit_hemisphere_dnaxis, emit_mesh_pydaedalus, bend_oxdn
 """
 import os, re, json, time, subprocess, tempfile, shutil
 from .core import CostMeter, GenResult
-
-REPO = "/home/dan/Documents/code/caDNAgentic"
-EMIT = os.path.join(REPO, "experiments", "chimera_v0")
-CONDA = "/home/dan/anaconda3/envs/cn24-agentic/bin/python"
+from .paths import REPO, EMIT, CONDA
+from .agent import resolve_model
 MODEL_DEFAULT = "claude-opus-4-8"
 
 
@@ -255,6 +253,7 @@ def _scaffold_nt_design(design_dir):
 
 
 def generate(prompt, backend="agent", model=MODEL_DEFAULT, out_dir=None, **kw):
+    model = resolve_model(model)   # short alias ('opus') -> pricing id ('claude-opus-4-8')
     if backend == "local":
         return generate_local(prompt, model=model, out_dir=out_dir)
     if backend == "agent":

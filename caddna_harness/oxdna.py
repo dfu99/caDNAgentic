@@ -12,7 +12,7 @@ MD oversubscribes the box (planning checkpoint 2026-07-15).
 """
 import os, shutil, subprocess
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+from .paths import REPO
 OXDNA = os.path.join(REPO, ".repos", "oxDNA", "build", "bin", "oxDNA")
 # proven min/relax inputs from the original A/B (staged min_backbone_force, John thermostat, etc.)
 TEMPLATE = os.path.join(REPO, "experiments", "ab_test", "opus", "block_20x20x10")

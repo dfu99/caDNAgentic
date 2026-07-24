@@ -17,8 +17,7 @@ import os, json, subprocess, shutil
 from dataclasses import dataclass, field
 from typing import Optional
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
-CLAUDE = shutil.which("claude") or "/home/dan/.local/bin/claude"
+from .paths import REPO, CLAUDE
 
 # Short aliases used by the A/B workflow (model: 'fable' | 'opus') -> full CLI model ids.
 MODEL_ALIASES = {

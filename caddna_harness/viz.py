@@ -9,7 +9,7 @@ run, not just the verdict (memory: send-trajectory-video).
 """
 import os, sys, subprocess
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+from .paths import REPO
 SCRIPTS = os.path.join(REPO, "scripts")
 if SCRIPTS not in sys.path:
     sys.path.insert(0, SCRIPTS)
