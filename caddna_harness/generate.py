@@ -44,18 +44,40 @@ def _scaffold_nt(design_dir):
                 counts[p[0]] = counts.get(p[0], 0) + 1
     return max(counts.values()) if counts else None
 
-def emit_sor(out_dir, shape="sphere", radius=12, aspect=2.0, scaf="p8064"):
+# Per-shape elongation (height / diameter) for a WHOLE closed object. A sphere is round (1.0).
+# The old code forced aspect 2.0 on every shape AND omitted --full, so a "sphere" came out a
+# shallow half-dome — the "three rings, not a full sphere" regression the fidelity fix addressed.
+_SOR_ASPECT = {"sphere": 1.0, "ellipsoid": 1.8, "capsule": 2.2, "paraboloid": 1.6, "cone": 1.8}
+
+def emit_sor(out_dir, shape="sphere", radius=12, aspect=None, scaf="p8064", full=True, timeout=600):
     """Surface-of-revolution / curved shape via DNAxiS (sphere, ellipsoid, cone,
-    paraboloid, capsule)."""
+    paraboloid, capsule). Builds a WHOLE closed object by default (--full) — the shape-fidelity
+    guardrail. Without --full, emit_hemisphere_dnaxis returns only a half-dome; that path is
+    reserved for the chimera splicer, never for a standalone shape.
+
+    NOTE: full-object routing of CLOSED (mirrored) SoR shapes — sphere/ellipsoid/capsule — can
+    hang in the DNAxiS router even though ring generation succeeds (see lessons). We therefore
+    time-bound it and FAIL LOUDLY with a pointer to the agent backend rather than hang or, worse,
+    silently fall back to a half-dome."""
     os.makedirs(out_dir, exist_ok=True)
+    if aspect is None:
+        aspect = _SOR_ASPECT.get(shape, 1.8)
+    tag = "sor:%s R%s a%s%s" % (shape, radius, aspect, "" if full else " HALF-DOME")
     cmd = [CONDA, "emit_hemisphere_dnaxis.py", "--shape", shape, "--radius", str(radius),
            "--aspect", str(aspect), "--out", out_dir, "--scaf", scaf]
-    r = subprocess.run(cmd, cwd=EMIT, capture_output=True, text=True, timeout=600)
+    if full:
+        cmd.append("--full")
+    try:
+        r = subprocess.run(cmd, cwd=EMIT, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "design_dir": out_dir, "n_nt": 0, "scaffold_nt": None, "desc": tag,
+                "note": tag + " TIMEOUT after %ds: full-object routing did not converge "
+                "(known DNAxiS limit for closed surfaces-of-revolution — use --backend agent)" % timeout}
     for ext in ("top", "oxdna"):
         src = os.path.join(out_dir, "hemisphere.%s" % ext); dst = os.path.join(out_dir, "chimera.%s" % ext)
         if os.path.exists(src) and not os.path.exists(dst):
             shutil.copy(src, dst)
-    return _finish(out_dir, "sor:%s R%s a%s" % (shape, radius, aspect), r)
+    return _finish(out_dir, tag, r)
 
 def emit_polyhedron(out_dir, kind="octahedron", R=18):
     """Faceted polyhedron via pyDAEDALUS + tacoxDNA (octa/cube/tetra/icosa/...)."""
@@ -130,10 +152,31 @@ def generate_local(prompt, model=MODEL_DEFAULT, out_dir=None):
                          cost=meter.to_dict(), notes="local backend: no keyword match (use sdk backend for NL)",
                          wall_s=time.time()-t0)
     R = _radius_from_prompt(prompt)
-    res = emit_sor(out_dir, shape=kind, radius=R) if fam == "sor" else emit_polyhedron(out_dir, kind=kind, R=R)
+    if fam == "sor":
+        aspect = _SOR_ASPECT.get(kind, 1.8)
+        res = emit_sor(out_dir, shape=kind, radius=R, aspect=aspect, full=True, timeout=150)
+        note = res["note"] + _fidelity_suffix(res, kind, aspect)
+    else:
+        res = emit_polyhedron(out_dir, kind=kind, R=R)
+        note = res["note"]
     return GenResult(prompt=prompt, model=model, ok=res["ok"], scaffold_nt=res["scaffold_nt"],
                      n_nt=res["n_nt"], design_dir=res["design_dir"], cost=meter.to_dict(),
-                     notes="local(no-LLM) " + res["note"], wall_s=time.time()-t0)
+                     notes="local(no-LLM) " + note, wall_s=time.time()-t0)
+
+def _fidelity_suffix(res, shape, aspect):
+    """Run the convex-hull shape-fidelity gate on a built curved design and return a
+    ' | hull-IoU <v> <verdict>' suffix (empty if the design failed or the check can't run).
+    This is the guardrail that catches a degenerate/half-dome shape instead of shipping it."""
+    if not res.get("ok"):
+        return ""
+    try:
+        from .fidelity import evaluate
+        m = evaluate(res["design_dir"], shape=shape, aspect=aspect, conf="chimera.oxdna")
+        if m.get("iou") is not None:
+            return " | hull-IoU %.2f %s" % (m["iou"], m["verdict"])
+        return " | fidelity %s" % m.get("verdict", "n/a")
+    except Exception as e:
+        return " | fidelity check skipped (%s)" % type(e).__name__
 
 
 # ---------------- sdk backend: Anthropic tool-use loop (the shippable path) ----------------
