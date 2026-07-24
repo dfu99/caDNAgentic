@@ -2610,4 +2610,29 @@ objectives:
     conclusions: |
       Portability now covers the whole working surface, not just code: a clone reproduces the report
       format, figure standards, Slack style, and hook behavior without anyone's ~/.claude. All pushed.
+    connects_to: O96
+  - id: O96
+    date: 2026-07-24
+    statement: Restored the shape-fidelity guardrail on the no-model generation path (sphere was building a half-dome).
+    methodology: |
+      PI (Slack): the ported local backend builds a sphere as "three rings, not a full sphere" — the
+      pre-fidelity behavior. Root-caused: emit_sor() invoked emit_hemisphere_dnaxis WITHOUT --full and
+      forced aspect 2.0, so a sphere came out a shallow half-dome. Fixes: (1) emit_sor now builds a WHOLE
+      object (--full) with a correct per-shape aspect (sphere 1.0); (2) generate_local runs the convex-hull
+      fidelity GATE on every curved design and reports the verdict. VERIFIED the gate flags the half-dome
+      (hull-IoU 0.35 < 0.72 = WRONG). Also found a deeper issue: full CLOSED-SoR routing hangs in DNAxiS
+      even though ring generation succeeds (7 rings, 1029 bp) — bounded the emit timeout so it FAILS LOUDLY
+      (points to the agent backend) instead of hanging or silently returning a half-dome. Smoke test's
+      prompt->design stage moved to a polyhedron (fast, whole, deterministic).
+    metrics:
+      halfdome_gate: "hull-IoU 0.35 -> WRONG (correctly rejected); a full sphere target is a circle"
+      root_cause: "emit_sor missing --full + aspect forced to 2.0 (should be 1.0 for a sphere)"
+      routing_hang: "full closed-sphere routing >280s no output at R=6/8/10 (ring-gen OK: 7 rings); bounded to fail loud"
+      smoke_test: "6/6 pass, fast (prompt->design now an octahedron: 2232 nt / 1056 bp in ~1s)"
+    figures:
+      - figures/sphere_fidelity_guardrail_2026-07-24.png
+    conclusions: |
+      The silent failure is fixed: a degenerate/half-dome curved shape is now caught by the hull-IoU gate
+      instead of shipping. The full closed-sphere routing hang is a separate, deeper DNAxiS issue (likely a
+      regression, since the agent path historically built full spheres) — flagged, bounded, not silently masked.
     connects_to: null

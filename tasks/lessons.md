@@ -2961,3 +2961,21 @@ Code, so use `${CLAUDE_PROJECT_DIR:-$(pwd)}` and `python3`. External dev-infra h
 eval tripwire) must DEGRADE GRACEFULLY off the dev box (`TW=...; [ -x "$TW" ] && "$TW" || true`) rather
 than error — adapt, don't remove (PI policy). Always `jq . .claude/settings.json` after editing hook JSON
 (the echo-escaping is delicate). Index it all in `.claude/CONVENTIONS.md` so a collaborator finds it.
+
+### #260 — Shape-fidelity guardrail has TWO parts: build a WHOLE object AND gate it; the no-model path had neither
+The harness `local` (no-LLM) backend built curved shapes via `emit_sor()`, which called
+`emit_hemisphere_dnaxis.py` WITHOUT `--full` and with a hardcoded `aspect=2.0`. Result: a "sphere" was a
+shallow HALF-DOME ("three rings"), and nothing checked it. Two fixes, both required:
+(1) **Build the whole object** — `emit_sor` must pass `--full` (mirrors the SoR about z=0) and a correct
+per-shape aspect (sphere = 1.0, not 2.0). The half-dome path is ONLY for the chimera splicer, never a
+standalone shape. (2) **Gate every curved design** — run `caddna_harness.fidelity.evaluate()` (convex-hull
+side-silhouette IoU vs the target, threshold 0.72). A half-dome scores ~0.35 → WRONG; a full ball ~0.83.
+Without the gate, a degenerate shape ships silently — exactly the regression the PI caught in the port.
+**Deeper gotcha (open):** full CLOSED-SoR routing (sphere/ellipsoid/capsule — mirrored ring stacks) can
+HANG in the DNAxiS router even though ring GENERATION is fine (`Built 7 rings, 1029 bp` prints, then the
+router loops; >280s no output at R=6/8/10). One-sided SoR (cone/paraboloid, z≥0) route like the half-dome
+and are fine. So: TIME-BOUND the emit (`emit_sor(..., timeout=...)`) and FAIL LOUDLY pointing at the agent
+backend — never hang, never silently fall back to a dome. The agent backend historically built full
+spheres (hull-IoU 0.83), so the hang is likely a routing regression to chase separately. Debug tip: run the
+emitter with `python -u` (unbuffered) or its `print`s (ring counts) sit in the pipe buffer and you can't
+tell ring-gen from routing as the hang site.

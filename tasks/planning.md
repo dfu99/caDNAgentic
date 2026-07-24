@@ -1,5 +1,24 @@
 # Planning -- caDNAgentic
 
+## 2026-07-24 — shape-fidelity guardrail restored on the no-model path + OPEN routing hang
+
+**PI (Slack):** the ported local backend builds a sphere as "three rings, not a full sphere" (pre-fidelity).
+**Fixed:** root cause = `emit_sor()` called the emitter WITHOUT `--full` and forced `aspect=2.0` → half-dome.
+Now: (1) `emit_sor` builds a WHOLE object (`--full`) with correct per-shape aspect (sphere 1.0); (2)
+`generate_local` runs the convex-hull fidelity GATE on every curved design — VERIFIED it flags the half-dome
+(hull-IoU **0.35 → WRONG**, threshold 0.72). Smoke test 6/6, fast (prompt→design now a polyhedron). Pushed
+(26fdcc2). Objective O96, lesson #260, figure `figures/sphere_fidelity_guardrail_2026-07-24.png`.
+
+**OPEN / NEEDS ATTENTION — full closed-SoR ROUTING hang:** sphere/ellipsoid/capsule `--full` builds hang in
+the DNAxiS router (>280s, no output, R=6/8/10) even though ring GENERATION succeeds (`Built 7 rings, 1029 bp`).
+Bounded to FAIL LOUDLY (pointer to the agent backend) so nothing hangs or silently ships a dome. The agent
+backend historically built full spheres (hull-IoU 0.83) → likely a routing REGRESSION to chase. Decision for
+PI: (a) dig into the DNAxiS full-object routing regression, or (b) route curved SoR shapes through the agent
+backend and keep the no-model path for polyhedra/rasters + as the fidelity gate. One-sided SoR (cone/paraboloid)
+are unaffected.
+
+---
+
 ## 2026-07-24 — conventions/skills/settings ported (portability, part 2)
 
 **PI (Slack):** "make sure formatting, style guides, skills that are used are ported; if there are global
