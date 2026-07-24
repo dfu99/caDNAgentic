@@ -1,5 +1,43 @@
 # Planning -- caDNAgentic
 
+## ►► HANDOFF 2026-07-24 — continuing on ANOTHER MACHINE (this box shutting down)
+
+**Everything is pushed. Nothing needed to continue is local-only.**
+
+**Resume on the new machine:**
+1. `git clone git@github.com:dfu99/caDNAgentic.git && cd caDNAgentic`
+2. `git checkout chimeric-sphere-dodecahedron`  ← all current work is on THIS branch (not main)
+3. `bash setup.sh`  (clones the 8 pinned tools, builds oxDNA, makes the conda env, wires backends, smoke-tests)
+4. `conda activate cn24-agentic`
+5. `bash scripts/smoke_test.sh` → expect **6/6** (proves the pipeline runs on the new box)
+
+**Branch state:** `chimeric-sphere-dodecahedron`, **0 commits ahead of origin** (fully pushed).
+Latest: `32ef765`. The portability work (parts 1 & 2) means paths, skills, style guides, report
+formatting, and hooks all derive at runtime / are vendored — see `.claude/CONVENTIONS.md` and the
+README "Conventions, style guides & skills" section. Optional overrides: `$CADDNA_REPO`,
+`$CADDNA_PYTHON`, `$CADDNA_CLAUDE`, `$CADDNA_CHROME`, `$MC_HOME`.
+
+**What travels via git vs what does NOT:**
+- TRAVELS: all code, the harness, `caddna_sdk/`, the per-shape fidelity/schematic scripts, benchmark
+  corpus, templates, skills, settings, tasks/lessons/objectives, changelogs.
+- Does NOT travel (by design, regenerable per README): the `experiments/` tree — it is a symlink to a
+  local `WD_BLACK` external drive (single copy, built designs + MD data). git shows ~8k `experiments/`
+  files as "deleted" + `experiments` as an untracked symlink — that is the pre-existing symlink state;
+  **do NOT commit it** (it would delete tracked files or bake in a machine path). A fresh clone gets the
+  git-tracked snapshot; regenerate design/MD artifacts on demand.
+- Two tracked files intentionally left uncommitted (their committed versions are the ones to keep):
+  `scripts/benchmark_workflow.js` (a large local deletion, unverified) and
+  `figures/hemisphere_verify_2026-05-03.png` (regenerable figure).
+
+**OPEN ITEM needing a decision (see below):** full closed-SoR routing hangs in DNAxiS — chase the
+regression, or route curved shapes through the agent backend. Asked in Slack; not yet answered.
+
+**This session's findings (all committed):** O94 portability closed+pushed (lesson #258); O95
+conventions/skills/settings ported (#259); O96 shape-fidelity guardrail restored on the no-model path,
+half-dome caught at hull-IoU 0.35 WRONG (#260) + flagged the full-SoR routing hang.
+
+---
+
 ## 2026-07-24 — shape-fidelity guardrail restored on the no-model path + OPEN routing hang
 
 **PI (Slack):** the ported local backend builds a sphere as "three rings, not a full sphere" (pre-fidelity).
