@@ -56,6 +56,8 @@ def main(argv=None):
 
     rx = sub.add_parser("relax", help="oxDNA min+relax a design dir (or --batch the whole tree)")
     rx.add_argument("design_dir", nargs="?"); rx.add_argument("--batch", action="store_true"); rx.add_argument("--parallel", type=int, default=6)
+    rx.add_argument("--remote", action="store_true", help="offload CUDA MD to a RunPod GPU (RUNPOD_HOST/PORT/KEY env)")
+    rx.add_argument("--steps", default="1e6", help="remote CUDA relax steps (default 1e6)")
 
     rd = sub.add_parser("render", help="render a design (still, or --video for MD trajectory)")
     rd.add_argument("design_dir"); rd.add_argument("--video", action="store_true"); rd.add_argument("--fps", type=int, default=3)
@@ -98,7 +100,12 @@ def main(argv=None):
         _print(fid.evaluate(a.design_dir, shape=a.shape, aspect=a.aspect))
     elif a.cmd == "relax":
         from . import oxdna
-        _print(oxdna.relax_batch(n_parallel=a.parallel) if a.batch else oxdna.relax(a.design_dir))
+        if a.batch:
+            _print(oxdna.relax_batch(n_parallel=a.parallel))
+        elif a.remote:
+            _print(oxdna.relax_remote(a.design_dir, steps=a.steps))
+        else:
+            _print(oxdna.relax(a.design_dir))
     elif a.cmd == "render":
         from . import viz
         _print(viz.trajectory_video(a.design_dir, fps=a.fps) if a.video

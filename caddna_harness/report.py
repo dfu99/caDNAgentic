@@ -8,7 +8,7 @@ the in-session pipeline.
 """
 import os, glob, subprocess, sys
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(REPO, "scripts")
 FIG = os.path.join(REPO, "figures")
 

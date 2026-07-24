@@ -222,7 +222,17 @@ def build_report(manifest, title, subtitle, caveats, out_stem, page_break_group=
     out_html = os.path.join(FIG, out_stem + ".html")
     open(out_html, "w").write(html)
     out_pdf = os.path.join(FIG, out_stem + ".pdf")
-    cmd = ["google-chrome", "--headless", "--disable-gpu", "--no-sandbox",
+    # Resolve a headless-Chrome binary portably: $CHROME_BIN, then common PATH names
+    # (Linux), then the macOS app bundle. Keeps the HTML->PDF step working cross-platform.
+    import shutil as _sh
+    chrome = (os.environ.get("CHROME_BIN")
+              or _sh.which("google-chrome") or _sh.which("google-chrome-stable")
+              or _sh.which("chromium") or _sh.which("chromium-browser")
+              or next((p for p in (
+                  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                  "/Applications/Chromium.app/Contents/MacOS/Chromium") if os.path.exists(p)), None)
+              or "google-chrome")
+    cmd = [chrome, "--headless", "--disable-gpu", "--no-sandbox",
            "--no-pdf-header-footer", "--print-to-pdf=" + out_pdf, "file://" + out_html]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     ok = os.path.exists(out_pdf) and os.path.getsize(out_pdf) > 3000

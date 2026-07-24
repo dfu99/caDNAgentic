@@ -2931,3 +2931,33 @@ GPU: **local GPU = a build-time choice** — compile oxDNA `-DCUDA=1 -DCMAKE_CUD
 `libcudart.so.12` in ~76 s here (the old "8–12 min" note was the sm_89 pod build dominated by
 `MD_CUDAMixedBackend.cu`). Reproducibility target is the PIPELINE (same instruction → same
 strategy/emitter/MD), never the coordinates (LLM + emitter tolerance make structures vary — that's fine).
+
+## Lesson #258 — the distro's remote-GPU path was documented but not shipped; and the hardcoded /home/dan repo path breaks every non-dev-host install (macOS especially)
+Two gaps found installing the distro on a Mac (harness local, RunPod as the remote GPU):
+
+1. **`CADDNA_GPU=remote` advertised `scripts/run_md_runpod.sh` but that file didn't exist on the
+   distro branch** — it lived in `experiments/chimera_v0/` which the distro cut deleted. So `remote`
+   mode pointed at nothing. Fixed by shipping the run target for real, as ONE implementation:
+   `caddna_harness/remote_relax.sh` (pod-side CPU-min → CUDA-relax protocol, package data),
+   `oxdna.relax_remote()` (Mac-side driver: push design → run on pod GPU → pull `relaxed.conf`/`.top`),
+   `caddna-gen relax --remote`, and a thin `scripts/run_md_runpod.sh` that just delegates to it.
+   Pod from `RUNPOD_HOST`/`RUNPOD_PORT`/`RUNPOD_KEY`. Verified end-to-end: design pushed from a Mac,
+   20k CUDA MD steps on a pod RTX 2000 Ada (compute 8.9, `libcudart.so.12`), relaxed conf pulled back.
+
+2. **Every harness module hardcoded `REPO/_ROOT = "/home/dan/Documents/code/caDNAgentic"`** (ab, agent,
+   exporters, fidelity, generate, ollama_agent, oxdna, report, viz). `import caddna_harness` fails on
+   any other checkout because `fidelity.py` imports `hull_fidelity` from `<root>/scripts` at load time.
+   On Linux you can symlink the path; on **macOS you can't** (`/home` is autofs). Fixed to repo-relative:
+   `REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))`
+   (and `CONDA` → `os.environ.get("CADDNA_PYTHON") or sys.executable`). This is the SAME class of bug as
+   the transcript-cost portability the distro commit fixed — a dev-host absolute path baked into shippable code.
+
+Two more operational gotchas from the same install:
+- **Stage remote MD jobs under the pod's local disk (`/root/runs/…`), NOT the networked `/workspace`.**
+  RunPod's MooseFS `/workspace` returns spurious `scp: write … Failure` on multi-MB writes (the data
+  actually lands, but scp exits non-zero, so any `returncode`-checked push aborts). oxDNA still *runs*
+  from `/workspace/oxDNA` — only the job scratch must avoid it.
+- **The report renderer hardcoded the `google-chrome` binary name** (`scripts/design_infographic.py`),
+  which Homebrew's Chrome cask does not put on PATH. Made it resolve `$CHROME_BIN` → PATH names →
+  the macOS `.app` bundle, so the HTML→PDF report step works cross-platform (`brew install --cask
+  google-chrome` on the Mac).

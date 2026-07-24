@@ -12,9 +12,9 @@
 """
 import os, json, shutil, subprocess
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TACO = os.path.join(REPO, ".repos", "tacoxDNA", "src")
-CONDA = "/home/dan/anaconda3/envs/cn24-agentic/bin/python"
+CONDA = os.environ.get("CADDNA_PYTHON") or __import__("sys").executable
 
 def export_oxdna(design_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)

@@ -19,9 +19,9 @@ experiments/chimera_v0/ (emit_hemisphere_dnaxis, emit_mesh_pydaedalus, bend_oxdn
 import os, re, json, time, subprocess, tempfile, shutil
 from .core import CostMeter, GenResult
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMIT = os.path.join(REPO, "experiments", "chimera_v0")
-CONDA = "/home/dan/anaconda3/envs/cn24-agentic/bin/python"
+CONDA = os.environ.get("CADDNA_PYTHON") or __import__("sys").executable
 MODEL_DEFAULT = "claude-opus-4-8"
 
 

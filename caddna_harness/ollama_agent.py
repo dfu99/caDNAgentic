@@ -14,7 +14,7 @@ did the model get. Cost is "free" (local compute) — we record wall-clock + tur
 """
 import os, json, time, subprocess, urllib.request, urllib.error
 
-REPO = "/home/dan/Documents/code/caDNAgentic"
+REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLLAMA_URL = "http://localhost:11434/api/chat"
 
 # Obvious foot-guns a small, unsupervised model must never run against the real repo.

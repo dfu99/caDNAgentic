@@ -21,4 +21,4 @@ caddna-gen = "caddna_harness.cli:main"
 packages = ["caddna_harness"]
 
 [tool.setuptools.package-data]
-caddna_harness = ["pricing.json", "README.md"]
+caddna_harness = ["pricing.json", "README.md", "remote_relax.sh"]
