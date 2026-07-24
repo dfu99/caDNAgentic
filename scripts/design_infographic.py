@@ -388,7 +388,9 @@ def _fidelity_wf_dirs():
     A/B (schema has 'used_full_flag') AND the benchmark-completion run (schema has 'strategy_used').
     A dir is relevant iff any agent transcript references the ab_test_fidelity output path. Returned
     oldest->newest so a later run's (shape,model) overrides an earlier one on merge."""
-    base = os.path.expanduser("~/.claude/projects/-home-dan-Documents-code-caDNAgentic")
+    # Claude Code encodes the repo's absolute path with '/' -> '-'. Derive it rather than hardcoding
+    # the original dev host, so this still works if transcripts DO exist on another machine.
+    base = os.path.expanduser("~/.claude/projects/" + ROOT.replace(os.sep, "-"))
     dirs = []
     for d in glob.glob(os.path.join(base, "*", "subagents", "workflows", "wf_*")):
         hit = False
@@ -407,9 +409,12 @@ def _find_fidelity_wf():
     ds = _fidelity_wf_dirs()
     return ds[-1] if ds else None
 
-def workflow_results_merged():
-    """Merge workflow_results across ALL workflows that fed ab_test_fidelity (fidelity + benchmark),
-    later runs overriding earlier for the same (shape, model)."""
+WF_CACHE = os.path.join(ROOT, "benchmark", "workflow_results.json")
+
+
+def _scan_workflow_transcripts():
+    """Raw scan of the local Claude Code transcripts (dev host only). Merge workflow_results across
+    ALL workflows that fed ab_test_fidelity, later runs overriding earlier for the same (shape, model)."""
     out = {}
     for d in _fidelity_wf_dirs():
         try:
@@ -417,6 +422,29 @@ def workflow_results_merged():
         except Exception:
             pass
     return out
+
+
+def workflow_results_merged():
+    """Per-(shape, model) Workflow-regime results, PORTABLY.
+
+    Prefers the committed cache `benchmark/workflow_results.json` so the ab_fidelity / 3way / 4way
+    reports regenerate on ANY machine. Falls back to scanning local Claude Code transcripts, which
+    exist only on the host that ran the Workflow A/B — that fallback is why these reports used to be
+    un-reproducible on a fresh clone. Refresh the cache with scripts/export_workflow_results.py.
+    """
+    if os.path.isfile(WF_CACHE):
+        try:
+            raw = json.load(open(WF_CACHE)).get("results", {})
+            out = {}
+            for k, v in raw.items():
+                sid, _, model = k.partition("|")
+                if sid and model:
+                    out[(sid, model)] = v
+            if out:
+                return out
+        except Exception:
+            pass
+    return _scan_workflow_transcripts()
 
 _ABF_PATH_RE = re.compile(r"ab_test_fidelity/(fable|opus)/([A-Za-z0-9_]+)")
 
