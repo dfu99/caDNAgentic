@@ -2563,4 +2563,26 @@ objectives:
     conclusions: |
       A fresh clone now reproduces the full PIPELINE with one command (same instruction -> same pipeline),
       verified by the smoke test; local vs remote GPU is a first-class, documented choice.
+    connects_to: O94
+  - id: O94
+    date: 2026-07-24
+    statement: Closed the portability concern for real — fixed remaining hardcoded paths AND pushed the 10 local-only commits to origin.
+    methodology: |
+      PI (Slack): "Have you addressed the previous concern yet?" (the install couldn't turn a prompt into
+      a design on another machine). Audited the repo: caddna_harness/paths.py was already portable, but 7
+      analysis/orchestration scripts still hardcoded /home/dan (relax_ab_fidelity, finalize_4way,
+      orchestrate_md_qwen, run_hetero2, score_176, run_ollama_bench, regen_fidelity). Rewrote each to
+      derive from $CADDNA_REPO / BASH_SOURCE / sys.executable. Re-ran the install self-check and the
+      prompt->design generation. Critically, found 10 commits (including the portability fix itself) were
+      committed but NEVER pushed — so a fresh clone would still get the old code. Pushed the branch.
+    metrics:
+      hardcoded_scripts_fixed: 7
+      remaining_by_design: "afk_watchdog.sh (external mc dep), emit_hemisphere_dnaxis.reference.py (frozen snapshot), a scratchpad"
+      smoke_test: "6/6 pass incl. prompt->design (caddna-gen gen, local backend, $0, no API key), 1008 nt / 504 bp scaffold in ~1.3 s"
+      push: "10 commits pushed -> origin/chimeric-sphere-dodecahedron (68ade01); local == remote, 0 ahead"
+    figures:
+      - figures/portability_closed_2026-07-24.png
+    conclusions: |
+      The concern is now genuinely closed: the same instruction runs the same pipeline on any clone, and
+      the fix is actually reachable off this box because it is pushed. "Committed" was not enough.
     connects_to: null

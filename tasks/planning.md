@@ -1,5 +1,18 @@
 # Planning -- caDNAgentic
 
+## 2026-07-24 — portability concern CLOSED (and actually pushed)
+
+**PI (Slack):** "Have you addressed the previous concern yet?" (the install couldn't turn a prompt into a
+design on another machine). **Done:** (1) `caddna_harness/paths.py` was already portable, but 7 analysis/
+orchestration scripts still hardcoded `/home/dan` — rewrote each to derive from `$CADDNA_REPO`/`BASH_SOURCE`/
+`sys.executable`. (2) Found **10 commits (incl. the portability fix) were committed but never pushed** — a
+fresh clone would still get old code; **pushed** (origin now at 68ade01, 0 ahead). Re-verified: install
+self-check **6/6** incl. prompt→design (`caddna-gen gen`, local backend, $0, 1008 nt in ~1.3 s). Left
+box-specific by design: `afk_watchdog.sh` (external `mc`), `*.reference.py` snapshot, a scratchpad.
+Objective O94, lesson #258, figure `figures/portability_closed_2026-07-24.png`.
+
+---
+
 ## CHECKPOINT 2026-07-22 — full distribution/reproducibility + GPU selection
 
 **PI asks (Slack):** (1) "don't make it *almost* everything in the repo — the same pipelines should run for

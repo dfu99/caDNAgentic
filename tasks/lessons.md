@@ -2931,3 +2931,17 @@ GPU: **local GPU = a build-time choice** — compile oxDNA `-DCUDA=1 -DCMAKE_CUD
 `libcudart.so.12` in ~76 s here (the old "8–12 min" note was the sm_89 pod build dominated by
 `MD_CUDAMixedBackend.cu`). Reproducibility target is the PIPELINE (same instruction → same
 strategy/emitter/MD), never the coordinates (LLM + emitter tolerance make structures vary — that's fine).
+
+### #258 — "Committed" ≠ "portable": unpushed commits silently break reproducibility
+Portability has TWO failure modes and they must both be checked. (1) Hardcoded absolute paths
+(`/home/dan/...`) in code — audited with `grep -rn "/home/dan" scripts/ caddna_harness/ setup.sh *.py`.
+Fix by deriving at runtime: shell `ROOT="${CADDNA_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"`,
+python `os.environ.get("CADDNA_REPO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))` and
+`os.environ.get("CADDNA_PYTHON") or sys.executable`. The harness core (`caddna_harness/paths.py`) already
+did this; the long tail of analysis/orchestration scripts did not. (2) The fix living only in a LOCAL
+commit. A prior session fixed the paths, committed, and reported the concern closed — but left 10 commits
+unpushed, so a fresh clone on another machine would still get the OLD code. "Have you addressed it?" for a
+reproducibility concern is not answerable YES until `git rev-list --count @{u}..HEAD` == 0. ALWAYS verify
+pushed state before claiming a portability/durability fix is done. Legit exceptions to leave box-specific:
+dev-only automation with external deps (`afk_watchdog.sh` needs `mc`), frozen `*.reference.py` snapshots,
+and scratchpads — flag these in a comment rather than silently assuming them.
