@@ -1,0 +1,269 @@
+"""Method ledger — the registry of DNA-origami generation METHODS the router routes across.
+
+Each Method knows what targets it is applicable() to, a small param_grid() to sweep, and an
+emit() that drives the real backend to design.oxdna + design.top. A method failing is NOT a dead
+end: the router advances to the next applicable method (see router.py), so a shape explores the
+whole method space, not one tool. Backends (all verified -> oxDNA, see BACKEND_RECIPES.md):
+
+  dnaxis_sor       surfaces of revolution (DNAxiS)                    — the emit_sor path
+  pydaedalus_mesh  arbitrary closed mesh (pyDAEDALUS, py3-ported)     — emit_mesh_pydaedalus
+  talos_mesh       3D wireframe, arbitrary cross-section (TALOS)      — native x86 via Rosetta 2
+  perdix_2d        2D/planar wireframe (PERDIX)                       — native x86 via Rosetta 2
+  cadnano_lattice  solid/dense honeycomb lattice (cadnano2)           — headless PyQt model
+"""
+import os, sys, shutil, subprocess, glob
+from dataclasses import dataclass
+
+from .paths import REPO, CONDA, EMIT   # EMIT = <repo>/experiments/chimera_v0
+from . import proc_mesh
+
+TACO_CNDO = os.path.join(REPO, ".repos", "tacoxDNA", "src", "CanDo_oxDNA.py")
+TACO_CAD = os.path.join(REPO, ".repos", "tacoxDNA", "src", "cadnano_oxDNA.py")
+
+
+@dataclass
+class BuildResult:
+    ok: bool
+    method: str
+    design_dir: str
+    oxdna: str = None
+    top: str = None
+    n_nt: int = 0
+    scaffold_nt: int = None
+    params: dict = None
+    note: str = ""
+
+
+# ---------------------------------------------------------------- shared helpers
+def _nt(top):
+    try:
+        return int(open(top).readline().split()[0])
+    except Exception:
+        return 0
+
+
+def _scaffold_nt(top):
+    try:
+        counts = {}
+        with open(top) as f:
+            next(f, None)
+            for line in f:
+                p = line.split()
+                if len(p) >= 2:
+                    counts[p[0]] = counts.get(p[0], 0) + 1
+        return max(counts.values()) if counts else None
+    except Exception:
+        return None
+
+
+def _normalize(design_dir, method, params, note=""):
+    """Find whatever oxDNA the backend wrote (design.* / chimera.* / *.oxdna) and normalize to
+    design.oxdna + design.top; return a BuildResult."""
+    ox = top = None
+    for cand in ("design.oxdna", "chimera.oxdna"):
+        if os.path.exists(os.path.join(design_dir, cand)):
+            ox = os.path.join(design_dir, cand); break
+    if ox is None:
+        oxs = sorted(glob.glob(os.path.join(design_dir, "*.oxdna")), key=os.path.getmtime)
+        ox = oxs[-1] if oxs else None
+    if ox:
+        base = ox[:-len(".oxdna")]
+        top = base + ".top" if os.path.exists(base + ".top") else None
+        if top is None:
+            tops = sorted(glob.glob(os.path.join(design_dir, "*.top")), key=os.path.getmtime)
+            top = tops[-1] if tops else None
+    d_ox = os.path.join(design_dir, "design.oxdna"); d_top = os.path.join(design_dir, "design.top")
+    if ox and top and (ox != d_ox):
+        shutil.copy(ox, d_ox); shutil.copy(top, d_top); ox, top = d_ox, d_top
+    n = _nt(top) if top else 0
+    ok = n > 0 and ox is not None and os.path.exists(ox)
+    return BuildResult(ok=ok, method=method, design_dir=design_dir, oxdna=ox if ok else None,
+                       top=top if ok else None, n_nt=n, scaffold_nt=_scaffold_nt(top) if top else None,
+                       params=params, note=note or (method if ok else method + " produced no oxDNA"))
+
+
+def _cndo_to_oxdna(cndo, design_dir):
+    """tacoxDNA CanDo (.cndo) -> design.oxdna/.top (sequence baked into the .cndo)."""
+    subprocess.run([CONDA, TACO_CNDO, cndo], cwd=design_dir, capture_output=True, text=True, timeout=600)
+    for ext in (".oxdna", ".top"):
+        src = cndo + ext
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(design_dir, "design" + ext))
+
+
+def _ensure_ply(intent, scratch):
+    """Return a target-surface .ply for the mesh backends — from the intent, or SYNTHESIZED
+    (proc_mesh) for a SoR/polyhedron intent so the buildable set is not a hardcoded enumeration."""
+    if intent.get("ply") and os.path.exists(intent["ply"]):
+        return intent["ply"]
+    os.makedirs(scratch, exist_ok=True)
+    out = os.path.join(scratch, "target.ply")
+    kind = intent.get("kind")
+    if kind in ("polyhedron",) or intent.get("polyhedron"):
+        return proc_mesh.polyhedron_ply(intent.get("shape", "octahedron"), out)
+    # SoR (or anything with an r(z) profile) -> revolved closed mesh
+    return proc_mesh.sor_ply(intent.get("shape", "sphere"), out,
+                             aspect=float(intent.get("aspect", 1.0)),
+                             exponent=float(intent.get("exponent", 2.0)))
+
+
+# ---------------------------------------------------------------- methods
+class Method:
+    name = "base"; tool = ""; geometry = ""; priority = 100
+
+    def applicable(self, intent):
+        return False
+
+    def param_grid(self, intent):
+        return [{}]
+
+    def emit(self, intent, params, out_dir):
+        raise NotImplementedError
+
+
+class DnaxisSor(Method):
+    name = "dnaxis_sor"; tool = "DNAxiS"; geometry = "surface of revolution"; priority = 10
+
+    def applicable(self, intent):
+        return intent.get("kind") == "sor"
+
+    def param_grid(self, intent):
+        # in-method sweep = the radius nudge (some DNAxiS radii give a non-terminating closed-SoR route)
+        R = int(intent.get("radius", 12))
+        return [{"radius": R + d} for d in (0, 2, -2, 4) if 8 <= R + d <= 22]
+
+    def emit(self, intent, params, out_dir):
+        from .generate import emit_sor
+        res = emit_sor(out_dir, shape=intent.get("shape", "sphere"), radius=params["radius"],
+                       aspect=float(intent.get("aspect", 1.0)), full=True, timeout=90)
+        return _normalize(out_dir, self.name, params, note=res.get("note", ""))
+
+
+class PydaedalusMesh(Method):
+    name = "pydaedalus_mesh"; tool = "pyDAEDALUS"; geometry = "arbitrary closed mesh"; priority = 20
+
+    def applicable(self, intent):
+        return intent.get("kind") in ("sor", "mesh", "polyhedron")
+
+    def param_grid(self, intent):
+        return [{"turns": t} for t in (4, 3, 5)]
+
+    def emit(self, intent, params, out_dir):
+        sys.path.insert(0, EMIT)
+        import emit_mesh_pydaedalus as em
+        ply = _ensure_ply(intent, out_dir)
+        try:
+            em.emit(ply, out_dir, turns=params["turns"])
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="pyDAEDALUS: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
+# ---- Rosetta (x86) tool driver shared by PERDIX/TALOS ----
+def _rosetta_scratch(tool):
+    """A writable copy of the tool's release dir (env.txt + input/ + the binary), one per out_dir."""
+    src = os.path.join(REPO, ".repos", tool, "release", "_mac_probe")
+    return src
+
+
+class Talos(Method):
+    name = "talos_mesh"; tool = "TALOS"; geometry = "3D wireframe (arbitrary cross-section)"; priority = 30
+
+    def applicable(self, intent):
+        return intent.get("kind") in ("sor", "mesh", "polyhedron")
+
+    def param_grid(self, intent):
+        return [{"vertex": 1, "section": 1, "edge": 1}]
+
+    def emit(self, intent, params, out_dir):
+        work = os.path.join(out_dir, "_talos"); shutil.rmtree(work, ignore_errors=True)
+        shutil.copytree(_rosetta_scratch("TALOS"), work)
+        ply = _ensure_ply(intent, out_dir)
+        shutil.copy(ply, os.path.join(work, "input", "target.ply"))
+        cmd = ["arch", "-x86_64", "./TALOS-Terminal", "target.ply",
+               str(params["vertex"]), str(params["section"]), str(params["edge"])]
+        try:
+            subprocess.run(cmd, cwd=work, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="TALOS: " + str(e)[:120])
+        cndo = _find_cndo(os.path.join(work, "output"))
+        if not cndo:
+            return BuildResult(False, self.name, out_dir, params=params, note="TALOS: no .cndo")
+        _cndo_to_oxdna(cndo, out_dir)
+        return _normalize(out_dir, self.name, params)
+
+
+class Perdix2D(Method):
+    name = "perdix_2d"; tool = "PERDIX"; geometry = "2D/planar wireframe"; priority = 25
+
+    def applicable(self, intent):
+        return intent.get("kind") == "wireframe2d"
+
+    def param_grid(self, intent):
+        return [{"edge": 1}]
+
+    def emit(self, intent, params, out_dir):
+        work = os.path.join(out_dir, "_perdix"); shutil.rmtree(work, ignore_errors=True)
+        shutil.copytree(_rosetta_scratch("PERDIX"), work)
+        os.makedirs(os.path.join(work, "output"), exist_ok=True)
+        ply = _ensure_ply(intent, out_dir)
+        shutil.copy(ply, os.path.join(work, "input", "target.ply"))
+        try:
+            subprocess.run(["arch", "-x86_64", "./PERDIX-Terminal"], cwd=work,
+                           input="target.ply\n%d\n" % params["edge"], capture_output=True, text=True, timeout=300)
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="PERDIX: " + str(e)[:120])
+        cndo = _find_cndo(os.path.join(work, "output"))
+        if not cndo:
+            return BuildResult(False, self.name, out_dir, params=params, note="PERDIX: no .cndo")
+        _cndo_to_oxdna(cndo, out_dir)
+        return _normalize(out_dir, self.name, params)
+
+
+class CadnanoLattice(Method):
+    name = "cadnano_lattice"; tool = "cadnano2"; geometry = "solid/dense honeycomb lattice"; priority = 40
+
+    def applicable(self, intent):
+        return intent.get("kind") == "lattice"
+
+    def param_grid(self, intent):
+        return [{"helix_len": int(intent.get("helix_len", 63))}]
+
+    def emit(self, intent, params, out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+        coords = intent.get("coords") or " ".join(
+            "%d,%d" % (r, c) for r in range(10, 14) for c in range(10, 14))
+        builder = os.path.join(EMIT, "cadnano_lattice_build.py")
+        js = os.path.join(out_dir, "design.json")
+        env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
+        try:
+            subprocess.run([CONDA, builder, js, str(params["helix_len"]), coords],
+                           capture_output=True, text=True, timeout=300, env=env)
+            subprocess.run([CONDA, TACO_CAD, "design.json", "he"], cwd=out_dir,
+                           capture_output=True, text=True, timeout=300)
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="cadnano: " + str(e)[:120])
+        # tacoxDNA writes design.json.oxdna/.top
+        for ext in (".oxdna", ".top"):
+            src = os.path.join(out_dir, "design.json" + ext)
+            if os.path.exists(src):
+                shutil.copy(src, os.path.join(out_dir, "design" + ext))
+        return _normalize(out_dir, self.name, params)
+
+
+def _find_cndo(output_root):
+    c = glob.glob(os.path.join(output_root, "**", "*.cndo"), recursive=True)
+    return sorted(c, key=os.path.getmtime)[-1] if c else None
+
+
+REGISTRY = [DnaxisSor(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
+
+
+def applicable_methods(intent):
+    """Applicable methods, highest priority (lowest number) first."""
+    return sorted([m for m in REGISTRY if m.applicable(intent)], key=lambda m: m.priority)
+
+
+def catalog():
+    return [{"name": m.name, "tool": m.tool, "geometry": m.geometry, "priority": m.priority}
+            for m in REGISTRY]

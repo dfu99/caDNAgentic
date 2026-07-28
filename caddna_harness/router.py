@@ -1,0 +1,136 @@
+"""Router — generation as one bounded search over the method ledger.
+
+route(intent) tries every APPLICABLE method (highest priority first), sweeping each method's small
+param_grid, and returns the FIRST build that passes the shape-fidelity gate. A method failing (or a
+build scoring WRONG) is not a dead end — the router advances to the next method, so the shape explores
+the whole method space. It declares failure ONLY when the applicable ledger is exhausted, attaching the
+best failed attempt. Every attempt is appended to <out_dir>/attempts.jsonl, so "failed only at
+exhaustion" is auditable. Hard bounds keep it affordable: MAX_ATTEMPTS + a wall-clock budget; the inner
+loop is pure subprocess + numpy (ZERO LLM — intent resolution is at most one LLM call, done upstream);
+oxDNA MD is winner-only and OUTSIDE route().
+"""
+import os, re, json, time
+
+from . import methods as _methods
+from . import fidelity_target as _fid
+
+MAX_ATTEMPTS = 8
+WALL_BUDGET_S = 1200
+
+
+# ---------------------------------------------------------------- intent
+_SOR_WORDS = {"sphere": "sphere", "ball": "sphere", "ellipsoid": "ellipsoid", "egg": "ellipsoid",
+              "capsule": "capsule", "cone": "cone", "paraboloid": "paraboloid", "dome": "hemisphere",
+              "tube": "cylinder", "cylinder": "cylinder", "vase": "vase"}
+_POLY_WORDS = {"octahedron", "cube", "tetrahedron", "icosahedron", "dodecahedron", "cuboctahedron"}
+
+
+def resolve_intent(prompt):
+    """Deterministic keyword resolver (no LLM): prompt -> a method-agnostic intent. An LLM resolver
+    (one call) can produce a richer intent; the router is identical downstream either way."""
+    p = prompt.lower()
+    m = re.search(r"(\d+(?:\.\d+)?)\s*nm", p)
+    nm = float(m.group(1)) if m else 30.0
+    for w, shape in _SOR_WORDS.items():
+        if w in p:
+            radius = max(8, min(22, int(round(nm / 2.5))))
+            return {"kind": "sor", "shape": shape, "radius": radius, "aspect": 1.0, "prompt": prompt}
+    for w in _POLY_WORDS:
+        if w in p:
+            return {"kind": "polyhedron", "shape": w, "prompt": prompt}
+    if any(w in p for w in ("letter", "planar", "2d wireframe", "flat panel", "tiling")):
+        return {"kind": "wireframe2d", "prompt": prompt}
+    if any(w in p for w in ("block", "slab", "solid", "brick", "lattice")):
+        return {"kind": "lattice", "helix_len": 63, "prompt": prompt}
+    return {"kind": "unknown", "prompt": prompt}
+
+
+def _fidelity_target(intent):
+    """Map the intent to a fidelity target (build_target). SoR -> revolve; polyhedron/mesh -> the
+    routed/synthesized .ply; unknown -> None (score() returns LOW_CONFIDENCE)."""
+    k = intent.get("kind")
+    if k == "sor":
+        return _fid.build_target({"kind": "sor", "shape": intent.get("shape", "sphere"),
+                                  "aspect": intent.get("aspect", 1.0)})
+    if k in ("mesh", "polyhedron"):
+        # target = the same .ply the mesh methods route (synthesized once, reused)
+        return None  # filled per-attempt below (the winner's own routed target)
+    return None
+
+
+def _passes(build, verdict, target):
+    """A build passes iff it exists AND (there is no target to judge OR the gate says OK). A crisp
+    SoR OK and a coarse mesh OK both count; WRONG/LOW_CONFIDENCE/ERR do not."""
+    if not (build and build.ok):
+        return False
+    if target is None:
+        return True                       # nothing to verify against -> accept, flagged low-confidence
+    return (verdict or {}).get("verdict") == "OK"
+
+
+def route(intent, out_dir=None, max_attempts=MAX_ATTEMPTS, wall_budget=WALL_BUDGET_S, log=print):
+    """Route an intent (dict) through the method ledger. Returns a RouteResult dict."""
+    if isinstance(intent, str):
+        intent = resolve_intent(intent)
+    out_dir = out_dir or os.path.join("/tmp", "route_%d" % int(time.time()))
+    os.makedirs(out_dir, exist_ok=True)
+    ledger = os.path.join(out_dir, "attempts.jsonl")
+    t0 = time.time()
+    target = _fidelity_target(intent)
+    ms = _methods.applicable_methods(intent)
+    if not ms:
+        return {"ok": False, "exhausted": True, "reason": "no applicable method for kind=%r" % intent.get("kind"),
+                "intent": intent, "attempts": 0}
+
+    n = 0
+    best = None
+    tried = []
+    for method in ms:
+        if method.name not in tried:
+            tried.append(method.name)
+        for params in method.param_grid(intent):
+            if n >= max_attempts or (time.time() - t0) > wall_budget:
+                log("[route] budget reached (%d attempts, %.0fs)" % (n, time.time() - t0))
+                return _result(False, None, best, tried, n, intent, exhausted=False)
+            n += 1
+            adir = os.path.join(out_dir, "attempt_%02d_%s" % (n, method.name))
+            os.makedirs(adir, exist_ok=True)
+            build = method.emit(intent, params, adir)
+            # for mesh/polyhedron intents the target is the .ply that was routed for this attempt
+            atarget = target
+            if atarget is None and intent.get("kind") in ("mesh", "polyhedron"):
+                ply = os.path.join(adir, "target.ply")
+                if os.path.exists(ply):
+                    atarget = _fid.build_target({"kind": "mesh", "ply": ply})
+            verdict = _fid.score(build.oxdna, atarget) if build.ok else {"verdict": "NO_DESIGN"}
+            row = {"n": n, "method": method.name, "params": params, "wall_s": round(time.time() - t0, 1),
+                   "build": {"ok": build.ok, "n_nt": build.n_nt, "scaffold_nt": build.scaffold_nt,
+                             "note": build.note[:160]},
+                   "verdict": verdict}
+            with open(ledger, "a") as f:
+                f.write(json.dumps(row, default=str) + "\n")
+            log("[route] #%d %-16s %s -> %s" % (n, method.name, params,
+                (verdict.get("verdict") if build.ok else "NO_DESIGN")))
+            if _passes(build, verdict, atarget):
+                return _result(True, {"method": method.name, "tool": method.tool, "params": params,
+                                      "design_dir": build.design_dir, "oxdna": build.oxdna, "top": build.top,
+                                      "n_nt": build.n_nt, "scaffold_nt": build.scaffold_nt,
+                                      "fidelity": verdict, "low_confidence": atarget is None},
+                               best, tried, n, intent, exhausted=False)
+            # track best failed by iou/chamfer for the honest "exhausted" report
+            score = verdict.get("iou")
+            if score is not None and (best is None or score > best.get("iou", -1)):
+                best = {"method": method.name, "params": params, "design_dir": build.design_dir,
+                        "n_nt": build.n_nt, "iou": score, "verdict": verdict.get("verdict")}
+    return _result(False, None, best, tried, n, intent, exhausted=True)
+
+
+def _result(ok, winner, best, tried, n, intent, exhausted):
+    out = {"ok": ok, "n_attempts": n, "methods_tried": tried, "exhausted": exhausted, "intent": intent}
+    if ok:
+        out["winner"] = winner
+    else:
+        out["best_failed"] = best
+        out["reason"] = "ledger exhausted (%d attempts across %s), no fidelity-passing build" % (n, tried) \
+            if exhausted else "budget reached before exhaustion"
+    return out
