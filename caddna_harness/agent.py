@@ -99,7 +99,12 @@ def run_agent(prompt, model="opus", cwd=REPO, schema=None, allowed_tools=None,
         cmd += ["--append-system-prompt", append_system]
 
     try:
-        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        # stdin=DEVNULL is load-bearing: `claude -p` APPENDS inherited stdin to the prompt, so
+        # without this the nested agent's prompt is non-hermetic — any stdin the caller has (e.g. a
+        # `python - <<'PY'` driver heredoc) leaks in and the agent may act on it (verified: a leaked
+        # driver made a nested agent recursively re-run generate_agent in the background and defer).
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout,
+                              stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired:
         # The agent was killed mid-run, so `claude -p` never emitted its result JSON and the
         # token cost is UNRECOVERABLE on this path (see agent.py note: stream-json can salvage

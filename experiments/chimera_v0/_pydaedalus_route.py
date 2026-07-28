@@ -14,8 +14,16 @@ matplotlib.use("Agg")                   # headless: pyDAEDALUS draws diagnostic 
 import os
 import sys
 
-PKG = "/home/dan/Documents/code/caDNAgentic/.repos/pyDAEDALUS/pyDAEDALUS"
+# Repo-relative: this script lives at <repo>/experiments/chimera_v0/, the pkg at
+# <repo>/.repos/pyDAEDALUS/pyDAEDALUS. Override with $CADDNA_PYD_PKG. (Was hardcoded to /home/dan.)
+PKG = os.environ.get("CADDNA_PYD_PKG") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    ".repos", "pyDAEDALUS", "pyDAEDALUS")
 sys.path.insert(0, PKG)
+# pyDAEDALUS is py2: modules import siblings by BARE name (`from gen_schlegel import ...`), which
+# py3 rejects as implicit-relative. Putting Automated_Design itself on the path makes every such
+# bare sibling import resolve — one fix for the whole py2 codebase, no per-file rewrite.
+sys.path.insert(0, os.path.join(PKG, "Automated_Design"))
 from Automated_Design.ply_to_input import ply_to_input          # noqa: E402
 from Automated_Design.DX_cage_design import DX_cage_design       # noqa: E402
 

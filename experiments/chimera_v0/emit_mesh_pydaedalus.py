@@ -20,11 +20,14 @@ import argparse
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 EXP = Path(__file__).resolve().parent
 REPO = EXP.parent.parent
-PYD_ENV = "/home/dan/anaconda3/envs/pydaed27/bin/python"   # py2.7 + networkx1.11 (native pyDAEDALUS)
+# pyDAEDALUS is now py3-ported (patches/apply_pydaedalus_py3.sh + networkx-3 MST fix), so it runs in
+# the SAME interpreter as the harness — no separate py2.7 env. Override with $CADDNA_PYD_PYTHON.
+PYD_ENV = os.environ.get("CADDNA_PYD_PYTHON") or sys.executable
 ROUTE = EXP / "_pydaedalus_route.py"
 TACO = REPO / ".repos/tacoxDNA/src/CanDo_oxDNA.py"
 
@@ -49,7 +52,7 @@ def emit(ply, out_dir, turns=4, aform=True):
         raise RuntimeError("pyDAEDALUS route failed:\n" + (r.stderr[-600:] or r.stdout[-600:]))
 
     # --- stage 2: tacoxDNA .cndo -> .oxdna/.top (py3) ---
-    c = subprocess.run(["python", str(TACO), cndo], capture_output=True, text=True, timeout=600)
+    c = subprocess.run([sys.executable, str(TACO), cndo], capture_output=True, text=True, timeout=600)
     oxdna, top = Path(cndo + ".oxdna"), Path(cndo + ".top")
     if not (oxdna.exists() and top.exists()):
         raise RuntimeError("tacoxDNA conversion failed:\n" + (c.stderr[-600:] or c.stdout[-600:]))
