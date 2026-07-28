@@ -1,0 +1,262 @@
+"""Shape-agnostic fidelity — score a built DNA structure against a target geometry RECONSTRUCTED
+from the resolved design intent, with NO per-shape lookup.
+
+The old gate compared a design's convex-hull side-silhouette to `hull_fidelity.target_unit(shape,
+aspect)` — a per-shape if/elif of hardcoded ideal silhouettes (sphere/ellipsoid/... ). That does not
+generalize: a novel r(z) or a mesh has no entry. Here the target is BUILT from the intent instead:
+
+  - SoR intent  -> revolve the emitter's OWN full_profile(shape, R, aspect, exponent) r(z) into a
+                   surface cloud. Any surface of revolution works with zero new code (the emitter's
+                   profile IS the target). Scored with the VALIDATED single-view revolution-axis
+                   silhouette comparator (hull_fidelity primitives), so existing SoR numbers hold.
+  - mesh intent -> sample the ACTUAL routed .ply the mesh backend produced, into a surface cloud.
+                   Scored with a general multi-view, PCA-aligned silhouette IoU (a cube/octahedron
+                   has no revolution axis).
+  - neither     -> build_target returns None; score() returns LOW_CONFIDENCE (fail-closed) with
+                   target-free descriptors of the BUILT structure. Never a fake OK, never a hardcoded
+                   known-shape target.
+
+The verdict RECORDS the resolved intent and what the metric is blind_to — it verifies ROUTING
+fidelity (did the method faithfully discretize the intended geometry), not that we read the words
+right. That honest scoping is disclosed, not hidden.
+"""
+import os, sys, math
+import numpy as np
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.environ.get("CADDNA_REPO") or os.path.dirname(_HERE)
+_SCRIPTS = os.path.join(_ROOT, "scripts")
+_EMIT = os.path.join(_ROOT, "experiments", "chimera_v0")
+for _p in (_SCRIPTS, _EMIT):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+# validated comparator primitives (unchanged): the design side-silhouette + hull-IoU machinery
+from hull_fidelity import load, side_silhouette, design_norm, hull_poly, iou_sym
+
+THRESHOLD = 0.72                       # the committed shape-IoU gate (fail-closed)
+# surface-of-revolution families the emitter's full_profile can revolve (a CLASS test, not a shape
+# lookup — any new r(z) added to full_profile is covered here with no change).
+SOR_FAMILIES = {"sphere", "hemisphere", "ellipsoid", "capsule", "cylinder", "tube",
+                "cone", "paraboloid", "superquadric", "vase", "dome"}
+
+
+class TargetSpec:
+    """A reconstructed target geometry + how to score against it. kind: 'sor' | 'mesh'."""
+    def __init__(self, kind, cloud, threshold=THRESHOLD, blind_to="", intent=None):
+        self.kind = kind
+        self.cloud = cloud                 # Nx3 target surface points
+        self.threshold = threshold
+        self.blind_to = blind_to
+        self.intent = intent or {}
+
+
+# ---------------------------------------------------------------- target clouds
+def _sor_target_cloud(shape, aspect=1.0, exponent=2.0, n_z=90, n_th=54):
+    """Revolve the emitter's OWN full_profile r(z) into a dense surface cloud (unit radius; the
+    silhouette comparator is scale-free). This is the exact surface the DNAxiS rings approximate —
+    no per-shape target math lives here."""
+    from emit_hemisphere_dnaxis import full_profile
+    r_of_z, z_hi, z_lo = full_profile(shape, 1.0, aspect, exponent)
+    zs = np.linspace(z_lo, z_hi, n_z)
+    th = np.linspace(0, 2 * math.pi, n_th, endpoint=False)
+    ct, st = np.cos(th), np.sin(th)
+    pts = []
+    for z in zs:
+        r = max(float(r_of_z(z)), 0.0)
+        pts.extend(np.c_[r * ct, r * st, np.full_like(ct, z)])
+    return np.asarray(pts)
+
+
+def _parse_ply(path):
+    """Minimal ASCII-PLY reader -> (verts Nx3, faces list[list[int]]). Handles the header + the
+    'element vertex/face' counts. (trimesh is not installed; this covers the emitters' PLYs.)"""
+    with open(path) as f:
+        lines = f.read().splitlines()
+    nv = nf = 0
+    i = 0
+    while i < len(lines):
+        t = lines[i].split()
+        if t and t[0] == "element" and t[1] == "vertex":
+            nv = int(t[2])
+        elif t and t[0] == "element" and t[1] == "face":
+            nf = int(t[2])
+        if lines[i].strip() == "end_header":
+            i += 1
+            break
+        i += 1
+    verts = [[float(x) for x in lines[i + k].split()[:3]] for k in range(nv)]
+    faces = []
+    for k in range(nf):
+        p = [int(x) for x in lines[i + nv + k].split()]
+        faces.append(p[1:1 + p[0]])
+    return np.asarray(verts), faces
+
+
+def _mesh_target_cloud(ply, per_edge=12):
+    """Sample a mesh surface into a point cloud: vertices + points along every edge (edges are the
+    DNA in a wireframe, so edge sampling matches the built structure's occupancy best)."""
+    V, faces = _parse_ply(ply)
+    pts = [V]
+    seen = set()
+    for f in faces:
+        for a, b in zip(f, f[1:] + f[:1]):
+            key = (min(a, b), max(a, b))
+            if key in seen:
+                continue
+            seen.add(key)
+            ts = np.linspace(0, 1, per_edge)[:, None]
+            pts.append(V[a] * (1 - ts) + V[b] * ts)
+    return np.vstack(pts)
+
+
+# ---------------------------------------------------------------- comparators
+def _sor_iou(design_oxdna, target_cloud):
+    """Single-view revolution-axis silhouette IoU — the VALIDATED SoR comparator, with the target
+    supplied as a revolved cloud instead of hull_fidelity.target_unit."""
+    d = design_norm(side_silhouette(load(design_oxdna)))
+    t = design_norm(side_silhouette(target_cloud))       # same normalization on the target surface
+    iou, sym = iou_sym(hull_poly(d), hull_poly(t))
+    return float(iou), float(sym)
+
+
+def _fib_dirs(k=12):
+    """k roughly-uniform viewing directions on the sphere (Fibonacci)."""
+    out = []
+    ga = math.pi * (3 - math.sqrt(5))
+    for i in range(k):
+        z = 1 - 2 * (i + 0.5) / k
+        r = math.sqrt(max(1 - z * z, 0))
+        a = ga * i
+        out.append([r * math.cos(a), r * math.sin(a), z])
+    return np.asarray(out)
+
+
+def _pca_unit(C):
+    """Center, rotate to principal axes, scale to unit RMS radius. Returns the aligned cloud."""
+    C = C - C.mean(0)
+    _, Vt = np.linalg.eigh(np.cov(C.T))[0], np.linalg.eigh(np.cov(C.T))[1]
+    C = C @ Vt                                        # rotate into principal frame
+    s = np.sqrt((C ** 2).sum(1).mean()) or 1.0
+    return C / s
+
+
+def _view_iou(A2, B2):
+    try:
+        return iou_sym(hull_poly(A2), hull_poly(B2))[0]
+    except Exception:
+        return 0.0
+
+
+def _view_bases(k=12):
+    bases = []
+    for d in _fib_dirs(k):
+        e1 = np.cross(d, [0, 0, 1.0])
+        if np.linalg.norm(e1) < 1e-6:
+            e1 = np.cross(d, [0, 1.0, 0])
+        e1 = e1 / np.linalg.norm(e1)
+        bases.append(np.c_[e1, np.cross(d, e1)])
+    return bases
+
+
+# Coarse mesh gate. Provisional single-corpus calibration (pyDAEDALUS platonic/Archimedean set):
+# a correct-or-near wireframe sits at symmetric-Chamfer ~0.25-0.37; a GROSS mismatch (a tetrahedron
+# for an octahedron request) is >=0.48. So this bound catches gross wrongness only.
+MESH_CHAMFER_COARSE = 0.45
+
+
+def _mesh_chamfer(design_oxdna, target_cloud):
+    """Symmetric Chamfer distance (density-invariant, structure-aware) between the built cloud and
+    the target surface, minimized over the 48 signed axis permutations (PCA registration ambiguity).
+    Lower = closer. HONEST LIMIT (verified across hull-IoU, voxel-IoU AND Chamfer): near-spherical
+    polyhedra are NOT cleanly separable — an octahedron design scores ~as-close to an icosahedron
+    target as to its own — so this is a COARSE gross-error detector, not a crisp gate. Fine
+    polyhedron fidelity needs the deferred facet/rotational-symmetry gate + a real calibration corpus."""
+    import itertools
+    from scipy.spatial import cKDTree
+    D = _pca_unit(load(design_oxdna))
+    T = _pca_unit(target_cloud)
+    tt = cKDTree(T)
+    best = 1e9
+    for perm in itertools.permutations(range(3)):
+        Dp = D[:, perm]
+        for signs in itertools.product((1, -1), repeat=3):
+            Df = Dp * np.array(signs)
+            d1, _ = tt.query(Df)
+            d2, _ = cKDTree(Df).query(T)
+            best = min(best, float(d1.mean() + d2.mean()))
+    return best
+
+
+# ---------------------------------------------------------------- public API
+def build_target(intent):
+    """intent: {'kind': 'sor'|'mesh', ...}. Returns a TargetSpec or None (no constructible target)."""
+    kind = (intent or {}).get("kind")
+    if kind == "sor":
+        shape = intent.get("shape", "sphere")
+        fam = shape.lower().split("_")[0]
+        if fam not in SOR_FAMILIES:
+            return None
+        cloud = _sor_target_cloud(fam, float(intent.get("aspect", 1.0)),
+                                  float(intent.get("exponent", 2.0)))
+        return TargetSpec("sor", cloud, float(intent.get("threshold", THRESHOLD)),
+                          blind_to="hull silhouette ignores surface holes/concavity/fill",
+                          intent=intent)
+    if kind == "mesh":
+        ply = intent.get("ply")
+        if not (ply and os.path.exists(ply)):
+            return None
+        return TargetSpec("mesh", _mesh_target_cloud(ply), float(intent.get("threshold", THRESHOLD)),
+                          blind_to="multi-view hull ignores interior fill; near-spherical polyhedra "
+                                   "(icosa vs dodeca) not separable by silhouette",
+                          intent=intent)
+    return None
+
+
+def _descriptors(oxdna):
+    """Target-free descriptors of the BUILT structure (for the honest LOW_CONFIDENCE path)."""
+    try:
+        P = load(oxdna)
+        C = P - P.mean(0)
+        w = np.sort(np.linalg.eigvalsh(np.cov(C.T)))[::-1]
+        pca_aspect = float(math.sqrt(w[0] / max(w[2], 1e-9)))
+        bbox = (P.max(0) - P.min(0)).tolist()
+        return {"n_points": int(len(P)), "pca_aspect": round(pca_aspect, 2),
+                "bbox": [round(b, 1) for b in bbox]}
+    except Exception:
+        return {"n_points": None}
+
+
+def score(design_oxdna, target):
+    """Score a built design against a TargetSpec (or None). Fail-closed: only OK passes the gate.
+    Returns {iou, verdict, confidence, threshold, kind, blind_to, intent}."""
+    if not (design_oxdna and os.path.exists(design_oxdna)):
+        return {"iou": None, "verdict": "NO_DESIGN", "confidence": "n/a",
+                "note": "no oxdna at %s" % design_oxdna}
+    if target is None:
+        return {"iou": None, "verdict": "LOW_CONFIDENCE", "confidence": "low",
+                "threshold": THRESHOLD, "kind": None,
+                "reason": "no target geometry constructible from intent (novel/unsupported)",
+                "descriptors": _descriptors(design_oxdna)}
+    try:
+        if target.kind == "sor":
+            # validated crisp gate: single-view revolution-axis silhouette hull-IoU vs 0.72
+            iou, sym = _sor_iou(design_oxdna, target.cloud)
+            verdict = "OK" if iou >= target.threshold else "WRONG"
+            return {"iou": round(iou, 4), "verdict": verdict, "confidence": "ok",
+                    "symmetry": round(sym, 4), "threshold": target.threshold, "kind": "sor",
+                    "blind_to": target.blind_to, "intent": target.intent}
+        else:
+            # COARSE gross-error gate: Chamfer distance (no crisp OK — near-neighbor polyhedra are
+            # provably not separable by any simple metric; this only catches gross wrongness).
+            ch = _mesh_chamfer(design_oxdna, target.cloud)
+            verdict = "OK" if ch <= MESH_CHAMFER_COARSE else "WRONG"
+            return {"chamfer": round(ch, 4), "verdict": verdict, "confidence": "coarse",
+                    "coarse_bound": MESH_CHAMFER_COARSE, "kind": "mesh",
+                    "blind_to": target.blind_to + "; near-neighbor polyhedra (octa~icosa) NOT "
+                                "separable — coarse gross-error gate only, fine gate deferred",
+                    "intent": target.intent}
+    except Exception as e:
+        # fail-CLOSED: a design we cannot score is not waved through
+        return {"iou": None, "verdict": "ERR", "confidence": "low", "kind": target.kind,
+                "reason": "%s: %s" % (type(e).__name__, str(e)[:120]), "intent": target.intent}

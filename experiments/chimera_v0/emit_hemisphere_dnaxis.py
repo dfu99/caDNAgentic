@@ -1,3 +1,8 @@
+# COMMITTED MIRROR of the runtime emitter that lives on WD_BLACK at
+# experiments/chimera_v0/emit_hemisphere_dnaxis.py (untrackable via the symlink; lesson #249).
+# This copy exists so the --full whole-object fix (full_profile + build_full_rings) survives in git.
+# The RUNTIME copy under experiments/ is canonical; keep them in sync when editing.
+# --------------------------------------------------------------------------------------------
 """Emit a hemisphere oxDNA structure via dnaxis (cadaxisdna).
 
 Sidesteps the Flask app/__init__.py path by NOT importing top-level `app`.
@@ -75,10 +80,31 @@ def capsule_profile(R, cyl_height):
     return lambda z: R if z <= cyl_height else math.sqrt(max(R * R - (z - cyl_height) ** 2, 0.0))
 
 
+def cylinder_profile(R):
+    """Open-ended hollow tube of constant radius R (no caps). r(z)=R.
+    This is the cleanest SoR case for DNAxiS: adjacent rings share the same
+    radius, so the inter-ring horizontal jump is 0 and auto_connections never
+    drops a crossover link. Genus-1 hollow tube."""
+    return lambda z: R
+
+
 def superquadric_profile(R, height, n):
     """Superellipsoid-of-revolution: r(z)=R*(1-(z/H)^n)^(1/n).
     n=2 -> ellipse, n->inf -> flat-topped cylinder, n<1 -> pinched/concave."""
     return lambda z: R * max(1.0 - (z / height) ** n, 0.0) ** (1.0 / n)
+
+
+def vase_profile(R, height, amp=0.4):
+    """Classic vase silhouette: bulbous belly low, pinched neck high, flared rim.
+    r(z) = R*(1 + amp*cos(2*pi*(z/H - 0.25))). Over z in [0,H]:
+      z=0    (foot)  -> R
+      z=H/4  (belly) -> R*(1+amp)   (widest)
+      z=H/2  (mid)   -> R
+      z=3H/4 (neck)  -> R*(1-amp)   (narrowest)
+      z=H    (rim)   -> R
+    amp*R must stay under ~R so the neck never collapses; dr/dz is gentle
+    (amp*R*2*pi/H) so adjacent DNAxiS rings stay within the crossover threshold."""
+    return lambda z: R * (1.0 + amp * math.cos(2.0 * math.pi * (z / height - 0.25)))
 
 
 def make_profile(shape, R, aspect, exponent):
@@ -86,6 +112,12 @@ def make_profile(shape, R, aspect, exponent):
     aspect/exponent are its continuous mutation knobs."""
     if shape in ("hemisphere", "sphere"):
         return sphere_profile(R), R
+    if shape == "vase":
+        # bulbous-belly / pinched-neck surface of revolution; height = aspect*R,
+        # relative bulge amplitude carried on `exponent` (default 0.4 via emitter).
+        H = aspect * R
+        amp = exponent if 0.0 < exponent < 1.0 else 0.4
+        return vase_profile(R, H, amp), H
     if shape == "ellipsoid":
         return ellipsoid_profile(R, aspect), aspect * R
     if shape == "paraboloid":
@@ -97,6 +129,9 @@ def make_profile(shape, R, aspect, exponent):
         return capsule_profile(R, aspect * R), aspect * R + R
     if shape == "superquadric":
         return superquadric_profile(R, aspect * R, exponent), aspect * R
+    if shape in ("cylinder", "tube"):
+        # constant-radius hollow tube; total length z_max = aspect*R
+        return cylinder_profile(R), aspect * R
     raise ValueError(f"unknown shape '{shape}'")
 
 
@@ -125,13 +160,90 @@ def build_surface_rings(r_of_z, z_max, interhelical, axial_rise, min_ring_radius
     return rings
 
 
+def full_profile(shape, R, aspect, exponent):
+    """FULL (non-half) surface of revolution: returns (r_of_z, z_hi, z_lo). Symmetric families
+    are mirrored about z=0 so the emitter builds the WHOLE object, not just a dome. Opt-in via
+    --full; the default half-dome path above is unchanged (the chimera splicer depends on it)."""
+    if shape in ("hemisphere", "sphere"):
+        return sphere_profile(R), R, -R
+    if shape == "ellipsoid":
+        c = aspect * R
+        return ellipsoid_profile(R, aspect), c, -c
+    if shape == "capsule":
+        # symmetric capsule: constant-R cylinder for |z|<=half, hemispherical caps beyond both ends
+        half = aspect * R / 2.0
+        def _cap(z, R=R, half=half):
+            az = abs(z)
+            return R if az <= half else math.sqrt(max(R * R - (az - half) ** 2, 0.0))
+        return _cap, half + R, -(half + R)
+    if shape in ("cylinder", "tube"):
+        h = aspect * R
+        return cylinder_profile(R), h / 2.0, -h / 2.0
+    if shape == "cone":                       # one-sided by definition: wide base -> apex
+        return cone_profile(R, aspect * R), aspect * R, 0.0
+    if shape == "paraboloid":                 # one-sided open bowl
+        return paraboloid_profile(R, aspect * R), aspect * R, 0.0
+    if shape == "superquadric":
+        return superquadric_profile(R, aspect * R, exponent), aspect * R, -aspect * R
+    if shape == "vase":
+        H = aspect * R
+        amp = exponent if 0.0 < exponent < 1.0 else 0.4
+        return vase_profile(R, H, amp), H, 0.0
+    raise ValueError(f"unknown shape '{shape}'")
+
+
+def build_full_rings(r_of_z, z_hi, z_lo, interhelical, axial_rise,
+                     conn_thresh=4.0, min_ring_radius=3.0):
+    """Stack rings across the FULL z-range [z_lo, z_hi], building OUTWARD from the equator (z=0)
+    and stopping each direction when the 3D jump to the previous ring would exceed the crossover
+    distance (conn_thresh). This auto-truncates the poles of a sphere (where dr/dz blows up and
+    rings can no longer bond) while letting a constant-slope cone taper all the way to its apex.
+    So a sphere becomes a whole ball (small polar holes), a capsule gets both caps, a cone a full
+    funnel. Rings ordered z_lo -> z_hi so the sequential pathway is a clean bottom-to-top spiral."""
+    safe = conn_thresh * 0.92   # margin so auto_connections (== conn_thresh) never drops a link
+
+    def mkring(z):
+        r = r_of_z(z)
+        if r < min_ring_radius:
+            return None, r
+        bp = (int(round(2 * math.pi * r / axial_rise)) // 21) * 21
+        if bp < 42:
+            return None, r
+        return bp, r
+
+    def march(step, z_stop):
+        out = []
+        z = step; prev_r = r_of_z(0.0); prev_z = 0.0
+        while (z <= z_stop + 1e-9) if step > 0 else (z >= z_stop - 1e-9):
+            bp, r = mkring(z)
+            if bp is None:
+                break
+            if math.hypot(r - prev_r, z - prev_z) > safe:
+                break
+            out.append([bp, round(z, 6), r]); prev_r, prev_z = r, z
+            z += step
+        return out
+
+    bp0, r0 = mkring(0.0)
+    equator = [[bp0, 0.0, r0]] if bp0 is not None else []
+    allz = sorted(march(-interhelical, z_lo) + equator + march(interhelical, z_hi),
+                  key=lambda t: t[1])
+    rings = []; dirbit = True
+    for bp, z, _r in allz:
+        rings.append([bp, z, dirbit]); dirbit = not dirbit
+    return rings
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--radius", type=float, default=20.0, help="equatorial radius R (nm)")
     ap.add_argument("--shape", type=str, default="hemisphere",
                     choices=["hemisphere", "sphere", "ellipsoid", "paraboloid",
-                             "cone", "capsule", "superquadric"],
+                             "cone", "capsule", "superquadric", "cylinder", "tube",
+                             "vase"],
                     help="surface-of-revolution family (the shape genotype)")
+    ap.add_argument("--length", type=float, default=None,
+                    help="explicit tube length in nm (overrides aspect*R for z_max)")
     ap.add_argument("--aspect", type=float, default=1.0,
                     help="axial knob: ellipsoid c/R, or section-height/R for "
                          "paraboloid/cone/capsule/superquadric")
@@ -141,6 +253,8 @@ def main():
     ap.add_argument("--scaf", type=str, default="p8064", help="scaffold (m13mp18 / p8064)")
     ap.add_argument("--min-r", type=float, default=None,
                     help="min ring radius before truncating apex (default: max(8, R*0.5))")
+    ap.add_argument("--full", action="store_true",
+                    help="build the WHOLE object (mirror about z=0), not just the half-dome")
     ap.add_argument("--conn-thresh", type=float, default=4.0,
                     help="auto_connections distance threshold in nm")
     args = ap.parse_args()
@@ -152,6 +266,14 @@ def main():
     dnaxis_dir = os.path.dirname(os.path.abspath(__file__))
     dnaxis_dir = os.path.abspath(os.path.join(dnaxis_dir, "../../.repos/dnaxis"))
     if not os.path.exists(os.path.join(dnaxis_dir, "config.ini")):
+        # experiments/ is a symlink to WD_BLACK where .repos is absent (lessons 155/159):
+        # os.getcwd()/abspath resolve THROUGH the symlink to the drive. Fall back to the real /home repo.
+        for _alt in ("/home/dan/Documents/code/caDNAgentic/.repos/dnaxis",
+                     os.path.expanduser("~/Documents/code/caDNAgentic/.repos/dnaxis")):
+            if os.path.exists(os.path.join(_alt, "config.ini")):
+                dnaxis_dir = _alt
+                break
+    if not os.path.exists(os.path.join(dnaxis_dir, "config.ini")):
         sys.stderr.write(f"dnaxis dir not found: {dnaxis_dir}\n")
         sys.exit(1)
     os.chdir(dnaxis_dir)
@@ -161,10 +283,20 @@ def main():
     from app import config
 
     # Build ring data (bp, height, dirbit) from the chosen surface-of-revolution.
-    min_r = args.min_r if args.min_r is not None else max(8.0, args.radius * 0.5)
-    r_of_z, z_max = make_profile(args.shape, args.radius, args.aspect, args.exponent)
-    rings = build_surface_rings(r_of_z, z_max, config.INTERHELICAL, config.AXIAL_RISE,
-                                min_ring_radius=min_r)
+    if args.full:
+        # whole-object build: rings self-truncate where the inter-ring jump exceeds the crossover
+        # distance (conn_thresh), so min_r is just the bp>=42 floor unless overridden.
+        min_r = args.min_r if args.min_r is not None else 3.0
+        r_of_z, z_hi, z_lo = full_profile(args.shape, args.radius, args.aspect, args.exponent)
+        rings = build_full_rings(r_of_z, z_hi, z_lo, config.INTERHELICAL, config.AXIAL_RISE,
+                                 conn_thresh=args.conn_thresh, min_ring_radius=min_r)
+    else:
+        min_r = args.min_r if args.min_r is not None else max(8.0, args.radius * 0.5)
+        r_of_z, z_max = make_profile(args.shape, args.radius, args.aspect, args.exponent)
+        if args.length is not None:
+            z_max = args.length
+        rings = build_surface_rings(r_of_z, z_max, config.INTERHELICAL, config.AXIAL_RISE,
+                                    min_ring_radius=min_r)
     print(f"shape={args.shape} R={args.radius} aspect={args.aspect} exponent={args.exponent}")
     total_bp = sum(r[0] for r in rings)
     print(f"Built {len(rings)} rings, total scaffold bp = {total_bp}")
