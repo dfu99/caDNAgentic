@@ -107,13 +107,19 @@ def _write_polyhedron_ply(path, kind, R):
     elif kind == "cube":
         c = R/math.sqrt(3); V = [[x,y,z] for x in(-c,c) for y in(-c,c) for z in(-c,c)]
         F = [[0,1,3,2],[4,6,7,5],[0,2,6,4],[1,5,7,3],[0,4,5,1],[2,3,7,6]]
-    else:  # icosahedron
+    elif kind == "icosahedron":
         phi = (1+5**0.5)/2; s = R/math.sqrt(1+phi*phi)
         V = [[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],
              [0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]]
         V = [[x*s,y*s,z*s] for x,y,z in V]
         F = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],
              [10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]]
+    else:
+        # HONEST: this generator only knows 4 platonics. Do NOT silently substitute an icosahedron
+        # (the old `else: # icosahedron` bug made "dodecahedron" build an icosa). Use a real .ply from
+        # caddna_harness.proc_mesh.polyhedron_ply (pyDAEDALUS library) for other solids.
+        raise ValueError("_write_polyhedron_ply: no mesh for %r (have octa/cube/tetra/icosa; "
+                         "use proc_mesh.polyhedron_ply for others)" % kind)
     with open(path, "w") as f:
         f.write("ply\nformat ascii 1.0\nelement vertex %d\nproperty float x\nproperty float y\nproperty float z\n"
                 "element face %d\nproperty list uchar int vertex_index\nend_header\n" % (len(V), len(F)))
