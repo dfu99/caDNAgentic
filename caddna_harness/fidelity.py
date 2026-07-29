@@ -20,10 +20,43 @@ if _SCRIPTS not in sys.path:
 # validated primitives (see scripts/hull_fidelity.py)
 import hull_fidelity as _hf   # noqa: E402
 
-VERDICT_THRESHOLD = 0.72   # shape-IoU > 0.72 == correct silhouette (the committed gate)
+VERDICT_THRESHOLD = 0.72   # shape-IoU > 0.72 == correct silhouette (the committed SoR gate)
 
 # curved surface-of-revolution families the hull silhouette target is defined for
 SOR_SHAPES = {"sphere", "ellipsoid", "capsule", "cylinder", "cone", "paraboloid"}
+
+
+def _facet_bound():
+    """The Extended-Gaussian-Image facet-normal bound used for faceted shapes (single source in
+    fidelity_target). Imported lazily so this SoR module has no hard scipy/mesh dependency."""
+    from . import fidelity_target as _ft
+    return _ft.EGI_BOUND
+
+
+def facet_gate(oxdna_path, shape, target_ply=None):
+    """Facet-normal (Extended Gaussian Image, bound = EGI_BOUND) + Chamfer gate for a FACETED shape
+    (polyhedron / mesh) — the discriminator hull-silhouette IoU lacks. Builds a target mesh from the
+    shape name (proc_mesh library) unless an explicit target_ply is given, then scores the design's
+    convex-hull facet normals against it. Returns {egi_corr, chamfer, verdict, confidence, ...}."""
+    import os as _os
+    from . import fidelity_target as _ft
+    ply = target_ply if (target_ply and _os.path.exists(target_ply)) else None
+    if ply is None:
+        import tempfile
+        from . import proc_mesh
+        try:
+            ply = proc_mesh.polyhedron_ply(shape, _os.path.join(
+                tempfile.gettempdir(), "fid_target_%s.ply" % shape.lower().replace("/", "_")))
+        except Exception as e:
+            return {"iou": None, "verdict": "LOW_CONFIDENCE", "confidence": "low",
+                    "note": "facet gate needs a target mesh; none for %r (%s)" % (shape, type(e).__name__)}
+    tgt = _ft.build_target({"kind": "mesh", "ply": ply})
+    if tgt is None:
+        return {"iou": None, "verdict": "LOW_CONFIDENCE", "confidence": "low",
+                "note": "no constructible target for %r" % shape}
+    r = _ft.score(oxdna_path, tgt)
+    r["note"] = "facet-normal EGI (bound %.2f) + Chamfer gate vs %s" % (_ft.EGI_BOUND, shape)
+    return r
 
 
 def hull_iou(oxdna_path, shape="sphere", aspect=2.0):
@@ -53,10 +86,11 @@ def hull_iou(oxdna_path, shape="sphere", aspect=2.0):
             "verdict": "OK" if iou > VERDICT_THRESHOLD else "WRONG"}
 
 
-def evaluate(design_dir, shape="sphere", aspect=2.0, conf="design.oxdna"):
-    """Fidelity of a design directory. Returns the hull_iou dict for SoR families, or a
-    'not_applicable' note for faceted/rectilinear classes (whose fidelity is checked by their
-    own class scripts — icosa_fidelity.py, dodeca_fidelity.py, cuboct_fidelity.py, etc.)."""
+def evaluate(design_dir, shape="sphere", aspect=2.0, conf="design.oxdna", target_ply=None):
+    """Fidelity of a design directory — the canonical pipeline gate. SoR families are scored by the
+    convex-hull side-silhouette IoU; FACETED shapes (polyhedra/meshes) are scored by the facet-normal
+    EGI gate (EGI_BOUND) + Chamfer — replacing the old 'n/a, use a per-class script' punt so the
+    standard eval returns a real facet verdict. A design that matches no target -> LOW_CONFIDENCE."""
     path = os.path.join(design_dir, conf)
     if not os.path.exists(path):
         # tolerate the study's chimera.oxdna filename too
@@ -65,10 +99,9 @@ def evaluate(design_dir, shape="sphere", aspect=2.0, conf="design.oxdna"):
     if not os.path.exists(path):
         return {"iou": None, "verdict": "NO_DESIGN", "note": "no oxdna in %s" % design_dir}
     fam = shape.lower().split("_")[0]
-    if fam not in SOR_SHAPES:
-        return {"iou": None, "verdict": "n/a",
-                "note": "hull-IoU target defined for surface-of-revolution shapes; "
-                        "%s uses a class-specific fidelity script" % shape}
-    m = hull_iou(path, shape=fam, aspect=aspect)
-    m["note"] = "convex-hull side-silhouette IoU vs %s (aspect %.2f)" % (fam, aspect)
-    return m
+    if fam in SOR_SHAPES:
+        m = hull_iou(path, shape=fam, aspect=aspect)
+        m["note"] = "convex-hull side-silhouette IoU vs %s (aspect %.2f)" % (fam, aspect)
+        return m
+    # faceted / mesh shape -> facet-normal (EGI, bound EGI_BOUND) + Chamfer gate
+    return facet_gate(path, shape, target_ply=target_ply)
