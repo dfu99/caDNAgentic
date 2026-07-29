@@ -165,6 +165,91 @@ def _view_bases(k=12):
 MESH_CHAMFER_COARSE = 0.45
 
 
+# --- facet-normal (Extended Gaussian Image) gate — the discriminator hull/voxel/Chamfer lacked ----
+# The three envelope/distance metrics all discard facet ORIENTATION, so they cannot tell an octahedron
+# from an icosahedron (verified). The EGI — the area-weighted distribution of surface-facet normals — is
+# a classical faceted-shape signature: a tetrahedron collapses to 4 normal directions, cube 6, octa 8,
+# dodeca 12, icosa 20, independent of sampling. A DNA design is a wireframe (no faces), so we take the
+# CONVEX HULL's face normals as the facet proxy (rounded vertices add spurious facets, so we compare the
+# smoothed area-weighted DISTRIBUTION, not a raw count). Verified: octahedron design correlates 0.79 with
+# an octahedron target, 0.69 with icosahedron (its nearest confuser), <0.3 with tetra/cube — the correct
+# ranking, where Chamfer put icosahedron first. LIMIT: convex-hull based, so it reads facets of CONVEX
+# shapes; concave/stellated targets (whose hull hides the concavity) still need the deferred gate.
+EGI_BOUND = 0.72          # provisional single-corpus cut: correct octa 0.786 passes, nearest confuser
+                          # (icosahedron) 0.687 fails. Needs a calibration corpus of correct builds to firm up.
+
+_EGI_GRID = None
+def _egi_grid(k=200):
+    global _EGI_GRID
+    if _EGI_GRID is None:
+        i = np.arange(k) + 0.5
+        z = 1 - 2 * i / k
+        r = np.sqrt(np.maximum(1 - z * z, 0))
+        a = math.pi * (3 - math.sqrt(5)) * i
+        _EGI_GRID = np.c_[r * np.cos(a), r * np.sin(a), z]
+    return _EGI_GRID
+
+
+def _egi_vec(N, W, kappa=40.0):
+    """Smoothed area-weighted EGI on the sphere grid (von Mises-Fisher kernel), L2-normalized."""
+    M = N @ _egi_grid().T
+    v = (W[:, None] * np.exp(kappa * (M - 1))).sum(0)
+    nrm = np.linalg.norm(v)
+    return v / nrm if nrm > 0 else v
+
+
+def _hull_face_normals(cloud):
+    """Outward convex-hull face normals + area weights (the design's facet proxy)."""
+    from scipy.spatial import ConvexHull
+    C = _pca_unit(cloud)
+    h = ConvexHull(C)
+    cen = C.mean(0)
+    N, W = [], []
+    for s in h.simplices:
+        a, b, c = C[s]
+        n = np.cross(b - a, c - a)
+        L = np.linalg.norm(n)
+        if L < 1e-9:
+            continue
+        n = n / L
+        if n @ (a - cen) < 0:
+            n = -n
+        N.append(n); W.append(L / 2)
+    W = np.asarray(W)
+    return np.asarray(N), W / max(W.sum(), 1e-9)
+
+
+def _ply_face_normals(ply):
+    V, faces = _parse_ply(ply)
+    V = _pca_unit(V)
+    N, W = [], []
+    for f in faces:
+        p = V[f]
+        n = np.zeros(3)
+        for k in range(len(f)):
+            n = n + np.cross(p[k], p[(k + 1) % len(f)])
+        L = np.linalg.norm(n)
+        if L < 1e-9:
+            continue
+        N.append(n / L); W.append(L / 2)
+    W = np.asarray(W)
+    return np.asarray(N), W / max(W.sum(), 1e-9)
+
+
+def _egi_corr(design_oxdna, ply):
+    """Max over the 48 signed axis permutations of cosine(EGI_design_hull, EGI_target_faces)."""
+    import itertools
+    Nd, Wd = _hull_face_normals(load(design_oxdna))
+    Nt, Wt = _ply_face_normals(ply)
+    Vt = _egi_vec(Nt, Wt)
+    best = -1.0
+    for perm in itertools.permutations(range(3)):
+        Dp = Nd[:, perm]
+        for sg in itertools.product((1, -1), repeat=3):
+            best = max(best, float(_egi_vec(Dp * np.array(sg), Wd) @ Vt))
+    return best
+
+
 def _mesh_chamfer(design_oxdna, target_cloud):
     """Symmetric Chamfer distance (density-invariant, structure-aware) between the built cloud and
     the target surface, minimized over the 48 signed axis permutations (PCA registration ambiguity).
@@ -247,14 +332,23 @@ def score(design_oxdna, target):
                     "symmetry": round(sym, 4), "threshold": target.threshold, "kind": "sor",
                     "blind_to": target.blind_to, "intent": target.intent}
         else:
-            # COARSE gross-error gate: Chamfer distance (no crisp OK — near-neighbor polyhedra are
-            # provably not separable by any simple metric; this only catches gross wrongness).
+            # Two complementary gates: Chamfer (density-invariant gross-error) AND the EGI facet-normal
+            # correlation (facet ORIENTATION — separates octa from icosa where Chamfer can't). A build
+            # passes only if BOTH agree; the facet gate needs the target .ply faces.
             ch = _mesh_chamfer(design_oxdna, target.cloud)
-            verdict = "OK" if ch <= MESH_CHAMFER_COARSE else "WRONG"
-            return {"chamfer": round(ch, 4), "verdict": verdict, "confidence": "coarse",
-                    "coarse_bound": MESH_CHAMFER_COARSE, "kind": "mesh",
-                    "blind_to": target.blind_to + "; near-neighbor polyhedra (octa~icosa) NOT "
-                                "separable — coarse gross-error gate only, fine gate deferred",
+            ply = (target.intent or {}).get("ply")
+            egi = _egi_corr(design_oxdna, ply) if (ply and os.path.exists(ply)) else None
+            if egi is not None:
+                verdict = "OK" if (ch <= MESH_CHAMFER_COARSE and egi >= EGI_BOUND) else "WRONG"
+                conf = "facet"
+            else:
+                verdict = "OK" if ch <= MESH_CHAMFER_COARSE else "WRONG"
+                conf = "coarse"
+            return {"chamfer": round(ch, 4), "egi_corr": (round(egi, 4) if egi is not None else None),
+                    "verdict": verdict, "confidence": conf, "coarse_bound": MESH_CHAMFER_COARSE,
+                    "egi_bound": EGI_BOUND, "kind": "mesh",
+                    "blind_to": target.blind_to + "; EGI is convex-hull based (concave/stellated "
+                                "facets are hidden — those still need the deferred gate)",
                     "intent": target.intent}
     except Exception as e:
         # fail-CLOSED: a design we cannot score is not waved through
