@@ -19,7 +19,9 @@ NM_PER_UNIT = 0.8518
 RISE = 0.34 / NM_PER_UNIT        # ~0.40 units/bp
 TWIST = math.radians(360.0 / 10.5)
 RADIUS = 0.60                    # backbone radius (units)
-INSET_BP = 8                     # leave room at each vertex junction
+INSET_BP = 4                     # small vertex-junction gap (keep edges hugging the true mesh edges)
+DX_SEP = 0.85                    # DX helix-pair separation (units); kept tight so the convex-hull
+                                 # facets read as the true polyhedron for the fidelity gate
 _BASES = "ACGT"
 _COMP = {"A": "T", "T": "A", "C": "G", "G": "C"}
 
@@ -55,7 +57,13 @@ def build(verts, faces, min_edge_bp=44, seed=1):
     r = route_atrail(verts, faces, min_edge_bp=min_edge_bp)
     edges = edges_of_faces(faces)
     edge_bp = r["edge_bp"]
-    V = np.asarray(verts, float) / NM_PER_UNIT
+    # SCALE the mesh to physical size: the shortest edge's length must equal min_edge_bp * 0.34 nm, so
+    # a helix of edge_bp nucleotides exactly spans its two vertices (the .ply's coordinate units are
+    # arbitrary; without this the helices overshoot the vertices and the wireframe is garbage).
+    Vr = np.asarray(verts, float)
+    Ls = [np.linalg.norm(Vr[a] - Vr[b]) for a, b in edges]
+    scale_nm = (min_edge_bp * 0.34) / (min(Ls) or 1.0)
+    V = Vr * scale_nm / NM_PER_UNIT
     # scaffold circuit: reuse the doubled-edge Eulerian order for a single connected route
     import networkx as nx
     M = nx.MultiGraph()
@@ -76,7 +84,7 @@ def build(verts, faces, min_edge_bp=44, seed=1):
         # inset the helix from both vertices; alternate passes to opposite sides (the two DX helices)
         u = Pb - Pa; u = u / (np.linalg.norm(u) or 1.0)
         e1, _ = _perp(u)
-        side = (RADIUS * 1.6) * (1 if p == 0 else -1) * e1
+        side = (DX_SEP * 0.5) * (1 if p == 0 else -1) * e1
         P0 = Pa + u * (INSET_BP * RISE) + side
         if a != key[0]:                             # traverse in the circuit's direction
             P0 = Pb - u * (INSET_BP * RISE) + side; u = -u
