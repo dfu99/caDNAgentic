@@ -73,13 +73,21 @@ if ! git -C "$REPO" worktree add -b "$TB" "$WT" "$BRANCH" >>"$TLOG" 2>&1; then
   log "worktree add failed -> abort"; exit 1; fi
 log "worktree $WT on $TB"
 
-# headless claude in the worktree. --dangerously-skip-permissions + stdin</dev/null mirror the
-# harness's own agent invocation (see caddna_harness/agent.py); the model implements + commits on $TB.
-log "running claude tick (model $MODEL, timeout ${TICK_TIMEOUT}s) ..."
-run_timeout "$TICK_TIMEOUT" claude -p "$(cat "$DEV/dev_prompt.md")" \
-    --model "$MODEL" --output-format json --dangerously-skip-permissions \
-    </dev/null >>"$TLOG" 2>&1
-log "claude tick exit: $?"
+# Run the coder INSIDE the worktree ($WT) so it edits+commits on $TB — the gate then checks the same
+# tree. (Earlier bug: claude ran in $REPO and made its OWN rogue worktree; the gate saw an empty $WT.)
+# CADDNA_TICK_STUB lets a tick be driven by a no-LLM script instead of claude (deterministic testing).
+if [ -n "${CADDNA_TICK_STUB:-}" ] && [ -x "${CADDNA_TICK_STUB}" ]; then
+  log "running STUB coder $CADDNA_TICK_STUB in $WT (no LLM)"
+  ( cd "$WT" && run_timeout "$TICK_TIMEOUT" "$CADDNA_TICK_STUB" ) >>"$TLOG" 2>&1
+  log "stub coder exit: $?"
+else
+  # headless claude in the worktree. --dangerously-skip-permissions + stdin</dev/null mirror the
+  # harness's own agent invocation (caddna_harness/agent.py); the model implements + commits on $TB.
+  log "running claude tick (model $MODEL, timeout ${TICK_TIMEOUT}s) in $WT ..."
+  ( cd "$WT" && run_timeout "$TICK_TIMEOUT" claude -p "$(cat "$DEV/dev_prompt.md")" \
+      --model "$MODEL" --output-format json --dangerously-skip-permissions </dev/null ) >>"$TLOG" 2>&1
+  log "claude tick exit: $?"
+fi
 
 # --- 3. SHELL arbitrates the merge ---
 # (a) the tick must have actually COMMITTED work on $TB — this guards against a phantom benchmark +1

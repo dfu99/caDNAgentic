@@ -25,15 +25,18 @@ Close it natively:
   mesh routed by the existing native A-trail; letters → the open-boundary (PERDIX) A-trail delta.
 
 ## Orchestration (use it — this is why the tick has sub-agents + worktrees)
-1. Create an ISOLATED git worktree for this tick (EnterWorktree, or `git worktree add`) so the edit
-   is sandboxed and a bad attempt never corrupts the main checkout.
-2. In the worktree, spawn a SUB-AGENT (Agent tool) to implement the target capability end-to-end:
-   the emitter/mesh + router wiring + a fidelity target it can pass. Give it the file map from
-   `caddna_harness/` (methods.py registry, router.py resolve_intent, proc_mesh.py, route/, fidelity*).
-   For independent sub-parts (e.g. emitter vs. fidelity target) spawn them in parallel.
+1. You are ALREADY running inside an isolated git worktree checked out on a dedicated tick branch
+   (`git rev-parse --abbrev-ref HEAD` shows it, e.g. `dev-loop/tick-N`). Work and commit HERE, in
+   THIS directory, on THIS branch. Do NOT create another worktree — the tick harness owns it and the
+   merge gate inspects exactly this tree.
+2. Spawn a SUB-AGENT (Agent tool) to implement the target capability end-to-end: the emitter/mesh +
+   router wiring + a fidelity target it can pass. Give it the file map from `caddna_harness/`
+   (methods.py registry, router.py resolve_intent, proc_mesh.py, route/, fidelity*). For independent
+   sub-parts (e.g. emitter vs. fidelity target) spawn them in parallel.
 3. VALIDATE before committing: run
    `conda run -n cn24-agentic env PYTHONPATH=$PWD CADDNA_REPO=$PWD/scripts/dev_loop/.empty_repo MPLBACKEND=Agg python -m caddna_harness.cli benchmark --out /tmp/tick_bench`
-   Coverage must **strictly increase** and every id in the DO-NOT-REGRESS list must still pass.
+   Coverage must **strictly increase** and every id in the DO-NOT-REGRESS list must still pass. Then
+   `git commit` on this branch (the harness merges it only if the gate re-confirms the improvement).
 
 ## Commit rules
 - If validation passes: commit to `ledger-architecture` with a message like
