@@ -19,7 +19,7 @@ WALL_BUDGET_S = 1200
 
 
 # ---------------------------------------------------------------- intent
-_SOR_WORDS = {"sphere": "sphere", "ball": "sphere", "ellipsoid": "ellipsoid", "egg": "ellipsoid",
+_SOR_WORDS = {"sphere": "sphere", "spherical": "sphere", "globe": "sphere", "ball": "sphere", "ellipsoid": "ellipsoid", "egg": "ellipsoid",
               "capsule": "capsule", "cone": "cone", "paraboloid": "paraboloid", "dome": "hemisphere",
               "tube": "cylinder", "cylinder": "cylinder", "vase": "vase"}
 _POLY_WORDS = {"octahedron", "cube", "tetrahedron", "icosahedron", "dodecahedron", "cuboctahedron"}
