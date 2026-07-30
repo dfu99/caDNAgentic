@@ -28,9 +28,12 @@ def _print(obj):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="caddna-gen", description="Generate + evaluate DNA-origami structures from prompts, metering token cost.")
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    ap = argparse.ArgumentParser(prog="cadnagentic", description="Design + evaluate DNA-origami structures from prompts. Run with no subcommand for an interactive shell.")
+    # subcommand OPTIONAL: bare `cadnagentic` (or `cadnagentic shell`) drops into the interactive REPL.
+    sub = ap.add_subparsers(dest="cmd", required=False)
     BK = ["agent", "local", "sdk"]
+
+    sub.add_parser("shell", help="interactive design shell (default when no subcommand is given)")
 
     g = sub.add_parser("gen", help="generate one structure from a prompt")
     g.add_argument("prompt")
@@ -80,6 +83,9 @@ def main(argv=None):
 
     a = ap.parse_args(argv)
 
+    if a.cmd in (None, "shell"):
+        from . import repl
+        return repl.run()
     if a.cmd == "gen":
         res = generate(a.prompt, backend=a.backend, model=a.model, out_dir=a.out)
         if res.ok and a.export:

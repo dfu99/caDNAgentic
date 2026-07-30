@@ -9,13 +9,15 @@ description = "Agentic DNA-origami generation + evaluation: metered code-writing
 readme = "caddna_harness/README.md"
 requires-python = ">=3.9"
 # default `agent` backend drives the Claude CLI (subscription, no pip dep); fidelity/render need these.
-dependencies = ["numpy", "scipy", "matplotlib"]
+# networkx/mpmath are needed by the py3-ported pyDAEDALUS mesh backend.
+dependencies = ["numpy", "scipy", "matplotlib", "networkx", "mpmath"]
 
 [project.optional-dependencies]
 sdk = ["anthropic>=0.40"]   # only the thin API-key tool-use backend needs the SDK
 
 [project.scripts]
-caddna-gen = "caddna_harness.cli:main"
+cadnagentic = "caddna_harness.cli:main"   # primary command (interactive REPL when run with no subcommand)
+caddna-gen = "caddna_harness.cli:main"    # back-compat alias
 
 [tool.setuptools]
 packages = ["caddna_harness"]
