@@ -20,7 +20,7 @@ cadnagentic = "caddna_harness.cli:main"   # primary command (interactive REPL wh
 caddna-gen = "caddna_harness.cli:main"    # back-compat alias
 
 [tool.setuptools]
-packages = ["caddna_harness"]
+packages = ["caddna_harness", "caddna_harness.route"]
 
 [tool.setuptools.package-data]
 caddna_harness = ["pricing.json", "README.md"]
