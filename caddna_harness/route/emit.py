@@ -61,8 +61,16 @@ def build(verts, faces, min_edge_bp=44, seed=1):
     # a helix of edge_bp nucleotides exactly spans its two vertices (the .ply's coordinate units are
     # arbitrary; without this the helices overshoot the vertices and the wireframe is garbage).
     Vr = np.asarray(verts, float)
-    Ls = [np.linalg.norm(Vr[a] - Vr[b]) for a, b in edges]
-    scale_nm = (min_edge_bp * 0.34) / (min(Ls) or 1.0)
+    Ls = np.array([np.linalg.norm(Vr[a] - Vr[b]) for a, b in edges])
+    # GUARD: a mesh with a zero/near-zero edge (e.g. a UV pole-cap ring) or a huge edge-length spread
+    # scales to NaN/overflow geometry. Reject it up front so the router records an honest failure and
+    # advances, rather than emitting a garbage structure. (proc_mesh now produces well-conditioned
+    # icosphere/apex-merged meshes; this is defense in depth.)
+    lmin = float(Ls.min()) if len(Ls) else 0.0
+    if not np.all(np.isfinite(Ls)) or lmin <= 1e-6 * (float(Ls.max()) if len(Ls) else 1.0) or lmin <= 0.0:
+        raise ValueError("degenerate mesh: %d edges, min edge %.3g, max/min %.1f — not routable"
+                         % (len(Ls), lmin, (float(Ls.max()) / lmin) if lmin > 0 else float("inf")))
+    scale_nm = (min_edge_bp * 0.34) / lmin
     V = Vr * scale_nm / NM_PER_UNIT
     # scaffold circuit: reuse the doubled-edge Eulerian order for a single connected route
     import networkx as nx

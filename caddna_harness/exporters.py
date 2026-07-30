@@ -15,11 +15,23 @@ import os, json, shutil, subprocess
 from .paths import REPO, CONDA
 TACO = os.path.join(REPO, ".repos", "tacoxDNA", "src")
 
+
+def _find_design(design_dir):
+    """Locate an oxDNA design's (top, conf) in a dir, accepting either the native `design.*` layout
+    or the older `chimera.*` one. Returns (top, conf) or (None, None)."""
+    for base in ("design", "chimera"):
+        top = os.path.join(design_dir, base + ".top")
+        conf = os.path.join(design_dir, base + ".oxdna")
+        if os.path.exists(top) and os.path.exists(conf):
+            return top, conf
+    return None, None
+
+
 def export_oxdna(design_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    top = os.path.join(design_dir, "chimera.top"); conf = os.path.join(design_dir, "chimera.oxdna")
-    if not (os.path.exists(top) and os.path.exists(conf)):
-        raise FileNotFoundError("no oxDNA design in %s" % design_dir)
+    top, conf = _find_design(design_dir)
+    if not (top and conf):
+        raise FileNotFoundError("no oxDNA design (design.* or chimera.*) in %s" % design_dir)
     shutil.copy(top, os.path.join(out_dir, "design.top"))
     shutil.copy(conf, os.path.join(out_dir, "design.oxdna"))
     json.dump({"format": "oxDNA", "topology": "design.top", "configuration": "design.oxdna",
@@ -30,7 +42,9 @@ def export_oxdna(design_dir, out_dir):
 def export_pdb(design_dir, out_dir):
     """Atomistic PDB via tacoxDNA oxDNA_PDB.py — the interoperable structural export."""
     os.makedirs(out_dir, exist_ok=True)
-    top = os.path.join(design_dir, "chimera.top"); conf = os.path.join(design_dir, "chimera.oxdna")
+    top, conf = _find_design(design_dir)
+    if not (top and conf):
+        raise FileNotFoundError("no oxDNA design (design.* or chimera.*) in %s" % design_dir)
     script = os.path.join(TACO, "oxDNA_PDB.py")
     if not os.path.exists(script):
         raise FileNotFoundError("tacoxDNA oxDNA_PDB.py not found at %s" % script)

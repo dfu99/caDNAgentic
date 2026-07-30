@@ -5,29 +5,41 @@ natural-language shape → get a DNA structure, **with the exact token/$ cost of
 measured**, then run the same downstream pipeline the A/B benchmark uses: objective shape
 fidelity, oxDNA relaxation, rendering, and the canonical reports.
 
-This is the standalone, installable version of the pipeline that otherwise runs as an
-in-session Claude Code Workflow (`scripts/benchmark_workflow.js`). Same prompts, same emitters,
-same fidelity gate, same reports — as software you can `pip install` and script.
+It ships as a **standalone, `pip install`-able tool**: the default generation path is a pure-Python
+**native routing engine** (a clean-room A-trail / geodesic-mesh implementation) that needs no
+external binaries, no GPL code, no Rosetta, no PyQt, no MATLAB, and no repo checkout — so a fresh
+`pip install` designs polyhedra and surfaces of revolution, gates them with objective shape
+fidelity, and reports them, entirely offline. Heavier external backends (DNAxiS, pyDAEDALUS, PERDIX,
+TALOS, cadnano) and the metered code-writing agent are **optional** and auto-detected; when their
+tools aren't present the router simply uses the native engine (`cadnagentic` `:backends` shows what
+is available here).
 
 ## Install
 
 ```bash
-pip install -e .                 # from this repo (pulls numpy/scipy/matplotlib)
-# generation needs the Claude CLI on PATH (subscription auth) — no ANTHROPIC_API_KEY required
+pip install .                    # standalone: pulls numpy/scipy/matplotlib/networkx only
+cadnagentic                      # interactive shell — try "an octahedron" or "a 30 nm sphere"
+cadnagentic gen "a dodecahedron" # one shape, native engine, zero external tools
 ```
+
+Nothing else is required for the native path. The optional `agent` backend additionally needs the
+Claude CLI on PATH (subscription auth, no `ANTHROPIC_API_KEY`); `sdk` needs `pip install
+caddna-harness[sdk]` + a key; the external-tool backends need their respective repos/binaries.
 
 ## The generation backends
 
 | backend | what it is | cost | needs |
 |---------|-----------|-----:|-------|
-| **`agent`** (default) | the **parity path**: a full headless `claude -p` code-writing agent (Bash/Write/Read) writes + runs + debugs the emitters until a valid design is on disk — the *same regime the A/B uses*. Exact cost comes from the CLI result JSON (`total_cost_usd` + per-model `modelUsage`). | measured, **billed to the subscription** | Claude CLI |
-| `local` | no-LLM keyword router straight to one emitter | 0 (no model call) | — |
+| **`native`** (default) | pure-Python **method ledger**: resolves the prompt to an intent and routes it through the native A-trail engine (+ any locally-available external backend), gated by shape fidelity. Designs polyhedra & surfaces of revolution in-process. | 0 (no model call) | nothing |
+| `agent` | the **parity path**: a headless `claude -p` code-writing agent writes + runs + debugs the emitters until a valid design is on disk — the *same regime the A/B uses*. Exact cost from the CLI result JSON. | measured, **billed to the subscription** | Claude CLI + repo emitters |
+| `local` | no-LLM keyword router straight to one repo emitter | 0 (no model call) | repo emitters |
 | `sdk` | thin Anthropic tool-use loop (parameter-picking only) | measured via `response.usage` | `anthropic` + `ANTHROPIC_API_KEY` |
 
-The **`agent`** backend is the one the PI asked for: it measures the cost of the *code-writing*
-generation regime (the model authors emitter code), not just a cheap parameter pick, and it runs
-on the Claude **subscription with no API key** — strictly better token accounting than the
-path-based attribution the workflow post-processing had to reconstruct (lesson #252).
+The **`native`** backend is what makes the tool distributable: it reimplements the published
+wireframe methodology (Veneziano DAEDALUS 2016; Jun PERDIX/TALOS 2019) as original code, so there is
+no binary to be incompatible and no copyleft to inherit. The **`agent`** backend is the metered
+code-writing regime the PI asked for — it measures the cost of the model *authoring* emitter code on
+the Claude **subscription with no API key** (lesson #252), and is used when the repo + CLI are present.
 
 **Verified end-to-end** (2026-07-17): `pipeline "a sphere, 30 nm diameter" --model opus` →
 agent chose DNAxiS `--full`, built a 2163 bp scaffold sphere, hull-IoU **0.834 OK**, rendered a
@@ -36,26 +48,23 @@ still — **44 s, $0.294** (Opus code-writing: 1033 output tok + 147k cache-read
 ## Use
 
 ```bash
-# one shape, metered, exported
-caddna-gen gen "Make a sphere, 40 nm diameter" --model opus --export oxdna,pdb
+# STANDALONE (native engine — no key, no repo, no external tools):
+cadnagentic                                            # interactive shell (default when no subcommand)
+cadnagentic gen "an octahedron"                        # -> design.oxdna + design.top, fidelity-gated
+cadnagentic gen "a 30 nm sphere" --export oxdna,pdb    # native round shape (deformed geodesic mesh)
+cadnagentic fidelity <design_dir> --shape octahedron   # objective facet (EGI) / hull-IoU verdict
+cadnagentic cost --model claude-fable-5 --in 1200 --out 800
 
-# one shape end-to-end: gen -> hull fidelity -> (optional) oxDNA relax -> render
-caddna-gen pipeline "a 30 nm sphere" --shape sphere --aspect 1.0 --relax --video
+# OPTIONAL metered agent (needs the Claude CLI + repo emitters):
+cadnagentic gen "Make a sphere, 40 nm diameter" --backend agent --model opus
+cadnagentic pipeline "a 30 nm sphere" --shape sphere --aspect 1.0 --relax --video
 
-# the Fable-vs-Opus A/B over the formalized benchmark corpus (fills the gaps in the tree)
-caddna-gen ab --shapes sphere_30nm,poly_octahedron --models fable,opus
-caddna-gen ab --only-missing --workers 4
-
-# evaluate / relax / render / report on existing designs
-caddna-gen fidelity experiments/ab_test_fidelity/opus/sphere_30nm --shape sphere --aspect 1.0
-caddna-gen relax experiments/ab_test_fidelity/opus/sphere_30nm      # or: relax --batch
-caddna-gen render <design_dir> --video
-caddna-gen report --experiment ab_fidelity --verdict
-
-# repeatability / robustness study, and raw cost pricing
-caddna-gen repeat "Make an octahedron ~50 nm" --trials 5
-caddna-gen cost --model claude-fable-5 --in 1200 --out 800
+# the Fable-vs-Opus A/B over the formalized benchmark corpus (repo-side tooling)
+cadnagentic ab --shapes sphere_30nm,poly_octahedron --models fable,opus --only-missing
+cadnagentic report --experiment ab_fidelity --verdict
 ```
+
+`caddna-gen` remains as a back-compat alias for `cadnagentic`.
 
 ```python
 from caddna_harness import generate, ab, pipeline, fidelity, oxdna, viz, report

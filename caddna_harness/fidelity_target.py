@@ -23,16 +23,8 @@ right. That honest scoping is disclosed, not hidden.
 import os, sys, math
 import numpy as np
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.environ.get("CADDNA_REPO") or os.path.dirname(_HERE)
-_SCRIPTS = os.path.join(_ROOT, "scripts")
-_EMIT = os.path.join(_ROOT, "experiments", "chimera_v0")
-for _p in (_SCRIPTS, _EMIT):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
-
-# validated comparator primitives (unchanged): the design side-silhouette + hull-IoU machinery
-from hull_fidelity import load, side_silhouette, design_norm, hull_poly, iou_sym
+# validated comparator primitives (in-package port of scripts/hull_fidelity.py — identical numerics)
+from .hull_iou import load, side_silhouette, design_norm, hull_poly, iou_sym
 
 THRESHOLD = 0.72                       # the committed shape-IoU gate (fail-closed)
 # surface-of-revolution families the emitter's full_profile can revolve (a CLASS test, not a shape
@@ -56,7 +48,7 @@ def _sor_target_cloud(shape, aspect=1.0, exponent=2.0, n_z=90, n_th=54):
     """Revolve the emitter's OWN full_profile r(z) into a dense surface cloud (unit radius; the
     silhouette comparator is scale-free). This is the exact surface the DNAxiS rings approximate —
     no per-shape target math lives here."""
-    from emit_hemisphere_dnaxis import full_profile
+    from .geom_profiles import full_profile      # in-package r(z) engine (no repo dependency)
     r_of_z, z_hi, z_lo = full_profile(shape, 1.0, aspect, exponent)
     zs = np.linspace(z_lo, z_hi, n_z)
     th = np.linspace(0, 2 * math.pi, n_th, endpoint=False)
@@ -134,11 +126,13 @@ def _fib_dirs(k=12):
 
 def _pca_unit(C):
     """Center, rotate to principal axes, scale to unit RMS radius. Returns the aligned cloud."""
-    C = C - C.mean(0)
-    _, Vt = np.linalg.eigh(np.cov(C.T))[0], np.linalg.eigh(np.cov(C.T))[1]
-    C = C @ Vt                                        # rotate into principal frame
-    s = np.sqrt((C ** 2).sum(1).mean()) or 1.0
-    return C / s
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        C = C - C.mean(0)
+        cov = np.cov(C.T)
+        Vt = np.linalg.eigh(cov)[1]
+        C = C @ Vt                                    # rotate into principal frame
+        s = np.sqrt((C ** 2).sum(1).mean()) or 1.0
+        return C / s
 
 
 def _view_iou(A2, B2):
@@ -192,10 +186,11 @@ def _egi_grid(k=200):
 
 def _egi_vec(N, W, kappa=40.0):
     """Smoothed area-weighted EGI on the sphere grid (von Mises-Fisher kernel), L2-normalized."""
-    M = N @ _egi_grid().T
-    v = (W[:, None] * np.exp(kappa * (M - 1))).sum(0)
-    nrm = np.linalg.norm(v)
-    return v / nrm if nrm > 0 else v
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        M = N @ _egi_grid().T
+        v = (W[:, None] * np.exp(kappa * (M - 1))).sum(0)
+        nrm = np.linalg.norm(v)
+        return v / nrm if nrm > 0 else v
 
 
 def _hull_face_normals(cloud):
@@ -236,17 +231,39 @@ def _ply_face_normals(ply):
     return np.asarray(N), W / max(W.sum(), 1e-9)
 
 
+_ROT_GRID = None
+def _rot_grid(n=768, seed=0):
+    """A deterministic, near-uniform set of SO(3) rotation matrices (seeded unit quaternions). The EGI
+    alignment maximizes over these FULL rotations, not just the 48 signed axis permutations: a symmetric
+    polyhedron has a degenerate inertia tensor, so PCA (_pca_unit) returns an ARBITRARY in-eigenspace
+    rotation that varies with the numpy/scipy build — and a 45°-offset frame is not an axis permutation,
+    so the old gate collapsed (an octahedron self-correlated 0.40 and mis-ranked under numpy 2.0). A full
+    rotation search realigns design to target regardless of the PCA frame, making the facet gate
+    reproducible across environments while keeping correct/confuser cleanly separated (verified: correct
+    solids >=0.93, nearest confuser <=0.69)."""
+    global _ROT_GRID
+    if _ROT_GRID is None or len(_ROT_GRID) != n:
+        rng = np.random.RandomState(seed)
+        q = rng.randn(n, 4); q /= np.linalg.norm(q, axis=1, keepdims=True)
+        w, x, y, z = q[:, 0], q[:, 1], q[:, 2], q[:, 3]
+        R = np.empty((n, 3, 3))
+        R[:, 0, 0] = 1 - 2*(y*y + z*z); R[:, 0, 1] = 2*(x*y - z*w);   R[:, 0, 2] = 2*(x*z + y*w)
+        R[:, 1, 0] = 2*(x*y + z*w);     R[:, 1, 1] = 1 - 2*(x*x + z*z); R[:, 1, 2] = 2*(y*z - x*w)
+        R[:, 2, 0] = 2*(x*z - y*w);     R[:, 2, 1] = 2*(y*z + x*w);   R[:, 2, 2] = 1 - 2*(x*x + y*y)
+        _ROT_GRID = R
+    return _ROT_GRID
+
+
 def _egi_corr(design_oxdna, ply):
-    """Max over the 48 signed axis permutations of cosine(EGI_design_hull, EGI_target_faces)."""
-    import itertools
+    """Max over a full SO(3) rotation grid of cosine(EGI_design_hull, EGI_target_faces). Rotation
+    search (see _rot_grid) — not the 48 signed axis permutations — is what makes the facet gate robust
+    to PCA registration degeneracy on symmetric solids and reproducible across numpy/scipy versions."""
     Nd, Wd = _hull_face_normals(load(design_oxdna))
     Nt, Wt = _ply_face_normals(ply)
     Vt = _egi_vec(Nt, Wt)
     best = -1.0
-    for perm in itertools.permutations(range(3)):
-        Dp = Nd[:, perm]
-        for sg in itertools.product((1, -1), repeat=3):
-            best = max(best, float(_egi_vec(Dp * np.array(sg), Wd) @ Vt))
+    for R in _rot_grid():
+        best = max(best, float(_egi_vec(Nd @ R.T, Wd) @ Vt))
     return best
 
 

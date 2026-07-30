@@ -50,3 +50,7 @@ figures/report_*.html
 # local scratch — machine-specific, not meant to travel
 _localrun/
 scratchpad_*.py
+
+# python build artifacts
+build/
+*.egg-info/

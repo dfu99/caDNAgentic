@@ -10,15 +10,10 @@ We reuse the VALIDATED geometry primitives in scripts/hull_fidelity.py (the refe
 implementation, committed 2026-07-13) rather than re-deriving them — this module just makes
 them callable on the A/B layout (design.oxdna) as installable software.
 """
-import os, sys
+import os
 
-from .paths import REPO as _ROOT
-_SCRIPTS = os.path.join(_ROOT, "scripts")
-if _SCRIPTS not in sys.path:
-    sys.path.insert(0, _SCRIPTS)
-
-# validated primitives (see scripts/hull_fidelity.py)
-import hull_fidelity as _hf   # noqa: E402
+# validated primitives — in-package port of scripts/hull_fidelity.py (identical numerics)
+from . import hull_iou as _hf
 
 VERDICT_THRESHOLD = 0.72   # shape-IoU > 0.72 == correct silhouette (the committed SoR gate)
 

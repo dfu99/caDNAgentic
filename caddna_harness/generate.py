@@ -301,8 +301,39 @@ def _scaffold_nt_design(design_dir):
     return max(counts.values()) if counts else None
 
 
-def generate(prompt, backend="agent", model=MODEL_DEFAULT, out_dir=None, **kw):
+# ---------------- native backend: in-process method ledger (the STANDALONE default) ----------------
+def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
+    """Prompt -> DNA structure through the in-process method ledger (router.route): the pure-Python
+    native A-trail engine plus any locally-available external backend. This is the shippable default
+    — zero LLM, zero API key, and on a bare `pip install` (no repo, no binaries) zero external tools:
+    it resolves the intent by keyword and routes to native_mesh, gating the build with shape fidelity.
+    Cost is zero (no model call); `model` only labels the (empty) cost meter."""
+    out_dir = out_dir or tempfile.mkdtemp(prefix="caddna_")
+    os.makedirs(out_dir, exist_ok=True)
+    t0 = time.time()
+    from . import router as _router
+    meter = CostMeter(model)                       # stays zero — the native engine makes no model call
+    res = _router.route(prompt, out_dir=out_dir, log=lambda *a: None)
+    if res.get("ok"):
+        w = res["winner"]
+        fid = w.get("fidelity") or {}
+        note = "native via %s (%s); fidelity %s [%d attempt(s): %s]" % (
+            w["method"], w["tool"], fid.get("verdict", "?"), res.get("n_attempts", 0),
+            ",".join(res.get("methods_tried", [])))
+        return GenResult(prompt=prompt, model=model, ok=True, scaffold_nt=w.get("scaffold_nt"),
+                         n_nt=w.get("n_nt"), design_dir=w.get("design_dir"), cost=meter.to_dict(),
+                         notes=note, wall_s=time.time() - t0)
+    bf = res.get("best_failed") or {}
+    tail = (" (best iou %.2f via %s)" % (bf["iou"], bf.get("method")) if bf.get("iou") is not None else "")
+    return GenResult(prompt=prompt, model=model, ok=False, design_dir=out_dir, cost=meter.to_dict(),
+                     notes="native: " + res.get("reason", "no fidelity-passing build") + tail,
+                     wall_s=time.time() - t0)
+
+
+def generate(prompt, backend="native", model=MODEL_DEFAULT, out_dir=None, **kw):
     model = resolve_model(model)   # short alias ('opus') -> pricing id ('claude-opus-4-8')
+    if backend == "native":
+        return generate_native(prompt, model=model, out_dir=out_dir)
     if backend == "local":
         return generate_local(prompt, model=model, out_dir=out_dir)
     if backend == "agent":

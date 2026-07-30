@@ -5,14 +5,8 @@ into a closed triangle-mesh .ply here, which the MESH backends (pyDAEDALUS / TAL
 That is what lets a SoR shape fall back to a mesh method when DNAxiS fails, and lets a novel r(z)
 be built without adding an emitter branch: the mesh is generated, not looked up.
 """
-import os, sys, math
+import os, math
 import numpy as np
-
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.environ.get("CADDNA_REPO") or os.path.dirname(_HERE)
-_EMIT = os.path.join(_ROOT, "experiments", "chimera_v0")
-if _EMIT not in sys.path:
-    sys.path.insert(0, _EMIT)
 
 
 def _write_ply(path, V, F):
@@ -28,57 +22,76 @@ def _write_ply(path, V, F):
     return path
 
 
-def sor_ply(shape, out_ply, R=1.0, aspect=1.0, exponent=2.0, n_z=18, n_th=20, cap=True):
-    """Revolve the emitter's OWN full_profile r(z) into a closed UV triangle mesh. Works for ANY
-    surface of revolution the profile engine supports — no per-shape code. Poles are capped so the
-    mesh is a closed 2-manifold (what the mesh routers require)."""
-    from emit_hemisphere_dnaxis import full_profile
+def _icosphere(n_sub=2):
+    """Unit geodesic sphere (subdivided icosahedron), returned as (V, F). Edges are near-uniform and
+    there is NO pole singularity — unlike a UV/lat-long mesh, whose vanishing pole rings create the
+    zero-length edges that blow up the native A-trail placement. Edge count ~ 30*4^n_sub."""
+    from . import polyhedra
+    V, F = polyhedra.polyhedron("icosahedron", 1.0)
+    V = [[float(a), float(b), float(c)] for a, b, c in V]
+    for _ in range(int(n_sub)):
+        mid, newF = {}, []
+
+        def _m(a, b):
+            k = (a, b) if a < b else (b, a)
+            if k in mid:
+                return mid[k]
+            p = [(V[a][i] + V[b][i]) * 0.5 for i in range(3)]
+            n = math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]) or 1.0
+            V.append([p[0] / n, p[1] / n, p[2] / n])       # project the midpoint back to the sphere
+            mid[k] = len(V) - 1
+            return mid[k]
+
+        for a, b, c in F:
+            ab, bc, ca = _m(a, b), _m(b, c), _m(c, a)
+            newF += [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]]
+        F = newF
+    return V, F
+
+
+def sor_ply(shape, out_ply, R=1.0, aspect=1.0, exponent=2.0, n_sub=1, **_legacy):
+    """Turn any surface of revolution (full_profile r(z)) into a well-conditioned CLOSED triangle mesh
+    for the native wireframe engine — no per-shape code, no repo dependency.
+
+    Every shape is built by DEFORMING A GEODESIC SPHERE (subdivided icosahedron): a vertex's latitude
+    maps to a height parameter and its planar radius to r(z). This keeps edges near-uniform and
+    pole-singularity-free — a lat/long UV mesh's collapsing pole rings otherwise make zero-length edges
+    that drive the A-trail placement to NaN, and its shrinking rings make a 40x edge-length spread that
+    balloons the nt count. Open profiles (nonzero rim radius: cone / paraboloid / tube) are CLOSED with
+    a flat cap at each open end — mapped from the corresponding polar zone of the sphere — so the result
+    is a genuine closed 2-manifold with the same silhouette as the open surface. n_sub sets the
+    resolution (edge count ~ 30*4^n_sub)."""
+    from .geom_profiles import full_profile      # in-package r(z) engine (no repo dependency)
     r_of_z, z_hi, z_lo = full_profile(shape, R, aspect, exponent)
-    zs = np.linspace(z_lo, z_hi, n_z)
-    th = np.linspace(0, 2 * math.pi, n_th, endpoint=False)
-    V, ring_start = [], []
-    for z in zs:
-        r = max(float(r_of_z(z)), 1e-6)
-        ring_start.append(len(V))
-        for t in th:
-            V.append((r * math.cos(t), r * math.sin(t), float(z)))
-    F = []
-    for i in range(n_z - 1):
-        a, b = ring_start[i], ring_start[i + 1]
-        for j in range(n_th):
-            j2 = (j + 1) % n_th
-            F.append([a + j, a + j2, b + j2])
-            F.append([a + j, b + j2, b + j])
-    if cap:
-        # cap the two poles with a center vertex + a triangle fan
-        for ring, zc in ((0, z_lo), (n_z - 1, z_hi)):
-            c = len(V); V.append((0.0, 0.0, float(zc)))
-            s = ring_start[ring]
-            for j in range(n_th):
-                j2 = (j + 1) % n_th
-                F.append([c, s + j2, s + j] if ring == 0 else [c, s + j, s + j2])
+    r_lo = max(float(r_of_z(z_lo)), 0.0)
+    r_hi = max(float(r_of_z(z_hi)), 0.0)
+    open_lo = r_lo > 0.08 * R
+    open_hi = r_hi > 0.08 * R
+    CAP = 0.35                                              # latitude fraction each flat cap occupies
+    s_lo = -1.0 + (CAP if open_lo else 0.0)
+    s_hi = 1.0 - (CAP if open_hi else 0.0)
+    V0, F = _icosphere(n_sub)
+    V = []
+    for (x, y, zs) in V0:
+        rho = math.hypot(x, y)
+        if zs < s_lo:                                       # flat base cap at z_lo (open low rim)
+            z = z_lo
+            rr = r_lo * (zs + 1.0) / (s_lo + 1.0)
+        elif zs > s_hi:                                     # flat cap at z_hi (open high rim)
+            z = z_hi
+            rr = r_hi * (1.0 - zs) / (1.0 - s_hi)
+        else:                                               # lateral surface of revolution
+            t = (zs - s_lo) / (s_hi - s_lo) if s_hi > s_lo else 0.5
+            z = z_lo + t * (z_hi - z_lo)
+            rr = max(float(r_of_z(z)), 0.0)
+        V.append((rr * x / rho, rr * y / rho, z) if rho > 1e-9 else (0.0, 0.0, z))
     return _write_ply(out_ply, V, F)
 
 
 def polyhedron_ply(kind, out_ply, R=1.0):
-    """A named polyhedron mesh. Reuses the pinned pyDAEDALUS PLY library for the platonic/Archimedean
-    set (a real, correct mesh — NOT the generate._write_polyhedron_ply icosa-substitution bug), and
-    falls back to the emitter's tetra/cube/octa/icosa generator for the basics."""
-    lib = os.path.join(_ROOT, ".repos", "pyDAEDALUS", "PLY_Files")
-    aliases = {"tetrahedron": "01_tetrahedron", "cube": "02_cube", "hexahedron": "02_cube",
-               "octahedron": "03_octahedron", "dodecahedron": "04_dodecahedron",
-               "icosahedron": "05_icosahedron", "cuboctahedron": "06_cuboctahedron"}
-    key = kind.lower()
-    if key in aliases:
-        src = os.path.join(lib, aliases[key] + ".ply")
-        if os.path.exists(src):
-            import shutil
-            os.makedirs(os.path.dirname(os.path.abspath(out_ply)), exist_ok=True)
-            shutil.copy(src, out_ply)
-            return out_ply
-    # fall back to the emitter's own generator (octa/cube/tetra/icosa) — honest, no silent substitution
-    from generate import _write_polyhedron_ply  # noqa
-    if key not in ("octahedron", "cube", "tetrahedron", "icosahedron"):
-        raise ValueError("no mesh available for polyhedron %r (add a .ply to the library)" % kind)
-    _write_polyhedron_ply(out_ply, key, R)
-    return out_ply
+    """A named polyhedron mesh, generated in-package (pure Python, no GPL PLY copy). The platonic set
+    is analytic; the dodecahedron and cuboctahedron carry exact vertex/face tables embedded verbatim
+    from the reference (see caddna_harness.polyhedra). Raises ValueError for an unknown solid — no
+    silent icosahedron substitution."""
+    from . import polyhedra
+    return polyhedra.write_ply(kind, out_ply, R=R)

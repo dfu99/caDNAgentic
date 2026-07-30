@@ -107,12 +107,32 @@ def _ensure_ply(intent, scratch):
                              exponent=float(intent.get("exponent", 2.0)))
 
 
+# ---------------------------------------------------------------- availability
+def _emit_tool(name):
+    """True if a generator script lives in the repo's experiments/chimera_v0 (EMIT). External-tool
+    backends are only usable when the repo they drive is actually present — on a bare `pip install`
+    (site-packages, no repo) EMIT does not exist, so those methods are filtered out and the router
+    uses only the in-process native engine. Overridable by pointing $CADDNA_REPO at a real checkout."""
+    return os.path.exists(os.path.join(EMIT, name))
+
+
+def _repos_path(*parts):
+    return os.path.join(REPO, ".repos", *parts)
+
+
 # ---------------------------------------------------------------- methods
 class Method:
     name = "base"; tool = ""; geometry = ""; priority = 100
 
     def applicable(self, intent):
         return False
+
+    def available(self):
+        """Whether this method can actually run in the current environment. The pure-Python native
+        engine is always available; external-tool backends (DNAxiS/pyDAEDALUS/PERDIX/TALOS/cadnano)
+        override this to detect their repo/binary, so a bare install degrades to native-only instead
+        of failing or wasting router attempts on absent tools."""
+        return True
 
     def param_grid(self, intent):
         return [{}]
@@ -126,6 +146,9 @@ class DnaxisSor(Method):
 
     def applicable(self, intent):
         return intent.get("kind") == "sor"
+
+    def available(self):
+        return _emit_tool("emit_hemisphere_dnaxis.py")
 
     def param_grid(self, intent):
         # in-method sweep = the radius nudge (some DNAxiS radii give a non-terminating closed-SoR route)
@@ -165,6 +188,10 @@ class PydaedalusMesh(Method):
     def applicable(self, intent):
         return intent.get("kind") in ("sor", "mesh", "polyhedron")
 
+    def available(self):
+        # GPL-2.0 tool — only usable if the user has the repo; never shipped in the wheel.
+        return _emit_tool("emit_mesh_pydaedalus.py")
+
     def param_grid(self, intent):
         return [{"turns": t} for t in (4, 3, 5)]
 
@@ -191,6 +218,11 @@ class Talos(Method):
 
     def applicable(self, intent):
         return intent.get("kind") in ("sor", "mesh", "polyhedron")
+
+    def available(self):
+        # native x86 Mach-O binary run under Rosetta 2 — macOS + the release dir must be present.
+        return (sys.platform == "darwin" and shutil.which("arch") is not None
+                and os.path.isdir(_rosetta_scratch("TALOS")))
 
     def param_grid(self, intent):
         return [{"vertex": 1, "section": 1, "edge": 1}]
@@ -219,6 +251,10 @@ class Perdix2D(Method):
     def applicable(self, intent):
         return intent.get("kind") == "wireframe2d"
 
+    def available(self):
+        return (sys.platform == "darwin" and shutil.which("arch") is not None
+                and os.path.isdir(_rosetta_scratch("PERDIX")))
+
     def param_grid(self, intent):
         return [{"edge": 1}]
 
@@ -245,6 +281,10 @@ class CadnanoLattice(Method):
 
     def applicable(self, intent):
         return intent.get("kind") == "lattice"
+
+    def available(self):
+        # headless PyQt builder + tacoxDNA converter, both in the repo checkout.
+        return _emit_tool("cadnano_lattice_build.py") and os.path.exists(TACO_CAD)
 
     def param_grid(self, intent):
         return [{"helix_len": int(intent.get("helix_len", 63))}]
@@ -280,10 +320,16 @@ REGISTRY = [DnaxisSor(), NativeMesh(), PydaedalusMesh(), Talos(), Perdix2D(), Ca
 
 
 def applicable_methods(intent):
-    """Applicable methods, highest priority (lowest number) first."""
-    return sorted([m for m in REGISTRY if m.applicable(intent)], key=lambda m: m.priority)
+    """Applicable AND available methods, highest priority (lowest number) first. Filtering on
+    available() is what makes the router degrade gracefully: on a bare install only the native
+    engine survives, so the router never burns an attempt on an absent external tool."""
+    return sorted([m for m in REGISTRY if m.applicable(intent) and m.available()],
+                  key=lambda m: m.priority)
 
 
-def catalog():
-    return [{"name": m.name, "tool": m.tool, "geometry": m.geometry, "priority": m.priority}
-            for m in REGISTRY]
+def catalog(include_unavailable=True):
+    """The ledger, each entry tagged with whether it can run here. `:backends` shows this so the
+    availability is honest rather than an aspirational list."""
+    return [{"name": m.name, "tool": m.tool, "geometry": m.geometry, "priority": m.priority,
+             "available": m.available()}
+            for m in REGISTRY if include_unavailable or m.available()]

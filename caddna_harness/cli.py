@@ -31,13 +31,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="cadnagentic", description="Design + evaluate DNA-origami structures from prompts. Run with no subcommand for an interactive shell.")
     # subcommand OPTIONAL: bare `cadnagentic` (or `cadnagentic shell`) drops into the interactive REPL.
     sub = ap.add_subparsers(dest="cmd", required=False)
-    BK = ["agent", "local", "sdk"]
+    # native = in-process ledger (standalone default, no LLM/key/repo); agent/sdk = metered Claude; local = repo emitters
+    BK = ["native", "agent", "local", "sdk"]
 
     sub.add_parser("shell", help="interactive design shell (default when no subcommand is given)")
 
     g = sub.add_parser("gen", help="generate one structure from a prompt")
     g.add_argument("prompt")
-    g.add_argument("--backend", default="agent", choices=BK)
+    g.add_argument("--backend", default="native", choices=BK)
     g.add_argument("--model", default="opus")
     g.add_argument("--out", default=None)
     g.add_argument("--export", default="oxdna", help="comma list: oxdna,pdb,cadnano")

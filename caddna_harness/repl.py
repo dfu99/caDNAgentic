@@ -65,7 +65,10 @@ def run(out_root=None):
             print(HELP); continue
         if low in ("backends", "methods"):
             for m in _methods.catalog():
-                print("  %-16s %-11s %s" % (m["name"], m["tool"], m["geometry"]))
+                mark = "●" if m.get("available") else "○"
+                print("  %s %-16s %-11s %s%s" % (mark, m["name"], m["tool"], m["geometry"],
+                      "" if m.get("available") else "   (unavailable here)"))
+            print("  ● available   ○ needs an external tool/repo not present")
             continue
         if low == "last":
             print(json.dumps(last, indent=2, default=str) if last else "  (nothing routed yet)")
@@ -95,24 +98,23 @@ def run(out_root=None):
 
 
 def _report(last):
-    """Build the nominal single-design report on the last winner and open it."""
+    """Build the nominal single-design report on the last winner and open it — in-package
+    (report_single.build_report), no repo script, so it works from a bare install."""
     import subprocess, sys
-    from .paths import REPO
+    from . import report_single
     w = last["winner"]
     prompt = last["intent"].get("prompt", "design")
-    shape = last["intent"].get("shape", last["intent"].get("kind", "sphere"))
-    rs = os.path.join(REPO, "scripts", "report_single.py")
-    if not os.path.exists(rs):
-        print("  (scripts/report_single.py not present)"); return
+    shape = str(last["intent"].get("shape", last["intent"].get("kind", "sphere")))
+    fid = w.get("fidelity") or {}
+    score = fid.get("iou", fid.get("egi_corr", fid.get("chamfer")))
+    fline = ("%.2f %s" % (score, fid.get("verdict", ""))).strip() if isinstance(score, (int, float)) \
+        else fid.get("verdict")
     try:
-        out = subprocess.run([sys.executable, rs, w["design_dir"], "--prompt", prompt, "--shape", shape],
-                             capture_output=True, text=True, timeout=600)
-        line = [l for l in (out.stdout or "").splitlines() if l.strip().startswith("{")]
-        info = json.loads(line[-1]) if line else {}
+        info = report_single.build_report(w["design_dir"], prompt=prompt, shape=shape, fidelity=fline)
         html = info.get("html")
-        print("  report: %s" % (html or out.stdout[-200:]))
+        print("  report: %s" % html)
         if html and os.path.exists(html):
             opener = "open" if sys.platform == "darwin" else "xdg-open"
             subprocess.run([opener, html], capture_output=True)
     except Exception as e:
-        print("  report failed: %s" % e)
+        print("  report failed: %s: %s" % (type(e).__name__, e))
