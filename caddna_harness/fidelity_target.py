@@ -267,26 +267,26 @@ def _egi_corr(design_oxdna, ply):
     return best
 
 
-def _mesh_chamfer(design_oxdna, target_cloud):
-    """Symmetric Chamfer distance (density-invariant, structure-aware) between the built cloud and
-    the target surface, minimized over the 48 signed axis permutations (PCA registration ambiguity).
-    Lower = closer. HONEST LIMIT (verified across hull-IoU, voxel-IoU AND Chamfer): near-spherical
-    polyhedra are NOT cleanly separable — an octahedron design scores ~as-close to an icosahedron
-    target as to its own — so this is a COARSE gross-error detector, not a crisp gate. Fine
-    polyhedron fidelity needs the deferred facet/rotational-symmetry gate + a real calibration corpus."""
-    import itertools
+def _mesh_chamfer(design_oxdna, target_cloud, n_rot=256):
+    """Symmetric Chamfer distance (density-invariant, structure-aware) between the built cloud and the
+    target surface, minimized over a full SO(3) ROTATION GRID (not the 48 signed axis permutations).
+    Lower = closer. The rotation search matters for the SAME reason it does in the EGI gate: a
+    symmetric solid's inertia tensor is degenerate, so PCA hands back an arbitrary numpy-version-
+    dependent frame the axis perms can't undo — under numpy 2.x that FALSE-REJECTED correct solids
+    (tetrahedron chamfer 0.71, cube 0.45, both > the 0.45 floor). With rotation alignment correct
+    solids land at ~0.09-0.28. This stays a COARSE gross-error floor; the EGI facet-normal correlation
+    is the actual discriminator, so relaxing chamfer's alignment can only remove false rejections
+    (a wrong solid still fails the EGI gate)."""
     from scipy.spatial import cKDTree
     D = _pca_unit(load(design_oxdna))
     T = _pca_unit(target_cloud)
     tt = cKDTree(T)
     best = 1e9
-    for perm in itertools.permutations(range(3)):
-        Dp = D[:, perm]
-        for signs in itertools.product((1, -1), repeat=3):
-            Df = Dp * np.array(signs)
-            d1, _ = tt.query(Df)
-            d2, _ = cKDTree(Df).query(T)
-            best = min(best, float(d1.mean() + d2.mean()))
+    for R in _rot_grid()[:n_rot]:
+        Df = D @ R.T
+        d1, _ = tt.query(Df)
+        d2, _ = cKDTree(Df).query(T)
+        best = min(best, float(d1.mean() + d2.mean()))
     return best
 
 

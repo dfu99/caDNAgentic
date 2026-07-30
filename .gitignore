@@ -54,3 +54,14 @@ scratchpad_*.py
 # python build artifacts
 build/
 *.egg-info/
+
+# dev_loop runtime artifacts (regenerated each tick)
+BENCHMARK_STATUS.md
+scripts/dev_loop/benchmark_out/
+scripts/dev_loop/logs/
+scripts/dev_loop/worktrees/
+scripts/dev_loop/.empty_repo/
+scripts/dev_loop/.tick.lock/
+scripts/dev_loop/tick_count
+scripts/dev_loop/ARMED
+scripts/dev_loop/STOP

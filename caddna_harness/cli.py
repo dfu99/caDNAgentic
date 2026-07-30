@@ -48,6 +48,11 @@ def main(argv=None):
     p.add_argument("--shape", default="sphere"); p.add_argument("--aspect", type=float, default=2.0)
     p.add_argument("--relax", action="store_true"); p.add_argument("--video", action="store_true")
 
+    bm = sub.add_parser("benchmark", help="run the 89-point corpus as a STANDALONE native benchmark (no key/repo/agent)")
+    bm.add_argument("--shapes", default=None, help="comma list of shape ids or categories (default: all 89)")
+    bm.add_argument("--out", default=None, help="output dir for designs + results.jsonl + summary.json")
+    bm.add_argument("--budget", type=int, default=90, help="per-shape wall-clock budget (s)")
+
     ab = sub.add_parser("ab", help="Fable-vs-Opus A/B over benchmark shapes (the full pipeline)")
     ab.add_argument("--shapes", default=None, help="comma list of shape ids (default: benchmark corpus)")
     ab.add_argument("--models", default="fable,opus")
@@ -95,6 +100,12 @@ def main(argv=None):
     elif a.cmd == "pipeline":
         from . import pipeline
         _print(pipeline.run(a.prompt, model=a.model, out_dir=a.out, shape=a.shape, aspect=a.aspect, relax=a.relax, video=a.video))
+    elif a.cmd == "benchmark":
+        from . import benchmark as bm_mod
+        shapes = a.shapes.split(",") if a.shapes else None
+        # progress -> stderr so stdout stays pure JSON (pipe-friendly)
+        _print(bm_mod.run(shapes=shapes, out_root=a.out, per_shape_budget=a.budget,
+                          log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "ab":
         from . import ab as ab_mod
         shapes = a.shapes.split(",") if a.shapes else None
