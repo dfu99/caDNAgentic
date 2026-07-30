@@ -116,8 +116,8 @@ else
   log "no merge (verdict $verdict). worktree discarded."
 fi
 
-# --- cleanup ---
+# --- cleanup: drop the worktree and prune the tick branch (its commit lives on $BRANCH once merged) ---
 git -C "$REPO" worktree remove --force "$WT" 2>/dev/null || true
-[ "$verdict" = "MERGE" ] || git -C "$REPO" branch -D "$TB" 2>/dev/null || true
+git -C "$REPO" branch -D "$TB" 2>/dev/null || true
 bash "$DEV/refresh_status.sh" >>"$TLOG" 2>&1 || true    # refresh context post-merge
 log "=== TICK #$N done ==="
