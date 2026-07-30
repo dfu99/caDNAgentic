@@ -33,6 +33,14 @@ done
 
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$TLOG"; }
 
+# portable timeout: macOS ships neither `timeout` nor `gtimeout`; fall back to a perl alarm.
+run_timeout() {  # run_timeout SECONDS cmd...
+  local secs="$1"; shift
+  if command -v timeout  >/dev/null 2>&1; then timeout  "$secs" "$@"
+  elif command -v gtimeout >/dev/null 2>&1; then gtimeout "$secs" "$@"
+  else perl -e '$s=shift; $p=fork; if(!$p){exec @ARGV or exit 127} $SIG{ALRM}=sub{kill "TERM",$p; exit 124}; alarm $s; waitpid $p,0; exit($?>>8)' "$secs" "$@"; fi
+}
+
 # --- single-instance lock (macOS has no flock; mkdir is atomic) ---
 LOCK="$DEV/.tick.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then echo "[tick] another tick is running; skip"; exit 0; fi
@@ -68,16 +76,25 @@ log "worktree $WT on $TB"
 # headless claude in the worktree. --dangerously-skip-permissions + stdin</dev/null mirror the
 # harness's own agent invocation (see caddna_harness/agent.py); the model implements + commits on $TB.
 log "running claude tick (model $MODEL, timeout ${TICK_TIMEOUT}s) ..."
-timeout "$TICK_TIMEOUT" claude -p "$(cat "$DEV/dev_prompt.md")" \
+run_timeout "$TICK_TIMEOUT" claude -p "$(cat "$DEV/dev_prompt.md")" \
     --model "$MODEL" --output-format json --dangerously-skip-permissions \
     </dev/null >>"$TLOG" 2>&1
 log "claude tick exit: $?"
 
-# --- 3. SHELL arbitrates the merge: benchmark the worktree, require strict improvement + no regression ---
-verdict="$(conda run -n "$CONDA_ENV" env PYTHONPATH="$WT" \
-    CADDNA_REPO="$DEV/.empty_repo" CADDNA_CORPUS="$WT/benchmark/corpus.json" MPLBACKEND=Agg \
-    python "$DEV/gate.py" "$WT" "$DEV/benchmark_out/benchmark_results.jsonl" 2>>"$TLOG" | grep -Eo 'MERGE|BLOCK' | tail -1)"
-[ -n "$verdict" ] || verdict="BLOCK"
+# --- 3. SHELL arbitrates the merge ---
+# (a) the tick must have actually COMMITTED work on $TB — this guards against a phantom benchmark +1
+#     landing a no-op (a tick that changed nothing can never merge, regardless of scoring noise).
+commits="$(git -C "$WT" rev-list --count "$BRANCH..$TB" 2>/dev/null || echo 0)"
+if [ "${commits:-0}" -eq 0 ]; then
+  verdict="BLOCK"; log "tick committed nothing on $TB -> BLOCK (no work to merge)"
+else
+  # (b) benchmark the worktree; require strict coverage increase + zero regression vs the pre-tick baseline
+  log "tick committed $commits change(s) on $TB; gating ..."
+  verdict="$(conda run -n "$CONDA_ENV" env PYTHONPATH="$WT" \
+      CADDNA_REPO="$DEV/.empty_repo" CADDNA_CORPUS="$WT/benchmark/corpus.json" MPLBACKEND=Agg \
+      python "$DEV/gate.py" "$WT" "$DEV/benchmark_out/benchmark_results.jsonl" 2>>"$TLOG" | grep -Eo 'MERGE|BLOCK' | tail -1)"
+  [ -n "$verdict" ] || verdict="BLOCK"
+fi
 log "gate verdict: $verdict"
 
 if [ "$verdict" = "MERGE" ]; then

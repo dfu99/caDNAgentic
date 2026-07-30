@@ -262,8 +262,9 @@ def _egi_corr(design_oxdna, ply):
     Nt, Wt = _ply_face_normals(ply)
     Vt = _egi_vec(Nt, Wt)
     best = -1.0
-    for R in _rot_grid():
-        best = max(best, float(_egi_vec(Nd @ R.T, Wd) @ Vt))
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        for R in _rot_grid():
+            best = max(best, float(_egi_vec(Nd @ R.T, Wd) @ Vt))
     return best
 
 
@@ -282,11 +283,12 @@ def _mesh_chamfer(design_oxdna, target_cloud, n_rot=256):
     T = _pca_unit(target_cloud)
     tt = cKDTree(T)
     best = 1e9
-    for R in _rot_grid()[:n_rot]:
-        Df = D @ R.T
-        d1, _ = tt.query(Df)
-        d2, _ = cKDTree(Df).query(T)
-        best = min(best, float(d1.mean() + d2.mean()))
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        for R in _rot_grid()[:n_rot]:
+            Df = D @ R.T
+            d1, _ = tt.query(Df)
+            d2, _ = cKDTree(Df).query(T)
+            best = min(best, float(d1.mean() + d2.mean()))
     return best
 
 

@@ -53,9 +53,10 @@ def revolution_axis(Q):
 
 def side_silhouette(P):
     """Meridian (side) view: vertical v = revolution axis, horizontal h = a perp axis."""
-    Q = P - P.mean(0)
-    a, perp = revolution_axis(Q)
-    return np.c_[Q @ perp, Q @ a]
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        Q = P - P.mean(0)
+        a, perp = revolution_axis(Q)
+        return np.c_[Q @ perp, Q @ a]
 
 
 def _bbox_center(S):
