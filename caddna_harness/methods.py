@@ -139,6 +139,26 @@ class DnaxisSor(Method):
         return _normalize(out_dir, self.name, params, note=res.get("note", ""))
 
 
+class NativeMesh(Method):
+    name = "native_mesh"; tool = "caddna-native"; geometry = "arbitrary closed mesh (pure-Python A-trail)"
+    priority = 15   # preferred over the GPL pyDAEDALUS binary: no external tool, license-clean, in-process
+
+    def applicable(self, intent):
+        return intent.get("kind") in ("sor", "mesh", "polyhedron")
+
+    def param_grid(self, intent):
+        return [{"min_edge_bp": 44}]
+
+    def emit(self, intent, params, out_dir):
+        from .route import route_ply
+        ply = _ensure_ply(intent, out_dir)
+        try:
+            route_ply(ply, out_dir, min_edge_bp=params["min_edge_bp"])
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="native: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
 class PydaedalusMesh(Method):
     name = "pydaedalus_mesh"; tool = "pyDAEDALUS"; geometry = "arbitrary closed mesh"; priority = 20
 
@@ -256,7 +276,7 @@ def _find_cndo(output_root):
     return sorted(c, key=os.path.getmtime)[-1] if c else None
 
 
-REGISTRY = [DnaxisSor(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
+REGISTRY = [DnaxisSor(), NativeMesh(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
 
 
 def applicable_methods(intent):

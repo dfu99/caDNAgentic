@@ -10,3 +10,4 @@ Python routing core parameterized by edge cross-section, boundary (closed / 2D-o
 so `pip install cadnagentic` needs no Rosetta, PyQt, MATLAB, or Fortran.
 """
 from .atrail import edges_of_faces, route_atrail, validate_against  # noqa: F401
+from .emit import route_ply  # noqa: F401  (native mesh -> oxDNA, no external tool)
