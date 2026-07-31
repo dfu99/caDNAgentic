@@ -27,7 +27,7 @@ from .permute import permute
 _LAZY = frozenset({
     "study", "fidelity", "fidelity_target", "oxdna", "viz", "report", "ab", "pipeline",
     "methods", "router", "repl", "proc_mesh", "geom_profiles", "polyhedra", "hull_iou",
-    "report_single", "route", "cli", "benchmark", "glyph2d", "chat",
+    "report_single", "route", "cli", "benchmark", "glyph2d", "chat", "ui",
 })
 
 

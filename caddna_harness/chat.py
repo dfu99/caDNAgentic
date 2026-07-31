@@ -12,14 +12,28 @@ never invents structures — every build goes through the fidelity-gated native 
 """
 import os
 import json
-import time
 import urllib.request
 
-BANNER = r"""
-  cadnagentic chat — a DNA-origami design agent
-  Ask for a shape ("build me a 40 nm sphere", "an octahedron", "the letter A"),
-  ask what it can make, or ask about a result. Ctrl-D or :quit to exit.
-"""
+from . import ui
+
+
+def _welcome(backend_label):
+    from . import methods
+    avail = [m for m in methods.catalog() if m["available"]]
+    print("\n" + ui.banner())
+    print()
+    body = [
+        "%s Describe a shape in plain language — I build it with the native engine, fidelity-gated."
+        % ui.paint("✦", ui.TEAL),
+        "  ask for a %s, a %s, or a %s · %s to quit"
+        % (ui.key("sphere"), ui.key("polyhedron"), ui.key("letter"), ui.key(":quit")),
+        "",
+        ui.kv("model", backend_label),
+        ui.kv("methods", "%d native tools  %s" % (len(avail), ui.ready())),
+        ui.kv("verifier", "shape fidelity  %s" % ui.paint("✓ armed", ui.GREEN)),
+    ]
+    print(ui.panel(body))
+    print()
 
 SYSTEM = (
     "You are cadnagentic, a DNA-origami design assistant. You design DNA nanostructures for the user "
@@ -105,17 +119,17 @@ def _run_sdk(model=None, max_tokens=1500):
     import anthropic
     model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "claude-sonnet-5")
     client = anthropic.Anthropic()
-    print(BANNER); print("  [backend: Anthropic SDK · model %s]\n" % model)
+    _welcome("Anthropic · %s" % model)
     messages = []
     while True:
         try:
-            user = input("you› ").strip()
+            user = input(ui.prompt("you › ")).strip()
         except (EOFError, KeyboardInterrupt):
-            print("\nbye"); return 0
+            print(ui.dim("\nbye")); return 0
         if not user:
             continue
         if user.lower().lstrip(":") in ("quit", "exit", "q"):
-            print("bye"); return 0
+            print(ui.dim("bye")); return 0
         messages.append({"role": "user", "content": user})
         while True:
             resp = client.messages.create(model=model, max_tokens=max_tokens, system=SYSTEM,
@@ -123,15 +137,17 @@ def _run_sdk(model=None, max_tokens=1500):
             messages.append({"role": "assistant", "content": resp.content})
             for b in resp.content:
                 if b.type == "text" and b.text.strip():
-                    print("\ncadnagentic› " + b.text.strip() + "\n")
+                    print(ui.cadnagentic_says(b.text.strip()))
             if resp.stop_reason != "tool_use":
                 break
             results = []
             for b in resp.content:
                 if b.type != "tool_use":
                     continue
-                print("  · %s(%s) …" % (b.name, json.dumps(b.input)[:60]))
+                print("  " + ui.dim("· %s %s" % (b.name, json.dumps(b.input)[:48])))
                 out = _dispatch(b.name, b.input)
+                if b.name == "design_shape":
+                    print(ui.design_line(out))
                 results.append({"type": "tool_result", "tool_use_id": b.id,
                                 "content": json.dumps(out, default=str)})
             messages.append({"role": "user", "content": results})
@@ -158,27 +174,27 @@ def _run_ollama(model=None):
     # use the configured model, else auto-pick whatever the user has pulled (so it just works)
     avail = _ollama_models()
     model = model or os.environ.get("CADNAGENTIC_OLLAMA_MODEL") or (avail[0] if avail else "llama3.1")
-    print(BANNER); print("  [backend: local Ollama · model %s]\n" % model)
+    _welcome("Ollama · %s · on-device" % model)
     messages = [{"role": "system", "content": SYSTEM}]
     while True:
         try:
-            user = input("you› ").strip()
+            user = input(ui.prompt("you › ")).strip()
         except (EOFError, KeyboardInterrupt):
-            print("\nbye"); return 0
+            print(ui.dim("\nbye")); return 0
         if not user:
             continue
         if user.lower().lstrip(":") in ("quit", "exit", "q"):
-            print("bye"); return 0
+            print(ui.dim("bye")); return 0
         messages.append({"role": "user", "content": user})
         spoke = False; last = None
         for _ in range(8):                                   # bounded tool loop per user turn
             try:
                 msg = _ollama_call(messages, model)
             except Exception as e:
-                print("  (ollama error: %s)" % e); break
+                print("  " + ui.paint("(ollama error: %s)" % e, ui.RED)); break
             messages.append(msg)
             if msg.get("content", "").strip():
-                print("\ncadnagentic› " + msg["content"].strip() + "\n"); spoke = True
+                print(ui.cadnagentic_says(msg["content"].strip())); spoke = True
             tcs = msg.get("tool_calls") or []
             if not tcs:
                 break
@@ -188,15 +204,17 @@ def _run_ollama(model=None):
                 if isinstance(args, str):
                     try: args = json.loads(args)
                     except Exception: args = {}
-                print("  · %s(%s) …" % (name, json.dumps(args)[:60]))
+                print("  " + ui.dim("· %s %s" % (name, json.dumps(args)[:48])))
                 last = _dispatch(name, args)
+                if name == "design_shape":
+                    print(ui.design_line(last))
                 messages.append({"role": "tool", "content": json.dumps(last, default=str)})
         if not spoke and last is not None:                   # thinking-model fallback: don't leave silence
             if last.get("ok"):
-                print("\ncadnagentic› Built it via %s — %s nt, scaffold %s, fidelity %s.\n"
-                      % (last.get("method"), last.get("n_nt"), last.get("scaffold_nt"), last.get("fidelity")))
+                print(ui.cadnagentic_says("Built it via %s — %s nt, scaffold %s, fidelity %s."
+                      % (last.get("method"), last.get("n_nt"), last.get("scaffold_nt"), last.get("fidelity"))))
             elif "reason" in last:
-                print("\ncadnagentic› Couldn't build that natively: %s\n" % last.get("reason"))
+                print(ui.cadnagentic_says("Couldn't build that natively: %s" % last.get("reason")))
 
 
 # ---------------------------------------------------------------- entry

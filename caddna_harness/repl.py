@@ -10,38 +10,28 @@ import os
 import json
 import time
 
-BANNER = r"""
-  cadnagentic — DNA-origami design shell
-  type a shape ("a 30 nm sphere", "an octahedron", "a solid 20nm block")
-  commands: :help  :backends  :last  :relax  :report  :quit
-"""
-
-HELP = """  Type a shape request in plain language; I route it through the method ledger and report
-  the design + fidelity. Commands (prefix ':'):
-    :backends        list the generation methods in the ledger
-    :last            show the full JSON of the last route
-    :relax           oxDNA-relax the last design on the RunPod GPU (needs RUNPOD_HOST/PORT/KEY)
-    :report          build the nominal design-infographic report on the last design + open it
-    :help  :quit
-"""
+from . import ui
 
 
 def _summary(r):
     if not r:
-        return "  (no result)"
+        return ui.dim("  (no result)")
     if r.get("ok"):
-        w = r["winner"]
-        fid = w.get("fidelity", {})
-        v = fid.get("verdict", "?")
+        w = r["winner"]; fid = w.get("fidelity", {})
         score = fid.get("iou", fid.get("egi_corr", fid.get("chamfer")))
-        conf = fid.get("confidence", "")
-        return ("  ✓ %s via %s (%s) — %s nt, scaffold %s; fidelity %s%s%s  [%d attempt(s): %s]"
-                % (r["intent"].get("shape", r["intent"].get("kind")), w["method"], w["tool"],
-                   w["n_nt"], w.get("scaffold_nt"), v,
-                   (" %.2f" % score) if isinstance(score, (int, float)) else "",
-                   (" ·%s" % conf) if conf else "",
-                   r["n_attempts"], ",".join(r["methods_tried"])))
-    return "  ✗ no fidelity-passing build — %s" % (r.get("reason", "unknown"))
+        shape = r["intent"].get("shape", r["intent"].get("kind"))
+        rows = [
+            ui.kv("shape", ui.paint(str(shape), ui.TEXT)),
+            ui.kv("method", "%s %s" % (ui.paint(w["method"], ui.TEAL), ui.dim("· " + w["tool"]))),
+            ui.kv("size", "%s nt %s" % (ui.paint("{:,}".format(w["n_nt"]), ui.TEXT),
+                                        ui.dim("· scaffold %s" % w.get("scaffold_nt")))),
+            ui.kv("fidelity", ui.verdict(fid.get("verdict")) +
+                  (ui.dim("  %.2f" % score) if isinstance(score, (int, float)) else "") +
+                  ui.dim("   [%d attempt(s): %s]" % (r["n_attempts"], ",".join(r["methods_tried"])))),
+        ]
+        return ui.panel(rows, accent=ui.GREEN)
+    return ui.panel([ui.kv("no build", ui.paint((r.get("reason", "unknown") or "")[:64], ui.DIM),
+                           markc=ui.RED)], accent=ui.RED)
 
 
 def run(out_root=None):
@@ -49,26 +39,34 @@ def run(out_root=None):
     from . import methods as _methods
     out_root = out_root or os.path.join("/tmp", "cadnagentic_shell")
     os.makedirs(out_root, exist_ok=True)
-    print(BANNER)
+    print("\n" + ui.banner() + "\n")
+    print(ui.panel([
+        "%s Type a shape in plain language; I route it natively and gate it with fidelity."
+        % ui.paint("✦", ui.TEAL),
+        "  %s %s %s %s %s" % (ui.key(":backends"), ui.key(":last"), ui.key(":report"),
+                              ui.key(":help"), ui.key(":quit")),
+    ]) + "\n")
     last = None
     while True:
         try:
-            line = input("cadnagentic> ").strip()
+            line = input(ui.prompt("cadnagentic › ")).strip()
         except (EOFError, KeyboardInterrupt):
-            print("\nbye"); return 0
+            print(ui.dim("\nbye")); return 0
         if not line:
             continue
         low = line.lower().lstrip(":")
         if low in ("quit", "exit", "q"):
-            print("bye"); return 0
+            print(ui.dim("bye")); return 0
         if low in ("help", "?", "h"):
-            print(HELP); continue
+            print(_help_text()); continue
         if low in ("backends", "methods"):
             for m in _methods.catalog():
-                mark = "●" if m.get("available") else "○"
-                print("  %s %-16s %-11s %s%s" % (mark, m["name"], m["tool"], m["geometry"],
-                      "" if m.get("available") else "   (unavailable here)"))
-            print("  ● available   ○ needs an external tool/repo not present")
+                on = m.get("available")
+                mark = ui.paint("●", ui.GREEN) if on else ui.dim("○")
+                name = ui.paint(m["name"].ljust(17), ui.TEAL) if on else ui.dim(m["name"].ljust(17))
+                tail = m["geometry"] if on else ui.dim(m["geometry"] + "  · unavailable here")
+                print("  %s %s %s %s" % (mark, name, ui.dim(m["tool"].ljust(11)), tail))
+            print("  " + ui.paint("●", ui.GREEN) + ui.dim(" available   ") + ui.dim("○ needs an external tool/repo"))
             continue
         if low == "last":
             print(json.dumps(last, indent=2, default=str) if last else "  (nothing routed yet)")
@@ -86,15 +84,28 @@ def run(out_root=None):
                 print("  nothing to report — route a shape first"); continue
             _report(last); continue
         # otherwise: a design prompt
-        print("  routing %r through the ledger ..." % line)
+        print(ui.dim("  ▸ routing %r through the native ledger …" % line))
         t0 = time.time()
         try:
             odir = os.path.join(out_root, "req_%d" % int(t0))
             last = _router.route(line, out_dir=odir, log=lambda *a: None)
         except Exception as e:
-            print("  error: %s: %s" % (type(e).__name__, str(e)[:200])); continue
+            print("  " + ui.paint("error: %s: %s" % (type(e).__name__, str(e)[:200]), ui.RED)); continue
         print(_summary(last))
-        print("  (%.0fs · out: %s · :report to visualize, :relax to MD)" % (time.time() - t0, odir))
+        print(ui.dim("  %.0fs · %s · :report to visualize" % (time.time() - t0, odir)))
+
+
+def _help_text():
+    k = ui.key
+    return "\n".join([
+        ui.dim("  Type a shape in plain language; I route it natively + report fidelity. Commands:"),
+        "    %s  list the design backends (%s available / %s absent)"
+        % (k(":backends"), ui.paint("●", ui.GREEN), ui.dim("○")),
+        "    %s      show the full JSON of the last route" % k(":last"),
+        "    %s    build the design-infographic report on the last design + open it" % k(":report"),
+        "    %s     oxDNA-relax the last design on the RunPod GPU (needs RUNPOD_*)" % k(":relax"),
+        "    %s  %s" % (k(":help"), k(":quit")),
+    ])
 
 
 def _report(last):
