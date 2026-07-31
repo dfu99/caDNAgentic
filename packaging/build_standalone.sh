@@ -30,4 +30,4 @@ echo "[build] pyinstaller onefile"
 
 echo "[build] done -> $REPO/dist/cadnagentic"
 "$REPO/dist/cadnagentic" --help >/dev/null && echo "[build] smoke test OK (cadnagentic --help)"
-echo "Install it: cp dist/cadnagentic ~/.local/bin/   (then just run: cadnagentic)"
+echo "Install it (macOS-safe: rm-first + re-sign):  bash packaging/install.sh   (then run: cadnagentic)"

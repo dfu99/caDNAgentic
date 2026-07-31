@@ -21,8 +21,8 @@ Pick your level of "no setup" — none of these need you to create or activate a
 ```bash
 # 1. Self-contained binary — NO Python, NO env, NO deps (like the `claude` native install).
 bash packaging/build_standalone.sh      # build once per OS/arch -> dist/cadnagentic
-cp dist/cadnagentic ~/.local/bin/        # then just run it:
-cadnagentic                              # interactive shell
+bash packaging/install.sh               # -> ~/.local/bin/cadnagentic (macOS-safe: rm-first + re-sign)
+cadnagentic                             # then just run it
 
 # 2. pipx — auto-isolated, one command, `cadnagentic` on your PATH (the `npm i -g` of Python):
 pipx install caddna-harness              # (or: pipx install git+https://github.com/dfu99/caDNAgentic.git)
