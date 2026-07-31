@@ -65,3 +65,8 @@ scripts/dev_loop/.tick.lock/
 scripts/dev_loop/tick_count
 scripts/dev_loop/ARMED
 scripts/dev_loop/STOP
+
+# standalone binary build artifacts
+dist/
+build_standalone/
+*.spec

@@ -16,10 +16,26 @@ is available here).
 
 ## Install
 
+Pick your level of "no setup" — none of these need you to create or activate an environment:
+
 ```bash
-pip install .                    # standalone: pulls numpy/scipy/matplotlib/networkx only
-cadnagentic                      # interactive shell — try "an octahedron" or "a 30 nm sphere"
+# 1. Self-contained binary — NO Python, NO env, NO deps (like the `claude` native install).
+bash packaging/build_standalone.sh      # build once per OS/arch -> dist/cadnagentic
+cp dist/cadnagentic ~/.local/bin/        # then just run it:
+cadnagentic                              # interactive shell
+
+# 2. pipx — auto-isolated, one command, `cadnagentic` on your PATH (the `npm i -g` of Python):
+pipx install caddna-harness              # (or: pipx install git+https://github.com/dfu99/caDNAgentic.git)
+
+# 3. pip into a venv — for development / hacking on the code:
+python -m venv venv && . venv/bin/activate && pip install .
+```
+
+Then:
+```bash
+cadnagentic                      # interactive shell — try "an octahedron", "a 30 nm sphere", "letter 'A'"
 cadnagentic gen "a dodecahedron" # one shape, native engine, zero external tools
+cadnagentic benchmark            # the 89-point native benchmark
 ```
 
 Nothing else is required for the native path. The optional `agent` backend additionally needs the
