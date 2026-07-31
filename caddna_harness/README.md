@@ -64,8 +64,14 @@ still — **44 s, $0.294** (Opus code-writing: 1033 output tok + 147k cache-read
 ## Use
 
 ```bash
-# STANDALONE (native engine — no key, no repo, no external tools):
-cadnagentic                                            # interactive shell (default when no subcommand)
+# CHAT — talk to a DNA-origami design agent (like Claude Code, for nanostructures):
+cadnagentic                                            # bare command -> conversational chat
+cadnagentic chat                                       # same, explicit
+#   backends, auto-detected: Anthropic SDK (ANTHROPIC_API_KEY + pip install caddna-harness[sdk]),
+#   or a local Ollama model (localhost:11434 — no key, no cloud). With neither, it drops to `shell`.
+cadnagentic shell                                      # deterministic command shell — NO LLM
+
+# STANDALONE one-shot (native engine — no key, no repo, no external tools):
 cadnagentic gen "an octahedron"                        # -> design.oxdna + design.top, fidelity-gated
 cadnagentic gen "a 30 nm sphere" --export oxdna,pdb    # native round shape (deformed geodesic mesh)
 cadnagentic fidelity <design_dir> --shape octahedron   # objective facet (EGI) / hull-IoU verdict

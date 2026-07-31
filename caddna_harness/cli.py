@@ -34,7 +34,8 @@ def main(argv=None):
     # native = in-process ledger (standalone default, no LLM/key/repo); agent/sdk = metered Claude; local = repo emitters
     BK = ["native", "agent", "local", "sdk"]
 
-    sub.add_parser("shell", help="interactive design shell (default when no subcommand is given)")
+    sub.add_parser("chat", help="conversational LLM chat agent (needs an Anthropic key or local Ollama)")
+    sub.add_parser("shell", help="deterministic command shell — no LLM (type a shape, it routes + reports)")
 
     g = sub.add_parser("gen", help="generate one structure from a prompt")
     g.add_argument("prompt")
@@ -89,7 +90,12 @@ def main(argv=None):
 
     a = ap.parse_args(argv)
 
-    if a.cmd in (None, "shell"):
+    if a.cmd in (None, "chat"):
+        # bare `cadnagentic` -> conversational chat (falls back to the shell if no LLM backend);
+        # explicit `cadnagentic chat` requires a backend.
+        from . import chat
+        return chat.run(require_backend=(a.cmd == "chat"))
+    if a.cmd == "shell":
         from . import repl
         return repl.run()
     if a.cmd == "gen":
