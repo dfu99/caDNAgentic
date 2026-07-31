@@ -292,10 +292,52 @@ def _mesh_chamfer(design_oxdna, target_cloud, n_rot=256):
     return best
 
 
+# --- 2D planar-glyph (PERDIX) gate: footprint occupancy IoU vs the filled glyph ------------------
+# A flat wireframe letter passes iff its 2D FOOTPRINT reproduces the glyph. The design is projected to
+# its own plane by PCA (reliable — the out-of-plane thickness is small), then aligned to the target by a
+# full in-plane ROTATION search: PCA cannot orient a near-square glyph (N/T) up to a stable axis frame
+# (the same degeneracy the EGI gate hits), so a rotation max is required — with it correct letters score
+# ~0.76-0.89 and the nearest wrong-letter confuser <=0.73.
+PLANAR2D_BOUND = 0.62
+
+
+def _raster_pts(P2, n=56, dil=1):
+    ix = np.clip(((P2[:, 0] + 1) / 2 * (n - 1)).astype(int), 0, n - 1)
+    iy = np.clip(((P2[:, 1] + 1) / 2 * (n - 1)).astype(int), 0, n - 1)
+    g = np.zeros((n, n), bool); g[iy, ix] = True
+    for _ in range(dil):
+        g = g | np.roll(g, 1, 0) | np.roll(g, -1, 0) | np.roll(g, 1, 1) | np.roll(g, -1, 1)
+    return g
+
+
+def _glyph_footprint_iou(design_oxdna, char, n=56):
+    from . import glyph2d
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        C = load(design_oxdna); C = C - C.mean(0)
+        w, V = np.linalg.eigh(np.cov(C.T)); order = np.argsort(w)[::-1]
+        P2 = C @ V[:, order[:2]]                              # PCA -> the letter plane (reliable)
+        P2 = P2 - P2.mean(0); P2 = P2 / (np.linalg.norm(P2, axis=1).max() or 1.0)  # rotation-invariant scale
+        tgt = glyph2d.glyph_raster(char, n)
+        best = 0.0
+        for ang in np.linspace(0, 2 * math.pi, 60, endpoint=False):
+            ca, sa = math.cos(ang), math.sin(ang); Rm = np.array([[ca, -sa], [sa, ca]])
+            for flip in (1.0, -1.0):
+                g = _raster_pts((P2 * np.array([flip, 1.0])) @ Rm.T, n, dil=1)
+                inter = (g & tgt).sum(); union = (g | tgt).sum()
+                best = max(best, inter / max(union, 1))
+    return float(best)
+
+
 # ---------------------------------------------------------------- public API
 def build_target(intent):
-    """intent: {'kind': 'sor'|'mesh', ...}. Returns a TargetSpec or None (no constructible target)."""
+    """intent: {'kind': 'sor'|'mesh'|'wireframe2d', ...}. Returns a TargetSpec or None."""
     kind = (intent or {}).get("kind")
+    if kind == "wireframe2d":
+        if not intent.get("glyph"):
+            return None
+        return TargetSpec("planar2d", None, float(intent.get("threshold", PLANAR2D_BOUND)),
+                          blind_to="2D footprint occupancy — ignores strand routing / crossover detail",
+                          intent=intent)
     if kind == "sor":
         shape = intent.get("shape", "sphere")
         fam = shape.lower().split("_")[0]
@@ -343,6 +385,14 @@ def score(design_oxdna, target):
                 "reason": "no target geometry constructible from intent (novel/unsupported)",
                 "descriptors": _descriptors(design_oxdna)}
     try:
+        if target.kind == "planar2d":
+            # 2D glyph footprint occupancy IoU (rotation-search aligned)
+            char = (target.intent or {}).get("glyph", "?")
+            iou = _glyph_footprint_iou(design_oxdna, char)
+            verdict = "OK" if iou >= target.threshold else "WRONG"
+            return {"iou": round(iou, 4), "verdict": verdict, "confidence": "footprint",
+                    "threshold": target.threshold, "kind": "planar2d", "glyph": char,
+                    "blind_to": target.blind_to, "intent": target.intent}
         if target.kind == "sor":
             # validated crisp gate: single-view revolution-axis silhouette hull-IoU vs 0.72
             iou, sym = _sor_iou(design_oxdna, target.cloud)

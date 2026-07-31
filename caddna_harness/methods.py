@@ -182,6 +182,31 @@ class NativeMesh(Method):
         return _normalize(out_dir, self.name, params)
 
 
+class NativeWireframe2D(Method):
+    name = "native_wireframe2d"; tool = "caddna-native"
+    geometry = "2D planar wireframe / glyph (pure-Python open A-trail)"
+    priority = 16   # the native PERDIX-2D port: preferred over the Rosetta PERDIX binary, no external tool
+
+    def applicable(self, intent):
+        return intent.get("kind") == "wireframe2d"
+
+    def param_grid(self, intent):
+        return [{"grid": 20, "min_edge_bp": 32}]
+
+    def emit(self, intent, params, out_dir):
+        from . import glyph2d
+        from .route import route_ply
+        os.makedirs(out_dir, exist_ok=True)
+        char = intent.get("glyph") or "A"
+        ply = os.path.join(out_dir, "target.ply")
+        try:
+            glyph2d.glyph_ply(char, ply, grid=params["grid"])
+            route_ply(ply, out_dir, min_edge_bp=params["min_edge_bp"], boundary="open")
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="native2d: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
 class PydaedalusMesh(Method):
     name = "pydaedalus_mesh"; tool = "pyDAEDALUS"; geometry = "arbitrary closed mesh"; priority = 20
 
@@ -316,7 +341,8 @@ def _find_cndo(output_root):
     return sorted(c, key=os.path.getmtime)[-1] if c else None
 
 
-REGISTRY = [DnaxisSor(), NativeMesh(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
+REGISTRY = [DnaxisSor(), NativeMesh(), NativeWireframe2D(), PydaedalusMesh(), Talos(), Perdix2D(),
+            CadnanoLattice()]
 
 
 def applicable_methods(intent):

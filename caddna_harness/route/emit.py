@@ -50,11 +50,14 @@ def _helix(P0, P1, n, phase=0.0):
     return out
 
 
-def build(verts, faces, min_edge_bp=44, seed=1):
+def build(verts, faces, min_edge_bp=44, seed=1, boundary="closed"):
     """Return (nucleotides, strands) where nucleotide = dict(pos,a1,a3,base,strand) and strands is a
-    list of nucleotide-index lists (5'->3'). Strand 0 is the scaffold routing the A-trail."""
+    list of nucleotide-index lists (5'->3'). Strand 0 is the scaffold routing the A-trail. `boundary`
+    is 'closed' (DAEDALUS mesh) or 'open' (PERDIX planar/2D); the doubled-edge Eulerian cover routes
+    both (doubling makes every vertex even-degree regardless of boundary), so it is recorded for the
+    downstream record but the placement is boundary-agnostic today."""
     rng = np.random.RandomState(seed)
-    r = route_atrail(verts, faces, min_edge_bp=min_edge_bp)
+    r = route_atrail(verts, faces, min_edge_bp=min_edge_bp, boundary=boundary)
     edges = edges_of_faces(faces)
     edge_bp = r["edge_bp"]
     # SCALE the mesh to physical size: the shortest edge's length must equal min_edge_bp * 0.34 nm, so
@@ -145,12 +148,12 @@ def write_oxdna(nts, strands, out_dir, box=200.0):
     return conf, top
 
 
-def route_ply(ply, out_dir, min_edge_bp=44):
+def route_ply(ply, out_dir, min_edge_bp=44, boundary="closed"):
     """Native mesh -> oxDNA: parse a .ply, route the A-trail, place geometry, emit oxDNA. No external
-    tool, no GPL, no binary. Returns a status dict (nt count, scaffold length, routing invariants)."""
+    tool, no GPL, no binary. boundary='open' for planar/2D (PERDIX) meshes. Returns a status dict."""
     from ..fidelity_target import _parse_ply
     V, F = _parse_ply(ply)
-    nts, strands, r = build(V, F, min_edge_bp=min_edge_bp)
+    nts, strands, r = build(V, F, min_edge_bp=min_edge_bp, boundary=boundary)
     conf, top = write_oxdna(nts, strands, out_dir)
     return {"ok": True, "oxdna": conf, "top": top, "n_nt": len(nts), "n_strands": len(strands),
             "scaffold_nt": len(strands[0]) if strands else 0, "routing": r}

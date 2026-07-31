@@ -38,8 +38,12 @@ def resolve_intent(prompt):
     for w in _POLY_WORDS:
         if w in p:
             return {"kind": "polyhedron", "shape": w, "prompt": prompt}
-    if any(w in p for w in ("letter", "planar", "2d wireframe", "flat panel", "tiling")):
-        return {"kind": "wireframe2d", "prompt": prompt}
+    # 2D planar GLYPH (native PERDIX): only when an actual character is named (letter 'A', glyph X) —
+    # a generic "flat panel"/"planar sheet" is NOT a glyph, so it must not default to a letter and pass.
+    gm = re.search(r"letter\s*['\"]?([A-Za-z0-9])['\"]?", prompt) \
+        or re.search(r"(?:glyph|character)\s*['\"]?([A-Za-z0-9])['\"]?", prompt)
+    if gm:
+        return {"kind": "wireframe2d", "glyph": gm.group(1).upper(), "prompt": prompt}
     if any(w in p for w in ("block", "slab", "solid", "brick", "lattice")):
         return {"kind": "lattice", "helix_len": 63, "prompt": prompt}
     return {"kind": "unknown", "prompt": prompt}
@@ -55,6 +59,8 @@ def _fidelity_target(intent):
     if k in ("mesh", "polyhedron"):
         # target = the same .ply the mesh methods route (synthesized once, reused)
         return None  # filled per-attempt below (the winner's own routed target)
+    if k == "wireframe2d":
+        return _fid.build_target({"kind": "wireframe2d", "glyph": intent.get("glyph", "A")})
     return None
 
 
