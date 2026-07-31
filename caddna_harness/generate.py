@@ -307,12 +307,15 @@ def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
     native A-trail engine plus any locally-available external backend. This is the shippable default
     — zero LLM, zero API key, and on a bare `pip install` (no repo, no binaries) zero external tools:
     it resolves the intent by keyword and routes to native_mesh, gating the build with shape fidelity.
-    Cost is zero (no model call); `model` only labels the (empty) cost meter."""
+    NB: the native engine makes NO model call — it does not use Opus or any LLM. `model` is ignored
+    for design (intent resolution is deterministic keyword matching); the result is labelled "native"
+    and cost is $0 so the output never falsely implies a model was used. To generate WITH a model, use
+    --backend agent (headless Claude CLI) or --backend sdk (Anthropic API)."""
     out_dir = out_dir or tempfile.mkdtemp(prefix="caddna_")
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     from . import router as _router
-    meter = CostMeter(model)                       # stays zero — the native engine makes no model call
+    meter = CostMeter(MODEL_DEFAULT)               # never charged — the native engine makes no model call
     res = _router.route(prompt, out_dir=out_dir, log=lambda *a: None)
     if res.get("ok"):
         w = res["winner"]
@@ -320,12 +323,12 @@ def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
         note = "native via %s (%s); fidelity %s [%d attempt(s): %s]" % (
             w["method"], w["tool"], fid.get("verdict", "?"), res.get("n_attempts", 0),
             ",".join(res.get("methods_tried", [])))
-        return GenResult(prompt=prompt, model=model, ok=True, scaffold_nt=w.get("scaffold_nt"),
+        return GenResult(prompt=prompt, model="native", ok=True, scaffold_nt=w.get("scaffold_nt"),
                          n_nt=w.get("n_nt"), design_dir=w.get("design_dir"), cost=meter.to_dict(),
                          notes=note, wall_s=time.time() - t0)
     bf = res.get("best_failed") or {}
     tail = (" (best iou %.2f via %s)" % (bf["iou"], bf.get("method")) if bf.get("iou") is not None else "")
-    return GenResult(prompt=prompt, model=model, ok=False, design_dir=out_dir, cost=meter.to_dict(),
+    return GenResult(prompt=prompt, model="native", ok=False, design_dir=out_dir, cost=meter.to_dict(),
                      notes="native: " + res.get("reason", "no fidelity-passing build") + tail,
                      wall_s=time.time() - t0)
 
