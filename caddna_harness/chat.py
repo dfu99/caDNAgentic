@@ -47,13 +47,21 @@ SYSTEM = (
 
 ANTHROPIC_TOOLS = [
     {"name": "design_shape",
-     "description": "Design a DNA-origami structure from a natural-language shape description "
-                    "(sphere/ellipsoid/tube/capsule/cone, a wireframe polyhedron like octahedron or "
-                    "dodecahedron, or a letter/glyph). Returns ok, method, nt count, scaffold length, "
-                    "fidelity verdict, and the output directory — or ok=false with the reason.",
+     "description": "Design a DNA-origami structure. `prompt` is a human-readable label; the OPTIONAL "
+                    "structured fields (kind/shape/aspect/...) give exact control and are what make an "
+                    "edit like 'more elongated' take effect — set aspect for elongation (1.0 round..2.6 "
+                    "long) and shape/kind for the exact geometry. Returns ok, method, nt count, scaffold "
+                    "length, fidelity verdict, and the output dir — or ok=false with the reason.",
      "input_schema": {"type": "object", "additionalProperties": False,
-                      "properties": {"prompt": {"type": "string",
-                                     "description": "the shape to build, e.g. \"a 40 nm sphere\" or \"letter 'A'\""}},
+                      "properties": {
+                          "prompt": {"type": "string", "description": "human-readable shape, e.g. \"a 40 nm sphere\""},
+                          "kind": {"type": "string", "enum": ["sor", "polyhedron", "wireframe2d", "lattice"]},
+                          "shape": {"type": "string", "description": "sor: sphere|ellipsoid|capsule|cone|"
+                                    "paraboloid|cylinder ; polyhedron: tetrahedron|cube|octahedron|"
+                                    "dodecahedron|icosahedron|cuboctahedron"},
+                          "aspect": {"type": "number", "description": "SoR elongation, 1.0 round..2.6 long"},
+                          "radius": {"type": "integer", "description": "SoR ring radius 8-22"},
+                          "glyph": {"type": "string", "description": "wireframe2d: one character A-Z/0-9"}},
                       "required": ["prompt"]}},
     {"name": "list_methods",
      "description": "List the design backends in the ledger and which are usable in this install.",
@@ -65,17 +73,40 @@ OLLAMA_TOOLS = [{"type": "function", "function": {k: v for k, v in t.items() if 
 
 
 # ---------------------------------------------------------------- tool implementations (shared)
-def _design_shape(prompt):
+_STRUCT_KEYS = ("kind", "shape", "aspect", "radius", "exponent", "glyph", "helix_len")
+
+
+def _design_shape(prompt, params=None):
+    """Build a shape and report ground-truth (nt / scaffold / fidelity). If the caller supplies
+    STRUCTURED params (kind/shape/aspect/...), route them directly — so elongation ('aspect') and an
+    exact shape/kind take effect. Otherwise fall back to keyword resolution of the prompt string. This
+    is what lets 'make it more elongated' actually change the design: the keyword resolver pins SoR
+    aspect at 1.0, so an edit MUST come through the structured path."""
     import tempfile
     from . import router
-    r = router.route(str(prompt), out_dir=tempfile.mkdtemp(prefix="cadchat_"), log=lambda *a: None)
+    params = params or {}
+    if params.get("kind"):
+        intent = {k: params[k] for k in _STRUCT_KEYS if params.get(k) is not None}
+        if intent.get("kind") == "sor":
+            if "aspect" in intent:
+                try: intent["aspect"] = max(0.5, min(3.0, float(intent["aspect"])))
+                except Exception: intent["aspect"] = 1.0
+            if "radius" in intent:
+                try: intent["radius"] = max(8, min(22, int(intent["radius"])))
+                except Exception: intent.pop("radius", None)
+        intent["prompt"] = str(prompt or intent.get("shape") or intent.get("kind") or "design")
+        arg = intent
+    else:
+        arg = str(prompt)
+    r = router.route(arg, out_dir=tempfile.mkdtemp(prefix="cadchat_"), log=lambda *a: None)
     if r.get("ok"):
         w = r["winner"]; fid = w.get("fidelity") or {}
         return {"ok": True, "method": w.get("method"), "tool": w.get("tool"), "n_nt": w.get("n_nt"),
                 "scaffold_nt": w.get("scaffold_nt"), "fidelity": fid.get("verdict"),
-                "score": fid.get("iou"), "design_dir": w.get("design_dir")}
+                "score": fid.get("iou", fid.get("egi_corr")), "design_dir": w.get("design_dir"),
+                "intent": r.get("intent")}
     return {"ok": False, "reason": r.get("reason", "no fidelity-passing build"),
-            "methods_tried": r.get("methods_tried")}
+            "methods_tried": r.get("methods_tried"), "best_failed": r.get("best_failed")}
 
 
 def _list_methods():
@@ -87,7 +118,7 @@ def _list_methods():
 def _dispatch(name, args):
     args = args or {}
     if name == "design_shape":
-        return _design_shape(args.get("prompt", ""))
+        return _design_shape(args.get("prompt", ""), args)
     if name == "list_methods":
         return _list_methods()
     return {"error": "unknown tool %r" % name}
@@ -103,6 +134,13 @@ def _ollama_up(url="http://localhost:11434/api/tags"):
 
 
 def _pick_backend():
+    # Prefer the Claude CLI: subscription auth, no API key, strongest reasoning — the default for a
+    # machine that already has `claude` (e.g. this one). Override with CADNAGENTIC_CHAT_BACKEND.
+    forced = os.environ.get("CADNAGENTIC_CHAT_BACKEND")
+    if forced in ("claude_cli", "sdk", "ollama"):
+        return forced
+    if _claude_cli_available():
+        return "claude_cli"
     if os.environ.get("ANTHROPIC_API_KEY"):
         try:
             import anthropic  # noqa: F401
@@ -217,18 +255,118 @@ def _run_ollama(model=None):
                 print(ui.cadnagentic_says("Couldn't build that natively: %s" % last.get("reason")))
 
 
+# ---------------------------------------------------------------- Claude CLI (subscription) chat
+# The default backend when the Claude CLI is on PATH: no API key, billed to the subscription. `claude
+# -p` can't run the SDK's native tool-call loop with our Python tools, so this drives it as a PLANNER —
+# each turn it returns a schema-constrained ACTION (design / list_methods / talk) with a structured
+# intent, and the SAME verified router builds it. Bounded plan->build->comment loop per user turn.
+CLI_ACTION_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["reply", "action"],
+    "properties": {
+        "reply": {"type": "string", "description": "what to say to the user this turn"},
+        "action": {"type": "string", "enum": ["design", "list_methods", "talk"],
+                   "description": "design=build/rebuild a shape (fill the fields); list_methods=show "
+                                  "backends; talk=just reply (no build)"},
+        "prompt": {"type": "string", "description": "human-readable label, e.g. 'a 40 nm sphere'"},
+        "kind": {"type": "string", "enum": ["sor", "polyhedron", "wireframe2d", "lattice"]},
+        "shape": {"type": "string", "description": "sor: sphere|ellipsoid|capsule|cone|paraboloid|"
+                  "cylinder ; polyhedron: tetrahedron|cube|octahedron|dodecahedron|icosahedron|cuboctahedron"},
+        "aspect": {"type": "number", "description": "SoR elongation, 1.0 round..2.6 long"},
+        "radius": {"type": "integer", "description": "SoR ring radius 8-22"},
+        "glyph": {"type": "string", "description": "wireframe2d: one character A-Z/0-9"},
+    },
+}
+
+CLI_SYSTEM = SYSTEM + (
+    "\n\nYou are called as a JSON PLANNER. Return ONLY the JSON object for the schema — never use tools "
+    "or read/write files. To BUILD or EDIT a shape set action='design' and fill kind+shape (aspect for "
+    "elongation, glyph for a letter). For an EDIT, copy the current design's intent (shown in STATE) and "
+    "change only what the user asked — remember aspect is how you elongate; nm size is a weak knob on the "
+    "native wireframe, so don't promise exact sizing. Use action='list_methods' to show backends, "
+    "action='talk' to just reply. After a build you'll see the real nt/scaffold/fidelity in the next "
+    "turn's STATE/history — comment on those actual numbers, and if a build came back WRONG or failed, "
+    "explain what was tried and suggest a concrete change."
+)
+
+
+def _claude_cli_available():
+    import shutil
+    from .paths import CLAUDE
+    return bool(shutil.which(CLAUDE) or shutil.which("claude"))
+
+
+def _run_claude_cli(model=None):
+    from .agent import run_agent
+    import tempfile as _t
+    model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "sonnet")
+    _welcome("Claude subscription · %s" % model)
+    history = []
+    last_intent = None
+    session_cost = 0.0
+    while True:
+        try:
+            user = input(ui.prompt("you › ")).strip()
+        except (EOFError, KeyboardInterrupt):
+            print(ui.dim("\nbye")); return 0
+        if not user:
+            continue
+        if user.lower().lstrip(":") in ("quit", "exit", "q"):
+            print(ui.dim("bye")); return 0
+        history.append("USER: " + user)
+        turn_cost = 0.0
+        for _ in range(4):                                   # bounded plan -> build -> comment loop
+            avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
+                              for m in _list_methods())
+            planner = ("BACKENDS: %s\nSTATE: %s\n%s\nReturn the JSON action."
+                       % (avail, json.dumps({"current_design_intent": last_intent}, default=str),
+                          "\n".join(history[-10:])))
+            run = run_agent(planner, model=model, schema=CLI_ACTION_SCHEMA, timeout=180,
+                            append_system=CLI_SYSTEM, cwd=_t.gettempdir())
+            turn_cost += run.cost.get("cost_usd") or 0.0
+            act = run.structured if (run.ok and run.structured) else None
+            if not act:
+                print("  " + ui.paint("(planner error: %s)" % (run.error or "no action"), ui.RED))
+                break
+            reply = (act.get("reply") or "").strip()
+            if reply:
+                print(ui.cadnagentic_says(reply)); history.append("ASSISTANT: " + reply)
+            action = act.get("action", "talk")
+            if action == "design":
+                args = {k: act.get(k) for k in ("prompt", "kind", "shape", "aspect", "radius", "glyph")
+                        if act.get(k) is not None}
+                out = _dispatch("design_shape", args)
+                print(ui.design_line(out))
+                if out.get("ok"):
+                    last_intent = out.get("intent") or last_intent
+                history.append("TOOL design_shape -> " + json.dumps(out, default=str)[:300])
+                continue
+            if action == "list_methods":
+                for m in _list_methods():
+                    print("  %s %-16s %s" % ("●" if m["available"] else "○", m["name"], m["geometry"]))
+                history.append("TOOL list_methods -> shown")
+                continue
+            break                                            # action == talk
+        session_cost += turn_cost
+        if turn_cost:
+            print("  " + ui.dim("· $%.4f this turn · $%.4f session" % (turn_cost, session_cost)))
+
+
 # ---------------------------------------------------------------- entry
 def run(require_backend=False):
-    """Launch the chat REPL. Falls back to the deterministic command shell if no LLM backend is
-    configured (unless require_backend, e.g. an explicit `cadnagentic chat`)."""
+    """Launch the chat REPL. Prefers the Claude CLI (subscription, no key); then the Anthropic SDK, then
+    local Ollama. Falls back to the deterministic command shell if no LLM backend is configured (unless
+    require_backend, e.g. an explicit `cadnagentic chat`)."""
     backend = _pick_backend()
+    if backend == "claude_cli":
+        return _run_claude_cli()
     if backend == "sdk":
         return _run_sdk()
     if backend == "ollama":
         return _run_ollama()
     msg = ("No chat LLM is configured. Enable one of:\n"
-           "  • Anthropic:  pip install caddna-harness[sdk]  and set ANTHROPIC_API_KEY\n"
-           "  • local:      run an Ollama model (`ollama serve`; set CADNAGENTIC_OLLAMA_MODEL)\n")
+           "  • Claude CLI:  install the `claude` CLI and sign in (subscription, no API key) — preferred\n"
+           "  • Anthropic:   pip install caddna-harness[sdk]  and set ANTHROPIC_API_KEY\n"
+           "  • local:       run an Ollama model (`ollama serve`; set CADNAGENTIC_OLLAMA_MODEL)\n")
     if require_backend:
         print(msg); return 1
     print(msg + "\nDropping into the deterministic command shell (no LLM needed).\n")
