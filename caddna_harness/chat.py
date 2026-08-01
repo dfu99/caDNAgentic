@@ -25,8 +25,8 @@ def _welcome(backend_label):
     body = [
         "%s Describe a shape in plain language — I build it with the native engine, fidelity-gated."
         % ui.paint("✦", ui.TEAL),
-        "  ask for a %s, a %s, or a %s · %s to quit"
-        % (ui.key("sphere"), ui.key("polyhedron"), ui.key("letter"), ui.key("/exit")),
+        "  ask for a %s, a %s, or a %s · %s for commands · %s to quit"
+        % (ui.key("sphere"), ui.key("polyhedron"), ui.key("letter"), ui.key("/help"), ui.key("/exit")),
         "",
         ui.kv("model", backend_label),
         ui.kv("methods", "%d native tools  %s" % (len(avail), ui.ready())),
@@ -124,6 +124,118 @@ def _dispatch(name, args):
     return {"error": "unknown tool %r" % name}
 
 
+# ---------------------------------------------------------------- slash commands (shared by all backends)
+# Claude-Code-style /cmd (also :cmd). Every chat loop routes input through _slash first, so the command
+# set is identical whichever LLM backend is driving. ctx is a mutable dict the loop shares with the
+# handler (model/backend/catalog/last-design/cost, plus a clear() the loop supplies for its own history).
+_MODEL_CHOICES = ("opus", "sonnet", "haiku", "fable")
+
+_SLASH_HELP = [
+    ("/help", "show these commands"),
+    ("/model [name]", "show or switch the planning model (%s, or a full id)" % ", ".join(_MODEL_CHOICES)),
+    ("/backends", "list the design backends and which are available here"),
+    ("/last", "show the last design (full JSON)"),
+    ("/report", "build + open the infographic report on the last design"),
+    ("/relax", "oxDNA-relax the last design (needs a configured GPU/oxDNA)"),
+    ("/cost", "token cost spent this session"),
+    ("/status", "model, backend, last design, and cost at a glance"),
+    ("/clear", "forget the conversation so far (keep the same session)"),
+    ("/exit", "quit  (also :quit, Ctrl-D)"),
+]
+
+
+def _print_help():
+    print(ui.dim("  commands — type /cmd or :cmd:"))
+    for c, d in _SLASH_HELP:
+        print("  " + ui.key(c.ljust(15)) + "  " + ui.dim(d))
+
+
+def _report_design(d):
+    """Build + open the single-design infographic for a chat design-result dict."""
+    import sys
+    import subprocess
+    from . import report_single
+    intent = d.get("intent") or {}
+    score = d.get("score")
+    fline = ("%.2f %s" % (score, d.get("fidelity", ""))).strip() if isinstance(score, (int, float)) \
+        else d.get("fidelity")
+    try:
+        info = report_single.build_report(d["design_dir"], prompt=intent.get("prompt", "design"),
+                                          shape=str(intent.get("shape", intent.get("kind", "design"))),
+                                          fidelity=fline)
+        html = info.get("html"); print("  report: %s" % html)
+        if html and os.path.exists(html):
+            subprocess.run(["open" if sys.platform == "darwin" else "xdg-open", html], capture_output=True)
+    except Exception as e:
+        print("  report failed: %s: %s" % (type(e).__name__, e))
+
+
+def _slash(line, ctx):
+    """Handle a /command or :command in ANY chat backend. Returns 'quit', 'handled', or None (not a
+    command → the caller routes the line as a design prompt). Mutates ctx in place."""
+    if not line or line[0] not in "/:":
+        return None
+    parts = line[1:].strip().split()
+    if not parts:
+        return None
+    cmd = parts[0].lower()
+    arg = parts[1] if len(parts) > 1 else None
+    if cmd in ("quit", "exit", "q"):
+        return "quit"
+    if cmd in ("help", "h", "?"):
+        _print_help(); return "handled"
+    if cmd == "model":
+        if arg:
+            ctx["model"] = arg
+            print("  " + ui.dim("model → ") + ui.key(arg))
+        else:
+            print("  " + ui.dim("model: ") + ui.key(ctx["model"])
+                  + ui.dim("   switch: /model " + " | ".join(_MODEL_CHOICES) + " (or a full id)"))
+        return "handled"
+    if cmd in ("backends", "methods"):
+        for m in ctx["catalog"]:
+            print("  %s %-16s %s" % ("●" if m["available"] else "○", m["name"], m["geometry"]))
+        return "handled"
+    if cmd in ("clear", "reset", "new"):
+        ctx["clear"](); print("  " + ui.dim("context cleared — fresh thread")); return "handled"
+    if cmd == "cost":
+        note = "" if ctx.get("metered", True) else ui.dim(" · (local model — not billed)")
+        print("  " + ui.dim("session: ") + "$%.4f" % ctx.get("cost", 0.0)
+              + ui.dim(" · %d turn(s)" % ctx.get("turns", 0)) + note)
+        return "handled"
+    if cmd == "status":
+        d = ctx.get("last") or {}
+        shp = (d.get("intent") or {}).get("shape") or (d.get("intent") or {}).get("kind")
+        print("  " + ui.kv("model", ui.key(ctx["model"])))
+        print("  " + ui.kv("backend", ctx.get("backend", "?")))
+        print("  " + ui.kv("last", ("%s · %s nt · fidelity %s" % (shp, d.get("n_nt"), d.get("fidelity"))
+                                     if d.get("ok") else "—")))
+        print("  " + ui.kv("cost", "$%.4f" % ctx.get("cost", 0.0)))
+        return "handled"
+    if cmd == "last":
+        print(json.dumps(ctx.get("last"), indent=2, default=str) if ctx.get("last")
+              else "  (nothing built yet)")
+        return "handled"
+    if cmd == "report":
+        d = ctx.get("last")
+        _report_design(d) if (d and d.get("ok")) else print("  build something first")
+        return "handled"
+    if cmd == "relax":
+        d = ctx.get("last")
+        if d and d.get("ok"):
+            from . import oxdna
+            print("  relaxing %s …" % d.get("design_dir"))
+            try:
+                print("  " + json.dumps(oxdna.relax_remote(d["design_dir"]), default=str)[:300])
+            except Exception as e:
+                print("  relax unavailable: %s" % e)
+        else:
+            print("  build something first")
+        return "handled"
+    print("  " + ui.dim("unknown command /%s — try /help" % cmd))
+    return "handled"
+
+
 # ---------------------------------------------------------------- backend selection
 def _ollama_up(url="http://localhost:11434/api/tags"):
     try:
@@ -155,10 +267,14 @@ def _pick_backend():
 # ---------------------------------------------------------------- Anthropic SDK chat
 def _run_sdk(model=None, max_tokens=1500):
     import anthropic
-    model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "claude-sonnet-5")
+    from .agent import resolve_model
+    from .core import CostMeter
+    model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "sonnet")
     client = anthropic.Anthropic()
-    _welcome("Anthropic · %s" % model)
+    _welcome("Anthropic API · %s" % model)
     messages = []
+    ctx = {"model": model, "backend": "Anthropic API", "catalog": _list_methods(),
+           "last": None, "cost": 0.0, "turns": 0, "metered": True, "clear": lambda: messages.clear()}
     while True:
         try:
             user = input(ui.prompt("you › ")).strip()
@@ -166,12 +282,21 @@ def _run_sdk(model=None, max_tokens=1500):
             print(ui.dim("\nbye")); return 0
         if not user:
             continue
-        if user.lower().lstrip(":/") in ("quit", "exit", "q"):
+        sig = _slash(user, ctx)
+        if sig == "quit":
             print(ui.dim("bye")); return 0
+        if sig == "handled":
+            continue
         messages.append({"role": "user", "content": user})
+        ctx["turns"] += 1
+        mid = resolve_model(ctx["model"])                    # alias (from /model) -> full id
         while True:
-            resp = client.messages.create(model=model, max_tokens=max_tokens, system=SYSTEM,
+            resp = client.messages.create(model=mid, max_tokens=max_tokens, system=SYSTEM,
                                           tools=ANTHROPIC_TOOLS, messages=messages)
+            try:
+                m = CostMeter(mid); m.add(resp.usage); ctx["cost"] += m.to_dict().get("cost_usd", 0.0)
+            except Exception:
+                pass
             messages.append({"role": "assistant", "content": resp.content})
             for b in resp.content:
                 if b.type == "text" and b.text.strip():
@@ -185,7 +310,7 @@ def _run_sdk(model=None, max_tokens=1500):
                 print("  " + ui.dim("· %s %s" % (b.name, json.dumps(b.input)[:48])))
                 out = _dispatch(b.name, b.input)
                 if b.name == "design_shape":
-                    print(ui.design_line(out))
+                    print(ui.design_line(out)); ctx["last"] = out
                 results.append({"type": "tool_result", "tool_use_id": b.id,
                                 "content": json.dumps(out, default=str)})
             messages.append({"role": "user", "content": results})
@@ -214,6 +339,9 @@ def _run_ollama(model=None):
     model = model or os.environ.get("CADNAGENTIC_OLLAMA_MODEL") or (avail[0] if avail else "llama3.1")
     _welcome("Ollama · %s · on-device" % model)
     messages = [{"role": "system", "content": SYSTEM}]
+    ctx = {"model": model, "backend": "Ollama (local, on-device)", "catalog": _list_methods(),
+           "last": None, "cost": 0.0, "turns": 0, "metered": False,
+           "clear": lambda: (messages.clear(), messages.append({"role": "system", "content": SYSTEM}))}
     while True:
         try:
             user = input(ui.prompt("you › ")).strip()
@@ -221,13 +349,17 @@ def _run_ollama(model=None):
             print(ui.dim("\nbye")); return 0
         if not user:
             continue
-        if user.lower().lstrip(":/") in ("quit", "exit", "q"):
+        sig = _slash(user, ctx)
+        if sig == "quit":
             print(ui.dim("bye")); return 0
+        if sig == "handled":
+            continue
         messages.append({"role": "user", "content": user})
+        ctx["turns"] += 1
         spoke = False; last = None
         for _ in range(8):                                   # bounded tool loop per user turn
             try:
-                msg = _ollama_call(messages, model)
+                msg = _ollama_call(messages, ctx["model"])
             except Exception as e:
                 print("  " + ui.paint("(ollama error: %s)" % e, ui.RED)); break
             messages.append(msg)
@@ -246,6 +378,8 @@ def _run_ollama(model=None):
                 last = _dispatch(name, args)
                 if name == "design_shape":
                     print(ui.design_line(last))
+                    if last.get("ok"):
+                        ctx["last"] = last
                 messages.append({"role": "tool", "content": json.dumps(last, default=str)})
         if not spoke and last is not None:                   # thinking-model fallback: don't leave silence
             if last.get("ok"):
@@ -302,7 +436,8 @@ def _run_claude_cli(model=None):
     _welcome("Claude subscription · %s" % model)
     history = []
     last_intent = None
-    session_cost = 0.0
+    ctx = {"model": model, "backend": "Claude subscription (claude -p)", "catalog": _list_methods(),
+           "last": None, "cost": 0.0, "turns": 0, "metered": True, "clear": lambda: history.clear()}
     while True:
         try:
             user = input(ui.prompt("you › ")).strip()
@@ -310,17 +445,21 @@ def _run_claude_cli(model=None):
             print(ui.dim("\nbye")); return 0
         if not user:
             continue
-        if user.lower().lstrip(":/") in ("quit", "exit", "q"):
+        sig = _slash(user, ctx)
+        if sig == "quit":
             print(ui.dim("bye")); return 0
+        if sig == "handled":
+            continue
         history.append("USER: " + user)
+        ctx["turns"] += 1
         turn_cost = 0.0
         for _ in range(4):                                   # bounded plan -> build -> comment loop
             avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
-                              for m in _list_methods())
+                              for m in ctx["catalog"])
             planner = ("BACKENDS: %s\nSTATE: %s\n%s\nReturn the JSON action."
                        % (avail, json.dumps({"current_design_intent": last_intent}, default=str),
                           "\n".join(history[-10:])))
-            run = run_agent(planner, model=model, schema=CLI_ACTION_SCHEMA, timeout=180,
+            run = run_agent(planner, model=ctx["model"], schema=CLI_ACTION_SCHEMA, timeout=180,
                             append_system=CLI_SYSTEM, cwd=_t.gettempdir())
             turn_cost += run.cost.get("cost_usd") or 0.0
             act = run.structured if (run.ok and run.structured) else None
@@ -338,6 +477,7 @@ def _run_claude_cli(model=None):
                 print(ui.design_line(out))
                 if out.get("ok"):
                     last_intent = out.get("intent") or last_intent
+                ctx["last"] = out
                 history.append("TOOL design_shape -> " + json.dumps(out, default=str)[:300])
                 continue
             if action == "list_methods":
@@ -346,9 +486,10 @@ def _run_claude_cli(model=None):
                 history.append("TOOL list_methods -> shown")
                 continue
             break                                            # action == talk
-        session_cost += turn_cost
+        ctx["cost"] += turn_cost
         if turn_cost:
-            print("  " + ui.dim("· $%.4f this turn · $%.4f session" % (turn_cost, session_cost)))
+            print("  " + ui.dim("· $%.4f this turn · $%.4f session  (/cost, /model, /help)"
+                                % (turn_cost, ctx["cost"])))
 
 
 # ---------------------------------------------------------------- entry
