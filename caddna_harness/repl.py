@@ -54,7 +54,7 @@ def run(out_root=None):
             print(ui.dim("\nbye")); return 0
         if not line:
             continue
-        low = line.lower().lstrip(":")
+        low = line.lower().lstrip(":/")   # accept both `:cmd` and Claude-Code-style `/cmd` (e.g. /exit)
         if low in ("quit", "exit", "q"):
             print(ui.dim("bye")); return 0
         if low in ("help", "?", "h"):

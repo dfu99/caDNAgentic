@@ -26,7 +26,7 @@ def _welcome(backend_label):
         "%s Describe a shape in plain language — I build it with the native engine, fidelity-gated."
         % ui.paint("✦", ui.TEAL),
         "  ask for a %s, a %s, or a %s · %s to quit"
-        % (ui.key("sphere"), ui.key("polyhedron"), ui.key("letter"), ui.key(":quit")),
+        % (ui.key("sphere"), ui.key("polyhedron"), ui.key("letter"), ui.key("/exit")),
         "",
         ui.kv("model", backend_label),
         ui.kv("methods", "%d native tools  %s" % (len(avail), ui.ready())),
@@ -166,7 +166,7 @@ def _run_sdk(model=None, max_tokens=1500):
             print(ui.dim("\nbye")); return 0
         if not user:
             continue
-        if user.lower().lstrip(":") in ("quit", "exit", "q"):
+        if user.lower().lstrip(":/") in ("quit", "exit", "q"):
             print(ui.dim("bye")); return 0
         messages.append({"role": "user", "content": user})
         while True:
@@ -221,7 +221,7 @@ def _run_ollama(model=None):
             print(ui.dim("\nbye")); return 0
         if not user:
             continue
-        if user.lower().lstrip(":") in ("quit", "exit", "q"):
+        if user.lower().lstrip(":/") in ("quit", "exit", "q"):
             print(ui.dim("bye")); return 0
         messages.append({"role": "user", "content": user})
         spoke = False; last = None
@@ -310,7 +310,7 @@ def _run_claude_cli(model=None):
             print(ui.dim("\nbye")); return 0
         if not user:
             continue
-        if user.lower().lstrip(":") in ("quit", "exit", "q"):
+        if user.lower().lstrip(":/") in ("quit", "exit", "q"):
             print(ui.dim("bye")); return 0
         history.append("USER: " + user)
         turn_cost = 0.0
