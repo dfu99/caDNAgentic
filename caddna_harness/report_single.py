@@ -1,248 +1,377 @@
 #!/usr/bin/env python3
-"""report_single -- a minimal, self-contained per-design report/infographic.
+"""report_single -- the CANONICAL caDNAgentic design-infographic for ONE design, standalone.
 
-Reads the standard native oxDNA layout for one design directory (design.oxdna +
-design.top, or the chimera.* fallback), computes the two numbers the PI cares about
-(total nucleotide count and the scaffold length = single longest strand), renders the
-nucleotide point-cloud as projected 2D views, and emits ONE self-contained HTML page
-with the PNG embedded as a base64 data URI.
+Faithful reproduction of the fixed report format the PI codified in scripts/design_infographic.py
+(2026-07-13) so it is reproducible instead of living in memory. ONE row, columns in this FIXED order:
 
-Pure Python + matplotlib + numpy. No repo layout, no scripts/ shell-out, no network,
-no headless-Chrome dependency (the multi-column PDF report in the original relied on
-Chrome; this standalone version writes HTML directly).
+  1. Trial / notes  -- trial name + one-line note (verdict / model choice)
+  2. Prompt         -- the verbatim natural-language request
+  3. Token cost     -- LLM generation cost (output tok · $ Opus-equiv), or an honest N/A
+  4. bp (scaffold)  -- SCAFFOLD strand length in nt ONLY (single longest strand); ds ~total shown as a
+                       sub-line, never double-counting the staple-hybridized dsDNA
+  5. Schematic      -- the goal shape (ideal surface-of-revolution or target polyhedron)
+  6. DNA-origami    -- the as-designed structure rendered from its oxDNA coordinates
+  7. Relaxed        -- the oxDNA-MD-relaxed structure (or an explicit "MD not run")
 
-Public API:
-    build_report(design_dir, prompt='', shape='', fidelity=None, out_html=None)
-        -> {'html': <path>, 'png': <path>}
+Rendered as a collision-free HTML table with base64-embedded images, so the page is self-contained.
+Standalone changes vs the repo script: the structure render is an in-package matplotlib render of the
+oxDNA coordinates (no collage_bunny / repo dependency), the report is written next to the design, and
+the PDF step (headless Chrome) is OPTIONAL -- the HTML (the deliverable the "report on it" convention
+opens) is always written. Pure Python + numpy + matplotlib.
+
+Public API (unchanged for callers):
+    build_report(design_dir, prompt='', shape='', fidelity=None, token=None, trial=None, notes=None,
+                 out_html=None, model=None) -> {'html', 'pdf', 'png', 'scaffold_nt', 'n_nt'}
 """
 import os
 import base64
 import datetime
+import tempfile
 
-__all__ = ["build_report", "scaffold_len_from_top", "load_positions"]
+TODAY = None  # stamped at call time (Date.now() is fine here — not a resumable workflow)
+
+# fixed column documentation, verbatim from the canonical format
+BP_RULE = ("<b>bp (scaffold only)</b>: the single longest strand in nt. Staples that hybridize to the "
+           "scaffold form dsDNA but are the SAME base pairs &mdash; not double-counted.")
+COLS_DOC = [
+    "<b>Trial &middot; notes</b>: experiment &middot; shape &middot; trial, plus a one-line note (verdict / model choice).",
+    "<b>Prompt</b>: the verbatim natural-language request that produced the design.",
+    "<b>Token cost</b>: LLM output tokens &middot; Opus-equivalent $ for generating this design (where metered).",
+    BP_RULE,
+    "<b>Schematic</b>: the goal shape (ideal surface-of-revolution or target mesh) &mdash; what was asked for.",
+    "<b>DNA-origami design</b>: the as-designed structure rendered from its oxDNA coordinates.",
+    "<b>Relaxed</b>: the same structure after oxDNA molecular-dynamics relaxation (or 'MD not run').",
+]
+
+_POLY = {"tetrahedron", "cube", "hexahedron", "octahedron", "dodecahedron", "icosahedron", "cuboctahedron"}
 
 
-# --------------------------------------------------------------------------- IO
+# ----------------------------------------------------------------------------- data
+def scaffold_len_from_top(top):
+    """bp the PI asked for: the SINGLE longest strand (the scaffold) in nt, plus the total nt from the
+    header -- NOT the doubled dsDNA count. oxDNA .top: line1='<N> <n_strands>'; each row='<strand> ..'."""
+    try:
+        counts, total = {}, None
+        with open(top) as f:
+            hdr = f.readline().split()
+            total = int(hdr[0]) if hdr else None
+            for line in f:
+                p = line.split()
+                if p:
+                    counts[p[0]] = counts.get(p[0], 0) + 1
+        return (max(counts.values()) if counts else None), total
+    except Exception:
+        return None, None
+
+
 def _pick(*cands):
-    """First candidate path that exists and is non-trivial in size."""
     for c in cands:
         if c and os.path.exists(c) and os.path.getsize(c) > 40:
             return c
     return None
 
 
-def scaffold_len_from_top(top):
-    """(scaffold_nt, total_nt) from an oxDNA .top file.
-
-    oxDNA topology format: line 1 = '<N_nucleotides> <n_strands>'; each subsequent
-    row = '<strand_id> <base> <3'_neighbor> <5'_neighbor>'. The scaffold is the single
-    LONGEST strand (in nt); the total is the header count (or the row count if absent).
-    Returns (None, None) on any failure.
-    """
+def _b64(path, maxw=220):
+    """Embed a PNG as a data URI, downsampled to maxw px (Pillow optional)."""
+    if not path or not os.path.exists(path) or os.path.getsize(path) < 200:
+        return None
+    data = open(path, "rb").read()
     try:
-        counts = {}
-        total = None
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(data))
+        if im.width > maxw:
+            h = max(1, int(im.height * maxw / im.width))
+            im = im.convert("RGB").resize((maxw, h), Image.LANCZOS)
+            buf = io.BytesIO(); im.save(buf, format="PNG", optimize=True); data = buf.getvalue()
+    except Exception:
+        pass
+    return "data:image/png;base64," + base64.b64encode(data).decode()
+
+
+# ----------------------------------------------------------------------------- renders
+def ideal_profile(shape, R=10.0):
+    """Ideal surface-of-revolution profile r(z) for the SCHEMATIC (goal-shape) column."""
+    import numpy as np
+    s = shape.lower()
+    if "ellip" in s:
+        a = 2.0; z = np.linspace(-a * R, a * R, 48); r = R * np.sqrt(np.maximum(1 - (z / (a * R)) ** 2, 0))
+    elif "capsule" in s:
+        L = 1.4 * R; z = np.linspace(-L - R, L + R, 64)
+        r = np.where(np.abs(z) <= L, R, np.sqrt(np.maximum(R * R - (np.abs(z) - L) ** 2, 0)))
+    elif "cyl" in s or "tube" in s:
+        L = 2.0 * R; z = np.linspace(-L, L, 40); r = np.full_like(z, R)
+    elif "cone" in s:
+        H = 2.2 * R; z = np.linspace(0, H, 44); r = R * np.maximum(1 - z / H, 0)
+    elif "parab" in s:
+        H = 2.0 * R; z = np.linspace(0, H, 44); r = R * np.sqrt(np.maximum(z / H, 0))
+    else:  # sphere (default)
+        z = np.linspace(-R, R, 44); r = np.sqrt(np.maximum(R * R - z * z, 0))
+    return z, r
+
+
+def render_ideal(shape, out, color="#7fb3ff"):
+    """Solid-revolved ideal schematic for curved shapes (matches the reference fidelity-render style)."""
+    import numpy as np, matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    z, r = ideal_profile(shape)
+    th = np.linspace(0, 2 * np.pi, 60); Z, T = np.meshgrid(z, th); Rr = np.tile(r, (len(th), 1))
+    fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111, projection="3d")
+    ax.plot_surface(Rr * np.cos(T), Rr * np.sin(T), Z, color=color, alpha=0.92, linewidth=0, shade=True)
+    m = max(abs(z).max(), r.max()) or 1
+    ax.set_xlim(-m, m); ax.set_ylim(-m, m); ax.set_zlim(z.min(), z.max())
+    ax.set_box_aspect((1, 1, (z.max() - z.min()) / (2 * m) + 0.01)); ax.axis("off"); ax.view_init(elev=12, azim=35)
+    fig.subplots_adjust(0, 0, 1, 1); fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+    return out if os.path.exists(out) else None
+
+
+def render_polyhedron_schematic(kind, out, color="#7fb3ff"):
+    """Goal-shape schematic for a faceted target: the ideal polyhedron surface."""
+    try:
+        import numpy as np, matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+        from . import polyhedra
+        V, F = polyhedra.polyhedron(kind, R=10.0)
+        V = np.asarray(V, float)
+        polys = [[V[i] for i in f] for f in F]
+        fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111, projection="3d")
+        pc = Poly3DCollection(polys, facecolor=color, edgecolor="#33507a", alpha=0.92, linewidths=0.6)
+        ax.add_collection3d(pc)
+        m = float(np.abs(V).max()) or 1
+        ax.set_xlim(-m, m); ax.set_ylim(-m, m); ax.set_zlim(-m, m); ax.set_box_aspect((1, 1, 1))
+        ax.axis("off"); ax.view_init(elev=16, azim=35)
+        fig.subplots_adjust(0, 0, 1, 1); fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+        return out if os.path.exists(out) else None
+    except Exception:
+        return None
+
+
+def _load_conf(conf):
+    import numpy as np
+    P, S = [], []
+    for l in open(conf).read().splitlines()[3:]:
+        p = l.split()
+        if len(p) >= 3:
+            try:
+                P.append([float(p[0]), float(p[1]), float(p[2])])
+            except Exception:
+                pass
+    return np.asarray(P) if P else None
+
+
+def _strand_ids(top, n):
+    ids = []
+    try:
         with open(top) as f:
-            hdr = f.readline().split()
-            if hdr:
-                try:
-                    total = int(hdr[0])
-                except ValueError:
-                    total = None
-            rows = 0
+            next(f, None)
             for line in f:
                 p = line.split()
                 if p:
-                    counts[p[0]] = counts.get(p[0], 0) + 1
-                    rows += 1
-        scaf = max(counts.values()) if counts else None
-        if total is None:
-            total = rows or None
-        return scaf, total
+                    ids.append(int(p[0]))
     except Exception:
-        return None, None
+        pass
+    return ids if len(ids) == n else None
 
 
-def load_positions(conf):
-    """Nx3 numpy array of nucleotide center-of-mass positions from a .oxdna/.conf file.
-
-    oxDNA configuration format: 3 header lines (t=..., b=..., E=...), then one line per
-    nucleotide with 15 floats; the first 3 are the position. Lines that don't parse as
-    >=3 floats are skipped, so stray headers are tolerated. Returns an empty array on
-    failure.
-    """
-    import numpy as np
-    pts = []
+def render_structure(top, conf, out):
+    """In-package as-designed / relaxed render from oxDNA coordinates (no collage_bunny). The single
+    longest strand (scaffold) is drawn in blue, staples in a warm hue, so the design reads at a glance."""
+    if os.path.exists(out) and os.path.getsize(out) > 2500:
+        return out
+    if not (top and conf and os.path.exists(top) and os.path.exists(conf)):
+        return None
     try:
-        with open(conf) as f:
-            for line in f:
-                s = line.split()
-                if len(s) < 3:
-                    continue
-                try:
-                    xyz = (float(s[0]), float(s[1]), float(s[2]))
-                except ValueError:
-                    # header line (t = 0, b = .., E = ..) -> skip
-                    continue
-                pts.append(xyz)
+        import numpy as np, matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        P = _load_conf(conf)
+        if P is None or len(P) < 4 or not np.isfinite(P).all():
+            return None
+        C = P - P.mean(0)
+        ids = _strand_ids(top, len(P))
+        fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111, projection="3d")
+        if ids:
+            from collections import Counter
+            scaf = Counter(ids).most_common(1)[0][0]
+            mask = np.array([i == scaf for i in ids])
+            ax.scatter(C[mask, 0], C[mask, 1], C[mask, 2], s=1.2, c="#2b6cb0", depthshade=True)
+            ax.scatter(C[~mask, 0], C[~mask, 1], C[~mask, 2], s=0.8, c="#e08a3c", alpha=0.7, depthshade=True)
+        else:
+            ax.scatter(C[:, 0], C[:, 1], C[:, 2], s=1.0, c="#2b6cb0", depthshade=True)
+        m = float(np.abs(C).max()) or 1
+        ax.set_xlim(-m, m); ax.set_ylim(-m, m); ax.set_zlim(-m, m); ax.set_box_aspect((1, 1, 1))
+        ax.axis("off"); ax.view_init(elev=16, azim=35)
+        fig.subplots_adjust(0, 0, 1, 1); fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+        return out if os.path.exists(out) and os.path.getsize(out) > 2500 else None
     except Exception:
-        return np.zeros((0, 3))
-    return np.asarray(pts, dtype=float) if pts else np.zeros((0, 3))
-
-
-# ----------------------------------------------------------------------- render
-def render_views(P, out, color="#2b6cb0"):
-    """Render the nucleotide cloud P (Nx3) as a 3D scatter plus 3 orthographic
-    projections (XY / XZ / YZ) into a single PNG. Returns out or None."""
-    import numpy as np
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401  (registers 3d projection)
-
-    if P is None or len(P) == 0:
         return None
 
-    # center + scale to oxDNA length units (1 unit ~= 0.8518 nm)
-    c = P.mean(axis=0)
-    Q = P - c
-    span = float(np.abs(Q).max()) or 1.0
 
-    fig = plt.figure(figsize=(8.0, 2.6), dpi=120)
-    fig.patch.set_facecolor("white")
-
-    ax0 = fig.add_subplot(1, 4, 1, projection="3d")
-    ax0.scatter(Q[:, 0], Q[:, 1], Q[:, 2], s=2, c=color, alpha=0.55, linewidths=0)
-    ax0.set_title("3D", fontsize=8)
-    ax0.set_box_aspect((1, 1, 1))
-    ax0.set_xlim(-span, span); ax0.set_ylim(-span, span); ax0.set_zlim(-span, span)
-    ax0.view_init(elev=18, azim=35)
-    ax0.set_xticks([]); ax0.set_yticks([]); ax0.set_zticks([])
-
-    for idx, (i, j, lbl) in enumerate([(0, 1, "XY"), (0, 2, "XZ"), (1, 2, "YZ")], start=2):
-        ax = fig.add_subplot(1, 4, idx)
-        ax.scatter(Q[:, i], Q[:, j], s=2, c=color, alpha=0.55, linewidths=0)
-        ax.set_title(lbl, fontsize=8)
-        ax.set_aspect("equal", "box")
-        ax.set_xlim(-span, span); ax.set_ylim(-span, span)
-        ax.set_xticks([]); ax.set_yticks([])
-
-    fig.tight_layout(pad=0.4)
-    fig.savefig(out, dpi=120, facecolor="white")
-    plt.close(fig)
-    return out if (os.path.exists(out) and os.path.getsize(out) > 500) else None
+# ----------------------------------------------------------------------------- HTML (canonical 7-col)
+def _find_browser():
+    import shutil
+    env = os.environ.get("CADDNA_CHROME")
+    if env and os.path.exists(env):
+        return env
+    for c in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge"):
+        if shutil.which(c):
+            return shutil.which(c)
+    for app in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                "/Applications/Chromium.app/Contents/MacOS/Chromium",
+                "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"):
+        if os.path.exists(app):
+            return app
+    return None
 
 
-def _b64_png(path):
-    if not path or not os.path.exists(path):
-        return None
-    return "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode()
-
-
-def _esc(s):
-    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
-
-
-# ------------------------------------------------------------------------ HTML
 _CSS = """<style>
+ @page { size: A4 landscape; margin: 10mm 8mm 12mm; }
  * { box-sizing: border-box; }
- body { font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; color:#1a1a1a;
-        margin:0; padding:28px; background:#f7f9fc; }
- .card { max-width:900px; margin:0 auto; background:#fff; border:1px solid #e2e7ee;
-         border-radius:10px; padding:24px 28px; box-shadow:0 1px 4px rgba(20,50,90,.06); }
- h1 { font-size:20px; color:#12335c; margin:0 0 2px; }
- .sub2 { color:#666; font-size:12px; margin:0 0 16px; }
- .prompt { background:#eef3fb; border-left:4px solid #12335c; padding:10px 14px;
-           border-radius:4px; font-style:italic; color:#233; font-size:13px; margin:0 0 16px; }
- .stats { display:flex; flex-wrap:wrap; gap:14px; margin:0 0 18px; }
- .stat { flex:1 1 140px; background:#f2f6fc; border:1px solid #dde6f3; border-radius:8px;
-         padding:10px 14px; }
- .stat .k { font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:#5a6b82; }
- .stat .v { font-size:20px; font-weight:700; color:#12335c; margin-top:2px; }
- .stat .u { font-size:11px; color:#7a8698; font-weight:400; }
- .fig img { max-width:100%; border:1px solid #e2e7ee; border-radius:6px; }
- .na { color:#b33; font-style:italic; }
- .foot { color:#8a94a3; font-size:10px; margin-top:16px; }
+ body { font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; color:#1a1a1a; margin:0; font-size:10px; padding:14px 18px; }
+ h1 { font-size:19px; color:#12335c; margin:0 0 2px; }
+ .sub2 { color:#555; font-size:11px; margin:0 0 6px; }
+ .caveat { background:#eef3fb; border-left:4px solid #12335c; padding:7px 12px; border-radius:4px; margin:6px 0 10px; font-size:10px; }
+ .caveat ul { margin:3px 0 0; padding-left:18px; } .caveat li { margin:1px 0; }
+ table { border-collapse:collapse; width:100%; table-layout:fixed; }
+ col.c-trial{width:14%} col.c-prompt{width:15%} col.c-tok{width:8%} col.c-bp{width:7%}
+ col.c-img{width:18.66%}
+ thead th { background:#12335c; color:#fff; text-align:left; padding:5px 6px; font-size:9.5px; }
+ td { border:1px solid #dde3ec; padding:5px 6px; vertical-align:top; }
+ td.trial { font-size:9.6px; color:#12335c; }
+ td.prompt { font-size:9.4px; color:#233; font-style:italic; }
+ td.tok { font-size:9.4px; font-weight:600; color:#7a4d00; }
+ td.bp { font-size:10px; color:#1a5b34; text-align:center; }
+ td.img { text-align:center; padding:3px; }
+ td.img img { max-width:100%; max-height:170px; border:1px solid #e2e7ee; border-radius:4px; }
+ .na { color:#b33; font-size:9px; font-style:italic; }
+ .notes { color:#666; font-size:9px; font-style:normal; }
+ .sub { color:#888; font-size:8px; }
+ .foot { color:#888; font-size:8.5px; margin-top:10px; }
 </style>"""
 
-
-def _html_page(title, subtitle, prompt, shape, scaf, nnt, fidelity, img_uri):
-    def stat(k, v, u=""):
-        vv = v if v not in (None, "") else "<span class='na'>&mdash;</span>"
-        uu = ("<span class='u'> %s</span>" % u) if (u and v not in (None, "")) else ""
-        return "<div class='stat'><div class='k'>%s</div><div class='v'>%s%s</div></div>" % (k, vv, uu)
-
-    stats = [
-        stat("Nucleotides", nnt, "nt total"),
-        stat("Scaffold", scaf, "nt (longest strand)"),
-        stat("Shape", _esc(shape) if shape else None),
-    ]
-    if fidelity is not None:
-        stats.append(stat("Fidelity", fidelity))
-
-    prompt_html = ("<div class='prompt'>&ldquo;%s&rdquo;</div>" % _esc(prompt)) if prompt else ""
-    fig_html = ("<div class='fig'><img src='%s' alt='nucleotide positions'></div>" % img_uri
-                if img_uri else "<div class='fig na'>no coordinates to render</div>")
-
-    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-            "<title>%s</title>%s</head><body><div class='card'>"
-            "<h1>%s</h1><p class='sub2'>%s</p>%s"
-            "<div class='stats'>%s</div>%s"
-            "<p class='foot'>caDNAgentic &middot; report_single &middot; %s</p>"
-            "</div></body></html>") % (
-                _esc(title), _CSS, _esc(title), _esc(subtitle),
-                prompt_html, "".join(stats), fig_html,
-                datetime.date.today().isoformat())
+_THEAD = ('<table><colgroup><col class="c-trial"><col class="c-prompt"><col class="c-tok">'
+          '<col class="c-bp"><col class="c-img"><col class="c-img"><col class="c-img"></colgroup>'
+          '<thead><tr><th>Trial &middot; notes</th><th>Prompt</th><th>Token cost</th>'
+          '<th>bp (scaffold&nbsp;only)</th><th>Schematic (goal)</th><th>DNA-origami design</th>'
+          '<th>Relaxed (oxDNA MD)</th></tr></thead><tbody>')
 
 
-# ------------------------------------------------------------------------- API
-def build_report(design_dir, prompt="", shape="", fidelity=None, out_html=None):
-    """Build a self-contained single-design HTML report + PNG.
+def _row_html(row):
+    def imgcell(path, na):
+        u = _b64(path)
+        return ('<img src="%s">' % u) if u else ('<span class="na">%s</span>' % na)
+    scaf, nnt = row.get("scaffold_nt"), row.get("n_nt")
+    bp = ("<b>%s</b> nt" % scaf) if scaf else "&mdash;"
+    bp_sub = ("<br><span class='sub'>ds ~%s nt total</span>" % nnt) if nnt else ""
+    notes = row.get("notes") or ""
+    return ("<tr>"
+            '<td class="trial"><b>%s</b>%s</td>'
+            '<td class="prompt">%s</td>'
+            '<td class="tok">%s</td>'
+            '<td class="bp">%s%s</td>'
+            '<td class="img">%s</td>'
+            '<td class="img">%s</td>'
+            '<td class="img">%s</td>'
+            "</tr>" % (
+                row.get("trial", ""),
+                ("<br><span class='notes'>%s</span>" % notes) if notes else "",
+                row.get("prompt", "") or "<span class='na'>&mdash;</span>",
+                row.get("token_cost", "") or "<span class='na'>&mdash;</span>",
+                bp, bp_sub,
+                imgcell(row.get("schematic"), "n/a"),
+                imgcell(row.get("design"), "no design"),
+                imgcell(row.get("relaxed"), "MD not run")))
 
-    Reads design_dir/design.oxdna + design.top (falls back to chimera.*), computes the
-    total nt count and scaffold length (longest strand), renders the nucleotide cloud as
-    projected views, and writes a standalone HTML page with the PNG embedded.
 
-    Returns {'html': <path or None>, 'png': <path or None>}.
-    """
+def _build_html(rows, title, subtitle, caveats, out_html, make_pdf=True):
+    cav = "".join("<li>" + c + "</li>" for c in caveats)
+    html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + title + '</title>'
+            + _CSS + '</head><body>'
+            + '<h1>' + title + '</h1>'
+            + '<p class="sub2">' + subtitle + '</p>'
+            + '<div class="caveat"><b>How to read every row</b> &mdash; columns are fixed across all '
+              'caDNAgentic reports:<ul>' + cav + '</ul></div>'
+            + _THEAD + "".join(_row_html(r) for r in rows) + '</tbody></table>'
+            + '<p class="foot">caDNAgentic &middot; design-infographic &middot; ' + TODAY
+            + ' &middot; bp = single scaffold strand (staple-hybridized dsDNA NOT double-counted).</p>'
+            + '</body></html>')
+    with open(out_html, "w") as f:
+        f.write(html)
+    out_pdf = None
+    if make_pdf:
+        browser = _find_browser()
+        if browser:
+            import subprocess
+            pdf = os.path.splitext(out_html)[0] + ".pdf"
+            try:
+                subprocess.run([browser, "--headless", "--disable-gpu", "--no-sandbox",
+                                "--no-pdf-header-footer", "--print-to-pdf=" + pdf, "file://" + out_html],
+                               capture_output=True, text=True, timeout=120)
+                if os.path.exists(pdf) and os.path.getsize(pdf) > 3000:
+                    out_pdf = pdf
+            except Exception:
+                pass
+    return out_html, out_pdf
+
+
+# ----------------------------------------------------------------------------- single-design adapter
+def build_report(design_dir, prompt="", shape="", fidelity=None, token=None, trial=None, notes=None,
+                 out_html=None, model=None):
+    """The nominal caDNAgentic report on ONE design dir, in the canonical fixed 7-column format:
+    Trial·notes | Prompt | Token cost | bp (scaffold) | Schematic (goal) | Design | Relaxed. Fills
+    what exists and honestly marks what's missing ("no design" / "MD not run"). Writes a self-contained
+    HTML next to the design (+ a PDF if a Chromium-family browser is present)."""
+    global TODAY
+    TODAY = datetime.date.today().isoformat()
     d = os.path.abspath(design_dir)
+    stem = os.path.basename(d.rstrip("/")) or "design"
+    cache = tempfile.mkdtemp(prefix="cadreport_")
+
     top = _pick(os.path.join(d, "design.top"), os.path.join(d, "chimera.top"))
     conf = _pick(os.path.join(d, "design.oxdna"), os.path.join(d, "chimera.oxdna"),
                  os.path.join(d, "design.conf"), os.path.join(d, "chimera.conf"))
-
     scaf, nnt = scaffold_len_from_top(top) if top else (None, None)
-    stem = os.path.basename(d.rstrip(os.sep)) or "design"
 
-    png = None
-    if conf:
-        P = load_positions(conf)
-        png_path = os.path.join(d, "report_single_%s.png" % stem)
-        png = render_views(P, png_path)
+    # 5. schematic (goal shape): polyhedron target if faceted, else the ideal SoR profile
+    sk = (shape or "").lower().split("_")[0]
+    if sk in _POLY:
+        sch = render_polyhedron_schematic(sk, os.path.join(cache, "ideal.png"))
+    else:
+        sch = render_ideal(shape or "sphere", os.path.join(cache, "ideal.png"))
+    # 6. as-designed model  7. relaxed model (only if MD has been run)
+    design = render_structure(top, conf, os.path.join(cache, "design.png")) if (top and conf) else None
+    rt = _pick(os.path.join(d, "relaxed.top"), top)
+    rc = _pick(os.path.join(d, "relaxed.conf"), os.path.join(d, "relax_last.conf"),
+               os.path.join(d, "min_last.conf"))
+    relaxed = render_structure(rt, rc, os.path.join(cache, "relax.png")) if (rt and rc) else None
 
-    if out_html is None:
-        out_html = os.path.join(d, "report_single_%s.html" % stem)
-
-    title = "Design report -- %s" % stem
-    subtitle = ("One design, native oxDNA layout: prompt, resolved shape, scaffold length. %s"
-                % datetime.date.today().isoformat())
-    html = _html_page(title, subtitle, prompt, shape, scaf, nnt, fidelity, _b64_png(png))
-
-    with open(out_html, "w") as f:
-        f.write(html)
-
-    return {"html": out_html, "png": png}
-
-
-if __name__ == "__main__":
-    import argparse
-    import json
-    ap = argparse.ArgumentParser(description="single-design oxDNA report/infographic")
-    ap.add_argument("design_dir")
-    ap.add_argument("--prompt", default="")
-    ap.add_argument("--shape", default="")
-    ap.add_argument("--fidelity", default=None)
-    ap.add_argument("--out", default=None)
-    a = ap.parse_args()
-    print(json.dumps(build_report(a.design_dir, prompt=a.prompt, shape=a.shape,
-                                  fidelity=a.fidelity, out_html=a.out), indent=2))
+    note = notes
+    if note is None:
+        bits = []
+        if fidelity:
+            bits.append("fidelity %s" % fidelity)
+        bits.append("as-designed" if relaxed else "MD not run yet")
+        note = " &middot; ".join(bits)
+    row = {
+        "trial": trial or ("%s &middot; %s" % (stem, (sk or "design"))),
+        "notes": note,
+        "prompt": prompt or "&mdash;",
+        "token_cost": token or ("0 tok &middot; $0 &middot; native (no LLM)" if not model
+                                else "n/a"),
+        "scaffold_nt": scaf, "n_nt": nnt,
+        "schematic": sch, "design": design, "relaxed": relaxed,
+    }
+    caveats = list(COLS_DOC) + [
+        "<b>This report</b>: one freshly-generated design in the fixed caDNAgentic format; columns with "
+        "no data yet are marked honestly (\"no design\" / \"MD not run\") rather than left blank."]
+    title = "Design report &mdash; %s" % stem
+    subtitle = ("One design, the nominal caDNAgentic format: prompt &rarr; schematic &rarr; as-designed "
+                "&rarr; relaxed, with scaffold bp. %s." % TODAY)
+    out_html = out_html or os.path.join(d, "report_%s.html" % stem)
+    html, pdf = _build_html([row], title, subtitle, caveats, out_html)
+    return {"ok": bool(html), "html": html, "pdf": pdf, "png": design,
+            "scaffold_nt": scaf, "n_nt": nnt,
+            "design_rendered": bool(design), "relaxed_rendered": bool(relaxed)}
