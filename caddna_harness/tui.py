@@ -11,6 +11,7 @@ read_input(commands, key) is the single entry point the chat/shell loops call in
   - command history (↑/↓) and fish-style auto-suggest from history,
   - a persistent bottom hint bar.
 """
+import os
 import sys
 
 from . import ui
@@ -99,3 +100,91 @@ def read_input(commands, key="chat", label="cadnagentic"):
                     '<b>/exit</b> quit   <hint>↑↓ history · tab to complete</hint>')
 
     return sess.prompt(message, bottom_toolbar=toolbar)
+
+
+def fullscreen_available():
+    """Whether to use the full-screen chat (input pinned at the bottom). Same conditions as the rich
+    input, unless CADNAGENTIC_NO_FULLSCREEN is set (then use the inline framed prompt instead)."""
+    return rich_available() and os.environ.get("CADNAGENTIC_NO_FULLSCREEN") not in ("1", "true")
+
+
+def run_fullscreen_chat(turn, commands, model_label=""):
+    """Claude-Code-style full-screen chat: the transcript scrolls in a top pane and the input box is
+    PINNED to the bottom. `turn(user_text) -> 'quit'|None` runs one turn and PRINTS its output normally;
+    that stdout is captured and appended to the transcript, so the chat's existing print()s need no
+    rewiring. Synchronous per turn (the screen refreshes when the turn completes)."""
+    import io
+    import re
+    from contextlib import redirect_stdout
+    from prompt_toolkit import Application
+    from prompt_toolkit.layout import Layout
+    from prompt_toolkit.layout.containers import HSplit
+    from prompt_toolkit.widgets import TextArea, Frame
+    from prompt_toolkit.key_binding import KeyBindings
+    from prompt_toolkit.completion import Completer, Completion
+    from prompt_toolkit.styles import Style
+
+    ESC = re.compile(r"\033\[[0-9;]*m")
+    transcript = TextArea(
+        read_only=True, scrollbar=True, focusable=True, wrap_lines=True,
+        text="  cadnagentic — describe a shape (\"a 30 nm sphere\", \"an octahedron\", \"letter A\"), "
+             "then refine it.  /help for commands · /exit to quit\n")
+
+    class SlashCompleter(Completer):
+        def get_completions(self, document, complete_event):
+            t = document.text_before_cursor
+            if not t.startswith("/"):
+                return
+            for name, desc in commands:
+                if name.startswith(t) and name != t:
+                    yield Completion(name, start_position=-len(t), display=name, display_meta=desc)
+
+    input_area = TextArea(height=1, multiline=False, prompt="❯ ", wrap_lines=False,
+                          completer=SlashCompleter(), complete_while_typing=True)
+
+    def emit(text):
+        transcript.text += ESC.sub("", text) + "\n"
+        transcript.buffer.cursor_position = len(transcript.text)      # keep scrolled to the bottom
+
+    def on_accept(buff):
+        user = buff.text.strip()
+        input_area.text = ""
+        if not user:
+            return
+        emit("\nyou › " + user)
+        if user.lower().lstrip("/:") in ("quit", "exit", "q"):
+            app.exit(); return
+        cap = io.StringIO()
+        r = None
+        try:
+            with redirect_stdout(cap):
+                r = turn(user)
+        except Exception as e:
+            cap.write("  error: %s: %s\n" % (type(e).__name__, e))
+        out = cap.getvalue().rstrip("\n")
+        if out:
+            emit(out)
+        if r == "quit":
+            app.exit()
+
+    input_area.accept_handler = on_accept
+
+    kb = KeyBindings()
+
+    @kb.add("c-c")
+    @kb.add("c-d")
+    def _(event):
+        event.app.exit()
+
+    style = Style.from_dict({
+        "frame.border": "#2fe0b8",
+        "frame.label": "#2fe0b8 bold",
+        "completion-menu.completion": "bg:#12335c #c3ccd6",
+        "completion-menu.completion.current": "bg:#2fe0b8 #06120c bold",
+        "completion-menu.meta.completion": "bg:#16202b #8aa0b4",
+    })
+    root = HSplit([transcript, Frame(input_area, title="cadnagentic · %s" % model_label)])
+    app = Application(layout=Layout(root, focused_element=input_area), full_screen=True,
+                      key_bindings=kb, style=style, mouse_support=True)
+    app.run()
+    return 0

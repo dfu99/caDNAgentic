@@ -504,79 +504,96 @@ def _claude_cli_available():
     return bool(shutil.which(CLAUDE) or shutil.which("claude"))
 
 
-def _run_claude_cli(model=None):
+def _claude_process_turn(user, ctx, sess):
+    """One chat turn (planner -> build -> comment), printing output normally. In full-screen mode that
+    stdout is routed into the transcript pane; inline it just prints. Kept as a standalone function so
+    both the inline loop and the full-screen app drive the identical turn logic."""
     from .agent import run_agent
     import tempfile as _t
+    ctx["turns"] += 1
+    turn_cost = 0.0
+    pending = "USER: " + user
+    for _ in range(4):                                   # bounded plan -> build -> comment loop
+        if sess["id"] is None:                           # first turn of a (new) session: full framing
+            avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
+                              for m in ctx["catalog"])
+            run = run_agent("BACKENDS: %s\n%s\nReturn the JSON action." % (avail, pending),
+                            model=ctx["model"], schema=CLI_ACTION_SCHEMA, timeout=180,
+                            append_system=CLI_SYSTEM, cwd=_t.gettempdir())
+        else:                                            # resume: the model already holds the thread
+            run = run_agent(pending + "\nReturn the JSON action.", model=ctx["model"],
+                            schema=CLI_ACTION_SCHEMA, timeout=180, resume=sess["id"], cwd=_t.gettempdir())
+        turn_cost += run.cost.get("cost_usd") or 0.0
+        if run.session_id:
+            sess["id"] = run.session_id
+        act = run.structured if (run.ok and run.structured) else None
+        if not act:
+            print("  " + ui.paint("(planner error: %s)" % (run.error or "no action"), ui.RED))
+            if not run.ok:
+                sess["id"] = None                        # drop a broken session; next turn is fresh
+            break
+        reply = (act.get("reply") or "").strip()
+        if reply:
+            print(ui.cadnagentic_says(reply))
+        action = act.get("action", "talk")
+        if action == "design":
+            args = {k: act.get(k) for k in ("prompt", "kind", "shape", "aspect", "radius", "glyph")
+                    if act.get(k) is not None}
+            _inject_scaffold(args, ctx)
+            out = _dispatch("design_shape", args)
+            _echo_intent(out, args)
+            print(ui.design_line(out))
+            _echo_scaffold(out, ctx)
+            ctx["last"] = out
+            pending = ("TOOL design_shape built -> " + json.dumps(out, default=str)[:320]
+                       + " . Comment on the actual numbers for the user, or continue.")
+            continue
+        if action == "list_methods":
+            for m in _list_methods():
+                print("  %s %-16s %s" % ("●" if m["available"] else "○", m["name"], m["geometry"]))
+            pending = "TOOL list_methods -> shown to the user."
+            continue
+        break                                            # action == talk
+    ctx["cost"] += turn_cost
+    if turn_cost:
+        print("  " + ui.dim("· $%.4f this turn · $%.4f session  (/cost, /model, /help)"
+                            % (turn_cost, ctx["cost"])))
+
+
+def _run_claude_cli(model=None):
     model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "sonnet")
-    _welcome("Claude subscription · %s · stateful" % model)
-    # sess["id"] holds the claude session_id: None => open a FRESH session next call; otherwise resume
-    # it so the model keeps the whole conversation server-side (no re-sending truncated history each
-    # turn — coherent multi-turn, cache-warm). /clear just drops the id to start a new thread.
+    # sess["id"] = the claude session_id: None => open a FRESH session; else resume it so the model
+    # keeps the whole conversation server-side (coherent, cache-warm). /clear drops it (new thread).
     sess = {"id": None}
     ctx = {"model": model, "backend": "Claude subscription (claude -p, resumed session)",
            "catalog": _list_methods(), "last": None, "cost": 0.0, "turns": 0, "metered": True,
            "clear": lambda: sess.__setitem__("id", None)}
-    while True:
-        try:
-            user = tui.read_input(_CHAT_COMMANDS, key="chat").strip()
-        except (EOFError, KeyboardInterrupt):
-            print(ui.dim("\nbye")); return 0
+
+    def turn(user):
+        """Drive one turn: a /command (via _slash) or the planner loop. Returns 'quit' to exit."""
+        user = (user or "").strip()
         if not user:
-            continue
+            return None
         sig = _slash(user, ctx)
         if sig == "quit":
-            print(ui.dim("bye")); return 0
+            return "quit"
         if sig == "handled":
-            continue
-        ctx["turns"] += 1
-        turn_cost = 0.0
-        pending = "USER: " + user                            # the new information to hand the model
-        for _ in range(4):                                   # bounded plan -> build -> comment loop
-            if sess["id"] is None:                           # first turn of a (new) session: full framing
-                avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
-                                  for m in ctx["catalog"])
-                run = run_agent("BACKENDS: %s\n%s\nReturn the JSON action." % (avail, pending),
-                                model=ctx["model"], schema=CLI_ACTION_SCHEMA, timeout=180,
-                                append_system=CLI_SYSTEM, cwd=_t.gettempdir())
-            else:                                            # resume: the model already holds the thread
-                run = run_agent(pending + "\nReturn the JSON action.", model=ctx["model"],
-                                schema=CLI_ACTION_SCHEMA, timeout=180, resume=sess["id"], cwd=_t.gettempdir())
-            turn_cost += run.cost.get("cost_usd") or 0.0
-            if run.session_id:
-                sess["id"] = run.session_id
-            act = run.structured if (run.ok and run.structured) else None
-            if not act:
-                print("  " + ui.paint("(planner error: %s)" % (run.error or "no action"), ui.RED))
-                if not run.ok:
-                    sess["id"] = None                        # drop a broken session; next turn is fresh
-                break
-            reply = (act.get("reply") or "").strip()
-            if reply:
-                print(ui.cadnagentic_says(reply))
-            action = act.get("action", "talk")
-            if action == "design":
-                args = {k: act.get(k) for k in ("prompt", "kind", "shape", "aspect", "radius", "glyph")
-                        if act.get(k) is not None}
-                _inject_scaffold(args, ctx)
-                out = _dispatch("design_shape", args)
-                _echo_intent(out, args)
-                print(ui.design_line(out))
-                _echo_scaffold(out, ctx)
-                ctx["last"] = out
-                # feed the REAL result back so the model comments on ground-truth numbers next iteration
-                pending = ("TOOL design_shape built -> " + json.dumps(out, default=str)[:320]
-                           + " . Comment on the actual numbers for the user, or continue.")
-                continue
-            if action == "list_methods":
-                for m in _list_methods():
-                    print("  %s %-16s %s" % ("●" if m["available"] else "○", m["name"], m["geometry"]))
-                pending = "TOOL list_methods -> shown to the user."
-                continue
-            break                                            # action == talk
-        ctx["cost"] += turn_cost
-        if turn_cost:
-            print("  " + ui.dim("· $%.4f this turn · $%.4f session  (/cost, /model, /help)"
-                                % (turn_cost, ctx["cost"])))
+            return None
+        _claude_process_turn(user, ctx, sess)
+        return None
+
+    # full-screen chat (input box PINNED to the bottom, transcript scrolls above — like Claude Code)
+    if tui.fullscreen_available():
+        return tui.run_fullscreen_chat(turn, _CHAT_COMMANDS, model_label="Claude · %s · stateful" % model)
+    # inline fallback (piped / no prompt_toolkit / not a TTY)
+    _welcome("Claude subscription · %s · stateful" % model)
+    while True:
+        try:
+            user = tui.read_input(_CHAT_COMMANDS, key="chat")
+        except (EOFError, KeyboardInterrupt):
+            print(ui.dim("\nbye")); return 0
+        if turn(user) == "quit":
+            print(ui.dim("bye")); return 0
 
 
 # ---------------------------------------------------------------- entry
