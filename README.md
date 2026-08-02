@@ -1,6 +1,12 @@
 # caDNAgentic
 
-[![GitHub Repo Card](https://github-readme-stats.vercel.app/api/pin/?username=dfu99&repo=caDNAgentic)](https://github.com/dfu99/caDNAgentic)
+[![standalone](https://img.shields.io/badge/pip_install-standalone-2fe0b8)](https://github.com/dfu99/caDNAgentic)
+[![license](https://img.shields.io/badge/license-MIT-7fe081)](https://github.com/dfu99/caDNAgentic)
+[![python](https://img.shields.io/badge/python-3.9%2B-6fb2ff)](https://github.com/dfu99/caDNAgentic)
+[![native engine](https://img.shields.io/badge/native_engine-no_repo%2Fbinaries-ffcf6b)](https://github.com/dfu99/caDNAgentic)
+
+<!-- github-readme-stats pin renders only when the repo is PUBLIC; the badges above render regardless -->
+[![Repo card](https://github-readme-stats.vercel.app/api/pin/?username=dfu99&repo=caDNAgentic&theme=dark)](https://github.com/dfu99/caDNAgentic)
 
 An agentic front-end for DNA-origami design: a natural-language instruction is turned into a
 *verified* DNA-origami structure by orchestrating a stack of pinned CAD tools (cadnano, DNAxiS,

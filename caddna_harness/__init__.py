@@ -29,6 +29,7 @@ _LAZY = frozenset({
     "methods", "router", "repl", "proc_mesh", "geom_profiles", "polyhedra", "hull_iou",
     "report_single", "route", "cli", "benchmark", "glyph2d", "chat", "ui", "tui", "version",
     "cadnano_verify", "cadnano_ops", "oxdna_input", "dnaxis_rings", "perdix2d", "cadnano_oxdna",
+    "backend_report",
 })
 
 

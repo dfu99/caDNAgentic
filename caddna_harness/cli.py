@@ -97,6 +97,9 @@ def main(argv=None):
     cv.add_argument("design_json"); cv.add_argument("--out", default=None)
     cv.add_argument("--lattice", default="he", choices=["he", "sq"])
 
+    bk = sub.add_parser("backends", help="capability scorecard: which design backends are ON + build a valid design standalone")
+    bk.add_argument("--cadnano", default=None, help="a cadnano2 JSON to exercise the edit/convert backends")
+
     a = ap.parse_args(argv)
 
     if a.cmd in (None, "chat"):
@@ -161,6 +164,9 @@ def main(argv=None):
         from . import cadnano_oxdna
         out = a.out or os.path.splitext(a.design_json)[0] + "_oxdna"
         _print(cadnano_oxdna.cadnano_to_oxdna(a.design_json, out, lattice=a.lattice))
+    elif a.cmd == "backends":
+        from . import backend_report
+        backend_report.render(a.cadnano)
 
 
 if __name__ == "__main__":
