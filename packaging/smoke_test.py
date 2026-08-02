@@ -74,7 +74,7 @@ try:
                 if not d:
                     break
                 buf.extend(d)
-                if "╰❯".encode() in buf:
+                if "❯".encode() in buf:
                     break
         try:
             os.write(fd, b"/exit\r"); time.sleep(0.4)
@@ -85,7 +85,9 @@ try:
         except OSError:
             pass
     t = buf.decode("utf-8", "replace")
-    check("chat rich input box renders", ("╰❯" in t or "╭─" in t) and "Traceback (most recent call last)" not in t)
+    # accepts the full-screen frame (❯ prompt + "cadnagentic" title) or the inline box (╰❯)
+    rendered = ("❯" in t or "╰❯" in t or "cadnagentic" in t) and "Traceback (most recent call last)" not in t
+    check("chat input renders (full-screen/inline)", rendered)
 except Exception as e:
     check("chat rich input box renders", False, "%s: %s" % (type(e).__name__, e))
 
