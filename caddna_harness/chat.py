@@ -150,6 +150,32 @@ def _print_help():
         print("  " + ui.key(c.ljust(15)) + "  " + ui.dim(d))
 
 
+def _intent_str(it):
+    """One-line human-readable summary of the RESOLVED design intent — shown with every build so
+    intent-resolution drift is VISIBLE (the fidelity gate verifies we built the intent faithfully, not
+    that the intent matched what you meant; this line is what lets you catch 'I said elongated, it
+    heard aspect 1.2')."""
+    it = it or {}
+    k = it.get("kind")
+    shape = it.get("shape") or it.get("glyph") or k
+    parts = [str(shape)] if shape else []
+    if k and str(k) != str(shape):
+        parts.append(str(k))
+    a = it.get("aspect")
+    if a is not None and abs(float(a) - 1.0) > 1e-6:
+        parts.append("aspect %.2g" % float(a))
+    if it.get("radius"):
+        parts.append("r%s" % it["radius"])
+    return " · ".join(parts) or "?"
+
+
+def _echo_intent(out, requested):
+    """Print the resolved-intent line for a build (out=design result, requested=what the model asked)."""
+    it = out.get("intent") or {k: requested.get(k) for k in ("kind", "shape", "aspect", "radius", "glyph")
+                               if requested.get(k) is not None}
+    print("  " + ui.dim("⟢ intent: ") + ui.key(_intent_str(it)) + ui.dim("  (say \"no, …\" to correct)"))
+
+
 def _report_design(d):
     """Build + open the single-design infographic for a chat design-result dict."""
     import sys
@@ -310,7 +336,7 @@ def _run_sdk(model=None, max_tokens=1500):
                 print("  " + ui.dim("· %s %s" % (b.name, json.dumps(b.input)[:48])))
                 out = _dispatch(b.name, b.input)
                 if b.name == "design_shape":
-                    print(ui.design_line(out)); ctx["last"] = out
+                    _echo_intent(out, b.input); print(ui.design_line(out)); ctx["last"] = out
                 results.append({"type": "tool_result", "tool_use_id": b.id,
                                 "content": json.dumps(out, default=str)})
             messages.append({"role": "user", "content": results})
@@ -377,7 +403,7 @@ def _run_ollama(model=None):
                 print("  " + ui.dim("· %s %s" % (name, json.dumps(args)[:48])))
                 last = _dispatch(name, args)
                 if name == "design_shape":
-                    print(ui.design_line(last))
+                    _echo_intent(last, args); print(ui.design_line(last))
                     if last.get("ok"):
                         ctx["last"] = last
                 messages.append({"role": "tool", "content": json.dumps(last, default=str)})
@@ -433,11 +459,14 @@ def _run_claude_cli(model=None):
     from .agent import run_agent
     import tempfile as _t
     model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "sonnet")
-    _welcome("Claude subscription · %s" % model)
-    history = []
-    last_intent = None
-    ctx = {"model": model, "backend": "Claude subscription (claude -p)", "catalog": _list_methods(),
-           "last": None, "cost": 0.0, "turns": 0, "metered": True, "clear": lambda: history.clear()}
+    _welcome("Claude subscription · %s · stateful" % model)
+    # sess["id"] holds the claude session_id: None => open a FRESH session next call; otherwise resume
+    # it so the model keeps the whole conversation server-side (no re-sending truncated history each
+    # turn — coherent multi-turn, cache-warm). /clear just drops the id to start a new thread.
+    sess = {"id": None}
+    ctx = {"model": model, "backend": "Claude subscription (claude -p, resumed session)",
+           "catalog": _list_methods(), "last": None, "cost": 0.0, "turns": 0, "metered": True,
+           "clear": lambda: sess.__setitem__("id", None)}
     while True:
         try:
             user = input(ui.prompt("you › ")).strip()
@@ -450,40 +479,47 @@ def _run_claude_cli(model=None):
             print(ui.dim("bye")); return 0
         if sig == "handled":
             continue
-        history.append("USER: " + user)
         ctx["turns"] += 1
         turn_cost = 0.0
+        pending = "USER: " + user                            # the new information to hand the model
         for _ in range(4):                                   # bounded plan -> build -> comment loop
-            avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
-                              for m in ctx["catalog"])
-            planner = ("BACKENDS: %s\nSTATE: %s\n%s\nReturn the JSON action."
-                       % (avail, json.dumps({"current_design_intent": last_intent}, default=str),
-                          "\n".join(history[-10:])))
-            run = run_agent(planner, model=ctx["model"], schema=CLI_ACTION_SCHEMA, timeout=180,
-                            append_system=CLI_SYSTEM, cwd=_t.gettempdir())
+            if sess["id"] is None:                           # first turn of a (new) session: full framing
+                avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
+                                  for m in ctx["catalog"])
+                run = run_agent("BACKENDS: %s\n%s\nReturn the JSON action." % (avail, pending),
+                                model=ctx["model"], schema=CLI_ACTION_SCHEMA, timeout=180,
+                                append_system=CLI_SYSTEM, cwd=_t.gettempdir())
+            else:                                            # resume: the model already holds the thread
+                run = run_agent(pending + "\nReturn the JSON action.", model=ctx["model"],
+                                schema=CLI_ACTION_SCHEMA, timeout=180, resume=sess["id"], cwd=_t.gettempdir())
             turn_cost += run.cost.get("cost_usd") or 0.0
+            if run.session_id:
+                sess["id"] = run.session_id
             act = run.structured if (run.ok and run.structured) else None
             if not act:
                 print("  " + ui.paint("(planner error: %s)" % (run.error or "no action"), ui.RED))
+                if not run.ok:
+                    sess["id"] = None                        # drop a broken session; next turn is fresh
                 break
             reply = (act.get("reply") or "").strip()
             if reply:
-                print(ui.cadnagentic_says(reply)); history.append("ASSISTANT: " + reply)
+                print(ui.cadnagentic_says(reply))
             action = act.get("action", "talk")
             if action == "design":
                 args = {k: act.get(k) for k in ("prompt", "kind", "shape", "aspect", "radius", "glyph")
                         if act.get(k) is not None}
                 out = _dispatch("design_shape", args)
+                _echo_intent(out, args)
                 print(ui.design_line(out))
-                if out.get("ok"):
-                    last_intent = out.get("intent") or last_intent
                 ctx["last"] = out
-                history.append("TOOL design_shape -> " + json.dumps(out, default=str)[:300])
+                # feed the REAL result back so the model comments on ground-truth numbers next iteration
+                pending = ("TOOL design_shape built -> " + json.dumps(out, default=str)[:320]
+                           + " . Comment on the actual numbers for the user, or continue.")
                 continue
             if action == "list_methods":
                 for m in _list_methods():
                     print("  %s %-16s %s" % ("●" if m["available"] else "○", m["name"], m["geometry"]))
-                history.append("TOOL list_methods -> shown")
+                pending = "TOOL list_methods -> shown to the user."
                 continue
             break                                            # action == talk
         ctx["cost"] += turn_cost

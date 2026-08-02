@@ -76,7 +76,7 @@ def _cost_from_result(rj: dict) -> dict:
 
 
 def run_agent(prompt, model="opus", cwd=REPO, schema=None, allowed_tools=None,
-              add_dirs=None, timeout=1800, append_system=None, capture_dir=None):
+              add_dirs=None, timeout=1800, append_system=None, capture_dir=None, resume=None):
     """Run one headless `claude -p` agent and return an AgentRun with exact token cost.
 
     prompt        the full task prompt (the agent has Bash/Write/Read and writes files itself)
@@ -85,10 +85,15 @@ def run_agent(prompt, model="opus", cwd=REPO, schema=None, allowed_tools=None,
     allowed_tools optional list to restrict tools (default: all, code-writing agent)
     timeout       seconds; a design agent budgets ~5-8 min, default 30 min ceiling
     capture_dir   if set, write raw stdout there as agent_result.json (audit trail)
+    resume        a session_id to CONTINUE (`--resume <id>`) so the model keeps full conversation
+                  state server-side across turns (cache-warm, coherent) — pass the .session_id from a
+                  prior run. Isolated by explicit id (never `-c`, which could grab another live session).
     """
     full_model = resolve_model(model)
     cmd = [CLAUDE, "-p", str(prompt), "--model", full_model,
            "--output-format", "json", "--dangerously-skip-permissions"]
+    if resume:
+        cmd += ["--resume", str(resume)]
     if schema is not None:
         cmd += ["--json-schema", json.dumps(schema)]
     if allowed_tools:

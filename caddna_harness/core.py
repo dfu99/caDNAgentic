@@ -99,6 +99,7 @@ class GenResult:
     design_dir: Optional[str] = None       # where design.oxdna/.top live
     cost: dict = field(default_factory=dict)   # CostMeter.to_dict()
     exports: dict = field(default_factory=dict)  # {format: path}
+    fidelity: dict = field(default_factory=dict)  # objective shape-fidelity verdict (any backend)
     notes: str = ""
     wall_s: float = 0.0
 

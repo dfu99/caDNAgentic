@@ -23,6 +23,51 @@ from .agent import resolve_model
 MODEL_DEFAULT = "claude-opus-4-8"
 
 
+def _score_design(design_dir, prompt):
+    """Run the SAME objective shape-fidelity gate the native router uses on ANY backend's output
+    (the code-writing `agent`, the `sdk` tool loop) — so OPEN-ENDED, agent-generated designs are
+    verified, not trusted. The intended shape is resolved from the prompt; when no target geometry is
+    constructible, score() returns LOW_CONFIDENCE (fail-closed): an honest 'built, but not verifiable
+    against a known target', never a fabricated OK. This is what lets the escalation path claim the
+    same verification as the native path."""
+    try:
+        from . import router as _router
+        from . import fidelity_target as _ft
+    except Exception:
+        return {}
+    ox = None
+    for cand in ("design.oxdna", "chimera.oxdna"):
+        p = os.path.join(design_dir, cand)
+        if os.path.exists(p):
+            ox = p; break
+    if not ox:
+        return {}
+    try:
+        intent = _router.resolve_intent(prompt)
+        target = _ft.build_target({"kind": "sor", "shape": intent.get("shape", "sphere"),
+                                   "aspect": intent.get("aspect", 1.0)}) if intent.get("kind") == "sor" else None
+        if target is None and intent.get("kind") in ("mesh", "polyhedron"):
+            from . import proc_mesh
+            ply = os.path.join(design_dir, "fidelity_target.ply")
+            try:
+                proc_mesh.polyhedron_ply(intent.get("shape", "octahedron"), ply)
+                target = _ft.build_target({"kind": "mesh", "ply": ply})
+            except Exception:
+                target = None
+        return _ft.score(ox, target)
+    except Exception as e:
+        return {"verdict": "ERR", "note": "%s: %s" % (type(e).__name__, str(e)[:100])}
+
+
+def _fid_suffix(fid):
+    """A compact ' | fidelity <verdict> <score>' note from a score() dict."""
+    if not fid:
+        return ""
+    v = fid.get("verdict", "?")
+    s = fid.get("iou", fid.get("egi_corr", fid.get("chamfer")))
+    return " | fidelity %s%s" % (v, (" %.2f" % s) if isinstance(s, (int, float)) else "")
+
+
 # ---------------- emitter tool bodies (shared by both backends) ----------------
 def _nt(top_path):
     try:
@@ -242,9 +287,10 @@ def generate_sdk(prompt, model=MODEL_DEFAULT, out_dir=None, effort="low", max_to
         messages.append({"role": "user", "content": results})
         if result_meta["ok"]:
             break
+    fid = _score_design(out_dir, prompt) if result_meta.get("ok") else {}
     return GenResult(prompt=prompt, model=model, ok=result_meta["ok"], scaffold_nt=result_meta.get("scaffold_nt"),
-                     n_nt=result_meta.get("n_nt"), design_dir=out_dir, cost=meter.to_dict(),
-                     notes="sdk " + result_meta.get("note", ""), wall_s=time.time()-t0)
+                     n_nt=result_meta.get("n_nt"), design_dir=out_dir, cost=meter.to_dict(), fidelity=fid,
+                     notes="sdk " + result_meta.get("note", "") + _fid_suffix(fid), wall_s=time.time()-t0)
 
 
 # ---------------- agent backend: headless `claude -p` code-writing agent (parity path) ----------------
@@ -279,10 +325,14 @@ def generate_agent(prompt, model="opus", out_dir=None, timeout=1800, task_prompt
     top = os.path.join(out_dir, "design.top")
     nt = _nt(top)
     ok = nt > 0 and os.path.exists(os.path.join(out_dir, "design.oxdna"))
-    note = "agent " + (run.result_text or run.error or "")[:200]
+    # VERIFY the open-ended agent's output with the same objective gate the native router uses —
+    # the escalation path is checked, not trusted (fail-closed LOW_CONFIDENCE when unverifiable).
+    fid = _score_design(out_dir, prompt) if ok else {}
+    note = "agent " + (run.result_text or run.error or "")[:200] + _fid_suffix(fid)
     return GenResult(prompt=prompt, model=run.model, ok=ok,
                      scaffold_nt=_scaffold_nt_design(out_dir), n_nt=nt, design_dir=out_dir,
-                     cost=run.cost, notes=note if ok else ("agent NO DESIGN: " + (run.error or run.result_text)[:200]),
+                     cost=run.cost, fidelity=fid,
+                     notes=note if ok else ("agent NO DESIGN: " + (run.error or run.result_text)[:200]),
                      wall_s=time.time() - t0)
 
 
@@ -325,7 +375,7 @@ def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
             ",".join(res.get("methods_tried", [])))
         return GenResult(prompt=prompt, model="native", ok=True, scaffold_nt=w.get("scaffold_nt"),
                          n_nt=w.get("n_nt"), design_dir=w.get("design_dir"), cost=meter.to_dict(),
-                         notes=note, wall_s=time.time() - t0)
+                         fidelity=fid, notes=note, wall_s=time.time() - t0)
     bf = res.get("best_failed") or {}
     tail = (" (best iou %.2f via %s)" % (bf["iou"], bf.get("method")) if bf.get("iou") is not None else "")
     return GenResult(prompt=prompt, model="native", ok=False, design_dir=out_dir, cost=meter.to_dict(),
