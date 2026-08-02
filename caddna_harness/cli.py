@@ -29,6 +29,8 @@ def _print(obj):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cadnagentic", description="Design + evaluate DNA-origami structures from prompts. Run with no subcommand for an interactive shell.")
+    from .version import version_string
+    ap.add_argument("--version", action="version", version=version_string())  # which build am I running?
     # subcommand OPTIONAL: bare `cadnagentic` (or `cadnagentic shell`) drops into the interactive REPL.
     sub = ap.add_subparsers(dest="cmd", required=False)
     # native = in-process ledger (standalone default, no LLM/key/repo); agent/sdk = metered Claude; local = repo emitters

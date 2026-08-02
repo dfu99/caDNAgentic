@@ -70,3 +70,6 @@ scripts/dev_loop/STOP
 dist/
 build_standalone/
 *.spec
+
+# generated build stamp (written by build_standalone.sh)
+caddna_harness/_buildinfo.py
