@@ -90,6 +90,9 @@ def main(argv=None):
     c.add_argument("--in", dest="tin", type=int, required=True); c.add_argument("--out", dest="tout", type=int, required=True)
     c.add_argument("--cache-read", type=int, default=0); c.add_argument("--cache-write", type=int, default=0)
 
+    vf = sub.add_parser("verify", help="check a cadnano2 JSON design for structural integrity (8 failure modes)")
+    vf.add_argument("design_json"); vf.add_argument("--verbose", action="store_true")
+
     a = ap.parse_args(argv)
 
     if a.cmd in (None, "chat"):
@@ -145,6 +148,11 @@ def main(argv=None):
         m.add(Usage(input_tokens=a.tin, output_tokens=a.tout,
                     cache_creation_input_tokens=a.cache_write, cache_read_input_tokens=a.cache_read))
         _print(m.to_dict())
+    elif a.cmd == "verify":
+        from . import cadnano_verify
+        ok, report = cadnano_verify.verify(a.design_json, verbose=a.verbose)
+        print(report)
+        return 0 if ok else 1
 
 
 if __name__ == "__main__":
