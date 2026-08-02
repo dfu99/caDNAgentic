@@ -25,7 +25,7 @@ CASES = [
     {"software": "TALOS", "orig": "3D wireframe, arbitrary cross-section (6-helix-bundle edges)",
      "native": "talos_bundle", "port": "NATIVE", "test": "TALOS_BUNDLE"},
     {"software": "vHelix", "orig": "polyhedral wireframe (physical relaxation, Maya)",
-     "native": None, "port": "ABSENT", "test": None, "note": "not ported"},
+     "native": "native_vhelix", "port": "NATIVE", "test": "VHELIX_RELAX"},
     {"software": "cadnano2 (generate)", "orig": "honeycomb/square lattice design from a prompt",
      "native": "cadnano_generate", "port": "NATIVE", "test": "CADNANO_GEN"},
     {"software": "cadnano2 (edit+verify)", "orig": "load/edit/verify/save cadnano JSON",
@@ -101,6 +101,21 @@ def run_report(cadnano_template=None):
                 ok, N, note = _valid_oxdna(rr.get("top"), rr.get("oxdna"))
                 row["available"] = True; row["builds"] = ok; row["n_nt"] = rr.get("n_nt")
                 row["note"] = "tetra · %s helices/edge (6HB)" % rr.get("helices_per_edge", "?")
+            elif t == "VHELIX_RELAX":
+                # exercise the DEFINING feature: spring-relax an IRREGULAR mesh so its edges snap to
+                # integer half-turns, and confirm the edge-length strain actually DROPS.
+                from . import vhelix_relax, polyhedra
+                import numpy as np
+                V, F = polyhedra.polyhedron("cube", 1.0)
+                rng = np.random.RandomState(0)
+                V = [[x + rng.uniform(-.15, .15) for x in v] for v in V]
+                rr = vhelix_relax.relax_mesh_to_oxdna(V, F, tempfile.mkdtemp(), min_edge_bp=44)
+                ok, N, note = _valid_oxdna(rr.get("top"), rr.get("oxdna"))
+                b, af = rr.get("max_edge_strain_before"), rr.get("max_edge_strain")
+                relaxed = (b is not None and af is not None and af < b - 1e-6)
+                row["available"] = True; row["builds"] = bool(ok and relaxed); row["n_nt"] = rr.get("n_nt")
+                row["note"] = "irregular mesh · strain %.3f->%.4f (relaxed)" % (b, af) if relaxed \
+                    else (note or "relaxation did not reduce strain")
             elif t == "CADNANO_CONVERT":
                 if cadnano_template:
                     from . import cadnano_oxdna

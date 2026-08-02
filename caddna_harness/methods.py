@@ -238,6 +238,32 @@ class NativeMeshDX(Method):
         return _normalize(out_dir, self.name, params)
 
 
+class NativeVHelix(Method):
+    name = "native_vhelix"; tool = "caddna-native"
+    geometry = "arbitrary mesh, PHYSICALLY RELAXED to integer-half-turn edges (vHelix-style, pure-Python)"
+    priority = 17   # the relaxation route: spring-relaxes an arbitrary mesh so every edge snaps to a whole
+                    # number of DNA half-turns before routing. Tried AFTER native_mesh (15) so it never
+                    # changes an existing winner — a license-clean fallback + the specialist for irregular meshes.
+
+    def applicable(self, intent):
+        return intent.get("kind") == "mesh"
+
+    def param_grid(self, intent):
+        return [{"min_edge_bp": 42}]
+
+    def emit(self, intent, params, out_dir):
+        from . import vhelix_relax
+        from .fidelity_target import _parse_ply
+        os.makedirs(out_dir, exist_ok=True)
+        ply = _ensure_ply(intent, out_dir)
+        try:
+            V, F = _parse_ply(ply)
+            vhelix_relax.relax_mesh_to_oxdna(V, F, out_dir, min_edge_bp=params.get("min_edge_bp", 42))
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="vhelix: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
 class NativeWireframe2D(Method):
     name = "native_wireframe2d"; tool = "caddna-native"
     geometry = "2D planar wireframe / glyph (pure-Python PERDIX-style A-trail)"
@@ -394,8 +420,8 @@ def _find_cndo(output_root):
     return sorted(c, key=os.path.getmtime)[-1] if c else None
 
 
-REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMeshDX(), NativeMesh(), NativeWireframe2D(),
-            PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
+REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMeshDX(), NativeMesh(), NativeVHelix(),
+            NativeWireframe2D(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
 
 
 def applicable_methods(intent):
