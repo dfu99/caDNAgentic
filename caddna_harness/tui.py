@@ -118,7 +118,8 @@ def run_fullscreen_chat(turn, commands, model_label=""):
     from contextlib import redirect_stdout
     from prompt_toolkit import Application
     from prompt_toolkit.layout import Layout
-    from prompt_toolkit.layout.containers import HSplit
+    from prompt_toolkit.layout.containers import HSplit, FloatContainer, Float
+    from prompt_toolkit.layout.menus import CompletionsMenu
     from prompt_toolkit.widgets import TextArea, Frame
     from prompt_toolkit.key_binding import KeyBindings
     from prompt_toolkit.completion import Completer, Completion
@@ -183,7 +184,13 @@ def run_fullscreen_chat(turn, commands, model_label=""):
         "completion-menu.completion.current": "bg:#2fe0b8 #06120c bold",
         "completion-menu.meta.completion": "bg:#16202b #8aa0b4",
     })
-    root = HSplit([transcript, Frame(input_area, title="cadnagentic · %s" % model_label)])
+    # A custom full-screen Application does NOT get the floating completions menu that
+    # PromptSession.prompt() injects automatically — the completer still computes matches, but there is
+    # nowhere to DRAW them. Wrap the body in a FloatContainer with a cursor-anchored CompletionsMenu so
+    # the /command popup renders again (styled by the completion-menu.* rules above).
+    body = HSplit([transcript, Frame(input_area, title="cadnagentic · %s" % model_label)])
+    root = FloatContainer(content=body, floats=[
+        Float(xcursor=True, ycursor=True, content=CompletionsMenu(max_height=8, scroll_offset=1))])
     app = Application(layout=Layout(root, focused_element=input_area), full_screen=True,
                       key_bindings=kb, style=style, mouse_support=True)
     app.run()
