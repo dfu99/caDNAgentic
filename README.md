@@ -1,5 +1,7 @@
 # caDNAgentic
 
+[![GitHub Repo Card](https://github-readme-stats.vercel.app/api/pin/?username=dfu99&repo=caDNAgentic)](https://github.com/dfu99/caDNAgentic)
+
 An agentic front-end for DNA-origami design: a natural-language instruction is turned into a
 *verified* DNA-origami structure by orchestrating a stack of pinned CAD tools (cadnano, DNAxiS,
 pyDAEDALUS, PERDIX, TALOS, oxDNA, tacoxDNA, autobreak) behind one harness — and a formalized
