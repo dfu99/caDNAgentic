@@ -5,8 +5,16 @@
 [![python](https://img.shields.io/badge/python-3.9%2B-6fb2ff)](https://github.com/dfu99/caDNAgentic)
 [![native engine](https://img.shields.io/badge/native_engine-no_repo%2Fbinaries-ffcf6b)](https://github.com/dfu99/caDNAgentic)
 
-<!-- github-readme-stats pin renders only when the repo is PUBLIC; the badges above render regardless -->
-[![Repo card](https://github-readme-stats.vercel.app/api/pin/?username=dfu99&repo=caDNAgentic&theme=dark)](https://github.com/dfu99/caDNAgentic)
+<!-- Repo card: GitHub's own OpenGraph image — shows the repo URL, ⭐ stars, forks, open issues, and
+     contributor avatars natively (no third-party service). The trailing /1 is a cache-buster; bump it
+     to force a refresh. Populates with live counts only when the repo is PUBLIC. -->
+[![caDNAgentic repo card](https://opengraph.githubassets.com/1/dfu99/caDNAgentic)](https://github.com/dfu99/caDNAgentic)
+
+<!-- Alternative, richer/customizable card (Socialify) — uncomment to use instead of the one above:
+[![caDNAgentic](https://socialify.git.ci/dfu99/caDNAgentic/image?description=1&stargazers=1&forks=1&issues=1&owner=1&language=1&theme=Dark)](https://github.com/dfu99/caDNAgentic)
+-->
+
+Repo: **https://github.com/dfu99/caDNAgentic**
 
 An agentic front-end for DNA-origami design: a natural-language instruction is turned into a
 *verified* DNA-origami structure by orchestrating a stack of pinned CAD tools (cadnano, DNAxiS,
