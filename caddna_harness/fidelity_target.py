@@ -311,7 +311,14 @@ def _raster_pts(P2, n=56, dil=1):
 
 
 def _glyph_footprint_iou(design_oxdna, char, n=56):
+    """IoU of the design's 2D footprint vs the filled glyph. The design is FILLED (the area enclosed by
+    its outline) before comparison, so this works whether the design is a filled slab OR a hollow PERDIX-
+    style outline wireframe — both should enclose the glyph's area."""
     from . import glyph2d
+    try:
+        from scipy.ndimage import binary_fill_holes
+    except Exception:
+        binary_fill_holes = None
     with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
         C = load(design_oxdna); C = C - C.mean(0)
         w, V = np.linalg.eigh(np.cov(C.T)); order = np.argsort(w)[::-1]
@@ -322,7 +329,9 @@ def _glyph_footprint_iou(design_oxdna, char, n=56):
         for ang in np.linspace(0, 2 * math.pi, 60, endpoint=False):
             ca, sa = math.cos(ang), math.sin(ang); Rm = np.array([[ca, -sa], [sa, ca]])
             for flip in (1.0, -1.0):
-                g = _raster_pts((P2 * np.array([flip, 1.0])) @ Rm.T, n, dil=1)
+                g = _raster_pts((P2 * np.array([flip, 1.0])) @ Rm.T, n, dil=2)
+                if binary_fill_holes is not None:            # fill the enclosed area (hollow -> solid)
+                    g = g | binary_fill_holes(g)
                 inter = (g & tgt).sum(); union = (g | tgt).sum()
                 best = max(best, inter / max(union, 1))
     return float(best)

@@ -93,6 +93,10 @@ def main(argv=None):
     vf = sub.add_parser("verify", help="check a cadnano2 JSON design for structural integrity (8 failure modes)")
     vf.add_argument("design_json"); vf.add_argument("--verbose", action="store_true")
 
+    cv = sub.add_parser("convert", help="convert a cadnano2 JSON design to oxDNA (.top/.oxdna) natively")
+    cv.add_argument("design_json"); cv.add_argument("--out", default=None)
+    cv.add_argument("--lattice", default="he", choices=["he", "sq"])
+
     a = ap.parse_args(argv)
 
     if a.cmd in (None, "chat"):
@@ -153,6 +157,10 @@ def main(argv=None):
         ok, report = cadnano_verify.verify(a.design_json, verbose=a.verbose)
         print(report)
         return 0 if ok else 1
+    elif a.cmd == "convert":
+        from . import cadnano_oxdna
+        out = a.out or os.path.splitext(a.design_json)[0] + "_oxdna"
+        _print(cadnano_oxdna.cadnano_to_oxdna(a.design_json, out, lattice=a.lattice))
 
 
 if __name__ == "__main__":

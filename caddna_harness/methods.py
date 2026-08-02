@@ -188,28 +188,50 @@ class NativeMesh(Method):
         return _normalize(out_dir, self.name, params)
 
 
+class NativeRingsSoR(Method):
+    name = "native_rings_sor"; tool = "caddna-native"
+    geometry = "surface of revolution from concentric rings (DNAxiS-style, pure-Python)"
+    priority = 12   # native ring SoR — the shipped replacement for the off-standalone DNAxiS ("sphere
+                    # from rings"); tried before the icosphere mesh so a SoR request gets rings by default
+
+    def applicable(self, intent):
+        return intent.get("kind") == "sor"
+
+    def param_grid(self, intent):
+        R = int(intent.get("radius", 12))
+        return [{"radius": R}]
+
+    def emit(self, intent, params, out_dir):
+        from . import dnaxis_rings
+        os.makedirs(out_dir, exist_ok=True)
+        try:
+            dnaxis_rings.rings_to_oxdna(intent.get("shape", "sphere"), out_dir, radius=params["radius"],
+                                        aspect=float(intent.get("aspect", 1.0)),
+                                        exponent=float(intent.get("exponent", 2.0)))
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="rings: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
 class NativeWireframe2D(Method):
     name = "native_wireframe2d"; tool = "caddna-native"
-    geometry = "2D planar wireframe / glyph (pure-Python open A-trail)"
+    geometry = "2D planar wireframe / glyph (pure-Python PERDIX-style A-trail)"
     priority = 16   # the native PERDIX-2D port: preferred over the Rosetta PERDIX binary, no external tool
 
     def applicable(self, intent):
         return intent.get("kind") == "wireframe2d"
 
     def param_grid(self, intent):
-        return [{"grid": 20, "min_edge_bp": 32}]
+        return [{"edge_bp": 44}]
 
     def emit(self, intent, params, out_dir):
-        from . import glyph2d
-        from .route import route_ply
+        from . import perdix2d
         os.makedirs(out_dir, exist_ok=True)
-        char = intent.get("glyph") or "A"
-        ply = os.path.join(out_dir, "target.ply")
+        outline = intent.get("outline") or intent.get("glyph") or "A"
         try:
-            glyph2d.glyph_ply(char, ply, grid=params["grid"])
-            route_ply(ply, out_dir, min_edge_bp=params["min_edge_bp"], boundary="open")
+            perdix2d.wireframe2d_to_oxdna(outline, out_dir, edge_bp=params.get("edge_bp", 44))
         except Exception as e:
-            return BuildResult(False, self.name, out_dir, params=params, note="native2d: " + str(e)[:150])
+            return BuildResult(False, self.name, out_dir, params=params, note="perdix2d: " + str(e)[:150])
         return _normalize(out_dir, self.name, params)
 
 
@@ -347,8 +369,8 @@ def _find_cndo(output_root):
     return sorted(c, key=os.path.getmtime)[-1] if c else None
 
 
-REGISTRY = [DnaxisSor(), NativeMesh(), NativeWireframe2D(), PydaedalusMesh(), Talos(), Perdix2D(),
-            CadnanoLattice()]
+REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMesh(), NativeWireframe2D(), PydaedalusMesh(),
+            Talos(), Perdix2D(), CadnanoLattice()]
 
 
 def applicable_methods(intent):
