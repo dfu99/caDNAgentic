@@ -104,6 +104,12 @@ def main(argv=None):
     sb.add_argument("dir", nargs="?", default=None, help="target dir (default ~/.cadnagentic/repo)")
     sb.add_argument("--link", default=None, help="instead, point cadnagentic at an EXISTING caDNAgentic checkout (instant)")
 
+    gn = sub.add_parser("generate", help="generate a cadnano2 JSON design from scratch (honeycomb rectangle, optional cavity) — re-openable in cadnano2")
+    gn.add_argument("--helices", type=int, default=24); gn.add_argument("--length", type=int, default=168)
+    gn.add_argument("--out", default="design.json")
+    gn.add_argument("--cavity-helices", default=None, help="comma list of helix nums for a cavity, e.g. 8,9,10,11,12,13,14,15")
+    gn.add_argument("--cavity-start", type=int, default=None); gn.add_argument("--cavity-len", type=int, default=None)
+
     a = ap.parse_args(argv)
 
     if a.cmd in (None, "chat"):
@@ -177,6 +183,20 @@ def main(argv=None):
             setup_backends.link(a.link)
         else:
             setup_backends.install(a.dir)
+    elif a.cmd == "generate":
+        from . import cadnano_generate as gen, cadnano_verify
+        if a.cavity_helices:
+            ch = [int(x) for x in a.cavity_helices.split(",")]
+            d = gen.rectangle_with_cavity(a.helices, a.length, ch,
+                                          a.cavity_start if a.cavity_start is not None else a.length // 3,
+                                          a.cavity_len if a.cavity_len is not None else a.length // 3)
+        else:
+            d = gen.honeycomb_rectangle(a.helices, a.length)
+        gen.save(d, a.out)
+        ok, report = cadnano_verify.verify_design(d)
+        print(report)
+        _print({"out": a.out, "cadnano_valid": ok, "helices": a.helices, "length": len(d["vstrands"][0]["scaf"])})
+        return 0 if ok else 1
 
 
 if __name__ == "__main__":

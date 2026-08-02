@@ -28,8 +28,7 @@ CASES = [
     {"software": "vHelix", "orig": "polyhedral wireframe (physical relaxation, Maya)",
      "native": None, "port": "ABSENT", "test": None, "note": "not ported"},
     {"software": "cadnano2 (generate)", "orig": "honeycomb/square lattice design from a prompt",
-     "native": None, "port": "ABSENT", "test": None,
-     "note": "can EDIT/CONVERT a cadnano JSON, but cannot GENERATE one from a prompt yet"},
+     "native": "cadnano_generate", "port": "NATIVE", "test": "CADNANO_GEN"},
     {"software": "cadnano2 (edit+verify)", "orig": "load/edit/verify/save cadnano JSON",
      "native": "cadnano_ops", "port": "NATIVE", "test": "CADNANO_EDIT"},
     {"software": "tacoxDNA", "orig": "cadnano JSON -> oxDNA 3D coordinates", "native": "cadnano_oxdna",
@@ -89,6 +88,13 @@ def run_report(cadnano_template=None):
         try:
             if t is None:
                 pass                                    # absent — availability False, note explains
+            elif t == "CADNANO_GEN":
+                from . import cadnano_generate as gen, cadnano_verify
+                dd = gen.honeycomb_rectangle(24, 168)
+                okg, _ = cadnano_verify.verify_design(dd)
+                row["available"] = True; row["builds"] = okg
+                row["n_nt"] = sum(1 for v in dd["vstrands"] for e in v["scaf"] if e != [-1, -1, -1, -1])
+                row["note"] = "prompt -> cadnano2 JSON; verifier %s" % ("ALL PASS" if okg else "FAIL")
             elif t == "CADNANO_CONVERT":
                 if cadnano_template:
                     from . import cadnano_oxdna
