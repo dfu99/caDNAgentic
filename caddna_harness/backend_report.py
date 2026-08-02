@@ -19,7 +19,7 @@ CASES = [
     {"software": "pyDAEDALUS", "orig": "3D wireframe polyhedron (A-trail)", "native": "native_mesh",
      "port": "APPROX", "test": {"kind": "polyhedron", "shape": "octahedron", "prompt": "an octahedron"}},
     {"software": "DNAxiS", "orig": "curved surface of revolution (rings)", "native": "native_rings_sor",
-     "port": "APPROX", "test": {"kind": "sor", "shape": "sphere", "aspect": 1.0, "prompt": "a sphere"}},
+     "port": "NATIVE", "test": {"kind": "sor", "shape": "sphere", "aspect": 1.0, "prompt": "a sphere"}},
     {"software": "PERDIX", "orig": "2D planar wireframe", "native": "native_wireframe2d",
      "port": "APPROX", "test": {"kind": "wireframe2d", "glyph": "A", "prompt": "letter A"}},
     {"software": "TALOS", "orig": "3D wireframe, arbitrary cross-section (6-helix-bundle edges)",
@@ -147,8 +147,9 @@ def print_report(rows):
                (str(r["n_nt"]) if r["n_nt"] else "-"), r["note"][:34]))
     print("-" * 94)
     n_build = sum(1 for r in rows if r["builds"])
-    print("PORT legend: NATIVE=faithful · APPROX=coarse native approximation (loadable, not the package's "
-          "exact output) · CONVERTER · ABSENT")
+    print("PORT legend: NATIVE=structurally faithful (right construction; still PRE-RELAXATION — a short "
+          "oxDNA relax finalizes junction geometry) · APPROX=coarse (loadable, not the package's output) "
+          "· CONVERTER · ABSENT")
     print("%d/%d backends BUILD a valid oxDNA design from this bare install." % (n_build, len(rows)))
     try:
         from . import setup_backends
