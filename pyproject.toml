@@ -10,11 +10,12 @@ readme = "caddna_harness/README.md"
 requires-python = ">=3.9"
 # default `agent` backend drives the Claude CLI (subscription, no pip dep); fidelity/render need these.
 # networkx/mpmath are needed by the py3-ported pyDAEDALUS mesh backend.
-dependencies = ["numpy", "scipy", "matplotlib", "networkx", "mpmath"]
+# prompt_toolkit powers the chat's framed input box + slash-command autocomplete — the default UX, not
+# an add-on (an optional-and-therefore-uninstalled UX just silently degrades and confuses users).
+dependencies = ["numpy", "scipy", "matplotlib", "networkx", "mpmath", "prompt_toolkit>=3.0"]
 
 [project.optional-dependencies]
 sdk = ["anthropic>=0.40"]           # only the thin API-key tool-use backend needs the SDK
-chat = ["prompt_toolkit>=3.0"]      # rich chat input: slash-command popup + framed input box (optional)
 
 [project.scripts]
 cadnagentic = "caddna_harness.cli:main"   # primary command (interactive REPL when run with no subcommand)

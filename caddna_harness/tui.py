@@ -1,8 +1,9 @@
-"""Rich chat input — a Claude-Code-style slash-command autocomplete popup and a framed input box,
-via prompt_toolkit when it's installed AND stdin/stdout are a TTY. Falls back to plain input()
-otherwise (minimal installs, piped stdin, non-interactive runs), so nothing hard-depends on it.
+"""Rich chat input — a Claude-Code-style slash-command autocomplete popup and a framed input box.
 
-Install the nice UX with:  pip install caddna-harness[chat]
+prompt_toolkit is a BASE dependency (the default UX, not an add-on), so this is what you get out of the
+box. It still degrades safely to plain input() when stdin/stdout isn't a TTY (piped / non-interactive
+runs) or, defensively, if prompt_toolkit is somehow missing from an old install — in which case it says
+so once rather than silently dropping the box.
 
 read_input(commands, key) is the single entry point the chat/shell loops call instead of input():
   - a rounded input frame ("chatbox"),
@@ -15,6 +16,7 @@ import sys
 from . import ui
 
 _SESSIONS = {}   # keyed by loop name so each backend keeps its own history
+_WARNED = {}     # one-time notices (e.g. prompt_toolkit missing)
 
 
 def _prompt_toolkit():
@@ -71,6 +73,14 @@ def read_input(commands, key="chat", label="cadnagentic"):
     Rich (framed box + slash popup + history) on a TTY with prompt_toolkit; plain input() otherwise.
     Raises EOFError / KeyboardInterrupt exactly like input() so callers handle exit unchanged."""
     if not rich_available():
+        # if the user IS at a real terminal but prompt_toolkit is missing, say so once — don't let the
+        # rich UX vanish silently (that's the "half of users never know it exists" failure mode).
+        try:
+            if _prompt_toolkit() is None and sys.stdin.isatty() and not _WARNED.get("pt"):
+                _WARNED["pt"] = True
+                print(ui.dim("  (plain input — run `pip install prompt_toolkit` for the input box + / menu)"))
+        except Exception:
+            pass
         return input(ui.prompt("you › "))
     from prompt_toolkit.formatted_text import HTML
     sess = _SESSIONS.get(key)
