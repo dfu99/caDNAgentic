@@ -15,6 +15,7 @@ import json
 import urllib.request
 
 from . import ui
+from . import tui
 
 
 def _welcome(backend_label):
@@ -142,6 +143,10 @@ _SLASH_HELP = [
     ("/clear", "forget the conversation so far (keep the same session)"),
     ("/exit", "quit  (also :quit, Ctrl-D)"),
 ]
+
+
+# command name + help, fed to the / autocomplete popup (tui.read_input)
+_CHAT_COMMANDS = [(c.split()[0], d) for c, d in _SLASH_HELP]
 
 
 def _print_help():
@@ -303,7 +308,7 @@ def _run_sdk(model=None, max_tokens=1500):
            "last": None, "cost": 0.0, "turns": 0, "metered": True, "clear": lambda: messages.clear()}
     while True:
         try:
-            user = input(ui.prompt("you › ")).strip()
+            user = tui.read_input(_CHAT_COMMANDS, key="chat").strip()
         except (EOFError, KeyboardInterrupt):
             print(ui.dim("\nbye")); return 0
         if not user:
@@ -370,7 +375,7 @@ def _run_ollama(model=None):
            "clear": lambda: (messages.clear(), messages.append({"role": "system", "content": SYSTEM}))}
     while True:
         try:
-            user = input(ui.prompt("you › ")).strip()
+            user = tui.read_input(_CHAT_COMMANDS, key="chat").strip()
         except (EOFError, KeyboardInterrupt):
             print(ui.dim("\nbye")); return 0
         if not user:
@@ -469,7 +474,7 @@ def _run_claude_cli(model=None):
            "clear": lambda: sess.__setitem__("id", None)}
     while True:
         try:
-            user = input(ui.prompt("you › ")).strip()
+            user = tui.read_input(_CHAT_COMMANDS, key="chat").strip()
         except (EOFError, KeyboardInterrupt):
             print(ui.dim("\nbye")); return 0
         if not user:

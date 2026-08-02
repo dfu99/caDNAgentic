@@ -1,0 +1,91 @@
+"""Rich chat input — a Claude-Code-style slash-command autocomplete popup and a framed input box,
+via prompt_toolkit when it's installed AND stdin/stdout are a TTY. Falls back to plain input()
+otherwise (minimal installs, piped stdin, non-interactive runs), so nothing hard-depends on it.
+
+Install the nice UX with:  pip install caddna-harness[chat]
+
+read_input(commands, key) is the single entry point the chat/shell loops call instead of input():
+  - a rounded input frame ("chatbox"),
+  - a completion menu that pops up the moment the line starts with "/", each entry showing its help,
+  - command history (↑/↓) and fish-style auto-suggest from history,
+  - a persistent bottom hint bar.
+"""
+import sys
+
+from . import ui
+
+_SESSIONS = {}   # keyed by loop name so each backend keeps its own history
+
+
+def _prompt_toolkit():
+    try:
+        import prompt_toolkit  # noqa: F401
+        return prompt_toolkit
+    except Exception:
+        return None
+
+
+def rich_available():
+    """True when we can (and should) use the rich input: prompt_toolkit present and a real terminal."""
+    try:
+        return bool(_prompt_toolkit()) and sys.stdin.isatty() and sys.stdout.isatty()
+    except Exception:
+        return False
+
+
+def _make_session(commands):
+    from prompt_toolkit import PromptSession
+    from prompt_toolkit.completion import Completer, Completion
+    from prompt_toolkit.history import InMemoryHistory
+    from prompt_toolkit.auto_suggest import AutoSuggestFromHistory
+    from prompt_toolkit.styles import Style
+
+    class SlashCompleter(Completer):
+        """Pops the command menu as soon as the line starts with '/', matching by prefix and showing
+        each command's one-line help as the completion meta — the Claude-Code autofill behavior."""
+        def get_completions(self, document, complete_event):
+            t = document.text_before_cursor
+            if not t.startswith("/"):
+                return
+            for name, desc in commands:
+                if name.startswith(t) and name != t:
+                    yield Completion(name, start_position=-len(t), display=name, display_meta=desc)
+
+    style = Style.from_dict({
+        "frame": "#5f7080",
+        "label": "#2fe0b8 bold",
+        "hint": "#5f7080",
+        "bottom-toolbar": "#8aa0b4 bg:#12202c",
+        "completion-menu.completion": "bg:#12335c #c3ccd6",
+        "completion-menu.completion.current": "bg:#2fe0b8 #06120c bold",
+        "completion-menu.meta.completion": "bg:#16202b #8aa0b4",
+        "completion-menu.meta.completion.current": "bg:#1c3350 #c3ccd6",
+    })
+    return PromptSession(history=InMemoryHistory(), style=style,
+                         completer=SlashCompleter(), complete_while_typing=True,
+                         auto_suggest=AutoSuggestFromHistory(), reserve_space_for_menu=7)
+
+
+def read_input(commands, key="chat", label="cadnagentic"):
+    """Read one line of input. `commands` is a list of (name, description) for the / autocomplete.
+    Rich (framed box + slash popup + history) on a TTY with prompt_toolkit; plain input() otherwise.
+    Raises EOFError / KeyboardInterrupt exactly like input() so callers handle exit unchanged."""
+    if not rich_available():
+        return input(ui.prompt("you › "))
+    from prompt_toolkit.formatted_text import HTML
+    sess = _SESSIONS.get(key)
+    if sess is None:
+        sess = _make_session(commands)
+        _SESSIONS[key] = sess
+
+    # the "chatbox": a rounded top rule with a label, then the entry line — redrawn by prompt_toolkit,
+    # so it reads as a framed input the way Claude Code's box does.
+    message = HTML('<frame>╭─ </frame><label>%s</label> '
+                   '<hint>· type <b>/</b> for commands</hint>\n'
+                   '<frame>╰❯ </frame>' % label)
+
+    def toolbar():
+        return HTML(' <b>/help</b> commands   <b>/model</b> switch   <b>/report</b> report   '
+                    '<b>/exit</b> quit   <hint>↑↓ history · tab to complete</hint>')
+
+    return sess.prompt(message, bottom_toolbar=toolbar)

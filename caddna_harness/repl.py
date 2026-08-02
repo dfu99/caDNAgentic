@@ -11,6 +11,12 @@ import json
 import time
 
 from . import ui
+from . import tui
+
+# command name + help, fed to the / autocomplete popup (both /cmd and :cmd are accepted)
+_REPL_COMMANDS = [("/help", "show help"), ("/backends", "list design backends"),
+                  ("/last", "show the last route (JSON)"), ("/relax", "oxDNA-relax the last design"),
+                  ("/report", "build + open the report on the last design"), ("/exit", "quit")]
 
 
 def _summary(r):
@@ -49,7 +55,7 @@ def run(out_root=None):
     last = None
     while True:
         try:
-            line = input(ui.prompt("cadnagentic › ")).strip()
+            line = tui.read_input(_REPL_COMMANDS, key="shell").strip()
         except (EOFError, KeyboardInterrupt):
             print(ui.dim("\nbye")); return 0
         if not line:
