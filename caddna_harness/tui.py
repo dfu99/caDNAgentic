@@ -118,8 +118,10 @@ def run_fullscreen_chat(turn, commands, model_label=""):
     from contextlib import redirect_stdout
     from prompt_toolkit import Application
     from prompt_toolkit.layout import Layout
-    from prompt_toolkit.layout.containers import HSplit, FloatContainer, Float
+    from prompt_toolkit.layout.containers import HSplit, FloatContainer, Float, Window
+    from prompt_toolkit.layout.controls import FormattedTextControl
     from prompt_toolkit.layout.menus import CompletionsMenu
+    from prompt_toolkit.formatted_text import ANSI
     from prompt_toolkit.widgets import TextArea, Frame
     from prompt_toolkit.key_binding import KeyBindings
     from prompt_toolkit.completion import Completer, Completion
@@ -184,11 +186,24 @@ def run_fullscreen_chat(turn, commands, model_label=""):
         "completion-menu.completion.current": "bg:#2fe0b8 #06120c bold",
         "completion-menu.meta.completion": "bg:#16202b #8aa0b4",
     })
+    # Header: the DNA-helix + gradient wordmark logo (ui.banner), rendered in truecolor via ANSI. In the
+    # inline chat this was printed by _welcome(); the full-screen transcript dropped it, so re-add it as a
+    # pinned top banner so the concept-art logo is back.
+    panes = []
+    try:
+        banner_str = ui.banner()
+        if banner_str and banner_str.strip():
+            panes.append(Window(FormattedTextControl(ANSI(banner_str)),
+                                height=banner_str.count("\n") + 1, always_hide_cursor=True))
+    except Exception:
+        pass
+    panes += [transcript, Frame(input_area, title="cadnagentic · %s" % model_label)]
+
     # A custom full-screen Application does NOT get the floating completions menu that
     # PromptSession.prompt() injects automatically — the completer still computes matches, but there is
     # nowhere to DRAW them. Wrap the body in a FloatContainer with a cursor-anchored CompletionsMenu so
     # the /command popup renders again (styled by the completion-menu.* rules above).
-    body = HSplit([transcript, Frame(input_area, title="cadnagentic · %s" % model_label)])
+    body = HSplit(panes)
     root = FloatContainer(content=body, floats=[
         Float(xcursor=True, ycursor=True, content=CompletionsMenu(max_height=8, scroll_offset=1))])
     app = Application(layout=Layout(root, focused_element=input_area), full_screen=True,
