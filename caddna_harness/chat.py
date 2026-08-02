@@ -601,6 +601,13 @@ def run(require_backend=False):
     """Launch the chat REPL. Prefers the Claude CLI (subscription, no key); then the Anthropic SDK, then
     local Ollama. Falls back to the deterministic command shell if no LLM backend is configured (unless
     require_backend, e.g. an explicit `cadnagentic chat`)."""
+    try:
+        from . import setup_backends
+        h = setup_backends.status_hint()
+        if h:
+            print(ui.dim("  ⚑ " + h))
+    except Exception:
+        pass
     backend = _pick_backend()
     if backend == "claude_cli":
         return _run_claude_cli()

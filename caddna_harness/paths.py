@@ -14,10 +14,24 @@ import os
 import sys
 import shutil
 
-# Repo root = parent of this package directory. Independent of where it's cloned.
-REPO = os.environ.get("CADDNA_REPO") or os.path.dirname(
-    os.path.dirname(os.path.abspath(__file__))
-)
+# Repo root: $CADDNA_REPO, else a mirror recorded by `cadnagentic setup-backends` (the fallback that
+# clones the real tool repos into the user's data dir so subprocess backends light up), else the parent
+# of this package directory. The mirror config read is inlined so paths.py stays import-light.
+def _mirror_repo():
+    try:
+        home = os.environ.get("CADDNA_HOME") or os.path.join(os.path.expanduser("~"), ".cadnagentic")
+        cfg = os.path.join(home, "repo_path")
+        if os.path.exists(cfg):
+            r = open(cfg).read().strip()
+            if r and os.path.isdir(r):
+                return r
+    except Exception:
+        pass
+    return None
+
+
+REPO = (os.environ.get("CADDNA_REPO") or _mirror_repo()
+        or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Interpreter that runs the emitter subprocesses. The active interpreter is the
 # cn24-agentic env when you `conda activate cn24-agentic` (as the README says),

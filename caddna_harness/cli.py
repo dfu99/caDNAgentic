@@ -100,6 +100,10 @@ def main(argv=None):
     bk = sub.add_parser("backends", help="capability scorecard: which design backends are ON + build a valid design standalone")
     bk.add_argument("--cadnano", default=None, help="a cadnano2 JSON to exercise the edit/convert backends")
 
+    sb = sub.add_parser("setup-backends", help="mirror the real tool repos (DNAxiS/pyDAEDALUS/PERDIX/TALOS/cadnano/tacoxDNA) into your install so those backends turn ON")
+    sb.add_argument("dir", nargs="?", default=None, help="target dir (default ~/.cadnagentic/repo)")
+    sb.add_argument("--link", default=None, help="instead, point cadnagentic at an EXISTING caDNAgentic checkout (instant)")
+
     a = ap.parse_args(argv)
 
     if a.cmd in (None, "chat"):
@@ -167,6 +171,12 @@ def main(argv=None):
     elif a.cmd == "backends":
         from . import backend_report
         backend_report.render(a.cadnano)
+    elif a.cmd == "setup-backends":
+        from . import setup_backends
+        if a.link:
+            setup_backends.link(a.link)
+        else:
+            setup_backends.install(a.dir)
 
 
 if __name__ == "__main__":

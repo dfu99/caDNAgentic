@@ -150,6 +150,13 @@ def print_report(rows):
     print("PORT legend: NATIVE=faithful · APPROX=coarse native approximation (loadable, not the package's "
           "exact output) · CONVERTER · ABSENT")
     print("%d/%d backends BUILD a valid oxDNA design from this bare install." % (n_build, len(rows)))
+    try:
+        from . import setup_backends
+        hint = setup_backends.status_hint()
+        if hint and any(r["port"] == "ABSENT" or not r["available"] for r in rows):
+            print("\nFALLBACK — enable the REAL upstream tools now: " + hint)
+    except Exception:
+        pass
     print("=" * 94)
 
 
