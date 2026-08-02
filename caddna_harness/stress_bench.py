@@ -138,13 +138,64 @@ def _target_for(spec):
     return None                                          # flat/lattice: no SoR/mesh target
 
 
+def _render_glyph_schematic(char, out):
+    """Goal-shape schematic for a 2D wireframe trial: the filled target glyph."""
+    try:
+        import numpy as np, matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from . import glyph2d
+        g = np.asarray(glyph2d.glyph_raster(char, 72), float)
+        fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111)
+        ax.imshow(g, cmap="Blues", origin="lower", interpolation="nearest", vmin=0, vmax=1.3)
+        ax.axis("off"); fig.subplots_adjust(0, 0, 1, 1)
+        fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+        return out if os.path.exists(out) else None
+    except Exception:
+        return None
+
+
+def _render_sheet_schematic(n_helices, cavity, out):
+    """Goal-shape schematic for a lattice trial: a flat sheet of n parallel helices (honeycomb bundle),
+    drawn as stacked rounded bars; a cavity is shown as a gap in the middle rows."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from matplotlib.patches import FancyBboxPatch
+        fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111)
+        cav = set(cavity or [])
+        for i in range(n_helices):
+            xr = (0.30, 0.55) if i in cav else (0.06, 0.94)     # cavity rows are cut short (a gap)
+            ax.add_patch(FancyBboxPatch((xr[0], i + 0.12), xr[1] - xr[0], 0.72,
+                         boxstyle="round,pad=0.02,rounding_size=0.28",
+                         fc="#7fb3ff" if i not in cav else "#dfe8f5",
+                         ec="#33507a", lw=0.8))
+            if i in cav:                                          # second half-bar on the far side of the gap
+                ax.add_patch(FancyBboxPatch((0.72, i + 0.12), 0.22, 0.72,
+                             boxstyle="round,pad=0.02,rounding_size=0.28",
+                             fc="#dfe8f5", ec="#33507a", lw=0.8))
+        ax.set_xlim(0, 1); ax.set_ylim(-0.2, n_helices + 0.2); ax.axis("off")
+        ax.set_aspect(1.0 / max(n_helices, 6) * 4)
+        fig.subplots_adjust(0.02, 0.02, 0.98, 0.98)
+        fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+        return out if os.path.exists(out) else None
+    except Exception:
+        return None
+
+
 def _schematic(spec, cache):
     fam = spec["family"]
+    out = os.path.join(cache, "sch_%s.png" % spec["id"])
     if fam == "curved":
-        return _rep.render_ideal(spec["shape"], os.path.join(cache, "sch_%s.png" % spec["id"]))
+        return _rep.render_ideal(spec["shape"], out)
     if fam == "poly":
-        return _rep.render_polyhedron_schematic(spec["shape"], os.path.join(cache, "sch_%s.png" % spec["id"]))
-    return None                                          # glyph / flat: no 3D goal render
+        return _rep.render_polyhedron_schematic(spec["shape"], out)
+    if fam == "glyph":
+        return _render_glyph_schematic(spec.get("glyph", "A"), out)
+    if fam == "flat":
+        return _render_sheet_schematic(spec.get("helices", 12), spec.get("cavity"), out)
+    return None
 
 
 # ---------------------------------------------------------------- the matrix
@@ -258,7 +309,43 @@ def _score_cell(spec, build):
     return v.get("verdict", "-"), s, ""
 
 
-def run_cell(cell, root, do_render=True, cache=None):
+def relax_cell(build, out_dir, min_timeout=60, relax_timeout=45):
+    """Run the built design through the LOCAL oxDNA build: energy-MIN (handles wireframe overstretch),
+    then a short MD relax for modest sizes. Bounded by step count + timeout so a 52-cell batch is
+    tractable. Returns (conf_path_or_None, label). oxDNA writes lastconf on SIGTERM, so a timed-out
+    stage still leaves a usable snapshot."""
+    import subprocess
+    from . import oxdna, oxdna_input
+    if not (build and build.ok):
+        return None, "no design"
+    if not oxdna.available():
+        return None, "no local oxDNA"
+    nt = build.n_nt or 0
+    min_steps = 2000 if nt < 8000 else (1000 if nt < 25000 else 400)
+    oxdna_input.write_min_input(out_dir, steps=min_steps,
+                                print_conf_interval=max(200, min_steps // 4))
+    try:
+        subprocess.run([oxdna.OXDNA, "input_min"], cwd=out_dir, capture_output=True, timeout=min_timeout)
+    except subprocess.TimeoutExpired:
+        pass
+    minc = os.path.join(out_dir, "min_last.conf")
+    if not os.path.exists(minc):
+        return None, "oxDNA min: no conf in %ds (nt=%d)" % (min_timeout, nt)
+    conf, label = minc, "oxDNA energy-min (%d nt)" % nt
+    if nt <= 15000:                                       # a short MD relax only for tractable sizes
+        oxdna_input.write_relax_input(out_dir, conf="min_last.conf", steps=30000,
+                                      print_conf_interval=5000)
+        try:
+            subprocess.run([oxdna.OXDNA, "input_relax"], cwd=out_dir, capture_output=True, timeout=relax_timeout)
+        except subprocess.TimeoutExpired:
+            pass
+        rc = os.path.join(out_dir, "relaxed.conf")
+        if os.path.exists(rc):
+            conf, label = rc, "oxDNA MD-relaxed (%d nt)" % nt
+    return conf, label
+
+
+def run_cell(cell, root, do_render=True, cache=None, do_relax=False):
     spec, mod_id = cell["spec"], cell["modality"]
     label, edge_desc, emit_fn, native_fams = MODALITIES[mod_id]
     odir = os.path.join(root, "%s__%s" % (spec["id"], mod_id))
@@ -272,18 +359,26 @@ def run_cell(cell, root, do_render=True, cache=None):
     verdict, score, fnote = _score_cell(spec, build)
     note = fnote or (build.note[:80] if not build.ok else "")
     design_png = relaxed_png = schematic = None
-    if do_render and build.ok:
-        cache = cache or tempfile.mkdtemp(prefix="stress_")
-        design_png = _rep.render_structure(build.top, build.oxdna,
-                                            os.path.join(cache, "d_%s_%s.png" % (spec["id"], mod_id)))
-        try:
+    relax_label = ""
+    cache = cache or tempfile.mkdtemp(prefix="stress_")
+    if do_render:
+        try:                                             # schematic for EVERY trial (goal shape)
             schematic = _schematic(spec, cache)
         except Exception:
             schematic = None
+    if do_render and build.ok:
+        design_png = _rep.render_structure(build.top, build.oxdna,
+                                            os.path.join(cache, "d_%s_%s.png" % (spec["id"], mod_id)))
+    if do_relax and build.ok:
+        conf, relax_label = relax_cell(build, odir)
+        if conf and do_render:
+            relaxed_png = _rep.render_structure(build.top, conf,
+                                                os.path.join(cache, "r_%s_%s.png" % (spec["id"], mod_id)))
     dist = "native" if cell["in_dist"] else "OUT-of-distribution"
     trial = "%s &middot; %s" % (spec["id"], label)
-    notes = "%s &middot; %s &middot; %s" % (edge_desc, dist,
-                                            ("fidelity %s%s" % (verdict, "" if score is None else " %.3f" % score)))
+    notes = "%s &middot; %s &middot; %s%s" % (edge_desc, dist,
+                                              ("fidelity %s%s" % (verdict, "" if score is None else " %.3f" % score)),
+                                              (" &middot; " + relax_label) if relax_label else "")
     row = {
         "trial": trial, "notes": notes, "prompt": cell["prompt"],
         "token_cost": NATIVE_TOKEN,
@@ -400,18 +495,19 @@ def scorecard_text(rows):
     return "\n".join(lines)
 
 
-def run(out_dir=None, do_corpus=False, do_render=True, log=print):
+def run(out_dir=None, do_corpus=False, do_render=True, do_relax=False, log=print):
     out_dir = out_dir or os.path.join(os.getcwd(), "stress_bench_out")
     os.makedirs(out_dir, exist_ok=True)
     cache = tempfile.mkdtemp(prefix="stress_render_")
     cells = shape_matrix()
-    log("[stress] %d matrix cells across %d modalities%s" % (
-        len(cells), len(MODALITIES), " + 89 corpus" if do_corpus else ""))
+    log("[stress] %d matrix cells across %d modalities%s%s" % (
+        len(cells), len(MODALITIES), " + 89 corpus" if do_corpus else "",
+        " + oxDNA relax" if do_relax else ""))
     rows = []
     jl = os.path.join(out_dir, "stress_matrix.jsonl")
     open(jl, "w").close()
     for i, cell in enumerate(cells, 1):
-        r = run_cell(cell, out_dir, do_render=do_render, cache=cache)
+        r = run_cell(cell, out_dir, do_render=do_render, cache=cache, do_relax=do_relax)
         rows.append(r)
         with open(jl, "a") as f:
             f.write(json.dumps({k: v for k, v in r.items() if k.startswith("_") or k in

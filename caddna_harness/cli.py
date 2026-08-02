@@ -103,6 +103,7 @@ def main(argv=None):
     st = sub.add_parser("stress", help="modality stress test: force every generation modality across a broad shape matrix (native + OOD), canonical 7-col report")
     st.add_argument("--out", default=None, help="output dir for designs + stress_report.html + stress_matrix.jsonl")
     st.add_argument("--corpus", action="store_true", help="also run + include all 89 A/B corpus shapes (routed)")
+    st.add_argument("--relax", action="store_true", help="run each built structure through the local oxDNA build (energy-min + short MD) and render the relaxed column")
     st.add_argument("--no-render", dest="render", action="store_false", help="skip 3D renders (fast; table + jsonl only)")
 
     sb = sub.add_parser("setup-backends", help="mirror the real tool repos (DNAxiS/pyDAEDALUS/PERDIX/TALOS/cadnano/tacoxDNA) into your install so those backends turn ON")
@@ -184,7 +185,7 @@ def main(argv=None):
         backend_report.render(a.cadnano)
     elif a.cmd == "stress":
         from . import stress_bench
-        _print(stress_bench.run(out_dir=a.out, do_corpus=a.corpus, do_render=a.render,
+        _print(stress_bench.run(out_dir=a.out, do_corpus=a.corpus, do_render=a.render, do_relax=a.relax,
                                 log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "setup-backends":
         from . import setup_backends
