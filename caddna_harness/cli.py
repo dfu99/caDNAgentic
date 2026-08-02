@@ -100,6 +100,11 @@ def main(argv=None):
     bk = sub.add_parser("backends", help="capability scorecard: which design backends are ON + build a valid design standalone")
     bk.add_argument("--cadnano", default=None, help="a cadnano2 JSON to exercise the edit/convert backends")
 
+    st = sub.add_parser("stress", help="modality stress test: force every generation modality across a broad shape matrix (native + OOD), canonical 7-col report")
+    st.add_argument("--out", default=None, help="output dir for designs + stress_report.html + stress_matrix.jsonl")
+    st.add_argument("--corpus", action="store_true", help="also run + include all 89 A/B corpus shapes (routed)")
+    st.add_argument("--no-render", dest="render", action="store_false", help="skip 3D renders (fast; table + jsonl only)")
+
     sb = sub.add_parser("setup-backends", help="mirror the real tool repos (DNAxiS/pyDAEDALUS/PERDIX/TALOS/cadnano/tacoxDNA) into your install so those backends turn ON")
     sb.add_argument("dir", nargs="?", default=None, help="target dir (default ~/.cadnagentic/repo)")
     sb.add_argument("--link", default=None, help="instead, point cadnagentic at an EXISTING caDNAgentic checkout (instant)")
@@ -177,6 +182,10 @@ def main(argv=None):
     elif a.cmd == "backends":
         from . import backend_report
         backend_report.render(a.cadnano)
+    elif a.cmd == "stress":
+        from . import stress_bench
+        _print(stress_bench.run(out_dir=a.out, do_corpus=a.corpus, do_render=a.render,
+                                log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "setup-backends":
         from . import setup_backends
         if a.link:
