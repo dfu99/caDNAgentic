@@ -213,6 +213,31 @@ class NativeRingsSoR(Method):
         return _normalize(out_dir, self.name, params)
 
 
+class NativeMeshDX(Method):
+    name = "native_mesh_dx"; tool = "caddna-native"
+    geometry = "3D wireframe polyhedron, DX double-crossovers (pyDAEDALUS-fidelity, pure-Python)"
+    priority = 14   # full-fidelity DX mesh: matches the pyDAEDALUS A-trail scaffold-length oracle +
+                    # 2 antiparallel helices/edge + reciprocal crossovers — preferred over coarse native_mesh
+
+    def applicable(self, intent):
+        return intent.get("kind") == "polyhedron"
+
+    def param_grid(self, intent):
+        return [{"min_edge_bp": 44}]
+
+    def emit(self, intent, params, out_dir):
+        from . import mesh_dx
+        from .fidelity_target import _parse_ply
+        os.makedirs(out_dir, exist_ok=True)
+        ply = _ensure_ply(intent, out_dir)
+        try:
+            V, F = _parse_ply(ply)
+            mesh_dx.mesh_dx_to_oxdna(V, F, out_dir, min_edge_bp=params.get("min_edge_bp", 44))
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="mesh_dx: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
 class NativeWireframe2D(Method):
     name = "native_wireframe2d"; tool = "caddna-native"
     geometry = "2D planar wireframe / glyph (pure-Python PERDIX-style A-trail)"
@@ -369,8 +394,8 @@ def _find_cndo(output_root):
     return sorted(c, key=os.path.getmtime)[-1] if c else None
 
 
-REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMesh(), NativeWireframe2D(), PydaedalusMesh(),
-            Talos(), Perdix2D(), CadnanoLattice()]
+REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMeshDX(), NativeMesh(), NativeWireframe2D(),
+            PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
 
 
 def applicable_methods(intent):

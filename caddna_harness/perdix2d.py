@@ -17,11 +17,18 @@ Pipeline (pure Python + numpy; the A-trail topology mirrors ``caddna_harness.rou
     -> per-edge complementary staple
     -> native oxDNA .top + .oxdna  (helix AXES pinned to z=0 -> a planar, one-duplex-thick sheet)
 
-Honest scope: a COARSE planar duplex wireframe (straight B-form edges, one staple per edge pass,
-pre-relaxation). It is a valid, loadable oxDNA structure whose members reproduce the input outline;
-it is not yet crossover-refined to PERDIX's DX-junction fidelity (that + relaxation is the next step).
-The backbone winds at the physical helix radius, so z spans ~+/-0.6 oxDNA units (~0.5 nm = one duplex
-radius); the helix axes themselves are exactly planar.
+DX upgrade (this module): each wireframe edge is now a DX MEMBER — TWO antiparallel duplexes running
+side by side at the physical honeycomb DX separation (2.25 nm center-to-center = one cylinder diameter,
+the PERDIX ``n_sec=2`` cross-section), joined by reciprocal staple CROSSOVERS between the two helices
+(the double-crossover junction) and by scaffold crossovers between edges at each vertex. The A-trail's
+two passes of an edge ARE the two antiparallel helices of that edge's DX (offset to opposite sides of
+the edge midline); the staples zigzag A<->B so the pair is physically tied together as a DX tile.
+
+Honest scope: a COARSE planar DX wireframe (straight B-form edges, pre-relaxation, uniform sequence).
+It is a valid, loadable oxDNA structure whose DX members reproduce the input outline; crossover spacing
+is regular (~2 turns) but not yet melt-optimized, and it is not relaxed. The backbone winds at the
+physical helix radius, so z spans ~+/-0.6 oxDNA units (~0.5 nm = one duplex radius); the helix axes
+themselves are exactly planar (z=0).
 """
 import math
 import os
@@ -33,7 +40,11 @@ RISE = 0.34 / NM_PER_UNIT        # ~0.40 units per bp (B-form axial rise)
 TWIST = math.radians(360.0 / 10.5)
 RADIUS = 0.60                    # backbone radius (units)
 INSET_BP = 2                     # small vertex-junction gap so arms don't overlap at a vertex
-DX_SEP = 0.85                    # in-plane separation of the two scaffold helices of an edge (units)
+RAD_HELIX_NM = 1.0               # PERDIX para_rad_helix
+GAP_HELIX_NM = 0.25              # PERDIX para_gap_helix
+DX_SEP_NM = 2.0 * RAD_HELIX_NM + GAP_HELIX_NM   # 2.25 nm honeycomb DX cylinder pitch (center-to-center)
+DX_SEP = DX_SEP_NM / NM_PER_UNIT                # in-plane separation of the two DX helices (units)
+XOVER_BP = 21                    # target staple-crossover spacing along an edge (~2 helical turns)
 _BASES = "ACGT"
 _COMP = {"A": "T", "T": "A", "C": "G", "G": "C"}
 
@@ -277,7 +288,9 @@ def build_wireframe(outline, edge_bp=44, seed=1):
     nts = []
     scaffold = []
     pass_count = {}
-    edge_scaf = {}
+    edge_scaf = {}                # (key, p) -> {"idxs": [...], "fwd": bool} ; p in {0,1} = the DX's 2 helices
+    vertex_xovers = 0
+    prev_key = None
     for ei in circuit:
         a, b = arcs[ei]
         key = tuple(sorted((a, b)))
@@ -287,7 +300,11 @@ def build_wireframe(outline, edge_bp=44, seed=1):
         Pa, Pb = V[a], V[b]
         u = Pb - Pa
         u = u / (np.linalg.norm(u) or 1.0)
-        side = (DX_SEP * 0.5) * (1.0 if p == 0 else -1.0) * _perp_inplane(u)
+        # Offset the two passes to OPPOSITE sides of a CANONICAL edge frame (key[0]->key[1]) so pass 0
+        # and pass 1 become the two parallel helices of one DX (separated by DX_SEP), not colocated.
+        ck = V[key[1]] - V[key[0]]
+        cperp = _perp_inplane(ck / (np.linalg.norm(ck) or 1.0))
+        side = (DX_SEP * 0.5) * (1.0 if p == 0 else -1.0) * cperp
         P0 = Pa + u * (INSET_BP * RISE) + side
         idxs = []
         for (com, a1, a3) in _helix(P0, u, n):
@@ -295,19 +312,58 @@ def build_wireframe(outline, edge_bp=44, seed=1):
             nts.append({"pos": com, "a1": a1, "a3": a3, "base": _BASES[rng.randint(4)], "strand": 0})
             scaffold.append(i)
             idxs.append(i)
-        edge_scaf[(key, p)] = idxs
+        # a scaffold vertex crossover: the join between the previous edge's last nt and this edge's
+        # first nt lands at a shared vertex whenever the circuit switches to a different edge.
+        if prev_key is not None and prev_key != key:
+            vertex_xovers += 1
+        prev_key = key
+        edge_scaf[(key, p)] = {"idxs": idxs, "fwd": (a, b) == key}
 
+    # --------- DX staple crossovers: tie each edge's two antiparallel helices into a DX tile ----------
+    # Per edge we have helix-0 and helix-1 (the two A-trail passes). Index both by a common CANONICAL
+    # axial coordinate x = 0..n-1 (key[0]->key[1]); then split the edge into ~2-turn windows and, per
+    # window, lay ONE staple that covers helix 0 over the window (antiparallel) and crosses over to
+    # helix 1 for the same window — a reciprocal A<->B crossover at every window boundary (the DX
+    # junction). Consecutive windows put their crossover on alternating helices, matching a DX tile.
     strands = [scaffold]
-    for (key, p), idxs in edge_scaf.items():              # one antiparallel complementary staple / pass
-        stap = []
-        sid = len(strands)
-        for i in reversed(idxs):
-            s = nts[i]
-            com = s["pos"] + 2 * RADIUS * s["a1"]         # across the duplex from the scaffold backbone
-            j = len(nts)
-            nts.append({"pos": com, "a1": -s["a1"], "a3": -s["a3"], "base": _COMP[s["base"]], "strand": sid})
-            stap.append(j)
-        strands.append(stap)
+    dx_members = 0
+    staple_xovers = 0
+
+    def _axget(rec, x):                                   # scaffold nt index at canonical axial x
+        idxs = rec["idxs"]
+        return idxs[x] if rec["fwd"] else idxs[len(idxs) - 1 - x]
+
+    def _stap_nt(scaf_i, sid):                            # complement placed across the duplex
+        s = nts[scaf_i]
+        com = s["pos"] + 2 * RADIUS * s["a1"]
+        j = len(nts)
+        nts.append({"pos": com, "a1": -s["a1"], "a3": -s["a3"],
+                    "base": _COMP[s["base"]], "strand": sid})
+        return j
+
+    edge_keys = sorted(set(k for (k, _p) in edge_scaf))
+    for key in edge_keys:
+        r0 = edge_scaf.get((key, 0))
+        r1 = edge_scaf.get((key, 1))
+        if r0 is None or r1 is None:                      # a non-doubled edge can't form a DX; skip
+            continue
+        dx_members += 1
+        n = min(len(r0["idxs"]), len(r1["idxs"]))
+        nwin = max(2, int(round(n / float(XOVER_BP))))
+        bounds = [int(round(w * n / nwin)) for w in range(nwin + 1)]
+        for w in range(nwin):
+            lo, hi = bounds[w], bounds[w + 1]
+            if hi - lo < 1:
+                continue
+            hA, hB = (r0, r1) if (w % 2 == 0) else (r1, r0)   # alternate leading helix per window
+            sid = len(strands)
+            stap = []
+            for x in range(hi - 1, lo - 1, -1):           # arm on helix A, antiparallel (hi-1 -> lo)
+                stap.append(_stap_nt(_axget(hA, x), sid))
+            for x in range(lo, hi):                       # crossover, arm on helix B (lo -> hi-1)
+                stap.append(_stap_nt(_axget(hB, x), sid))
+            staple_xovers += 1                            # the A->B crossover inside this staple
+            strands.append(stap)
 
     report = {
         "n_loops": len(loops),
@@ -319,6 +375,13 @@ def build_wireframe(outline, edge_bp=44, seed=1):
         "scaffold_edge_visits": len(circuit),            # == 2*(outline+bridge) edges
         "scaffold_nt": len(scaffold),
         "edge_bp": int(edge_bp),
+        # DX cross-section
+        "dx_members": int(dx_members),                   # edges realized as a 2-duplex DX
+        "helices_per_edge": 2,
+        "dx_separation_nm": float(DX_SEP_NM),
+        "staple_crossovers": int(staple_xovers),         # A<->B reciprocal crossovers (DX junctions)
+        "vertex_scaffold_crossovers": int(vertex_xovers),
+        "edge_scaf": edge_scaf,                          # for antiparallel/geometry checks
     }
     return nts, strands, report
 
@@ -361,10 +424,28 @@ def wireframe2d_to_oxdna(outline, out_dir, edge_bp=44):
     nts, strands, report = build_wireframe(outline, edge_bp=edge_bp)
     conf, top = _write_oxdna(nts, strands, out_dir)
     z = np.array([nt["pos"][2] for nt in nts])
+
+    # Verify the two helices of every DX are antiparallel (mean a3 dot ~ -1) and measure their spacing.
+    edge_scaf = report.pop("edge_scaf")
+    dots, seps = [], []
+    for key in sorted(set(k for (k, _p) in edge_scaf)):
+        r0, r1 = edge_scaf.get((key, 0)), edge_scaf.get((key, 1))
+        if r0 is None or r1 is None:
+            continue
+        a3_0 = np.mean([nts[i]["a3"] for i in r0["idxs"]], axis=0)
+        a3_1 = np.mean([nts[i]["a3"] for i in r1["idxs"]], axis=0)
+        dots.append(float(np.dot(a3_0, a3_1) /
+                          ((np.linalg.norm(a3_0) * np.linalg.norm(a3_1)) or 1.0)))
+        c0 = np.mean([nts[i]["pos"] for i in r0["idxs"]], axis=0)
+        c1 = np.mean([nts[i]["pos"] for i in r1["idxs"]], axis=0)
+        seps.append(float(np.linalg.norm(c0 - c1)) * NM_PER_UNIT)
+
     report.update({
         "top": top, "oxdna": conf,
         "n_nt": int(len(nts)), "n_strands": int(len(strands)),
         "z_abs_max": float(np.abs(z).max()), "z_std": float(z.std()),
+        "dx_antiparallel_max_dot": (max(dots) if dots else None),   # <0 means every DX pair antiparallel
+        "dx_mean_separation_nm": (float(np.mean(seps)) if seps else None),
     })
     return report
 

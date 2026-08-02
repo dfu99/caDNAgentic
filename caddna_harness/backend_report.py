@@ -16,15 +16,14 @@ import tempfile
 
 # software | original capability | native module | port fidelity | test (intent dict, or a sentinel)
 CASES = [
-    {"software": "pyDAEDALUS", "orig": "3D wireframe polyhedron (A-trail)", "native": "native_mesh",
-     "port": "APPROX", "test": {"kind": "polyhedron", "shape": "octahedron", "prompt": "an octahedron"}},
+    {"software": "pyDAEDALUS", "orig": "3D wireframe polyhedron (A-trail)", "native": "native_mesh_dx",
+     "port": "NATIVE", "test": {"kind": "polyhedron", "shape": "octahedron", "prompt": "an octahedron"}},
     {"software": "DNAxiS", "orig": "curved surface of revolution (rings)", "native": "native_rings_sor",
      "port": "NATIVE", "test": {"kind": "sor", "shape": "sphere", "aspect": 1.0, "prompt": "a sphere"}},
     {"software": "PERDIX", "orig": "2D planar wireframe", "native": "native_wireframe2d",
-     "port": "APPROX", "test": {"kind": "wireframe2d", "glyph": "A", "prompt": "letter A"}},
+     "port": "NATIVE", "test": {"kind": "wireframe2d", "glyph": "A", "prompt": "letter A"}},
     {"software": "TALOS", "orig": "3D wireframe, arbitrary cross-section (6-helix-bundle edges)",
-     "native": None, "port": "ABSENT", "test": None,
-     "note": "native mesh uses single-duplex edges, not 6HB bundles"},
+     "native": "talos_bundle", "port": "NATIVE", "test": "TALOS_BUNDLE"},
     {"software": "vHelix", "orig": "polyhedral wireframe (physical relaxation, Maya)",
      "native": None, "port": "ABSENT", "test": None, "note": "not ported"},
     {"software": "cadnano2 (generate)", "orig": "honeycomb/square lattice design from a prompt",
@@ -95,6 +94,13 @@ def run_report(cadnano_template=None):
                 row["available"] = True; row["builds"] = okg
                 row["n_nt"] = sum(1 for v in dd["vstrands"] for e in v["scaf"] if e != [-1, -1, -1, -1])
                 row["note"] = "prompt -> cadnano2 JSON; verifier %s" % ("ALL PASS" if okg else "FAIL")
+            elif t == "TALOS_BUNDLE":
+                from . import talos_bundle, polyhedra
+                V, F = polyhedra.polyhedron("tetrahedron", 1.0)
+                rr = talos_bundle.bundle_mesh_to_oxdna(V, F, tempfile.mkdtemp(), min_edge_bp=44)
+                ok, N, note = _valid_oxdna(rr.get("top"), rr.get("oxdna"))
+                row["available"] = True; row["builds"] = ok; row["n_nt"] = rr.get("n_nt")
+                row["note"] = "tetra · %s helices/edge (6HB)" % rr.get("helices_per_edge", "?")
             elif t == "CADNANO_CONVERT":
                 if cadnano_template:
                     from . import cadnano_oxdna
