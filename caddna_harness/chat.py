@@ -74,7 +74,7 @@ OLLAMA_TOOLS = [{"type": "function", "function": {k: v for k, v in t.items() if 
 
 
 # ---------------------------------------------------------------- tool implementations (shared)
-_STRUCT_KEYS = ("kind", "shape", "aspect", "radius", "exponent", "glyph", "helix_len")
+_STRUCT_KEYS = ("kind", "shape", "aspect", "radius", "exponent", "glyph", "helix_len", "scaffold_max")
 
 
 def _design_shape(prompt, params=None):
@@ -105,9 +105,11 @@ def _design_shape(prompt, params=None):
         return {"ok": True, "method": w.get("method"), "tool": w.get("tool"), "n_nt": w.get("n_nt"),
                 "scaffold_nt": w.get("scaffold_nt"), "fidelity": fid.get("verdict"),
                 "score": fid.get("iou", fid.get("egi_corr")), "design_dir": w.get("design_dir"),
-                "intent": r.get("intent")}
+                "intent": r.get("intent"), "params": w.get("params"), "n_attempts": r.get("n_attempts"),
+                "scaffold_max": r.get("scaffold_max")}
     return {"ok": False, "reason": r.get("reason", "no fidelity-passing build"),
-            "methods_tried": r.get("methods_tried"), "best_failed": r.get("best_failed")}
+            "methods_tried": r.get("methods_tried"), "best_failed": r.get("best_failed"),
+            "scaffold_max": r.get("scaffold_max")}
 
 
 def _list_methods():
@@ -134,6 +136,7 @@ _MODEL_CHOICES = ("opus", "sonnet", "haiku", "fable")
 _SLASH_HELP = [
     ("/help", "show these commands"),
     ("/model [name]", "show or switch the planning model (%s, or a full id)" % ", ".join(_MODEL_CHOICES)),
+    ("/set-scaffold [name]", "cap the scaffold length (p8064, p7560, m13, or nt) — designs scale to fit"),
     ("/backends", "list the design backends and which are available here"),
     ("/last", "show the last design (full JSON)"),
     ("/report", "build + open the infographic report on the last design"),
@@ -181,6 +184,27 @@ def _echo_intent(out, requested):
     print("  " + ui.dim("⟢ intent: ") + ui.key(_intent_str(it)) + ui.dim("  (say \"no, …\" to correct)"))
 
 
+def _inject_scaffold(args, ctx):
+    """Apply the session scaffold budget (from /set-scaffold) to a design request."""
+    if ctx.get("scaffold_max"):
+        args["scaffold_max"] = ctx["scaffold_max"]
+    return args
+
+
+def _echo_scaffold(out, ctx):
+    """Surface the scaffold-budget reasoning: scaffold vs budget, and whether the router had to scale
+    the design DOWN (a coarser resolution) to fit it."""
+    sm = ctx.get("scaffold_max")
+    if not (sm and out.get("ok")):
+        return
+    sn = out.get("scaffold_nt")
+    fits = sn is not None and sn <= sm
+    scaled = (out.get("n_attempts") or 1) > 1
+    tail = (ui.dim(" · scaled to fit @ %s" % (out.get("params") or {})) if scaled else "")
+    verdict = ui.paint("fits", ui.GREEN) if fits else ui.paint("OVER", ui.RED)
+    print("  " + ui.dim("⟢ scaffold ") + ui.key("%s nt" % sn) + ui.dim(" / budget %d nt — " % sm) + verdict + tail)
+
+
 def _report_design(d):
     """Build + open the single-design infographic for a chat design-result dict."""
     import sys
@@ -222,6 +246,22 @@ def _slash(line, ctx):
         else:
             print("  " + ui.dim("model: ") + ui.key(ctx["model"])
                   + ui.dim("   switch: /model " + " | ".join(_MODEL_CHOICES) + " (or a full id)"))
+        return "handled"
+    if cmd in ("set-scaffold", "set_scaffold", "scaffold"):
+        from . import router as _r
+        if arg:
+            v = _r.parse_scaffold(arg)
+            if v:
+                ctx["scaffold_max"] = v
+                print("  " + ui.dim("scaffold budget → ") + ui.key("%d nt" % v)
+                      + ui.dim("  — designs over this are scaled down to fit (reasoning shown per build)"))
+            else:
+                print("  " + ui.dim("unknown scaffold %r — try p8064 / p7560 / m13 / or a number" % arg))
+        else:
+            cur = ctx.get("scaffold_max")
+            print("  " + ui.dim("scaffold budget: ")
+                  + (ui.key("%d nt" % cur) if cur else ui.dim("none (unbounded)"))
+                  + ui.dim("   presets: " + ", ".join(sorted(_r.SCAFFOLDS))))
         return "handled"
     if cmd in ("backends", "methods"):
         for m in ctx["catalog"]:
@@ -339,9 +379,11 @@ def _run_sdk(model=None, max_tokens=1500):
                 if b.type != "tool_use":
                     continue
                 print("  " + ui.dim("· %s %s" % (b.name, json.dumps(b.input)[:48])))
+                if b.name == "design_shape":
+                    _inject_scaffold(b.input, ctx)
                 out = _dispatch(b.name, b.input)
                 if b.name == "design_shape":
-                    _echo_intent(out, b.input); print(ui.design_line(out)); ctx["last"] = out
+                    _echo_intent(out, b.input); print(ui.design_line(out)); _echo_scaffold(out, ctx); ctx["last"] = out
                 results.append({"type": "tool_result", "tool_use_id": b.id,
                                 "content": json.dumps(out, default=str)})
             messages.append({"role": "user", "content": results})
@@ -406,9 +448,11 @@ def _run_ollama(model=None):
                     try: args = json.loads(args)
                     except Exception: args = {}
                 print("  " + ui.dim("· %s %s" % (name, json.dumps(args)[:48])))
+                if name == "design_shape":
+                    _inject_scaffold(args, ctx)
                 last = _dispatch(name, args)
                 if name == "design_shape":
-                    _echo_intent(last, args); print(ui.design_line(last))
+                    _echo_intent(last, args); print(ui.design_line(last)); _echo_scaffold(last, ctx)
                     if last.get("ok"):
                         ctx["last"] = last
                 messages.append({"role": "tool", "content": json.dumps(last, default=str)})
@@ -513,9 +557,11 @@ def _run_claude_cli(model=None):
             if action == "design":
                 args = {k: act.get(k) for k in ("prompt", "kind", "shape", "aspect", "radius", "glyph")
                         if act.get(k) is not None}
+                _inject_scaffold(args, ctx)
                 out = _dispatch("design_shape", args)
                 _echo_intent(out, args)
                 print(ui.design_line(out))
+                _echo_scaffold(out, ctx)
                 ctx["last"] = out
                 # feed the REAL result back so the model comments on ground-truth numbers next iteration
                 pending = ("TOOL design_shape built -> " + json.dumps(out, default=str)[:320]

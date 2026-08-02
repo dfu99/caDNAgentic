@@ -64,11 +64,33 @@ def _fidelity_target(intent):
     return None
 
 
-def _passes(build, verdict, target):
-    """A build passes iff it exists AND (there is no target to judge OR the gate says OK). A crisp
-    SoR OK and a coarse mesh OK both count; WRONG/LOW_CONFIDENCE/ERR do not."""
+# named scaffolds -> length in nt (the max the design's single scaffold strand may reach)
+SCAFFOLDS = {"m13": 7249, "m13mp18": 7249, "p7249": 7249, "p7308": 7308, "p7560": 7560,
+             "p8064": 8064, "p8634": 8634, "p8100": 8100, "p2873": 2873}
+
+
+def parse_scaffold(s):
+    """'p8064' | 'p8064 (8064 nt)' | '8064' | 8064 -> 8064; unknown/blank -> None."""
+    if s is None or s == "":
+        return None
+    if isinstance(s, (int, float)):
+        return int(s)
+    key = str(s).strip().lower()
+    if key in SCAFFOLDS:
+        return SCAFFOLDS[key]
+    digits = "".join(ch for ch in key if ch.isdigit())
+    return int(digits) if digits else None
+
+
+def _passes(build, verdict, target, scaffold_max=None):
+    """A build passes iff it exists, FITS the scaffold budget (if one is set), AND (no target to judge
+    OR the gate says OK). A crisp SoR OK and a coarse mesh OK both count; WRONG/LOW_CONFIDENCE/ERR and
+    over-budget scaffolds do not — an over-budget build is not accepted, so the router keeps trying
+    coarser parameters to scale it down to fit."""
     if not (build and build.ok):
         return False
+    if scaffold_max and build.scaffold_nt and build.scaffold_nt > scaffold_max:
+        return False                      # too big for the chosen scaffold -> reject, try coarser
     if target is None:
         return True                       # nothing to verify against -> accept, flagged low-confidence
     return (verdict or {}).get("verdict") == "OK"
@@ -83,6 +105,8 @@ def route(intent, out_dir=None, max_attempts=MAX_ATTEMPTS, wall_budget=WALL_BUDG
     ledger = os.path.join(out_dir, "attempts.jsonl")
     t0 = time.time()
     target = _fidelity_target(intent)
+    scaffold_max = parse_scaffold(intent.get("scaffold_max"))
+    over_budget = []                      # scaffold sizes rejected for exceeding scaffold_max
     ms = _methods.applicable_methods(intent)
     if not ms:
         return {"ok": False, "exhausted": True, "reason": "no applicable method for kind=%r" % intent.get("kind"),
@@ -97,7 +121,8 @@ def route(intent, out_dir=None, max_attempts=MAX_ATTEMPTS, wall_budget=WALL_BUDG
         for params in method.param_grid(intent):
             if n >= max_attempts or (time.time() - t0) > wall_budget:
                 log("[route] budget reached (%d attempts, %.0fs)" % (n, time.time() - t0))
-                return _result(False, None, best, tried, n, intent, exhausted=False)
+                return _result(False, None, best, tried, n, intent, exhausted=False,
+                               scaffold_max=scaffold_max, over_budget=over_budget)
             n += 1
             adir = os.path.join(out_dir, "attempt_%02d_%s" % (n, method.name))
             os.makedirs(adir, exist_ok=True)
@@ -115,28 +140,42 @@ def route(intent, out_dir=None, max_attempts=MAX_ATTEMPTS, wall_budget=WALL_BUDG
                    "verdict": verdict}
             with open(ledger, "a") as f:
                 f.write(json.dumps(row, default=str) + "\n")
+            if scaffold_max and build.ok and build.scaffold_nt and build.scaffold_nt > scaffold_max:
+                over_budget.append(build.scaffold_nt)
+                log("[route] #%d %-16s scaffold %d > budget %d — scaling down"
+                    % (n, method.name, build.scaffold_nt, scaffold_max))
             log("[route] #%d %-16s %s -> %s" % (n, method.name, params,
                 (verdict.get("verdict") if build.ok else "NO_DESIGN")))
-            if _passes(build, verdict, atarget):
+            if _passes(build, verdict, atarget, scaffold_max):
                 return _result(True, {"method": method.name, "tool": method.tool, "params": params,
                                       "design_dir": build.design_dir, "oxdna": build.oxdna, "top": build.top,
                                       "n_nt": build.n_nt, "scaffold_nt": build.scaffold_nt,
-                                      "fidelity": verdict, "low_confidence": atarget is None},
-                               best, tried, n, intent, exhausted=False)
+                                      "fidelity": verdict, "low_confidence": atarget is None,
+                                      "scaffold_max": scaffold_max},
+                               best, tried, n, intent, exhausted=False, scaffold_max=scaffold_max,
+                               over_budget=over_budget)
             # track best failed by iou/chamfer for the honest "exhausted" report
             score = verdict.get("iou")
             if score is not None and (best is None or score > best.get("iou", -1)):
                 best = {"method": method.name, "params": params, "design_dir": build.design_dir,
                         "n_nt": build.n_nt, "iou": score, "verdict": verdict.get("verdict")}
-    return _result(False, None, best, tried, n, intent, exhausted=True)
+    return _result(False, None, best, tried, n, intent, exhausted=True,
+                   scaffold_max=scaffold_max, over_budget=over_budget)
 
 
-def _result(ok, winner, best, tried, n, intent, exhausted):
+def _result(ok, winner, best, tried, n, intent, exhausted, scaffold_max=None, over_budget=None):
     out = {"ok": ok, "n_attempts": n, "methods_tried": tried, "exhausted": exhausted, "intent": intent}
+    if scaffold_max:
+        out["scaffold_max"] = scaffold_max
     if ok:
         out["winner"] = winner
     else:
         out["best_failed"] = best
-        out["reason"] = "ledger exhausted (%d attempts across %s), no fidelity-passing build" % (n, tried) \
-            if exhausted else "budget reached before exhaustion"
+        if scaffold_max and over_budget:
+            out["reason"] = ("no build fit the %d-nt scaffold budget — smallest was %d nt; even the "
+                             "coarsest resolution exceeds it (pick a longer scaffold or a smaller shape)"
+                             % (scaffold_max, min(over_budget)))
+        else:
+            out["reason"] = "ledger exhausted (%d attempts across %s), no fidelity-passing build" % (n, tried) \
+                if exhausted else "budget reached before exhaustion"
     return out

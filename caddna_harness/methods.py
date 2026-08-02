@@ -91,9 +91,11 @@ def _cndo_to_oxdna(cndo, design_dir):
             shutil.copy(src, os.path.join(design_dir, "design" + ext))
 
 
-def _ensure_ply(intent, scratch):
+def _ensure_ply(intent, scratch, n_sub=1):
     """Return a target-surface .ply for the mesh backends — from the intent, or SYNTHESIZED
-    (proc_mesh) for a SoR/polyhedron intent so the buildable set is not a hardcoded enumeration."""
+    (proc_mesh) for a SoR/polyhedron intent so the buildable set is not a hardcoded enumeration.
+    n_sub sets the SoR mesh resolution (icosphere subdivision): lower = fewer edges = shorter scaffold,
+    the knob the router turns to scale a design DOWN to a scaffold budget."""
     if intent.get("ply") and os.path.exists(intent["ply"]):
         return intent["ply"]
     os.makedirs(scratch, exist_ok=True)
@@ -104,7 +106,7 @@ def _ensure_ply(intent, scratch):
     # SoR (or anything with an r(z) profile) -> revolved closed mesh
     return proc_mesh.sor_ply(intent.get("shape", "sphere"), out,
                              aspect=float(intent.get("aspect", 1.0)),
-                             exponent=float(intent.get("exponent", 2.0)))
+                             exponent=float(intent.get("exponent", 2.0)), n_sub=n_sub)
 
 
 # ---------------------------------------------------------------- availability
@@ -170,13 +172,17 @@ class NativeMesh(Method):
         return intent.get("kind") in ("sor", "mesh", "polyhedron")
 
     def param_grid(self, intent):
-        return [{"min_edge_bp": 44}]
+        # fine -> coarse, so under a scaffold budget the router walks DOWN until a build fits. SoR
+        # scales via icosphere subdivision (n_sub); meshes/polyhedra can only relax min_edge_bp.
+        if intent.get("kind") == "sor":
+            return [{"min_edge_bp": 44, "n_sub": 1}, {"min_edge_bp": 44, "n_sub": 0}]
+        return [{"min_edge_bp": 44}, {"min_edge_bp": 33}]
 
     def emit(self, intent, params, out_dir):
         from .route import route_ply
-        ply = _ensure_ply(intent, out_dir)
+        ply = _ensure_ply(intent, out_dir, n_sub=params.get("n_sub", 1))
         try:
-            route_ply(ply, out_dir, min_edge_bp=params["min_edge_bp"])
+            route_ply(ply, out_dir, min_edge_bp=params.get("min_edge_bp", 44))
         except Exception as e:
             return BuildResult(False, self.name, out_dir, params=params, note="native: " + str(e)[:150])
         return _normalize(out_dir, self.name, params)
