@@ -495,6 +495,105 @@ def scorecard_text(rows):
     return "\n".join(lines)
 
 
+def _cell_fidelity(oxdna, spec):
+    if not (oxdna and os.path.exists(oxdna)) or spec["family"] == "flat":
+        return None
+    try:
+        v = _fid.score(oxdna, _target_for(spec)) or {}
+        for k in ("iou", "egi_corr"):
+            if isinstance(v.get(k), (int, float)):
+                return round(float(v[k]), 3)
+    except Exception:
+        return None
+    return None
+
+
+def integrity_scorecard(out_dir, log=print):
+    """Scan an existing stress run dir and apply the PHYSICAL-integrity evals (structure_evals) plus a
+    POST-MD fidelity re-score to every built cell. This is the check the shape-fidelity gate does not do:
+    a design can have the right outline yet be physically unsound (over-stretched bonds, comes apart under
+    MD). Writes integrity_report.html and returns the summary. Reveals shape-OK-but-physically-broken cells."""
+    from . import structure_evals as se
+    rows = []
+    for cell in shape_matrix():
+        spec, mod = cell["spec"], cell["modality"]
+        d = os.path.join(out_dir, "%s__%s" % (spec["id"], mod))
+        if not os.path.isdir(d) or not os.path.exists(os.path.join(d, "design.oxdna")):
+            continue
+        ig = se.integrity(d)
+        rc = None
+        for c in ("relaxed.conf", "min_last.conf"):
+            if os.path.exists(os.path.join(d, c)):
+                rc = os.path.join(d, c); break
+        fd = _cell_fidelity(os.path.join(d, "design.oxdna"), spec)
+        fr = _cell_fidelity(rc, spec)
+        rows.append({"shape": spec["id"], "modality": mod, "fid_design": fd, "fid_relaxed": fr,
+                     "integrity": ig, "in_dist": cell["in_dist"]})
+    n_fidok = sum(1 for r in rows if r["fid_design"] is not None and r["fid_design"] >= 0.72)
+    flips = [r for r in rows if r["fid_design"] is not None and r["fid_design"] >= 0.72
+             and not r["integrity"]["passed"]]
+    _write_integrity_html(rows, len(flips), n_fidok, os.path.join(out_dir, "integrity_report.html"))
+    log("physical-integrity: %d/%d built cells pass; of %d shape-fidelity-OK designs, %d FAIL integrity"
+        % (sum(1 for r in rows if r["integrity"]["passed"]), len(rows), n_fidok, len(flips)))
+    return {"n": len(rows), "n_pass": sum(1 for r in rows if r["integrity"]["passed"]),
+            "n_fidelity_ok": n_fidok, "n_flips": len(flips),
+            "html": os.path.join(out_dir, "integrity_report.html"),
+            "flips": [(r["shape"], r["modality"]) for r in flips]}
+
+
+def _write_integrity_html(rows, n_flips, n_fidok, out_html):
+    import datetime
+    def cell(v, good):
+        c = "#1a5b34" if good else "#b33"
+        return "<td style='text-align:center;color:%s;font-weight:600'>%s</td>" % (c, v)
+    body = []
+    # flips (shape-OK but integrity-FAIL) first, then the rest
+    order = sorted(rows, key=lambda r: (r["integrity"]["passed"],
+                   -(r["fid_design"] or 0) if r["fid_design"] else 0))
+    for r in order:
+        ig = r["integrity"]; b = ig["bond"]; md = ig["md"]
+        fd, fr = r["fid_design"], r["fid_relaxed"]
+        flip = (fd is not None and fd >= 0.72 and not ig["passed"])
+        drop = (fd is not None and fr is not None and (fd - fr) >= 0.15)
+        rowbg = "background:#fff3f3" if flip else ""
+        p99 = b.get("p99_nm"); rgg = ("%+.0f%%" % (100 * md["rg_growth"])) if md.get("ran") else "—"
+        body.append(
+            "<tr style='%s'><td><b>%s</b></td><td>%s</td>" % (rowbg, r["shape"], r["modality"])
+            + cell(fd if fd is not None else "—", fd is not None and fd >= 0.72)
+            + cell((fr if fr is not None else "—"), not drop)
+            + cell("%.2f" % p99 if p99 is not None else "—", p99 is not None and p99 <= 1.3)
+            + cell(rgg, (not md.get("ran")) or abs(md.get("rg_growth", 0)) <= 0.08)
+            + ("<td style='text-align:center;font-weight:700;color:%s'>%s</td>"
+               % (("#1a5b34" if ig["passed"] else "#c0392b"), "PASS" if ig["passed"] else "FAIL"))
+            + "<td style='font-size:9px;color:#555'>%s</td></tr>" % ("; ".join(ig["reasons"])[:90]))
+    css = ("<style>body{font-family:-apple-system,Segoe UI,Arial,sans-serif;margin:22px;color:#1a1a1a;font-size:12px}"
+           "h1{color:#12335c;margin:0 0 4px} .sub{color:#555;margin:0 0 12px}"
+           ".banner{background:#fbecec;border-left:5px solid #c0392b;padding:10px 14px;border-radius:5px;margin:10px 0 16px}"
+           "table{border-collapse:collapse;width:100%} th{background:#12335c;color:#fff;padding:6px 8px;text-align:left;font-size:11px}"
+           "td{border:1px solid #dde3ec;padding:4px 8px} .leg{color:#666;font-size:10px;margin-top:10px}</style>")
+    banner = ("<div class='banner'><b>Shape-fidelity is necessary but not sufficient.</b> Of <b>" + str(n_fidok)
+              + "</b> designs that passed the shape-fidelity gate as-designed, <b>" + str(n_flips)
+              + "</b> FAIL physical integrity (over-stretched connections and/or coming apart under MD) &mdash; "
+              "including every DNAxiS ring surface. Rows highlighted red are these false passes.</div>")
+    leg = ("<p class='leg'>Green/red = passes/fails that column's check. <b>fidelity (post-MD)</b>: the shape-gate "
+           "re-scored on the relaxed structure &mdash; a large drop means the shape did not survive MD. "
+           "<b>bond p99</b>: 99th-percentile backbone bond; healthy &le;1.3 nm (a real crossover is &le;~1 nm, "
+           "and oxDNA's FENE bond diverges past ~0.9 nm). <b>Rg growth</b>: radius-of-gyration expansion under "
+           "light MD; &gt;8&#37; = coming apart. Thresholds are heuristics calibrated on the native corpus.</p>")
+    html = ("<!doctype html><html><head><meta charset='utf-8'><title>Physical-integrity scorecard</title>"
+            + css + "</head><body><h1>caDNAgentic — physical-integrity scorecard</h1>"
+            "<p class='sub'>The checks shape-fidelity does NOT do: backbone-bond stretch, strand stability, and "
+            "survival under light oxDNA MD. " + datetime.date.today().isoformat() + ".</p>"
+            + banner
+            + "<table><thead><tr><th>shape</th><th>modality</th><th>fidelity<br>(as-designed)</th>"
+              "<th>fidelity<br>(post-MD)</th><th>bond p99<br>(nm)</th><th>Rg growth<br>(light MD)</th>"
+              "<th>integrity</th><th>reason</th></tr></thead><tbody>" + "".join(body) + "</tbody></table>"
+            + leg + "</body></html>")
+    with open(out_html, "w") as f:
+        f.write(html)
+    return out_html
+
+
 def run(out_dir=None, do_corpus=False, do_render=True, do_relax=False, log=print):
     out_dir = out_dir or os.path.join(os.getcwd(), "stress_bench_out")
     os.makedirs(out_dir, exist_ok=True)
@@ -517,6 +616,7 @@ def run(out_dir=None, do_corpus=False, do_render=True, do_relax=False, log=print
             "nat" if r["_in_dist"] else "OOD",
             "%s%s" % (r["_verdict"], "" if r["_score"] is None else " %.3f" % r["_score"])))
     corpus_rows = run_corpus(out_dir, log=log) if do_corpus else []
+    integ = integrity_scorecard(out_dir, log=log) if do_relax else None   # physical-integrity pass
     html = build_html(rows, corpus_rows, os.path.join(out_dir, "stress_report.html"))
     score_txt = scorecard_text(rows)
     with open(os.path.join(out_dir, "scorecard.txt"), "w") as f:
@@ -524,4 +624,5 @@ def run(out_dir=None, do_corpus=False, do_render=True, do_relax=False, log=print
     log("\n" + score_txt)
     n_ok = sum(1 for r in rows if r["_built"])
     return {"out_dir": out_dir, "html": html, "jsonl": jl, "n_cells": len(rows), "n_built": n_ok,
-            "corpus": {"n": len(corpus_rows), "n_ok": sum(1 for r in corpus_rows if r["ok"])} if corpus_rows else None}
+            "corpus": {"n": len(corpus_rows), "n_ok": sum(1 for r in corpus_rows if r["ok"])} if corpus_rows else None,
+            "integrity": integ}

@@ -106,6 +106,9 @@ def main(argv=None):
     st.add_argument("--relax", action="store_true", help="run each built structure through the local oxDNA build (energy-min + short MD) and render the relaxed column")
     st.add_argument("--no-render", dest="render", action="store_false", help="skip 3D renders (fast; table + jsonl only)")
 
+    ig = sub.add_parser("integrity", help="physical-integrity evals (backbone-bond stretch, strand stability, MD-survival) for a design dir — the checks shape-fidelity skips")
+    ig.add_argument("path", help="a single design dir (design.top/.oxdna), OR a stress run dir with many <shape>__<modality> subdirs (builds the full scorecard)")
+
     sb = sub.add_parser("setup-backends", help="mirror the real tool repos (DNAxiS/pyDAEDALUS/PERDIX/TALOS/cadnano/tacoxDNA) into your install so those backends turn ON")
     sb.add_argument("dir", nargs="?", default=None, help="target dir (default ~/.cadnagentic/repo)")
     sb.add_argument("--link", default=None, help="instead, point cadnagentic at an EXISTING caDNAgentic checkout (instant)")
@@ -187,6 +190,15 @@ def main(argv=None):
         from . import stress_bench
         _print(stress_bench.run(out_dir=a.out, do_corpus=a.corpus, do_render=a.render, do_relax=a.relax,
                                 log=lambda *m: print(*m, file=sys.stderr, flush=True)))
+    elif a.cmd == "integrity":
+        import glob as _glob
+        if _glob.glob(os.path.join(a.path, "*__*", "design.oxdna")):   # a stress run dir -> scorecard
+            from . import stress_bench
+            _print(stress_bench.integrity_scorecard(a.path,
+                   log=lambda *m: print(*m, file=sys.stderr, flush=True)))
+        else:                                                          # a single design dir
+            from . import structure_evals
+            _print(structure_evals.integrity(a.path))
     elif a.cmd == "setup-backends":
         from . import setup_backends
         if a.link:
