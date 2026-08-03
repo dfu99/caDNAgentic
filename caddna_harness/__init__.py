@@ -30,7 +30,7 @@ _LAZY = frozenset({
     "report_single", "route", "cli", "benchmark", "glyph2d", "chat", "ui", "tui", "version",
     "cadnano_verify", "cadnano_ops", "oxdna_input", "dnaxis_rings", "perdix2d", "cadnano_oxdna",
     "backend_report", "setup_backends", "cadnano_generate", "mesh_dx", "talos_bundle",
-    "vhelix_relax", "stress_bench", "structure_evals",
+    "vhelix_relax", "stress_bench", "structure_evals", "verify_loop",
 })
 
 

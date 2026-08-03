@@ -109,6 +109,14 @@ def main(argv=None):
     ig = sub.add_parser("integrity", help="physical-integrity evals (backbone-bond stretch, strand stability, MD-survival) for a design dir — the checks shape-fidelity skips")
     ig.add_argument("path", help="a single design dir (design.top/.oxdna), OR a stress run dir with many <shape>__<modality> subdirs (builds the full scorecard)")
 
+    vv = sub.add_parser("verified", help="generate WITH the verify-in-the-loop safeguard (metered): deterministic geometry + LLM verification of intent-match AND physical soundness + repair. Verify is ON by default.")
+    vv.add_argument("prompt")
+    vv.add_argument("--out", default=None)
+    vv.add_argument("--budget", type=float, default=1.5, help="max USD to spend on verification/repair")
+    vv.add_argument("--max-attempts", type=int, default=6)
+    vv.add_argument("--models", default="fable,fable,sonnet,opus", help="verifier escalation ladder (comma list)")
+    vv.add_argument("--no-verify", dest="verify", action="store_false", help="pure deterministic $0 path (accepts first sound build, UNVERIFIED against intent)")
+
     sb = sub.add_parser("setup-backends", help="mirror the real tool repos (DNAxiS/pyDAEDALUS/PERDIX/TALOS/cadnano/tacoxDNA) into your install so those backends turn ON")
     sb.add_argument("dir", nargs="?", default=None, help="target dir (default ~/.cadnagentic/repo)")
     sb.add_argument("--link", default=None, help="instead, point cadnagentic at an EXISTING caDNAgentic checkout (instant)")
@@ -199,6 +207,11 @@ def main(argv=None):
         else:                                                          # a single design dir
             from . import structure_evals
             _print(structure_evals.integrity(a.path))
+    elif a.cmd == "verified":
+        from . import verify_loop
+        _print(verify_loop.generate_verified(a.prompt, out_dir=a.out, budget_usd=a.budget,
+               max_attempts=a.max_attempts, models=tuple(a.models.split(",")), verify=a.verify,
+               log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "setup-backends":
         from . import setup_backends
         if a.link:
