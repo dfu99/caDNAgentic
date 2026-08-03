@@ -149,6 +149,29 @@ def render_polyhedron_schematic(kind, out, color="#7fb3ff"):
         return None
 
 
+def render_bundle_schematic(out, n=6, color="#7fb3ff"):
+    """Goal-shape schematic for a helix bundle / lattice: n parallel duplex rods (NOT a sphere)."""
+    try:
+        import numpy as np, matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        fig = plt.figure(figsize=(2.6, 2.6)); ax = fig.add_subplot(111, projection="3d")
+        th = np.linspace(0, 2 * np.pi, 20); z = np.linspace(0, 6, 30)
+        # hexagonal-ish packing of n rods
+        import math
+        for i in range(n):
+            ang = 2 * math.pi * i / max(n, 1)
+            cx, cy = (0.0, 0.0) if i == 0 and n <= 1 else (1.5 * math.cos(ang), 1.5 * math.sin(ang))
+            Z, T = np.meshgrid(z, th)
+            ax.plot_surface(cx + 0.5 * np.cos(T), cy + 0.5 * np.sin(T), Z, color=color, alpha=0.9,
+                            linewidth=0, shade=True)
+        ax.set_box_aspect((1, 1, 2)); ax.axis("off"); ax.view_init(elev=18, azim=30)
+        fig.subplots_adjust(0, 0, 1, 1); fig.savefig(out, dpi=100, facecolor="white"); plt.close(fig)
+        return out if os.path.exists(out) else None
+    except Exception:
+        return None
+
+
 def _load_conf(conf):
     import numpy as np
     P, S = [], []
@@ -339,6 +362,16 @@ def build_report(design_dir, prompt="", shape="", fidelity=None, token=None, tri
     sk = (shape or "").lower().split("_")[0]
     if sk in _POLY:
         sch = render_polyhedron_schematic(sk, os.path.join(cache, "ideal.png"))
+    elif sk in ("bundle", "lattice", "rectangle", "sheet", "block", "cuboid", "helix"):
+        n = 6
+        try:
+            import re as _re
+            m = _re.search(r"(\d+)\s*[- ]?helix", prompt or "")
+            if m:
+                n = int(m.group(1))
+        except Exception:
+            pass
+        sch = render_bundle_schematic(os.path.join(cache, "ideal.png"), n=n)
     else:
         sch = render_ideal(shape or "sphere", os.path.join(cache, "ideal.png"))
     # 6. as-designed model  7. relaxed model (only if MD has been run)

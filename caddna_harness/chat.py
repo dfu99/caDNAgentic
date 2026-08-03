@@ -96,6 +96,24 @@ OLLAMA_TOOLS = [{"type": "function", "function": {k: v for k, v in t.items() if 
 _STRUCT_KEYS = ("kind", "shape", "aspect", "radius", "exponent", "glyph", "helix_len", "scaffold_max")
 
 
+def _attach_integrity(res):
+    """Run the fast physical-integrity check (staples present, bonds, strand) on a build result and
+    attach the verdict, so the pipeline can be HONEST about a design instead of celebrating it. This is
+    the gate that a scaffold-only 'bundle' (no staples -> single strand -> tangles under MD) must not slip
+    past."""
+    if not (res.get("ok") and res.get("design_dir")):
+        return res
+    try:
+        from . import structure_evals
+        ig = structure_evals.integrity(res["design_dir"])
+        res["integrity_passed"] = bool(ig["passed"])
+        res["integrity_reasons"] = ig["reasons"]
+        res["n_strands"] = ig.get("n_strands")
+    except Exception:
+        pass
+    return res
+
+
 def _design_bundle(helices, length_bp, prompt):
     """Native N-helix honeycomb bundle of a given bp length -> cadnano2 JSON -> oxDNA. Handles requests
     like 'a 6-helix bundle of 84 bp' without any external repo."""
@@ -108,11 +126,12 @@ def _design_bundle(helices, length_bp, prompt):
     okv, _ = cadnano_verify.verify_design(dd)
     cadnano_oxdna.cadnano_to_oxdna(js, d)
     br = methods._normalize(d, "cadnano_bundle", None)
-    return {"ok": bool(br.ok), "method": "cadnano_bundle", "tool": "cadnano2",
-            "n_nt": br.n_nt, "scaffold_nt": br.scaffold_nt,
-            "fidelity": "cadnano-valid" if okv else "cadnano-INVALID", "score": None,
-            "design_dir": d, "intent": {"kind": "bundle", "helices": n, "length_bp": L,
-                                        "prompt": prompt or "%d-helix bundle, %d bp" % (n, L)}}
+    res = {"ok": bool(br.ok), "method": "cadnano_bundle", "tool": "cadnano2",
+           "n_nt": br.n_nt, "scaffold_nt": br.scaffold_nt,
+           "fidelity": "scaffold-only (no staples)", "score": None,
+           "design_dir": d, "intent": {"kind": "bundle", "helices": n, "length_bp": L,
+                                       "prompt": prompt or "%d-helix bundle, %d bp" % (n, L)}}
+    return _attach_integrity(res)
 
 
 def _relax_design(design_dir, min_timeout=90, relax_timeout=60):
@@ -176,11 +195,12 @@ def _design_shape(prompt, params=None):
     r = router.route(arg, out_dir=tempfile.mkdtemp(prefix="cadchat_"), log=lambda *a: None)
     if r.get("ok"):
         w = r["winner"]; fid = w.get("fidelity") or {}
-        return {"ok": True, "method": w.get("method"), "tool": w.get("tool"), "n_nt": w.get("n_nt"),
+        return _attach_integrity({"ok": True, "method": w.get("method"), "tool": w.get("tool"),
+                "n_nt": w.get("n_nt"),
                 "scaffold_nt": w.get("scaffold_nt"), "fidelity": fid.get("verdict"),
                 "score": fid.get("iou", fid.get("egi_corr")), "design_dir": w.get("design_dir"),
                 "intent": r.get("intent"), "params": w.get("params"), "n_attempts": r.get("n_attempts"),
-                "scaffold_max": r.get("scaffold_max")}
+                "scaffold_max": r.get("scaffold_max")})
     return {"ok": False, "reason": r.get("reason", "no fidelity-passing build"),
             "methods_tried": r.get("methods_tried"), "best_failed": r.get("best_failed"),
             "scaffold_max": r.get("scaffold_max")}
@@ -288,10 +308,13 @@ def _report_design(d):
     score = d.get("score")
     fline = ("%.2f %s" % (score, d.get("fidelity", ""))).strip() if isinstance(score, (int, float)) \
         else d.get("fidelity")
+    notes = None
+    if d.get("integrity_passed") is False:
+        notes = "⚠ physical integrity FAIL — " + "; ".join(d.get("integrity_reasons") or [])
     try:
         info = report_single.build_report(d["design_dir"], prompt=intent.get("prompt", "design"),
                                           shape=str(intent.get("shape", intent.get("kind", "design"))),
-                                          fidelity=fline)
+                                          fidelity=fline, notes=notes)
         html = info.get("html"); print("  report: %s" % html)
         if html and os.path.exists(html):
             subprocess.run(["open" if sys.platform == "darwin" else "xdg-open", html], capture_output=True)
@@ -626,11 +649,20 @@ def _claude_process_turn(user, ctx, sess):
             out = _dispatch("design_shape", args)
             _echo_intent(out, args)
             print(ui.design_line(out))
+            if out.get("integrity_passed") is False:
+                print("  " + ui.kv("integrity", ui.paint("✗ FAIL — " + "; ".join(out.get("integrity_reasons") or [])[:160], ui.RED), mark="▸", markc=ui.RED))
+            elif out.get("integrity_passed"):
+                print("  " + ui.kv("integrity", ui.paint("✓ physically sound", ui.GREEN), mark="▸", markc=ui.GREEN))
             _echo_scaffold(out, ctx)
             ctx["last"] = out
-            pending = ("TOOL design_shape built -> " + json.dumps(out, default=str)[:320]
-                       + " . If the user asked for more steps (relax / report), do the NEXT step now; "
-                       "otherwise comment on the actual numbers.")
+            ig = "PASS" if out.get("integrity_passed") else ("FAIL: " + "; ".join(out.get("integrity_reasons") or []))
+            pending = ("TOOL design_shape built -> " + json.dumps({k: out.get(k) for k in
+                       ("ok", "method", "n_nt", "scaffold_nt", "fidelity")}, default=str)
+                       + " . PHYSICAL INTEGRITY = " + ig + " . If integrity FAILED, tell the user PLAINLY "
+                       "that this is not a sound/finished design and WHY (e.g. scaffold-only, no staples), "
+                       "and do NOT present it as complete — a report may still be produced but must carry "
+                       "that caveat. If the user asked for more steps (relax/report), continue; otherwise "
+                       "comment on the actual numbers.")
             continue
         if action == "relax":
             d = ctx.get("last")

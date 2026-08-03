@@ -153,10 +153,19 @@ def integrity(design_dir, relaxed_conf=None):
         for c in ("relaxed.conf", "min_last.conf"):
             if os.path.exists(os.path.join(design_dir, c)):
                 relaxed_conf = os.path.join(design_dir, c); break
+    # staple presence: a FINISHED origami is a scaffold PLUS staple strands (n_strands >> 1). A design
+    # with a single strand is a bare scaffold route — not manufacturable and it collapses under MD.
+    try:
+        n_strands = int(open(top).readline().split()[1])
+    except Exception:
+        n_strands = 0
+    staples_ok = n_strands > 1
     bond = bond_report(top, conf)
     hel = helix_report(top, conf)
     md = md_stability(top, conf, relaxed_conf)
     reasons = []
+    if not staples_ok:
+        reasons.append("scaffold-only: no staple strands (n_strands=%d) — not a finished origami" % n_strands)
     if not bond.get("ok"):
         reasons.append("over-stretched backbone bonds (p99=%snm, %.0f%% >1nm)"
                        % (bond.get("p99_nm"), 100 * (bond.get("frac_gt_1nm") or 0)))
@@ -165,5 +174,6 @@ def integrity(design_dir, relaxed_conf=None):
                        % (hel.get("bond_cv"), 100 * (hel.get("kink_frac") or 0)))
     if md.get("ran") and not md.get("ok"):
         reasons.append("comes apart under MD (Rg %+.0f%%)" % (100 * md.get("rg_growth")))
-    passed = bond.get("ok") and hel.get("ok") and (md.get("ok") if md.get("ran") else True)
-    return {"passed": bool(passed), "reasons": reasons, "bond": bond, "helix": hel, "md": md}
+    passed = staples_ok and bond.get("ok") and hel.get("ok") and (md.get("ok") if md.get("ran") else True)
+    return {"passed": bool(passed), "reasons": reasons, "n_strands": n_strands,
+            "staples_ok": staples_ok, "bond": bond, "helix": hel, "md": md}
