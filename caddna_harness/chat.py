@@ -127,13 +127,19 @@ def _design_bundle(helices, length_bp, prompt):
     n = max(2, int(helices or 6)); L = max(42, int(length_bp or 84))
     d = tempfile.mkdtemp(prefix="cadchat_")
     dd = gen.honeycomb_rectangle(n, L)
+    stapled = False
+    try:                                                 # native autostaple + target-length break
+        from . import cadnano_staples
+        dd = cadnano_staples.add_staples(dd); stapled = True
+    except Exception:
+        pass
     js = os.path.join(d, "design.json"); gen.save(dd, js)
     okv, _ = cadnano_verify.verify_design(dd)
     cadnano_oxdna.cadnano_to_oxdna(js, d)
     br = methods._normalize(d, "cadnano_bundle", None)
     res = {"ok": bool(br.ok), "method": "cadnano_bundle", "tool": "cadnano2",
            "n_nt": br.n_nt, "scaffold_nt": br.scaffold_nt,
-           "fidelity": "scaffold-only (no staples)", "score": None,
+           "fidelity": "stapled origami" if stapled else "scaffold-only (no staples)", "score": None,
            "design_dir": d, "intent": {"kind": "bundle", "helices": n, "length_bp": L,
                                        "prompt": prompt or "%d-helix bundle, %d bp" % (n, L)}}
     return _attach_integrity(res)

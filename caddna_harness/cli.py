@@ -109,6 +109,12 @@ def main(argv=None):
     ig = sub.add_parser("integrity", help="physical-integrity evals (backbone-bond stretch, strand stability, MD-survival) for a design dir — the checks shape-fidelity skips")
     ig.add_argument("path", help="a single design dir (design.top/.oxdna), OR a stress run dir with many <shape>__<modality> subdirs (builds the full scorecard)")
 
+    aa = sub.add_parser("ab-agent", help="A/B the native engine vs the Claude-Code agent generator (real tools): capability parity + gaps")
+    aa.add_argument("--out", default=None)
+    aa.add_argument("--model", default="sonnet", help="model for the agent generator")
+    aa.add_argument("--shapes", default=None, help="comma list of capability ids (default: all)")
+    aa.add_argument("--no-agent", dest="agent", action="store_false", help="native-only pass (skip the metered agent runs)")
+
     vv = sub.add_parser("verified", help="generate WITH the verify-in-the-loop safeguard (metered): deterministic geometry + LLM verification of intent-match AND physical soundness + repair. Verify is ON by default.")
     vv.add_argument("prompt")
     vv.add_argument("--out", default=None)
@@ -207,6 +213,11 @@ def main(argv=None):
         else:                                                          # a single design dir
             from . import structure_evals
             _print(structure_evals.integrity(a.path))
+    elif a.cmd == "ab-agent":
+        from . import ab_native_vs_agent
+        _print(ab_native_vs_agent.run(out_dir=a.out, agent_model=a.model,
+               shapes=a.shapes.split(",") if a.shapes else None, do_agent=a.agent,
+               log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "verified":
         from . import verify_loop
         _print(verify_loop.generate_verified(a.prompt, out_dir=a.out, budget_usd=a.budget,
