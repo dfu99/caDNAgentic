@@ -27,13 +27,12 @@ _TRY_EXAMPLES = [
 ]
 
 
-def _welcome(backend_label):
+def _welcome_body(backend_label):
+    """The categorical welcome panel + 'Try something like…' block as a STRING (no banner) — shared by
+    the inline welcome and the full-screen transcript so both surface the same rich onboarding."""
     from . import methods
-    cat = methods.catalog()
-    avail = [m for m in cat if m["available"]]
+    avail = [m for m in methods.catalog() if m["available"]]
     names = " · ".join(m["name"].replace("native_", "").replace("_", " ") for m in avail[:6])
-    print("\n" + ui.banner())
-    print()
     body = [
         ui.kv("model", backend_label),
         ui.kv("methods", "%d native tools  %s" % (len(avail), ui.ready())),
@@ -45,14 +44,20 @@ def _welcome(backend_label):
         ui.kv("pipeline", "build → oxDNA relax → report  " + ui.dim("— from one instruction")),
         ui.kv("scaffold", ui.dim("unbounded   (/set-scaffold p8064 | p7560 | m13 … to cap)")),
     ]
-    print(ui.panel(body))
-    print()
-    print("  " + ui.paint("Try something like", ui.TEAL, bold=True) + ui.dim(" —"))
+    out = [ui.panel(body), "",
+           "  " + ui.paint("Try something like", ui.TEAL, bold=True) + ui.dim(" —")]
     for ex in _TRY_EXAMPLES:
-        print("    " + ui.paint("›", ui.PINK) + " " + ui.key('"%s"' % ex))
+        out.append("    " + ui.paint("›", ui.PINK) + " " + ui.key('"%s"' % ex))
+    out.append("")
+    out.append("  " + ui.dim("%s for commands · %s to quit · plain language for everything else"
+                             % (ui.key("/help"), ui.key("/exit"))))
+    return "\n".join(out)
+
+
+def _welcome(backend_label):
+    print("\n" + ui.banner())
     print()
-    print("  " + ui.dim("%s for commands · %s to quit · plain language for everything else"
-                        % (ui.key("/help"), ui.key("/exit"))))
+    print(_welcome_body(backend_label))
     print()
 
 SYSTEM = (
@@ -723,7 +728,8 @@ def _run_claude_cli(model=None):
 
     # full-screen chat (input box PINNED to the bottom, transcript scrolls above — like Claude Code)
     if tui.fullscreen_available():
-        return tui.run_fullscreen_chat(turn, _CHAT_COMMANDS, model_label="Claude · %s · stateful" % model)
+        return tui.run_fullscreen_chat(turn, _CHAT_COMMANDS, model_label="Claude · %s · stateful" % model,
+                                       intro=_welcome_body("Claude subscription · %s · stateful" % model))
     # inline fallback (piped / no prompt_toolkit / not a TTY)
     _welcome("Claude subscription · %s · stateful" % model)
     while True:

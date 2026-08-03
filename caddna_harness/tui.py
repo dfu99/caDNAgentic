@@ -108,11 +108,15 @@ def fullscreen_available():
     return rich_available() and os.environ.get("CADNAGENTIC_NO_FULLSCREEN") not in ("1", "true")
 
 
-def run_fullscreen_chat(turn, commands, model_label=""):
+def run_fullscreen_chat(turn, commands, model_label="", intro=None):
     """Claude-Code-style full-screen chat: the transcript scrolls in a top pane and the input box is
     PINNED to the bottom. `turn(user_text) -> 'quit'|None` runs one turn and PRINTS its output normally;
     that stdout is captured and appended to the transcript, so the chat's existing print()s need no
-    rewiring. Synchronous per turn (the screen refreshes when the turn completes)."""
+    rewiring. Synchronous per turn (the screen refreshes when the turn completes).
+
+    `intro` (optional) seeds the transcript with the rich welcome body (the categorical panel +
+    'Try something like…' examples) so the full-screen chat surfaces the SAME onboarding as the inline
+    path — the colored wordmark/helix banner stays pinned above; this seeds the scrollable pane below it."""
     import io
     import re
     from contextlib import redirect_stdout
@@ -128,10 +132,11 @@ def run_fullscreen_chat(turn, commands, model_label=""):
     from prompt_toolkit.styles import Style
 
     ESC = re.compile(r"\033\[[0-9;]*m")
+    default_intro = ("  cadnagentic — describe a shape (\"a 30 nm sphere\", \"an octahedron\", \"letter A\"), "
+                     "then refine it.  /help for commands · /exit to quit")
     transcript = TextArea(
         read_only=True, scrollbar=True, focusable=True, wrap_lines=True,
-        text="  cadnagentic — describe a shape (\"a 30 nm sphere\", \"an octahedron\", \"letter A\"), "
-             "then refine it.  /help for commands · /exit to quit\n")
+        text=ESC.sub("", intro if intro else default_intro) + "\n")
 
     class SlashCompleter(Completer):
         def get_completions(self, document, complete_event):
