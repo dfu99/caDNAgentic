@@ -103,13 +103,44 @@ def helix(width=56, rows=5):
     return "\n".join(out)
 
 
+# big block wordmark — the 8 unique letters of CADNAGENTIC (C A D N G E T I), 5 rows tall
+_WM_FONT = {
+    "C": ["█████", "█    ", "█    ", "█    ", "█████"],
+    "A": [" ███ ", "█   █", "█████", "█   █", "█   █"],
+    "D": ["████ ", "█   █", "█   █", "█   █", "████ "],
+    "N": ["█   █", "██  █", "█ █ █", "█  ██", "█   █"],
+    "G": ["█████", "█    ", "█  ██", "█   █", "█████"],
+    "E": ["█████", "█    ", "████ ", "█    ", "█████"],
+    "T": ["█████", "  █  ", "  █  ", "  █  ", "  █  "],
+    "I": ["█████", "  █  ", "  █  ", "  █  ", "█████"],
+}
+
+
+def wordmark(text="CADNAGENTIC"):
+    """The large block wordmark, gradient-painted across columns when color is on (plain ASCII otherwise)."""
+    glyphs = [_WM_FONT[c] for c in text.upper() if c in _WM_FONT]
+    if not glyphs:
+        return "  " + text
+    rows = []
+    for r in range(5):
+        line = " ".join(g[r] for g in glyphs)
+        if enabled():
+            n = max(1, len(line) - 1)
+            line = "".join(paint(ch, _lerp(TEAL, PINK, i / n), bold=True) if ch != " " else " "
+                           for i, ch in enumerate(line))
+        rows.append("  " + line)
+    return "\n".join(rows)
+
+
 def banner(version="v0.3.0", tagline="Agentic DNA-origami design — native engine, no strings attached."):
     parts = []
     h = helix()
     if h:
         parts.append(h + "\n")
-    spark = paint("✦", TEAL)
-    parts.append("  %s %s  %s" % (spark, gradient("cadnagentic"), paint("· " + version, GOLD)))
+    parts.append(wordmark())
+    parts.append("")
+    parts.append("  %s %s   %s" % (paint("✦", TEAL), gradient("cadnagentic", bold=True),
+                                   paint("· " + version, GOLD)))
     parts.append("  " + dim(tagline))
     return "\n".join(parts)
 

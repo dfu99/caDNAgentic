@@ -18,22 +18,41 @@ from . import ui
 from . import tui
 
 
+_TRY_EXAMPLES = [
+    'a 40 nm sphere',
+    'an octahedron with 2-helix DX edges',
+    'a 6-helix bundle, 84 bp',
+    "letter 'A'",
+    'make a 6-helix bundle of 84 bp, run the oxDNA relaxation, then produce the report',
+]
+
+
 def _welcome(backend_label):
     from . import methods
-    avail = [m for m in methods.catalog() if m["available"]]
+    cat = methods.catalog()
+    avail = [m for m in cat if m["available"]]
+    names = " · ".join(m["name"].replace("native_", "").replace("_", " ") for m in avail[:6])
     print("\n" + ui.banner())
     print()
     body = [
-        "%s Describe a shape in plain language — I build it with the native engine, fidelity-gated."
-        % ui.paint("✦", ui.TEAL),
-        "  ask for a %s, a %s, or a %s · %s for commands · %s to quit"
-        % (ui.key("sphere"), ui.key("polyhedron"), ui.key("letter"), ui.key("/help"), ui.key("/exit")),
-        "",
         ui.kv("model", backend_label),
         ui.kv("methods", "%d native tools  %s" % (len(avail), ui.ready())),
-        ui.kv("verifier", "shape fidelity  %s" % ui.paint("✓ armed", ui.GREEN)),
+        ui.kv("", ui.dim(names), mark=" "),
+        ui.kv("backends", "8 / 8 native+converter  "
+              + ui.dim("pyDAEDALUS · DNAxiS · PERDIX · TALOS · vHelix · cadnano2 · tacoxDNA")),
+        ui.kv("verifier", "shape fidelity + physical integrity  %s" % ui.paint("✓ armed", ui.GREEN)),
+        ui.kv("", ui.dim("hull-IoU · EGI facet-normal · backbone-bond · strand · MD-survival"), mark=" "),
+        ui.kv("pipeline", "build → oxDNA relax → report  " + ui.dim("— from one instruction")),
+        ui.kv("scaffold", ui.dim("unbounded   (/set-scaffold p8064 | p7560 | m13 … to cap)")),
     ]
     print(ui.panel(body))
+    print()
+    print("  " + ui.paint("Try something like", ui.TEAL, bold=True) + ui.dim(" —"))
+    for ex in _TRY_EXAMPLES:
+        print("    " + ui.paint("›", ui.PINK) + " " + ui.key('"%s"' % ex))
+    print()
+    print("  " + ui.dim("%s for commands · %s to quit · plain language for everything else"
+                        % (ui.key("/help"), ui.key("/exit"))))
     print()
 
 SYSTEM = (
@@ -77,6 +96,59 @@ OLLAMA_TOOLS = [{"type": "function", "function": {k: v for k, v in t.items() if 
 _STRUCT_KEYS = ("kind", "shape", "aspect", "radius", "exponent", "glyph", "helix_len", "scaffold_max")
 
 
+def _design_bundle(helices, length_bp, prompt):
+    """Native N-helix honeycomb bundle of a given bp length -> cadnano2 JSON -> oxDNA. Handles requests
+    like 'a 6-helix bundle of 84 bp' without any external repo."""
+    import tempfile
+    from . import cadnano_generate as gen, cadnano_oxdna, cadnano_verify, methods
+    n = max(2, int(helices or 6)); L = max(42, int(length_bp or 84))
+    d = tempfile.mkdtemp(prefix="cadchat_")
+    dd = gen.honeycomb_rectangle(n, L)
+    js = os.path.join(d, "design.json"); gen.save(dd, js)
+    okv, _ = cadnano_verify.verify_design(dd)
+    cadnano_oxdna.cadnano_to_oxdna(js, d)
+    br = methods._normalize(d, "cadnano_bundle", None)
+    return {"ok": bool(br.ok), "method": "cadnano_bundle", "tool": "cadnano2",
+            "n_nt": br.n_nt, "scaffold_nt": br.scaffold_nt,
+            "fidelity": "cadnano-valid" if okv else "cadnano-INVALID", "score": None,
+            "design_dir": d, "intent": {"kind": "bundle", "helices": n, "length_bp": L,
+                                        "prompt": prompt or "%d-helix bundle, %d bp" % (n, L)}}
+
+
+def _relax_design(design_dir, min_timeout=90, relax_timeout=60):
+    """Bounded LOCAL oxDNA relaxation (energy-min + short MD, step/timeout-capped for chat latency).
+    Writes min_last.conf / relaxed.conf into design_dir. Returns (design_dir|None, label)."""
+    import subprocess
+    from . import oxdna, oxdna_input, structure_evals
+    if not oxdna.available():
+        return None, "no local oxDNA build"
+    top = os.path.join(design_dir, "design.top"); conf = os.path.join(design_dir, "design.oxdna")
+    if not (os.path.exists(top) and os.path.exists(conf)):
+        return None, "no design.top/.oxdna in dir"
+    try:
+        n = structure_evals._read_conf(conf)[0].shape[0]
+    except Exception:
+        n = 5000
+    min_steps = 2000 if n < 8000 else (1000 if n < 25000 else 500)
+    oxdna_input.write_min_input(design_dir, steps=min_steps, print_conf_interval=max(200, min_steps // 4))
+    try:
+        subprocess.run([oxdna.OXDNA, "input_min"], cwd=design_dir, capture_output=True, timeout=min_timeout)
+    except subprocess.TimeoutExpired:
+        pass
+    if not os.path.exists(os.path.join(design_dir, "min_last.conf")):
+        return None, "oxDNA min produced no conf in %ds" % min_timeout
+    label = "oxDNA energy-min (%d nt)" % n
+    if n <= 15000:
+        oxdna_input.write_relax_input(design_dir, conf="min_last.conf", steps=30000, print_conf_interval=5000)
+        try:
+            subprocess.run([oxdna.OXDNA, "input_relax"], cwd=design_dir, capture_output=True, timeout=relax_timeout)
+        except subprocess.TimeoutExpired:
+            pass
+        if os.path.exists(os.path.join(design_dir, "relaxed.conf")):
+            label = "oxDNA MD-relaxed (%d nt)" % n
+    return design_dir, label
+
+
 def _design_shape(prompt, params=None):
     """Build a shape and report ground-truth (nt / scaffold / fidelity). If the caller supplies
     STRUCTURED params (kind/shape/aspect/...), route them directly — so elongation ('aspect') and an
@@ -86,6 +158,8 @@ def _design_shape(prompt, params=None):
     import tempfile
     from . import router
     params = params or {}
+    if params.get("kind") == "bundle" or (params.get("helices") and not params.get("shape")):
+        return _design_bundle(params.get("helices"), params.get("length_bp"), prompt)
     if params.get("kind"):
         intent = {k: params[k] for k in _STRUCT_KEYS if params.get(k) is not None}
         if intent.get("kind") == "sor":
@@ -473,28 +547,36 @@ CLI_ACTION_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["reply", "action"],
     "properties": {
         "reply": {"type": "string", "description": "what to say to the user this turn"},
-        "action": {"type": "string", "enum": ["design", "list_methods", "talk"],
-                   "description": "design=build/rebuild a shape (fill the fields); list_methods=show "
-                                  "backends; talk=just reply (no build)"},
+        "action": {"type": "string", "enum": ["design", "relax", "report", "list_methods", "talk"],
+                   "description": "design=build/rebuild a shape (fill the fields); relax=oxDNA-relax the "
+                                  "last design; report=build+open the infographic on the last design; "
+                                  "list_methods=show backends; talk=just reply (no build)"},
         "prompt": {"type": "string", "description": "human-readable label, e.g. 'a 40 nm sphere'"},
-        "kind": {"type": "string", "enum": ["sor", "polyhedron", "wireframe2d", "lattice"]},
+        "kind": {"type": "string", "enum": ["sor", "polyhedron", "wireframe2d", "lattice", "bundle"]},
         "shape": {"type": "string", "description": "sor: sphere|ellipsoid|capsule|cone|paraboloid|"
                   "cylinder ; polyhedron: tetrahedron|cube|octahedron|dodecahedron|icosahedron|cuboctahedron"},
         "aspect": {"type": "number", "description": "SoR elongation, 1.0 round..2.6 long"},
         "radius": {"type": "integer", "description": "SoR ring radius 8-22"},
         "glyph": {"type": "string", "description": "wireframe2d: one character A-Z/0-9"},
+        "helices": {"type": "integer", "description": "bundle: number of helices (e.g. 6 for a 6-helix bundle)"},
+        "length_bp": {"type": "integer", "description": "bundle: length in base pairs (e.g. 84)"},
     },
 }
 
 CLI_SYSTEM = SYSTEM + (
     "\n\nYou are called as a JSON PLANNER. Return ONLY the JSON object for the schema — never use tools "
     "or read/write files. To BUILD or EDIT a shape set action='design' and fill kind+shape (aspect for "
-    "elongation, glyph for a letter). For an EDIT, copy the current design's intent (shown in STATE) and "
-    "change only what the user asked — remember aspect is how you elongate; nm size is a weak knob on the "
-    "native wireframe, so don't promise exact sizing. Use action='list_methods' to show backends, "
-    "action='talk' to just reply. After a build you'll see the real nt/scaffold/fidelity in the next "
-    "turn's STATE/history — comment on those actual numbers, and if a build came back WRONG or failed, "
-    "explain what was tried and suggest a concrete change."
+    "elongation, glyph for a letter). A '6-helix bundle of 84 bp' is kind='bundle', helices=6, "
+    "length_bp=84. For an EDIT, copy the current design's intent (shown in STATE) and change only what "
+    "the user asked — aspect is how you elongate; nm size is a weak knob on the native wireframe, so "
+    "don't promise exact sizing.\n"
+    "COMPOUND requests — 'make X, run the oxDNA relaxation, then produce the report' — are a PIPELINE: "
+    "execute ONE step per turn-step and DO NOT ask for confirmation. First action='design' (or a "
+    "bundle), then on the following step action='relax', then action='report'. Each step's result comes "
+    "back in the next STATE so you can chain the next one. Only stop when every requested step is done.\n"
+    "Use action='list_methods' to show backends, action='talk' to just reply. After a build/relax/report "
+    "you'll see the real result in the next turn's STATE — comment on the actual numbers, and if a build "
+    "came back WRONG or failed, explain what was tried and suggest a concrete change."
 )
 
 
@@ -513,7 +595,7 @@ def _claude_process_turn(user, ctx, sess):
     ctx["turns"] += 1
     turn_cost = 0.0
     pending = "USER: " + user
-    for _ in range(4):                                   # bounded plan -> build -> comment loop
+    for _ in range(6):                                   # bounded plan -> build -> relax -> report -> comment
         if sess["id"] is None:                           # first turn of a (new) session: full framing
             avail = ", ".join("%s(%s)" % (m["name"], "on" if m["available"] else "off")
                               for m in ctx["catalog"])
@@ -537,7 +619,8 @@ def _claude_process_turn(user, ctx, sess):
             print(ui.cadnagentic_says(reply))
         action = act.get("action", "talk")
         if action == "design":
-            args = {k: act.get(k) for k in ("prompt", "kind", "shape", "aspect", "radius", "glyph")
+            args = {k: act.get(k) for k in
+                    ("prompt", "kind", "shape", "aspect", "radius", "glyph", "helices", "length_bp")
                     if act.get(k) is not None}
             _inject_scaffold(args, ctx)
             out = _dispatch("design_shape", args)
@@ -546,7 +629,31 @@ def _claude_process_turn(user, ctx, sess):
             _echo_scaffold(out, ctx)
             ctx["last"] = out
             pending = ("TOOL design_shape built -> " + json.dumps(out, default=str)[:320]
-                       + " . Comment on the actual numbers for the user, or continue.")
+                       + " . If the user asked for more steps (relax / report), do the NEXT step now; "
+                       "otherwise comment on the actual numbers.")
+            continue
+        if action == "relax":
+            d = ctx.get("last")
+            if d and d.get("ok") and d.get("design_dir"):
+                print("  " + ui.dim("⟳ oxDNA relaxation …"))
+                conf, label = _relax_design(d["design_dir"])
+                if conf:
+                    d["relaxed"] = label
+                    print("  " + ui.kv("relaxed", ui.paint(label, ui.GREEN), mark="▸", markc=ui.GREEN))
+                    pending = "TOOL relax -> %s. Do the next requested step (e.g. report) or brief the user." % label
+                else:
+                    print("  " + ui.kv("relax", ui.paint(label, ui.RED), mark="▸", markc=ui.RED))
+                    pending = "TOOL relax -> could NOT relax (%s). Tell the user honestly." % label
+            else:
+                print("  " + ui.dim("  build something first")); pending = "No design to relax yet."
+            continue
+        if action == "report":
+            d = ctx.get("last")
+            if d and d.get("ok"):
+                _report_design(d)
+                pending = "TOOL report -> built + opened the infographic (schematic · design · relaxed). Brief the user."
+            else:
+                print("  " + ui.dim("  build something first")); pending = "No design to report yet."
             continue
         if action == "list_methods":
             for m in _list_methods():
