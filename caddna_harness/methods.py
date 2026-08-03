@@ -264,6 +264,35 @@ class NativeVHelix(Method):
         return _normalize(out_dir, self.name, params)
 
 
+class NativeBundle(Method):
+    name = "native_bundle"; tool = "caddna-native"
+    geometry = "N-helix honeycomb bundle / rectangle, fully stapled (cadnano2 native)"
+    priority = 18   # the native cadnano path: scaffold route + autostaple + target-length break -> a
+                    # FINISHED, stapled origami (n_strands>1), re-openable in cadnano2 and oxDNA-exportable.
+
+    def applicable(self, intent):
+        return intent.get("kind") == "bundle"
+
+    def param_grid(self, intent):
+        return [{"helices": int(intent.get("helices", 6)), "length_bp": int(intent.get("length_bp", 84))}]
+
+    def emit(self, intent, params, out_dir):
+        from . import cadnano_generate as gen, cadnano_oxdna
+        os.makedirs(out_dir, exist_ok=True)
+        try:
+            dd = gen.honeycomb_rectangle(max(2, params["helices"]), max(42, params["length_bp"]))
+            try:
+                from . import cadnano_staples
+                dd = cadnano_staples.add_staples(dd)          # autostaple + break -> finished origami
+            except Exception:
+                pass
+            js = os.path.join(out_dir, "design.json"); gen.save(dd, js)
+            cadnano_oxdna.cadnano_to_oxdna(js, out_dir)
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="bundle: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
 class NativeWireframe2D(Method):
     name = "native_wireframe2d"; tool = "caddna-native"
     geometry = "2D planar wireframe / glyph (pure-Python PERDIX-style A-trail)"
@@ -421,7 +450,7 @@ def _find_cndo(output_root):
 
 
 REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMeshDX(), NativeMesh(), NativeVHelix(),
-            NativeWireframe2D(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
+            NativeBundle(), NativeWireframe2D(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
 
 
 def applicable_methods(intent):

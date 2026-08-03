@@ -44,6 +44,11 @@ def resolve_intent(prompt):
         or re.search(r"(?:glyph|character)\s*['\"]?([A-Za-z0-9])['\"]?", prompt)
     if gm:
         return {"kind": "wireframe2d", "glyph": gm.group(1).upper(), "prompt": prompt}
+    if "helix" in p and ("bundle" in p or "hb" in p):     # 'a 6-helix bundle, 84 bp' -> native cadnano bundle
+        hm = re.search(r"(\d+)\s*[- ]?helix", p) or re.search(r"(\d+)\s*hb", p)
+        lm = re.search(r"(\d+)\s*(?:bp|bps|base)", p)
+        return {"kind": "bundle", "helices": int(hm.group(1)) if hm else 6,
+                "length_bp": int(lm.group(1)) if lm else 84, "prompt": prompt}
     if any(w in p for w in ("block", "slab", "solid", "brick", "lattice")):
         return {"kind": "lattice", "helix_len": 63, "prompt": prompt}
     return {"kind": "unknown", "prompt": prompt}
