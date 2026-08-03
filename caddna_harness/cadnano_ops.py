@@ -140,14 +140,51 @@ def remove_crossover(design, num, idx, strand="scaf"):
 
 
 def move_crossover(design, num, from_idx, to_idx, strand="scaf"):
-    """Move an inter-helix crossover from (num, from_idx) to (num, to_idx), keeping the same partner
-    helix. Composed from remove + set, then it's on the caller to verify()."""
+    """Move ONE half-crossover from (num, from_idx) to (num, to_idx), keeping the same partner helix.
+    LOW-LEVEL — to move a whole crossover use move_full_crossover(). Verify() after."""
     e = _base(design, num, from_idx, strand)
     if e == EMPTY or e[2] < 0 or e[2] == num:
         raise ValueError("no inter-helix crossover at H%s[%s]" % (num, from_idx))
     partner_num, partner_idx = e[2], e[3]
     remove_crossover(design, num, from_idx, strand)
     return set_crossover(design, num, to_idx, partner_num, partner_idx, strand)
+
+
+# ---------------------------------------------------------------- THE definition: a crossover is FULL
+# A "crossover" between two helices is a FULL (DOUBLE) crossover: TWO reciprocal half-crossovers at
+# adjacent indices idx and idx+1 (a LEFT half + a RIGHT half). A single half is NOT a crossover — it is a
+# serpentine turn / dangling end. This is codified here (not in prose memory) precisely because that
+# definition drifted: rendering a lone half-crossover as "the crossover" is the classic mistake. To ADD /
+# MOVE / REMOVE a crossover, use these, not the low-level half-ops above. Mirrors cadnano's createXover
+# pair (createXover(a,i,b,i); createXover(b,i+1,a,i+1)).
+def full_crossover(design, a_num, b_num, idx, strand="scaf"):
+    """Add a FULL (double) crossover between helices a_num and b_num at idx: LEFT half carries a's 3'->b's
+    5' at idx; RIGHT half carries b's 3'->a's 5' at idx+1. Use THIS to 'add a crossover'. verify() after."""
+    set_crossover(design, a_num, idx, b_num, idx, strand)              # left half
+    set_crossover(design, b_num, idx + 1, a_num, idx + 1, strand)      # right half (reciprocal)
+    return design
+
+
+def is_full_crossover(design, a_num, b_num, idx, strand="scaf"):
+    """True iff a full (double) crossover joins a_num<->b_num at idx (both reciprocal halves present).
+    Use to VERIFY a crossover is full, not a lone half — the check the drift needed."""
+    a = _base(design, a_num, idx, strand); br = _base(design, b_num, idx + 1, strand)
+    left = a is not EMPTY and a[2] == b_num and a[3] == idx
+    right = br is not EMPTY and br[2] == a_num and br[3] == idx + 1
+    return bool(left and right)
+
+
+def remove_full_crossover(design, a_num, b_num, idx, strand="scaf"):
+    """Remove BOTH reciprocal halves of the full crossover at idx (the inverse of full_crossover)."""
+    remove_crossover(design, a_num, idx, strand)
+    remove_crossover(design, b_num, idx + 1, strand)
+    return design
+
+
+def move_full_crossover(design, a_num, b_num, from_idx, to_idx, strand="scaf"):
+    """Move a whole (double) crossover a_num<->b_num from from_idx to to_idx — both halves together."""
+    remove_full_crossover(design, a_num, b_num, from_idx, strand)
+    return full_crossover(design, a_num, b_num, to_idx, strand)
 
 
 # ---------------------------------------------------------------- resize
