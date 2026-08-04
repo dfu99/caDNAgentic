@@ -45,6 +45,7 @@ def main(argv=None):
     g.add_argument("--model", default="opus")
     g.add_argument("--out", default=None)
     g.add_argument("--export", default="oxdna", help="comma list: oxdna,pdb,cadnano")
+    g.add_argument("--no-synth", dest="synth", action="store_false", help="disable the geometry-synthesis fallback for shapes with no script (\$0-only)")
 
     p = sub.add_parser("pipeline", help="one shape end-to-end: gen -> fidelity -> (relax) -> render")
     p.add_argument("prompt"); p.add_argument("--model", default="opus"); p.add_argument("--out", default=None)
@@ -153,7 +154,7 @@ def main(argv=None):
         from . import repl
         return repl.run()
     if a.cmd == "gen":
-        res = generate(a.prompt, backend=a.backend, model=a.model, out_dir=a.out)
+        res = generate(a.prompt, backend=a.backend, model=a.model, out_dir=a.out, synth_fallback=getattr(a, "synth", True))
         if res.ok and a.export:
             res.exports = export(res.design_dir, os.path.join(res.design_dir, "export"), formats=a.export.split(","))
         _print(res.row() | {"exports": res.exports})

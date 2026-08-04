@@ -352,7 +352,7 @@ def _scaffold_nt_design(design_dir):
 
 
 # ---------------- native backend: in-process method ledger (the STANDALONE default) ----------------
-def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
+def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None, synth_fallback=True):
     """Prompt -> DNA structure through the in-process method ledger (router.route): the pure-Python
     native A-trail engine plus any locally-available external backend. This is the shippable default
     — zero LLM, zero API key, and on a bare `pip install` (no repo, no binaries) zero external tools:
@@ -376,6 +376,26 @@ def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
         return GenResult(prompt=prompt, model="native", ok=True, scaffold_nt=w.get("scaffold_nt"),
                          n_nt=w.get("n_nt"), design_dir=w.get("design_dir"), cost=meter.to_dict(),
                          fidelity=fid, notes=note, wall_s=time.time() - t0)
+    # The keyword router couldn't build it. If the intent is UNKNOWN — a shape no script covers (a Mobius
+    # strip, a bent tube, a gyroid) — fall back to OPEN GEOMETRY SYNTHESIS: the LLM writes a mesh generator,
+    # the same DNA guardrails gate it, and it's codified. Bounded by physics, not by which scripts exist.
+    intent = res.get("intent") or _router.resolve_intent(prompt)
+    if synth_fallback and intent.get("kind") == "unknown":
+        try:
+            from . import synth_loop
+            sr = synth_loop.generate_synth(prompt, out_dir=out_dir, log=lambda *a: None)
+        except Exception as e:
+            sr = {"ok": False, "reason": "synthesis unavailable: %s" % e}
+        if sr.get("ok"):
+            note = "open geometry synthesis: '%s' (guardrail-gated%s%s)" % (
+                sr.get("shape"), "" if sr.get("verified") else ", shape-unconfirmed",
+                ", codified" if sr.get("codified") else "")
+            return GenResult(prompt=prompt, model="synth", ok=True, scaffold_nt=sr.get("scaffold_nt"),
+                             n_nt=None, design_dir=sr.get("design_dir"), cost=sr.get("cost", {}),
+                             notes=note, wall_s=time.time() - t0)
+        return GenResult(prompt=prompt, model="synth", ok=False, design_dir=out_dir, cost=sr.get("cost", {}),
+                         notes="no script for this shape; synthesis: " + (sr.get("reason", "failed")),
+                         wall_s=time.time() - t0)
     bf = res.get("best_failed") or {}
     tail = (" (best iou %.2f via %s)" % (bf["iou"], bf.get("method")) if bf.get("iou") is not None else "")
     return GenResult(prompt=prompt, model="native", ok=False, design_dir=out_dir, cost=meter.to_dict(),
@@ -386,7 +406,8 @@ def generate_native(prompt, model=MODEL_DEFAULT, out_dir=None):
 def generate(prompt, backend="native", model=MODEL_DEFAULT, out_dir=None, **kw):
     model = resolve_model(model)   # short alias ('opus') -> pricing id ('claude-opus-4-8')
     if backend == "native":
-        return generate_native(prompt, model=model, out_dir=out_dir)
+        return generate_native(prompt, model=model, out_dir=out_dir,
+                               synth_fallback=kw.get("synth_fallback", True))
     if backend == "local":
         return generate_local(prompt, model=model, out_dir=out_dir)
     if backend == "agent":

@@ -581,10 +581,12 @@ CLI_ACTION_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["reply", "action"],
     "properties": {
         "reply": {"type": "string", "description": "what to say to the user this turn"},
-        "action": {"type": "string", "enum": ["design", "relax", "report", "list_methods", "talk"],
-                   "description": "design=build/rebuild a shape (fill the fields); relax=oxDNA-relax the "
-                                  "last design; report=build+open the infographic on the last design; "
-                                  "list_methods=show backends; talk=just reply (no build)"},
+        "action": {"type": "string", "enum": ["design", "synth", "relax", "report", "list_methods", "talk"],
+                   "description": "design=build a KNOWN class (sphere/polyhedron/letter/bundle) via the fast "
+                                  "engine; synth=an ARBITRARY shape no script covers (a Mobius strip, a "
+                                  "gyroid, a bent tapering tube) — the LLM writes its geometry, gated by the "
+                                  "DNA guardrails (metered); relax=oxDNA-relax the last design; report=build+"
+                                  "open the infographic; list_methods=show backends; talk=just reply"},
         "prompt": {"type": "string", "description": "human-readable label, e.g. 'a 40 nm sphere'"},
         "kind": {"type": "string", "enum": ["sor", "polyhedron", "wireframe2d", "lattice", "bundle"]},
         "shape": {"type": "string", "description": "sor: sphere|ellipsoid|capsule|cone|paraboloid|"
@@ -604,6 +606,10 @@ CLI_SYSTEM = SYSTEM + (
     "length_bp=84. For an EDIT, copy the current design's intent (shown in STATE) and change only what "
     "the user asked — aspect is how you elongate; nm size is a weak knob on the native wireframe, so "
     "don't promise exact sizing.\n"
+    "For a shape OUTSIDE the known classes — a Mobius strip, a gyroid, a torus knot, a bent tapering tube, "
+    "anything with no sphere/polyhedron/letter/bundle mapping — use action='synth' (put the shape in "
+    "`prompt`). It is metered and slower (the LLM writes the geometry, the DNA guardrails gate it), so use "
+    "'design' for the known classes and 'synth' only when 'design' can't express the shape.\n"
     "COMPOUND requests — 'make X, run the oxDNA relaxation, then produce the report' — are a PIPELINE: "
     "execute ONE step per turn-step and DO NOT ask for confirmation. First action='design' (or a "
     "bundle), then on the following step action='relax', then action='report'. Each step's result comes "
@@ -674,6 +680,28 @@ def _claude_process_turn(user, ctx, sess):
                        "and do NOT present it as complete — a report may still be produced but must carry "
                        "that caveat. If the user asked for more steps (relax/report), continue; otherwise "
                        "comment on the actual numbers.")
+            continue
+        if action == "synth":
+            import tempfile as _t2
+            from . import synth_loop
+            print("  " + ui.dim("✦ open geometry synthesis (the DNA guardrails decide, not a script) …"))
+            sr = synth_loop.generate_synth(act.get("prompt") or user, out_dir=_t2.mkdtemp(prefix="cadsynth_"),
+                                           models=(ctx.get("model", "sonnet"),), log=lambda *m: print("   " + ui.dim(" ".join(str(x) for x in m))))
+            ctx["cost"] += (sr.get("cost") or {}).get("cost_usd", 0.0)
+            out = {"ok": bool(sr.get("ok")), "method": "synth", "n_nt": None, "scaffold_nt": sr.get("scaffold_nt"),
+                   "fidelity": "guardrail-gated" + ("" if sr.get("verified") else " (shape-unconfirmed)"),
+                   "design_dir": sr.get("design_dir"), "intent": {"shape": sr.get("shape"), "prompt": act.get("prompt") or user},
+                   "integrity_passed": bool(sr.get("guardrails") and all(sr["guardrails"].values()))}
+            print(ui.design_line(out))
+            if sr.get("ok"):
+                print("  " + ui.kv("synth", ui.paint("'%s' · %s nt · guardrail-gated%s%s" % (
+                    sr.get("shape"), sr.get("scaffold_nt"), "" if sr.get("verified") else " (shape-unconfirmed)",
+                    " · codified" if sr.get("codified") else ""), ui.GREEN), mark="▸", markc=ui.GREEN))
+            else:
+                print("  " + ui.dim("  " + (sr.get("reason") or "synthesis failed")[:100]))
+            ctx["last"] = out
+            pending = ("TOOL synth -> " + json.dumps({k: sr.get(k) for k in ("ok", "shape", "scaffold_nt", "codified", "verified", "reason")}, default=str)
+                       + " . An arbitrary shape was built by open geometry synthesis + DNA guardrails (or honestly failed as physics-bounded). Comment on the result; if it was 'shape-unconfirmed', say it's physically sound but a coarse approximation.")
             continue
         if action == "relax":
             d = ctx.get("last")
