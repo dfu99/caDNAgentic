@@ -52,10 +52,13 @@ def main(argv=None):
     p.add_argument("--shape", default="sphere"); p.add_argument("--aspect", type=float, default=2.0)
     p.add_argument("--relax", action="store_true"); p.add_argument("--video", action="store_true")
 
-    bm = sub.add_parser("benchmark", help="run the 89-point corpus as a STANDALONE native benchmark (no key/repo/agent)")
-    bm.add_argument("--shapes", default=None, help="comma list of shape ids or categories (default: all 89)")
+    bm = sub.add_parser("benchmark", help="run the corpus as a STANDALONE native benchmark (no key/repo/agent)")
+    bm.add_argument("--shapes", default=None, help="comma list of shape ids or categories (default: all)")
     bm.add_argument("--out", default=None, help="output dir for designs + results.jsonl + summary.json")
     bm.add_argument("--budget", type=int, default=90, help="per-shape wall-clock budget (s)")
+    bm.add_argument("--corpus", default="main", choices=["main", "classes", "both"],
+                    help="main = 89-shape A/B corpus; classes = per-class matrix (ring/multilayer_ring/talos/perdix/daedalus) with expected_backend + scaffold-length assertions; both = merged")
+    bm.add_argument("--mutate", type=int, default=0, help="also probe prompt-paraphrase robustness: route N deterministic rephrasings per shape and report scaffold-length CV")
 
     ab = sub.add_parser("ab", help="Fable-vs-Opus A/B over benchmark shapes (the full pipeline)")
     ab.add_argument("--shapes", default=None, help="comma list of shape ids (default: benchmark corpus)")
@@ -170,6 +173,7 @@ def main(argv=None):
         shapes = a.shapes.split(",") if a.shapes else None
         # progress -> stderr so stdout stays pure JSON (pipe-friendly)
         _print(bm_mod.run(shapes=shapes, out_root=a.out, per_shape_budget=a.budget,
+                          corpus=a.corpus, mutate=a.mutate,
                           log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "ab":
         from . import ab as ab_mod

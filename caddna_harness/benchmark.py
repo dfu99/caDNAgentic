@@ -55,6 +55,41 @@ def corpus_shapes():
     return load_corpus().get("shapes", [])
 
 
+def _class_corpus_path():
+    """The class-matrix corpus (per-class × shape × scaffold-length, with expected_backend/scaffold
+    assertions). Same resolution order as the main corpus."""
+    p = os.environ.get("CADDNA_CLASS_CORPUS")
+    if p and os.path.exists(p):
+        return p
+    repo = os.environ.get("CADDNA_REPO")
+    if repo:
+        rp = os.path.join(repo, "benchmark", "corpus_classes.json")
+        if os.path.exists(rp):
+            return rp
+    try:
+        from importlib.resources import files
+        cand = files("caddna_harness").joinpath("data", "corpus_classes.json")
+        if cand.is_file():
+            return str(cand)
+    except Exception:
+        pass
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "corpus_classes.json")
+
+
+def class_corpus_shapes():
+    with open(_class_corpus_path()) as f:
+        return json.load(f).get("shapes", [])
+
+
+def _shapes_for(corpus):
+    """Select the corpus: 'main' (89), 'classes' (the class matrix), or 'both'."""
+    if corpus == "classes":
+        return class_corpus_shapes()
+    if corpus == "both":
+        return corpus_shapes() + class_corpus_shapes()
+    return corpus_shapes()
+
+
 def _select(shapes, selectors):
     """Filter shapes by a list of ids or category names (None -> all)."""
     if not selectors:
@@ -74,16 +109,42 @@ def _score_of(fid):
     return None
 
 
-def run_one(shape, out_root, per_shape_budget=90, max_attempts=8, log=lambda *a: None):
-    """Route ONE corpus shape's prompt through the native ledger and return a benchmark row."""
+def _cv_of(vals):
+    """Coefficient of variation (std/mean) — the prompt-mutation robustness signal."""
+    vals = [v for v in vals if isinstance(v, (int, float)) and v > 0]
+    if len(vals) < 2:
+        return 0.0
+    mean = sum(vals) / len(vals)
+    var = sum((v - mean) ** 2 for v in vals) / len(vals)
+    return round((var ** 0.5) / mean, 4) if mean else 0.0
+
+
+def run_one(shape, out_root, per_shape_budget=90, max_attempts=8, mutate=0, log=lambda *a: None):
+    """Route ONE corpus shape's prompt through the native ledger and return a benchmark row.
+
+    Beyond build success it scores the assertion axes when the entry carries them:
+    - `scaffold`: the named budget is passed to the router (over-budget builds are rejected); the row
+      records scaffold_budget + scaffold_ok (built AND fit).
+    - `expected_backend`: routing correctness — routing_ok is True iff the winning method is in the
+      acceptable family for the class (a ring routed to a mesh backend fails this even if it 'builds').
+    - `mutate>0`: re-route N deterministic paraphrases of the prompt and record the scaffold-length
+      coefficient of variation (scaffold_cv) + how many paraphrases still built — the robustness axis.
+    """
     sid = shape.get("id")
     odir = os.path.join(out_root, sid)
     os.makedirs(odir, exist_ok=True)
     t0 = time.time()
     intent = _router.resolve_intent(shape["prompt"])
+    budget = shape.get("scaffold")
+    if budget:
+        intent["scaffold_max"] = budget
     row = {"id": sid, "category": shape.get("category"), "difficulty": shape.get("difficulty"),
            "prompt": shape["prompt"], "resolved_kind": intent.get("kind"),
            "resolved_shape": intent.get("shape")}
+    if shape.get("class"):
+        row["class"] = shape["class"]
+    if budget:
+        row["scaffold_budget"] = _router.parse_scaffold(budget)
     try:
         res = _router.route(intent, out_dir=odir, max_attempts=max_attempts,
                             wall_budget=per_shape_budget, log=log)
@@ -106,8 +167,44 @@ def run_one(shape, out_root, per_shape_budget=90, max_attempts=8, log=lambda *a:
                    methods_tried=res.get("methods_tried"),
                    fidelity_verdict=(bf.get("verdict")), fidelity_score=bf.get("iou"),
                    reason=res.get("reason", "no fidelity-passing build"))
+    # routing-correctness axis
+    exp = shape.get("expected_backend")
+    if exp is not None:
+        acceptable = set(exp if isinstance(exp, (list, tuple)) else [exp])
+        row["expected_backend"] = sorted(acceptable)
+        row["routing_ok"] = bool(row.get("ok") and row.get("method") in acceptable)
+    # scaffold-budget axis (built AND within the named budget)
+    if budget:
+        row["scaffold_ok"] = bool(row.get("ok"))
+    # prompt-mutation robustness axis
+    if mutate and mutate > 0:
+        row["mutation"] = _mutation_probe(shape["prompt"], odir, mutate, per_shape_budget,
+                                          max_attempts, budget)
     row["wall_s"] = round(time.time() - t0, 1)
     return row
+
+
+def _mutation_probe(prompt, odir, n, per_shape_budget, max_attempts, budget):
+    """Route n deterministic paraphrases of `prompt`; report how many built + scaffold-length CV."""
+    from .permute import permute as _permute
+    variants = [v for v in _permute(prompt, n=n, include_original=False)][:n]
+    scaffolds, built = [], 0
+    for i, vp in enumerate(variants):
+        it = _router.resolve_intent(vp)
+        if budget:
+            it["scaffold_max"] = budget
+        vdir = os.path.join(odir, "mut_%02d" % i)
+        try:
+            r = _router.route(it, out_dir=vdir, max_attempts=max_attempts,
+                              wall_budget=per_shape_budget, log=lambda *a: None)
+        except Exception:
+            continue
+        if r.get("ok"):
+            built += 1
+            scaffolds.append(r["winner"].get("scaffold_nt"))
+    return {"n": len(variants), "n_built": built,
+            "consistency": round(built / len(variants), 3) if variants else 0.0,
+            "scaffold_cv": _cv_of(scaffolds)}
 
 
 # ---------------------------------------------------------------- full run + summary
@@ -124,24 +221,53 @@ def summarize(rows):
         d = bydiff[r.get("difficulty")]; d["n"] += 1; d["ok"] += 1 if r.get("ok") else 0
     gaps = sorted(((cat, v["n"] - v["ok"]) for cat, v in bycat.items() if v["n"] - v["ok"] > 0),
                   key=lambda kv: -kv[1])
-    return {
+    out = {
         "n": n, "n_ok": n_ok, "coverage": round(n_ok / n, 4) if n else 0.0,
         "coverage_pct": round(100.0 * n_ok / n, 1) if n else 0.0,
         "by_category": {k: dict(v) for k, v in sorted(bycat.items())},
         "by_difficulty": {k: dict(v) for k, v in sorted(bydiff.items(), key=lambda kv: str(kv[0]))},
         "gaps_ranked": [{"category": c, "unbuilt": g} for c, g in gaps],
     }
+    # per-class breakdown (only present when the class corpus is in play)
+    bycls = defaultdict(lambda: {"n": 0, "ok": 0})
+    for r in rows:
+        if r.get("class"):
+            c = bycls[r["class"]]; c["n"] += 1; c["ok"] += 1 if r.get("ok") else 0
+    if bycls:
+        out["by_class"] = {k: dict(v) for k, v in sorted(bycls.items())}
+    # routing-correctness axis
+    routed = [r for r in rows if "routing_ok" in r]
+    if routed:
+        out["routing"] = {"n": len(routed), "correct": sum(1 for r in routed if r["routing_ok"]),
+                          "pct": round(100.0 * sum(1 for r in routed if r["routing_ok"]) / len(routed), 1)}
+    # scaffold-budget axis
+    scaf = [r for r in rows if "scaffold_ok" in r]
+    if scaf:
+        out["scaffold_budget"] = {"n": len(scaf), "fit": sum(1 for r in scaf if r["scaffold_ok"]),
+                                  "pct": round(100.0 * sum(1 for r in scaf if r["scaffold_ok"]) / len(scaf), 1)}
+    # prompt-mutation robustness axis
+    mut = [r["mutation"] for r in rows if r.get("mutation")]
+    if mut:
+        out["mutation"] = {
+            "n_shapes": len(mut),
+            "mean_consistency": round(sum(m["consistency"] for m in mut) / len(mut), 3),
+            "mean_scaffold_cv": round(sum(m["scaffold_cv"] for m in mut) / len(mut), 4),
+        }
+    return out
 
 
-def run(shapes=None, out_root=None, per_shape_budget=90, max_attempts=8, log=print):
-    """Run the native benchmark over the corpus (all shapes, or a subset by id/category).
+def run(shapes=None, out_root=None, per_shape_budget=90, max_attempts=8, corpus="main", mutate=0, log=print):
+    """Run the native benchmark over a corpus (all shapes, or a subset by id/category).
+
+    corpus: 'main' (the 89-shape A/B corpus), 'classes' (the class matrix with expected_backend +
+    scaffold-length assertions), or 'both'. mutate>0 additionally probes prompt-paraphrase robustness.
 
     Writes <out_root>/benchmark_results.jsonl (one row per shape) and <out_root>/benchmark_summary.json,
     and returns the summary dict. Every design attempt is the native engine only — no agent, no repo
     emitters, no external binary."""
     out_root = out_root or os.path.join(os.getcwd(), "cadnagentic_benchmark")
     os.makedirs(out_root, exist_ok=True)
-    shapes_all = corpus_shapes()
+    shapes_all = _shapes_for(corpus)
     sel = _select(shapes_all, shapes)
     results_path = os.path.join(out_root, "benchmark_results.jsonl")
     open(results_path, "w").close()                         # fresh run
@@ -149,7 +275,7 @@ def run(shapes=None, out_root=None, per_shape_budget=90, max_attempts=8, log=pri
     t0 = time.time()
     for i, sh in enumerate(sel, 1):
         row = run_one(sh, out_root, per_shape_budget=per_shape_budget, max_attempts=max_attempts,
-                      log=lambda *a: None)
+                      mutate=mutate, log=lambda *a: None)
         rows.append(row)
         with open(results_path, "a") as f:
             f.write(json.dumps(row, default=str) + "\n")
