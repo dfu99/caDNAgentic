@@ -115,6 +115,15 @@ def main(argv=None):
     aa.add_argument("--shapes", default=None, help="comma list of capability ids (default: all)")
     aa.add_argument("--no-agent", dest="agent", action="store_false", help="native-only pass (skip the metered agent runs)")
 
+    sy = sub.add_parser("synth", help="OPEN geometry synthesis: any natural-language shape (a Mobius strip, a bent tapering tube, a gyroid) -> LLM writes a mesh generator -> routed to DNA -> gated on hard DNA guardrails -> codified as a reusable capability")
+    sy.add_argument("prompt")
+    sy.add_argument("--out", default=None)
+    sy.add_argument("--budget", type=float, default=2.0, help="max USD to spend on synthesis/verify/repair")
+    sy.add_argument("--max-attempts", type=int, default=7)
+    sy.add_argument("--scaffold", default="p8064", help="scaffold budget (p8064|m13|p7560|nt) — designs over it are coarsened")
+    sy.add_argument("--models", default="sonnet,sonnet,opus")
+    sy.add_argument("--no-verify", dest="verify", action="store_false")
+
     vv = sub.add_parser("verified", help="generate WITH the verify-in-the-loop safeguard (metered): deterministic geometry + LLM verification of intent-match AND physical soundness + repair. Verify is ON by default.")
     vv.add_argument("prompt")
     vv.add_argument("--out", default=None)
@@ -218,6 +227,11 @@ def main(argv=None):
         _print(ab_native_vs_agent.run(out_dir=a.out, agent_model=a.model,
                shapes=a.shapes.split(",") if a.shapes else None, do_agent=a.agent,
                log=lambda *m: print(*m, file=sys.stderr, flush=True)))
+    elif a.cmd == "synth":
+        from . import synth_loop
+        _print(synth_loop.generate_synth(a.prompt, out_dir=a.out, budget_usd=a.budget,
+               max_attempts=a.max_attempts, scaffold=a.scaffold, models=tuple(a.models.split(",")),
+               verify=a.verify, log=lambda *m: print(*m, file=sys.stderr, flush=True)))
     elif a.cmd == "verified":
         from . import verify_loop
         _print(verify_loop.generate_verified(a.prompt, out_dir=a.out, budget_usd=a.budget,
