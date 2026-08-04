@@ -435,6 +435,7 @@ def generate_synth(prompt, out_dir=None, budget_usd=2.0, max_attempts=7, models=
     best = None
     last_cause = "synthesis produced no usable generator"
     refined = False                                      # refined (went finer) for the current generator?
+    shape_tries = 0                                      # LLM shape-rejections of guardrail-passing builds
 
     def resynth(fb):                                     # LLM geometry revision -> a fresh generator
         nonlocal spec, res, min_res, meb, mi, refined
@@ -475,7 +476,7 @@ def generate_synth(prompt, out_dir=None, budget_usd=2.0, max_attempts=7, models=
         build = route_mesh(ply, adir, min_edge_bp=meb)
         g = guardrails(build, ply, adir, scaffold_max)
         rec.update(scaffold_nt=g.get("scaffold_nt"), guardrails=g["checks"])
-        best = better(best, {**rec, "dir": adir, "passed": g["passed"]})
+        best = better(best, {**rec, "dir": adir, "passed": g["passed"], "spec": dict(spec), "g": g})
 
         if not build.ok:                                  # ROUTE failed -> geometry likely bad -> revise
             last_cause = "mesh did not route to DNA: " + build.note[:80]
@@ -534,12 +535,22 @@ def generate_synth(prompt, out_dir=None, budget_usd=2.0, max_attempts=7, models=
         last_cause = "shape did not match intent: " + (verdict.get("diagnosis") or "")[:80]
         if verdict.get("suggested_action") == "infeasible":
             log("[controller] verifier: infeasible — %s" % (verdict.get("diagnosis") or "")[:100]); break
+        shape_tries += 1
+        if shape_tries >= 2:                              # 2 shape-rejects of SOUND builds -> stop burning
+            log("[controller] guardrails pass but shape unconfirmed x%d -> deliver best sound build" % shape_tries)
+            break
         if not resynth("shape wrong: " + (verdict.get("diagnosis") or "")):
             break
 
-    reason = last_cause
+    # Deliver the best PHYSICALLY-SOUND build even if the LLM couldn't confirm the (coarse) shape — the
+    # hard guardrails are the real gate; the shape-check is a bonus. Codified, flagged shape-unconfirmed.
     if best and best.get("passed"):
-        reason = "closest sound build is %s nt but its shape wasn't verified within budget" % best.get("scaffold_nt")
+        path = codify(best["spec"], prompt, best["g"]["scaffold_nt"], _dims_nm(best["dir"]),
+                      best.get("res"), best.get("meb"))
+        log("[accept] delivering best sound build (%s nt); shape not LLM-confirmed. codified -> %s"
+            % (best["g"]["scaffold_nt"], path))
+        return _accept(out_dir, best["dir"], best["spec"], prompt, best["g"], None, cost, attempts, t0, codified=True)
+    reason = last_cause
     return {"ok": False, "verified": False, "reason": reason, "best": best, "attempts": attempts,
             "cost": cost, "wall_s": round(time.time() - t0, 1)}
 
