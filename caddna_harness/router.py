@@ -31,6 +31,33 @@ def resolve_intent(prompt):
     p = prompt.lower()
     m = re.search(r"(\d+(?:\.\d+)?)\s*nm", p)
     nm = float(m.group(1)) if m else 30.0
+
+    # TALOS — a polyhedral wireframe whose EDGES are 6-helix bundles (arbitrary cross-section, stiff).
+    # Distinct from a straight 'N-helix bundle' rod (kind='bundle'): TALOS needs a shape/wireframe.
+    poly_in = next((w for w in _POLY_WORDS if w in p), None)
+    is_talos = ("talos" in p) or (
+        any(k in p for k in ("6-helix", "6 helix", "six-helix", "6hb", "6-hb"))
+        and ("wireframe" in p or "polyhedr" in p or poly_in is not None))
+    if is_talos:
+        return {"kind": "talos", "shape": poly_in or "octahedron", "prompt": prompt}
+
+    # MULTI-LAYER RING — a barrel of coaxial stacked rings (DNAxiS SoR cylinder with N layers). Guarded
+    # against 'multi-layer SHEET' (a different class). N layers -> cylinder height so ~N rings stack.
+    is_mlring = False
+    if "sheet" not in p:
+        is_mlring = (bool(re.search(r"\d+[-\s]*(?:layer|ring)s?[-\s]*(?:ring|tube|barrel|stack|cylinder)", p))
+                     or "stacked ring" in p or "ring stack" in p or "multi-layer ring" in p
+                     or "multilayer ring" in p or "concentric ring" in p or "ring barrel" in p)
+    if is_mlring:
+        nmatch = re.search(r"(\d+)\s*[- ]?(?:layer|ring)s?", p)   # 'N layers' / 'N-ring' anywhere
+        nlayers = int(nmatch.group(1)) if nmatch else 5
+        radius = max(8, min(22, int(round(nm / 2.5))))
+        # rings ~= aspect*radius/INTERHELICAL(2nm). Clamp aspect to a SANE barrel [0.6,3.0]: a tiny
+        # aspect makes a degenerate pancake the mesh fallback bloats to an impossible scaffold.
+        aspect = round(min(3.0, max(0.6, 2.0 * max(2, nlayers) / radius)), 3)
+        return {"kind": "sor", "shape": "cylinder", "radius": radius,
+                "aspect": aspect, "layers": nlayers, "prompt": prompt}
+
     for w, shape in _SOR_WORDS.items():
         if w in p:
             radius = max(8, min(22, int(round(nm / 2.5))))
@@ -61,7 +88,7 @@ def _fidelity_target(intent):
     if k == "sor":
         return _fid.build_target({"kind": "sor", "shape": intent.get("shape", "sphere"),
                                   "aspect": intent.get("aspect", 1.0)})
-    if k in ("mesh", "polyhedron"):
+    if k in ("mesh", "polyhedron", "talos"):
         # target = the same .ply the mesh methods route (synthesized once, reused)
         return None  # filled per-attempt below (the winner's own routed target)
     if k == "wireframe2d":
@@ -134,7 +161,7 @@ def route(intent, out_dir=None, max_attempts=MAX_ATTEMPTS, wall_budget=WALL_BUDG
             build = method.emit(intent, params, adir)
             # for mesh/polyhedron intents the target is the .ply that was routed for this attempt
             atarget = target
-            if atarget is None and intent.get("kind") in ("mesh", "polyhedron"):
+            if atarget is None and intent.get("kind") in ("mesh", "polyhedron", "talos"):
                 ply = os.path.join(adir, "target.ply")
                 if os.path.exists(ply):
                     atarget = _fid.build_target({"kind": "mesh", "ply": ply})

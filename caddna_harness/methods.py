@@ -101,7 +101,7 @@ def _ensure_ply(intent, scratch, n_sub=1):
     os.makedirs(scratch, exist_ok=True)
     out = os.path.join(scratch, "target.ply")
     kind = intent.get("kind")
-    if kind in ("polyhedron",) or intent.get("polyhedron"):
+    if kind in ("polyhedron", "talos") or intent.get("polyhedron"):
         return proc_mesh.polyhedron_ply(intent.get("shape", "octahedron"), out)
     # SoR (or anything with an r(z) profile) -> revolved closed mesh
     return proc_mesh.sor_ply(intent.get("shape", "sphere"), out,
@@ -199,14 +199,14 @@ class NativeRingsSoR(Method):
 
     def param_grid(self, intent):
         R = int(intent.get("radius", 12))
-        return [{"radius": R}]
+        return [{"radius": R, "aspect": float(intent.get("aspect", 1.0))}]
 
     def emit(self, intent, params, out_dir):
         from . import dnaxis_rings
         os.makedirs(out_dir, exist_ok=True)
         try:
             dnaxis_rings.rings_to_oxdna(intent.get("shape", "sphere"), out_dir, radius=params["radius"],
-                                        aspect=float(intent.get("aspect", 1.0)),
+                                        aspect=float(params.get("aspect", intent.get("aspect", 1.0))),
                                         exponent=float(intent.get("exponent", 2.0)))
         except Exception as e:
             return BuildResult(False, self.name, out_dir, params=params, note="rings: " + str(e)[:150])
@@ -261,6 +261,33 @@ class NativeVHelix(Method):
             vhelix_relax.relax_mesh_to_oxdna(V, F, out_dir, min_edge_bp=params.get("min_edge_bp", 42))
         except Exception as e:
             return BuildResult(False, self.name, out_dir, params=params, note="vhelix: " + str(e)[:150])
+        return _normalize(out_dir, self.name, params)
+
+
+class NativeTalos(Method):
+    name = "native_talos"; tool = "caddna-native"
+    geometry = "3D polyhedral wireframe, 6-helix-bundle edges (TALOS-fidelity, pure-Python)"
+    priority = 13   # native TALOS: each mesh edge is a 6HB (arbitrary cross-section, stiff) — the shipped
+                    # replacement for the Rosetta TALOS binary; the only native method for kind='talos'.
+
+    def applicable(self, intent):
+        return intent.get("kind") == "talos"
+
+    def param_grid(self, intent):
+        # fine -> coarse so the router can scale a dense wireframe DOWN to a scaffold budget
+        return [{"min_edge_bp": 44}, {"min_edge_bp": 33}]
+
+    def emit(self, intent, params, out_dir):
+        from . import talos_bundle
+        from .fidelity_target import _parse_ply
+        os.makedirs(out_dir, exist_ok=True)
+        ply = proc_mesh.polyhedron_ply(intent.get("shape", "octahedron"),
+                                       os.path.join(out_dir, "target.ply"))
+        try:
+            V, F = _parse_ply(ply)
+            talos_bundle.bundle_mesh_to_oxdna(V, F, out_dir, min_edge_bp=params.get("min_edge_bp", 44))
+        except Exception as e:
+            return BuildResult(False, self.name, out_dir, params=params, note="talos: " + str(e)[:150])
         return _normalize(out_dir, self.name, params)
 
 
@@ -350,7 +377,7 @@ class Talos(Method):
     name = "talos_mesh"; tool = "TALOS"; geometry = "3D wireframe (arbitrary cross-section)"; priority = 30
 
     def applicable(self, intent):
-        return intent.get("kind") in ("sor", "mesh", "polyhedron")
+        return intent.get("kind") in ("sor", "mesh", "polyhedron", "talos")
 
     def available(self):
         # native x86 Mach-O binary run under Rosetta 2 — macOS + the release dir must be present.
@@ -450,7 +477,8 @@ def _find_cndo(output_root):
 
 
 REGISTRY = [DnaxisSor(), NativeRingsSoR(), NativeMeshDX(), NativeMesh(), NativeVHelix(),
-            NativeBundle(), NativeWireframe2D(), PydaedalusMesh(), Talos(), Perdix2D(), CadnanoLattice()]
+            NativeTalos(), NativeBundle(), NativeWireframe2D(), PydaedalusMesh(), Talos(),
+            Perdix2D(), CadnanoLattice()]
 
 
 def applicable_methods(intent):
