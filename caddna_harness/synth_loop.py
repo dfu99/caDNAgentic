@@ -315,14 +315,27 @@ VERDICT_SCHEMA = {
 }
 
 
-def verify_intent(prompt, spec, build, g, out_dir, model="sonnet", resume=None, timeout=180):
-    ev = ("shape_name=%s  rationale=%s\nmeasured bounding box (nm)=%s  scaffold_nt=%s  n_strands=%s  "
+def _render_views(out_dir):
+    """Render the BUILT structure + the target mesh to PNGs so the verifier can actually SEE the shape
+    (judging 'is this a torus?' from a bounding box alone is why it kept rejecting fitting shapes)."""
+    from . import report_single as _rs
+    top, conf = os.path.join(out_dir, "design.top"), os.path.join(out_dir, "design.oxdna")
+    built = _rs.render_structure(top, conf, os.path.join(out_dir, "built.png")) if os.path.exists(conf) else None
+    return built
+
+
+def verify_intent(prompt, spec, build, g, out_dir, model="sonnet", resume=None, timeout=200):
+    render = _render_views(out_dir)
+    ev = ("shape_name=%s  rationale=%s\nmeasured bounding box (nm, sorted)=%s  scaffold_nt=%s  n_strands=%s  "
           "bond_p99=%snm\nguardrails: %s" % (
               spec.get("shape_name"), (spec.get("rationale") or "")[:160], _dims_nm(out_dir),
               g.get("scaffold_nt"), g.get("n_strands"), g.get("bond_p99"), g.get("checks")))
-    p = "REQUEST: %r\n\nBUILT WIREFRAME EVIDENCE:\n%s\n\nReturn the JSON verdict." % (prompt, ev)
+    vis = ("\n\nA 3D RENDER of the built DNA wireframe is at %s — Read/VIEW it and judge the shape from the "
+           "image (it is a coarse wireframe; accept it if it clearly realizes the requested TOPOLOGY/form, "
+           "even if faceted). " % render) if render else "\n\n(no render available — judge from the evidence.) "
+    p = "REQUEST: %r\n\nBUILT WIREFRAME EVIDENCE:\n%s%s\nReturn the JSON verdict." % (prompt, ev, vis)
     r = _agent.run_agent(p, model=model, schema=VERDICT_SCHEMA, allowed_tools=["Read"],
-                         append_system=VERIFY_SYS, resume=resume, timeout=timeout)
+                         add_dirs=[out_dir], append_system=VERIFY_SYS, resume=resume, timeout=timeout)
     return (r.structured or {}), r
 
 
