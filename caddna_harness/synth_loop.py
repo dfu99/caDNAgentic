@@ -84,20 +84,91 @@ def synthesize(prompt, model="sonnet", feedback=None, timeout=240):
     return (r.structured or {}), r
 
 
-# ---------------------------------------------------------------- $0 sandboxed generator run
-def run_generator(source, res, out_ply, timeout=45, max_verts=4000):
-    """Run the synthesized generator in a subprocess (isolation + timeout) -> a .ply. Returns
-    (ok, note, n_verts, n_faces). Deterministic once the source is fixed."""
-    gen = out_ply + ".gen.py"
+# ---------------------------------------------------------------- sandboxed generator run
+# The generator is LLM-authored code driven by a user-supplied prompt (a prompt-injection surface). It is
+# NOT trusted. Containment is defense-in-depth: (1) AST allowlist rejects anything outside numpy/math/sys +
+# the obvious escape hatches; (2) the child runs with a SCRUBBED env (no secrets to exfiltrate), a throwaway
+# cwd, and hard resource limits (address space / CPU / file size); (3) its own process group is killed on
+# timeout so spawned children die too. AST checks alone are bypassable — the env scrub + rlimits are the
+# real boundary. (For a fully hostile setting, run under bubblewrap/nsjail; this is the local-tool tier.)
+import ast as _ast
+
+_ALLOWED_IMPORTS = {"numpy", "math", "sys"}
+# `open` is ALLOWED — the generator must write its output .ply. Containment comes from the import
+# allowlist (no os/socket/subprocess/shutil/requests -> no network, no exec, nothing to exfiltrate with),
+# the scrubbed env (no secrets), and the rlimits (bounded file size / memory / CPU).
+_FORBIDDEN_CALLS = {"exec", "eval", "compile", "__import__", "input", "breakpoint", "globals", "locals"}
+
+
+def _validate_source(src):
+    try:
+        tree = _ast.parse(src)
+    except SyntaxError as e:
+        return "syntax error: %s" % e
+    for node in _ast.walk(tree):
+        if isinstance(node, _ast.Import):
+            for n in node.names:
+                if n.name.split(".")[0] not in _ALLOWED_IMPORTS:
+                    return "forbidden import %r (only numpy/math/sys allowed)" % n.name
+        elif isinstance(node, _ast.ImportFrom):
+            if (node.module or "").split(".")[0] not in _ALLOWED_IMPORTS:
+                return "forbidden import-from %r" % node.module
+        elif isinstance(node, _ast.Call):
+            fn = node.func
+            nm = fn.id if isinstance(fn, _ast.Name) else (fn.attr if isinstance(fn, _ast.Attribute) else None)
+            if nm in _FORBIDDEN_CALLS:
+                return "forbidden call %r" % nm
+        elif isinstance(node, _ast.Attribute) and isinstance(node.attr, str) \
+                and node.attr.startswith("__") and node.attr.endswith("__"):
+            return "forbidden dunder access %r" % node.attr
+    return None
+
+
+def _limit_child(mem_mb=512, cpu_s=30, fsize_mb=25):
+    import resource
+    for res_name, lim in (("RLIMIT_AS", mem_mb * 1024 * 1024), ("RLIMIT_CPU", cpu_s),
+                          ("RLIMIT_FSIZE", fsize_mb * 1024 * 1024)):
+        r = getattr(resource, res_name, None)
+        if r is not None:
+            try:
+                resource.setrlimit(r, (lim, lim))
+            except Exception:
+                pass
+
+
+def run_generator(source, res, out_ply, timeout=30, max_verts=4000, max_ply_mb=25):
+    """Run the (untrusted) generator in a locked-down subprocess -> a .ply. Returns (ok, note, nv, nf)."""
+    bad = _validate_source(source)
+    if bad:
+        return False, "generator rejected by sandbox: " + bad, 0, 0
+    work = tempfile.mkdtemp(prefix="synthgen_")               # throwaway cwd
+    gen = os.path.join(work, "gen.py")
     with open(gen, "w") as f:
         f.write(source)
+    import re as _re                                          # scrub SECRETS but keep venv/PYTHONPATH (numpy
+    env = {k: v for k, v in os.environ.items()                # needs them). `import os` is blocked anyway, so
+           if not _re.search(r"KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|AWS_|ANTHROPIC|OPENAI|GITHUB|SSH", k, _re.I)}
+    env["HOME"] = work
     try:
-        pr = subprocess.run([sys.executable, gen, str(int(res)), out_ply],
-                            capture_output=True, text=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
+        pr = subprocess.run([sys.executable, gen, str(int(res)), out_ply], cwd=work, env=env,
+                            capture_output=True, text=True, timeout=timeout,
+                            start_new_session=True, preexec_fn=_limit_child)
+    except subprocess.TimeoutExpired as e:
+        try:
+            import signal
+            os.killpg(os.getpgid(e.args and 0 or 0), signal.SIGKILL)  # best-effort group kill
+        except Exception:
+            pass
         return False, "generator timed out (%ds)" % timeout, 0, 0
-    if not os.path.exists(out_ply) or os.path.getsize(out_ply) < 40:
+    except Exception as e:
+        return False, "generator launch failed: %s" % e, 0, 0
+    if not os.path.exists(out_ply):
         return False, "no .ply written: " + (pr.stderr or pr.stdout or "")[-200:], 0, 0
+    sz = os.path.getsize(out_ply)
+    if sz < 40:
+        return False, "empty .ply", 0, 0
+    if sz > max_ply_mb * 1024 * 1024:                         # ceiling BEFORE parsing (no giant read)
+        return False, "output .ply too large (%d MB) — lower the resolution" % (sz // 1024 // 1024), 0, 0
     try:
         V, F = _fid._parse_ply(out_ply)
     except Exception as e:
@@ -108,6 +179,38 @@ def run_generator(source, res, out_ply, timeout=45, max_verts=4000):
     if nv > max_verts:
         return False, "mesh too fine (%d verts > %d) — lower the resolution" % (nv, max_verts), nv, nf
     return True, "%d verts, %d faces" % (nv, nf), nv, nf
+
+
+# ---------------------------------------------------------------- mesh validity (a real guardrail)
+def mesh_valid(out_ply):
+    """Reject BROKEN meshes (out-of-range/degenerate faces, non-manifold edges shared by >2 faces). OPEN
+    surfaces (boundary edges) and non-orientable ones (Mobius) are ALLOWED but reported — the DX router +
+    the bond guardrail decide those. Returns (ok, note, {boundary_edges, non_manifold_edges})."""
+    import numpy as np
+    try:
+        V, F = _fid._parse_ply(out_ply)
+    except Exception as e:
+        return False, "unparseable: %s" % e, {}
+    nV = len(V)
+    edge_faces = {}
+    degenerate = 0
+    for f in F:
+        if len(f) < 3 or any((i < 0 or i >= nV) for i in f):
+            return False, "face references a vertex out of range", {}
+        p = [np.asarray(V[i], float) for i in f[:3]]
+        if np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) < 1e-9:
+            degenerate += 1
+        for k in range(len(f)):
+            e = tuple(sorted((int(f[k]), int(f[(k + 1) % len(f)]))))
+            edge_faces[e] = edge_faces.get(e, 0) + 1
+    non_manifold = sum(1 for c in edge_faces.values() if c > 2)
+    boundary = sum(1 for c in edge_faces.values() if c == 1)
+    if degenerate > 0.02 * max(len(F), 1):
+        return False, "%d degenerate (zero-area) faces" % degenerate, {}
+    if non_manifold > 0:
+        return False, "%d non-manifold edges (shared by >2 faces)" % non_manifold, {"non_manifold_edges": non_manifold}
+    return True, ("open surface, %d boundary edges" % boundary) if boundary else "closed manifold", \
+        {"boundary_edges": boundary, "non_manifold_edges": 0}
 
 
 # ---------------------------------------------------------------- deterministic route + HARD guardrails
@@ -128,8 +231,25 @@ def route_mesh(out_ply, out_dir, min_edge_bp=32):
         return BuildResult(False, "synth_mesh_dx", out_dir, note="route: %s: %s" % (type(e).__name__, str(e)[:140]))
 
 
+def _single_scaffold(top, scaffold_nt):
+    """One un-fragmented scaffold: exactly one strand is the long (>=0.9x scaffold_nt) scaffold; the rest
+    are short staples. A fragmented A-trail would show two comparable large strands."""
+    lens = {}
+    try:
+        for l in open(top).read().splitlines()[1:]:
+            p = l.split()
+            if p:
+                lens[p[0]] = lens.get(p[0], 0) + 1
+    except Exception:
+        return False
+    if not lens or not scaffold_nt:
+        return False
+    return sum(1 for c in lens.values() if c >= 0.9 * scaffold_nt) == 1
+
+
 # The DNA-nanostructure boundary. Every constraint here is HARD and non-overridable by the LLM.
 def guardrails(build, out_ply, out_dir, scaffold_max):
+    import numpy as np
     checks, reasons = {}, []
 
     def add(name, ok, why=""):
@@ -137,22 +257,31 @@ def guardrails(build, out_ply, out_dir, scaffold_max):
         if not ok:
             reasons.append(why or name)
 
+    mok, mnote, _minfo = mesh_valid(out_ply)
+    add("mesh_valid", mok, "invalid mesh: " + mnote)
     add("routed", build and build.ok, "mesh did not route to a DNA design")
     if not (build and build.ok):
-        return {"passed": False, "checks": checks, "reasons": reasons, "scaffold_over_budget": False}
-    route = getattr(build, "_route", {}) or {}
-    add("single_scaffold", route.get("circular_scaffold", True) is not False, "scaffold is not a single closed circuit")
+        return {"passed": False, "checks": checks, "reasons": reasons, "scaffold_over_budget": False, "mesh": mnote}
     scaf = build.scaffold_nt or 0
+    top = os.path.join(out_dir, "design.top")
+    add("single_scaffold", _single_scaffold(top, scaf), "scaffold is fragmented — not one A-trail circuit")
     over = bool(scaffold_max and scaf > scaffold_max)
     add("scaffold_within_budget", not over, "scaffold %d nt > budget %d nt" % (scaf, scaffold_max or 0))
     ig = _se.integrity(out_dir)
     add("has_staples", ig.get("staples_ok"), "no staple strands (n_strands=%s)" % ig.get("n_strands"))
     add("bonds_ok", (ig.get("bond") or {}).get("ok"), "over-stretched backbone bonds (p99=%snm)"
         % (ig.get("bond") or {}).get("p99_nm"))
-    add("finite", True)
+    add("strands_ok", (ig.get("helix") or {}).get("ok"), "frayed/kinked strands (CV=%s, kinks=%.0f%%)"
+        % ((ig.get("helix") or {}).get("bond_cv"), 100 * ((ig.get("helix") or {}).get("kink_frac") or 0)))
+    try:
+        com, _a = _se._read_conf(os.path.join(out_dir, "design.oxdna"))
+        add("finite", len(com) > 0 and bool(np.isfinite(com).all()), "non-finite coordinates")
+    except Exception:
+        add("finite", False, "could not read coordinates")
     passed = all(checks.values())
     return {"passed": passed, "checks": checks, "reasons": reasons, "scaffold_over_budget": over,
-            "scaffold_nt": scaf, "n_strands": ig.get("n_strands"), "bond_p99": (ig.get("bond") or {}).get("p99_nm")}
+            "scaffold_nt": scaf, "n_strands": ig.get("n_strands"),
+            "bond_p99": (ig.get("bond") or {}).get("p99_nm"), "mesh": mnote}
 
 
 # ---------------------------------------------------------------- LLM intent verification
@@ -203,8 +332,11 @@ def _slug(s):
 
 
 def registry_lookup(prompt):
-    """Reuse a previously codified generator for a matching shape ($0 — no LLM synthesis). This is the
-    self-extending part: once 'a mobius strip' is learned, it is instant next time."""
+    """Reuse a codified generator for a matching shape ($0 — no LLM synthesis): the self-extending part.
+    Match = EVERY token of the stored shape_name appears as a WORD in the prompt (word-boundary, so 'a
+    tube' never reuses 'cube' and 'a torus' never reuses 'torus_knot'); the MOST-SPECIFIC (most tokens)
+    match wins."""
+    import re
     reg = os.path.join(_registry_dir(), "registry.json")
     if not os.path.exists(reg):
         return None
@@ -212,13 +344,16 @@ def registry_lookup(prompt):
         entries = json.load(open(reg))
     except Exception:
         return None
-    p = prompt.lower()
+    p = " " + re.sub(r"[^a-z0-9]+", " ", prompt.lower()).strip() + " "
+    best, best_n = None, 0
     for e in entries.values():
-        name = e.get("shape_name", "")
-        if name and name.replace("_", " ") in p:
-            src = os.path.join(_registry_dir(), e["source"])
-            if os.path.exists(src):
-                return {**e, "generator_source": open(src).read(), "reused": True}
+        toks = [t for t in re.split(r"[^a-z0-9]+", (e.get("shape_name") or "").lower()) if t]
+        if toks and all((" " + t + " ") in p for t in toks) and len(toks) > best_n:
+            best, best_n = e, len(toks)
+    if best:
+        src = os.path.join(_registry_dir(), best["source"])
+        if os.path.exists(src):
+            return {**best, "generator_source": open(src).read(), "reused": True}
     return None
 
 
@@ -241,8 +376,10 @@ def codify(spec, prompt, scaffold_nt, dims_nm, res, meb):
                      "res_param": spec.get("res_param"), "default_res": spec.get("default_res"),
                      "min_res": spec.get("min_res"), "res": res, "meb": meb,
                      "scaffold_nt": scaffold_nt, "dims_nm": dims_nm}
-    with open(reg, "w") as f:
+    tmp = reg + ".tmp"                                        # atomic write (no torn/corrupt registry)
+    with open(tmp, "w") as f:
         json.dump(entries, f, indent=2)
+    os.replace(tmp, reg)
     return os.path.join(d, src_name)
 
 
@@ -274,39 +411,50 @@ def generate_synth(prompt, out_dir=None, budget_usd=2.0, max_attempts=7, models=
         if not spec.get("generator_source"):
             return {"ok": False, "reason": "geometry synthesis failed: " + (run.error or "no source")[:120],
                     "cost": cost, "wall_s": round(time.time() - t0, 1)}
-        log("[synth] generator for '%s' (%s)" % (spec.get("shape_name"), spec.get("rationale", "")[:60]))
+        log("[synth] generator for '%s' (%s)" % (spec.get("shape_name"), (spec.get("rationale") or "")[:60]))
 
     res = int(spec.get("res") or spec.get("default_res") or 12)
     min_res = int(spec.get("min_res") or 4)
-    meb = int(spec.get("meb") or min_edge_bp)                                     # edge_bp is a 2nd (deterministic) budget lever
-    MEB_FLOOR = 21                                        # a crossover needs >= ~2 turns -> 21 bp minimum
-    mi = 0
+    meb = int(spec.get("meb") or min_edge_bp)            # edge_bp is a 2nd (deterministic) budget lever
+    MEB_FLOOR = 21                                       # a crossover needs >= ~2 turns -> 21 bp minimum
+    mi = 0                                               # LLM geometry-REVISIONS (bounded by max_attempts)
     vsession = None
     best = None
-    for a in range(1, max_attempts + 1):
-        if cost["cost_usd"] >= budget_usd:
-            log("[budget] $%.2f reached" % cost["cost_usd"]); break
+    last_cause = "synthesis produced no usable generator"
+    refined = False                                      # refined (went finer) for the current generator?
+
+    def resynth(fb):                                     # LLM geometry revision -> a fresh generator
+        nonlocal spec, res, min_res, meb, mi, refined
+        if not verify or cost["cost_usd"] >= budget_usd or mi >= max_attempts:
+            return False
+        s2, run = synthesize(prompt, model=models[min(mi, len(models) - 1)], feedback=fb)
+        _accrue(cost, run); mi += 1
+        if s2.get("generator_source"):
+            spec = s2; res = int(spec.get("default_res") or res)
+            min_res = int(spec.get("min_res") or min_res); meb = min_edge_bp; refined = False
+            return True
+        return False
+
+    def better(cur, cand):                               # best = guardrail-passing wins; else closest-to-budget
+        if cur is None:
+            return cand
+        if cand["passed"] != cur["passed"]:
+            return cand if cand["passed"] else cur
+        d = lambda x: abs((x.get("scaffold_nt") or 0) - (scaffold_max or (x.get("scaffold_nt") or 0)))
+        return cand if d(cand) < d(cur) else cur
+
+    a = 0
+    while mi <= max_attempts and a < 40 and cost["cost_usd"] < budget_usd:  # $0 repairs don't burn the LLM budget
+        a += 1
         adir = os.path.join(out_dir, "attempt_%02d" % a)
         os.makedirs(adir, exist_ok=True)
         ply = os.path.join(adir, "target.ply")
         ok, note, nv, nf = run_generator(spec.get("generator_source", ""), res, ply)
         rec = {"attempt": a, "res": res, "meb": meb, "gen": note}
 
-        def resynth(fb):                                  # LLM geometry revision (resets the size knobs)
-            nonlocal spec, res, min_res, meb, mi
-            if not verify or cost["cost_usd"] >= budget_usd:
-                return False
-            s2, run = synthesize(prompt, model=models[min(mi, len(models) - 1)], feedback=fb)
-            _accrue(cost, run); mi += 1
-            if s2.get("generator_source"):
-                spec = s2; res = int(spec.get("default_res") or res)
-                min_res = int(spec.get("min_res") or min_res); meb = min_edge_bp
-                return True
-            return False
-
-        if not ok:                                        # GENERATOR errored -> LLM must fix the code
-            log("[%d] res=%s generator FAIL: %s" % (a, res, note))
-            attempts.append({**rec, "fail": note})
+        if not ok:                                        # GENERATOR errored / sandbox-rejected -> LLM fixes it
+            last_cause = "generator code failed: " + note
+            log("[%d] res=%s generator FAIL: %s" % (a, res, note)); attempts.append({**rec, "fail": note})
             if not resynth("generator error: " + note):
                 break
             continue
@@ -314,30 +462,36 @@ def generate_synth(prompt, out_dir=None, budget_usd=2.0, max_attempts=7, models=
         build = route_mesh(ply, adir, min_edge_bp=meb)
         g = guardrails(build, ply, adir, scaffold_max)
         rec.update(scaffold_nt=g.get("scaffold_nt"), guardrails=g["checks"])
-        if build.ok and (best is None or (g["passed"] and not best.get("passed"))):
-            best = {**rec, "dir": adir, "passed": g["passed"]}
+        best = better(best, {**rec, "dir": adir, "passed": g["passed"]})
 
         if not build.ok:                                  # ROUTE failed -> geometry likely bad -> revise
+            last_cause = "mesh did not route to DNA: " + build.note[:80]
             log("[%d] route FAIL: %s" % (a, build.note[:80])); attempts.append({**rec, "fail": build.note[:80]})
             if not resynth("route failed (bad mesh?): " + build.note):
                 break
             continue
 
-        # HARD-guardrail budget repair FIRST — deterministic ($0), never a geometry problem:
-        if g.get("scaffold_over_budget"):
-            if res > min_res:
-                new = _coarsen(res, g.get("scaffold_nt"), scaffold_max, min_res)
+        if g.get("scaffold_over_budget"):                 # budget repair — REDUCE EDGE COUNT, the reliable lever
+            last_cause = "too large for the scaffold budget (physics-bounded)"
+            attempts.append(rec)
+            if res > min_res:                             # $0: fewer segments/subdivisions -> fewer edges
+                new = _coarsen(res, g["scaffold_nt"], scaffold_max, min_res)
+                new = new if new < res else res - 1
                 log("[%d] scaffold %d > %d -> coarsen res %d->%d ($0)" % (a, g["scaffold_nt"], scaffold_max, res, new))
-                attempts.append(rec); res = new if new != res else res - 1; continue
-            if meb > MEB_FLOOR:
-                new = max(MEB_FLOOR, int(meb * scaffold_max / g["scaffold_nt"]))
-                log("[%d] res at floor, scaffold %d > %d -> shorten edges %d->%d bp ($0)" % (a, g["scaffold_nt"], scaffold_max, meb, new))
-                attempts.append(rec); meb = new if new != meb else meb - 1; continue
+                res = new; continue
+            # res at floor and still over -> the GENERATOR is intrinsically too dense; ask for a coarser one
+            if resynth("the mesh is too DENSE to fit the %d nt scaffold budget (got %d even at the coarsest "
+                       "resolution) — regenerate with FAR fewer vertices/edges (a much coarser polygonal "
+                       "approximation; the DNA wireframe must fit under ~%d nt)"
+                       % (scaffold_max, g["scaffold_nt"], int(scaffold_max * 0.8))):
+                log("[%d] scaffold %d > %d at coarsest -> ask for a much coarser mesh" % (a, g["scaffold_nt"], scaffold_max))
+                continue
             log("[%d] scaffold %d can't fit budget %d even at coarsest -> physics-bounded" % (a, g["scaffold_nt"], scaffold_max))
-            attempts.append(rec); break                   # honest: no buildable design at this budget
+            break
 
-        if not g["passed"]:                               # some OTHER hard guardrail (bonds/staples/circuit)
-            log("[%d] guardrail FAIL: %s -> revise geometry" % (a, "; ".join(g["reasons"][:1]))); attempts.append(rec)
+        if not g["passed"]:                               # other HARD guardrail (mesh/bonds/staples/strands/circuit)
+            last_cause = "physically unsound: " + "; ".join(g["reasons"][:1])
+            log("[%d] guardrail FAIL: %s -> revise" % (a, "; ".join(g["reasons"][:1]))); attempts.append(rec)
             if not resynth("guardrail failed: " + "; ".join(g["reasons"])):
                 break
             continue
@@ -355,14 +509,24 @@ def generate_synth(prompt, out_dir=None, budget_usd=2.0, max_attempts=7, models=
             path = codify(spec, prompt, g["scaffold_nt"], _dims_nm(adir), res, meb)
             log("[codify] saved generator -> %s (library extended; instant next time)" % path)
             return _accept(out_dir, adir, spec, prompt, g, verdict, cost, attempts, t0, codified=True)
+        # shape rejected but guardrails pass. If there's scaffold HEADROOM the shape is likely too COARSE
+        # (the reason a fitting torus can read wrong) -> REFINE (go finer) deterministically before resynth.
+        if not refined and g["scaffold_nt"] and scaffold_max and g["scaffold_nt"] < 0.6 * scaffold_max \
+                and verdict.get("suggested_action") != "infeasible":
+            new = min(res * 2, max(res + 1, int(res * 0.85 * scaffold_max / max(g["scaffold_nt"], 1))))
+            if new > res:
+                log("[%d] shape too coarse (scaffold %d << budget %d) -> refine res %d->%d ($0)" % (
+                    a, g["scaffold_nt"], scaffold_max, res, new))
+                refined = True; res = new; attempts.append(rec); continue
+        last_cause = "shape did not match intent: " + (verdict.get("diagnosis") or "")[:80]
         if verdict.get("suggested_action") == "infeasible":
             log("[controller] verifier: infeasible — %s" % (verdict.get("diagnosis") or "")[:100]); break
-        if not resynth("shape wrong: " + (verdict.get("diagnosis") or "")):   # wrong shape -> revise geometry
+        if not resynth("shape wrong: " + (verdict.get("diagnosis") or "")):
             break
 
-    reason = "no buildable DNA design within budget (bounded by physics, not by a missing script)"
-    if best:
-        reason = "closest build %s; guardrails: %s" % (best.get("scaffold_nt"), best.get("guardrails"))
+    reason = last_cause
+    if best and best.get("passed"):
+        reason = "closest sound build is %s nt but its shape wasn't verified within budget" % best.get("scaffold_nt")
     return {"ok": False, "verified": False, "reason": reason, "best": best, "attempts": attempts,
             "cost": cost, "wall_s": round(time.time() - t0, 1)}
 
