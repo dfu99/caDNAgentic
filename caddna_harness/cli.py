@@ -110,6 +110,10 @@ def main(argv=None):
     ig = sub.add_parser("integrity", help="physical-integrity evals (backbone-bond stretch, strand stability, MD-survival) for a design dir — the checks shape-fidelity skips")
     ig.add_argument("path", help="a single design dir (design.top/.oxdna), OR a stress run dir with many <shape>__<modality> subdirs (builds the full scorecard)")
 
+    eb = sub.add_parser("edit-bench", help="post-generation PRECISE-EDIT benchmark: move a hole / resize a cavity / change helix + staple lengths on built designs, asserting both structural validity AND the geometric goal ($0 native)")
+    eb.add_argument("--out", default=None, help="output dir for edit_bench_results.jsonl + report.html")
+    eb.add_argument("--items", default=None, help="comma list of item ids (default: the full ~16-item set)")
+
     aa = sub.add_parser("ab-agent", help="A/B the native engine vs the Claude-Code agent generator (real tools): capability parity + gaps")
     aa.add_argument("--out", default=None)
     aa.add_argument("--model", default="sonnet", help="model for the agent generator")
@@ -223,6 +227,12 @@ def main(argv=None):
         else:                                                          # a single design dir
             from . import structure_evals
             _print(structure_evals.integrity(a.path))
+    elif a.cmd == "edit-bench":
+        from . import edit_bench
+        ids = set(a.items.split(",")) if a.items else None
+        items = [it for it in edit_bench.default_items() if (ids is None or it["id"] in ids)]
+        summary, _rows = edit_bench.run(items=items, out_dir=a.out)
+        _print(summary)
     elif a.cmd == "ab-agent":
         from . import ab_native_vs_agent
         _print(ab_native_vs_agent.run(out_dir=a.out, agent_model=a.model,
