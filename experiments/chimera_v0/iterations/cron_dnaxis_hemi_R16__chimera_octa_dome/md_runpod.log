@@ -1,3 +1,0 @@
-=== [1/4] push protocol + design -> root@213.173.102.150:/workspace/runs/cron_dnaxis_hemi_R16__chimera_octa_dome ===
-scp: close remote: Failure
-scp: failed to upload file /home/dan/Documents/code/caDNAgentic/experiments/chimera_v0/run_md_runpod_remote.sh to /workspace/run_md.sh
