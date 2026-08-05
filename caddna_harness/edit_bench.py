@@ -32,8 +32,8 @@ EMPTY = [-1, -1, -1, -1]
 
 # ------------------------------------------------------------------ base-design providers
 def _template(name):
-    from .paths import REPO
-    return ops.load(os.path.join(REPO, "templates", name))
+    from . import paths
+    return ops.load(paths.template(name))
 
 
 def _base(spec):

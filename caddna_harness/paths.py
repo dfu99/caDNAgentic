@@ -43,3 +43,22 @@ CLAUDE = os.environ.get("CADDNA_CLAUDE") or shutil.which("claude") or "claude"
 
 # Verified emitter/generator tools.
 EMIT = os.path.join(REPO, "experiments", "chimera_v0")
+
+
+def template(name):
+    """Absolute path to a verified template JSON. Prefers the copy PACKAGED in the wheel
+    (caddna_harness/data/templates/) so template-based tooling works on a bare `pip install` with no
+    repo checkout, then falls back to REPO/templates/ for a dev tree. Raises if neither has it."""
+    try:
+        from importlib.resources import files
+        cand = files("caddna_harness").joinpath("data", "templates", name)
+        if cand.is_file():
+            return str(cand)
+    except Exception:
+        pass
+    for base in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "templates"),
+                 os.path.join(REPO, "templates")):
+        p = os.path.join(base, name)
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError("verified template not found: %s" % name)
