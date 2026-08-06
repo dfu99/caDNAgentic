@@ -238,6 +238,14 @@ def _dispatch(name, args):
 # handler (model/backend/catalog/last-design/cost, plus a clear() the loop supplies for its own history).
 _MODEL_CHOICES = ("opus", "sonnet", "haiku", "fable")
 
+
+def _default_model():
+    """The planning model to start a session with. Precedence: CADNAGENTIC_CHAT_MODEL (explicit
+    per-invocation override) -> the model persisted by a previous `/model` switch -> 'sonnet'. This is
+    what makes the model choice STATEFUL: a `/model opus` sticks across sessions."""
+    from . import userconfig
+    return os.environ.get("CADNAGENTIC_CHAT_MODEL") or userconfig.get("model") or "sonnet"
+
 _SLASH_HELP = [
     ("/help", "show these commands"),
     ("/model [name]", "show or switch the planning model (%s, or a full id)" % ", ".join(_MODEL_CHOICES)),
@@ -350,9 +358,18 @@ def _slash(line, ctx):
     if cmd == "model":
         if arg:
             ctx["model"] = arg
-            print("  " + ui.dim("model → ") + ui.key(arg))
+            # persist the choice so it's the default next session (but don't let an Ollama model name
+            # leak into the cloud-backend default — those are a different namespace).
+            saved = "ollama" not in str(ctx.get("backend", "")).lower()
+            if saved:
+                from . import userconfig
+                userconfig.set("model", arg)
+            print("  " + ui.dim("model → ") + ui.key(arg)
+                  + (ui.dim("  (saved as default)") if saved else ""))
         else:
-            print("  " + ui.dim("model: ") + ui.key(ctx["model"])
+            from . import userconfig
+            src = " (session default)" if userconfig.get("model") == ctx["model"] else ""
+            print("  " + ui.dim("model: ") + ui.key(ctx["model"]) + ui.dim(src)
                   + ui.dim("   switch: /model " + " | ".join(_MODEL_CHOICES) + " (or a full id)"))
         return "handled"
     if cmd in ("set-scaffold", "set_scaffold", "scaffold"):
@@ -448,7 +465,7 @@ def _run_sdk(model=None, max_tokens=1500):
     import anthropic
     from .agent import resolve_model
     from .core import CostMeter
-    model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "sonnet")
+    model = model or _default_model()
     client = anthropic.Anthropic()
     _welcome("Anthropic API · %s" % model)
     messages = []
@@ -739,7 +756,7 @@ def _claude_process_turn(user, ctx, sess):
 
 
 def _run_claude_cli(model=None):
-    model = model or os.environ.get("CADNAGENTIC_CHAT_MODEL", "sonnet")
+    model = model or _default_model()
     # sess["id"] = the claude session_id: None => open a FRESH session; else resume it so the model
     # keeps the whole conversation server-side (coherent, cache-warm). /clear drops it (new thread).
     sess = {"id": None}
