@@ -149,17 +149,18 @@ class _Weave:
                 for a, b in zip(seq, seq[1:]):
                     self._link((num, a), (num, b))
 
-    def add_crossovers(self, edges, occ_by_num):
-        """Insert antiparallel double crossovers between neighbour helices at period 21.
+    def add_crossovers(self, edges, occ_by_num, edge_margin=_EDGE_MARGIN, period=_STEP):
+        """Insert antiparallel double crossovers between neighbour helices at ``period`` spacing.
 
-        Crossovers are placed only on each helix's "core" bases — >= _EDGE_MARGIN from ANY run
+        Crossovers are placed only on each helix's "core" bases — >= ``edge_margin`` from ANY run
         boundary (outer edges AND internal cavity-gap boundaries) — so the edge/gap "U-turn"
-        staple a crossover forms is never a short stub."""
+        staple a crossover forms is never a short stub. ``period`` (default the honeycomb 21) is the
+        inter-helix crossover spacing the optimizer can vary."""
         core = {}
         for n, occ in occ_by_num.items():
             cs = set()
             for lo, hi in _runs(occ):
-                cs.update(range(lo + _EDGE_MARGIN, hi - _EDGE_MARGIN + 1))
+                cs.update(range(lo + edge_margin, hi - edge_margin + 1))
             core[n] = cs
         for a, b, off in edges:
             E, O = (a, b) if a % 2 == 0 else (b, a)   # E even, O odd
@@ -167,14 +168,14 @@ class _Weave:
             if not ce or not co:
                 continue
             lo, hi = max(min(ce), min(co)), min(max(ce), max(co))
-            c = lo + ((off - lo) % _STEP)
+            c = lo + ((off - lo) % period)
             while c <= hi:
                 win = range(c - 1, c + 3)             # need c-1..c+2 in core on both helices
                 cells = {(E, c), (E, c + 1), (O, c), (O, c + 1)}
                 if all(i in ce and i in co for i in win) and not (cells & self.xo_cells):
                     self._double_xo(E, O, c)
                     self.xo_cells |= cells
-                c += _STEP
+                c += period
 
     def _double_xo(self, E, O, c):
         """Antiparallel double crossover between even helix E and odd helix O at cells c, c+1.
@@ -228,14 +229,16 @@ class _Weave:
 
 
 # --------------------------------------------------------------------------- breaker
-def _break_points(chain, circular, target, min_leg):
+def _break_points(chain, circular, target, min_leg, min_seg=_MIN_SEG, max_seg=_MAX_SEG):
     """Greedy target-length breaker. Returns a set of (a, b) base pairs to NICK (cut the
     3'->5' link from a to b). No nick lands within ``min_leg`` bases of a crossover edge.
 
     A crossover edge is an edge j whose two bases sit on different helices; ``min_leg``
-    enforces the AutoBreak "no break within 3 of a crossover" rule (min single-domain leg)."""
+    enforces the AutoBreak "no break within 3 of a crossover" rule (min single-domain leg).
+    ``min_seg``/``max_seg`` bound the emitted staple length (tunable by the optimizer)."""
+    _MIN_SEG_L, _MAX_SEG_L = min_seg, max_seg
     L = len(chain)
-    if not circular and L <= _MAX_SEG:
+    if not circular and L <= _MAX_SEG_L:
         return set()                                  # already a fine staple
     edge_js = list(range(L if circular else L - 1))
     xo = {j for j in edge_js if chain[j][0] != chain[(j + 1) % L][0]}
@@ -261,25 +264,25 @@ def _break_points(chain, circular, target, min_leg):
         for pos, j in enumerate(walk):
             run += 1
             remaining = (L - 1) - (pos + 1)
-            if run >= target and allowed(j) and remaining >= _MIN_SEG:
+            if run >= target and allowed(j) and remaining >= _MIN_SEG_L:
                 nicks.add(nick(j))
                 run = 1
         return nicks
 
     # linear greedy: cut near pos+target inside the [MIN_SEG, MAX_SEG] window
     pos = 0
-    while L - pos > _MAX_SEG:
+    while L - pos > _MAX_SEG_L:
         rem = L - pos
         # keep the trailing piece >= MIN_SEG; when near the end, split the remainder in half
         # so both halves clear the minimum (avoids a short <MIN_SEG tail fragment)
-        want = pos + (rem // 2 if rem <= _MAX_SEG + _MIN_SEG else target)
-        lo, hi = pos + _MIN_SEG, min(pos + _MAX_SEG, L - 1 - _MIN_SEG)
+        want = pos + (rem // 2 if rem <= _MAX_SEG_L + _MIN_SEG_L else target)
+        lo, hi = pos + _MIN_SEG_L, min(pos + _MAX_SEG_L, L - 1 - _MIN_SEG_L)
         best = None
         for j in range(lo, hi + 1):
             if allowed(j) and (best is None or abs(j - want) < abs(best - want)):
                 best = j
         if best is None:                              # window blocked: take first allowed edge
-            for j in range(pos + min_leg, min(pos + _MAX_SEG, L - 1) + 1):
+            for j in range(pos + min_leg, min(pos + _MAX_SEG_L, L - 1) + 1):
                 if allowed(j):
                     best = j
                     break
@@ -291,24 +294,34 @@ def _break_points(chain, circular, target, min_leg):
 
 
 # --------------------------------------------------------------------------- public API
-def add_staples(design, target_bp=32, min_leg=3):
+def add_staples(design, target_bp=32, min_leg=3, min_seg=None, max_seg=None,
+                edge_margin=None, xover_period=None):
     """Populate ``stap`` + ``stap_colors`` for a scaffold-only honeycomb ``design``.
 
     Works on any ``cadnano_generate`` output (``honeycomb_rectangle`` and
     ``rectangle_with_cavity``): staples cover exactly the scaffold-occupied bases,
     antiparallel, woven with periodic inter-helix crossovers, then broken to ``target_bp``.
     Mutates and returns the same design dict.
+
+    The nick + crossover POLICY is tunable so a search (staple_opt) can explore beyond the
+    defaults: ``min_seg``/``max_seg`` bound staple length, ``edge_margin`` keeps crossovers off
+    run boundaries, ``xover_period`` sets the inter-helix crossover spacing (default the honeycomb
+    period 21). Defaults reproduce the shipped behaviour exactly.
     """
+    min_seg = _MIN_SEG if min_seg is None else min_seg
+    max_seg = _MAX_SEG if max_seg is None else max_seg
+    edge_margin = _EDGE_MARGIN if edge_margin is None else edge_margin
+    xover_period = _STEP if xover_period is None else xover_period
     vs = {v['num']: v for v in design['vstrands']}
     occ_by_num = {num: _occupied(v) for num, v in vs.items()}
 
     w = _Weave(vs)
     w.antiparallel_fill(occ_by_num)
-    w.add_crossovers(_neighbor_edges(vs), occ_by_num)
+    w.add_crossovers(_neighbor_edges(vs), occ_by_num, edge_margin=edge_margin, period=xover_period)
 
     # break the woven paths to target length, recording nicks
     for chain, circular in w.strands():
-        for a, b in _break_points(chain, circular, target_bp, min_leg):
+        for a, b in _break_points(chain, circular, target_bp, min_leg, min_seg=min_seg, max_seg=max_seg):
             w.nxt.pop(a, None)                         # a keeps its 5', loses its 3' (terminus)
             w.prv.pop(b, None)                         # b keeps its 3', loses its 5' (terminus)
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- launchd agent: run the staple-optimization self-play loop hourly, open-ended.
+     Install:  cp packaging/com.cadnagentic.selfplay.plist ~/Library/LaunchAgents/
+               launchctl load ~/Library/LaunchAgents/com.cadnagentic.selfplay.plist
+     Stop:     launchctl unload ~/Library/LaunchAgents/com.cadnagentic.selfplay.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.cadnagentic.selfplay</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/dan/code/caDNAgentic-harness/scripts/selfplay_agent.sh</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>SELFPLAY_MD</key>
+        <string>1</string>
+        <key>SELFPLAY_MD_STEPS</key>
+        <string>300000</string>
+        <key>SELFPLAY_ITERS</key>
+        <string>30</string>
+        <key>PATH</key>
+        <string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/dan/.cadnagentic/selfplay/agent.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/dan/.cadnagentic/selfplay/agent.err.log</string>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>Nice</key>
+    <integer>5</integer>
+</dict>
+</plist>

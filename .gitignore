@@ -74,7 +74,6 @@ build_standalone/
 # generated build stamp (written by build_standalone.sh)
 caddna_harness/_buildinfo.py
 
-# --- lean distro: oxDNA/sim artifacts + research PDFs must never be tracked ---
 *.conf
 *.oxdna
 *.top
