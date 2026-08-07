@@ -86,16 +86,20 @@ def _md_cost_fn(work, sid, tag, pod, steps):
     return cost
 
 
-def run_round(work, use_md=False, pod=None, md_steps=150000, iters=30, log=print):
+def run_round(work, use_md=False, pod=None, md_steps=100000, iters=30, log=print):
     os.makedirs(work, exist_ok=True)
     lb_path = os.path.join(work, "leaderboard.json")
     leaderboard = json.load(open(lb_path)) if os.path.exists(lb_path) else {}
     ledger = os.path.join(work, "results.jsonl")
     rng = random.Random(len(open(ledger).readlines()) if os.path.exists(ledger) else 0)
     round_id = leaderboard.get("_rounds", 0) + 1
+    # MD is slow (~minutes/design); the proxy runs on EVERY design each round, but the GPU-MD arbiter
+    # runs on only ONE design per round, rotating through the matrix, so a round stays well under an hour.
+    md_target_idx = (round_id - 1) % len(DESIGNS)
     results = []
-    for spec in DESIGNS:
+    for idx, spec in enumerate(DESIGNS):
         cls, sid, n, L = spec
+        md_this = use_md and pod and (idx == md_target_idx)
         scaffold = _scaffold(spec)
         # 1) autobreak baseline (fair best)
         ab_design, ab_metrics = _autobreak_baseline(scaffold, sid, work)
@@ -114,8 +118,8 @@ def run_round(work, use_md=False, pod=None, md_steps=150000, iters=30, log=print
                "policy": opt["best_policy"],
                "ab_short": (ab_metrics or {}).get("short_under_18"),
                "native_short": ch_metrics["short_under_18"], "t": round(time.time())}
-        # 4) MD arbiter on the champion vs autobreak (bounded, real)
-        if use_md and pod:
+        # 4) MD arbiter on the champion vs autobreak (bounded: only the rotating md_target this round)
+        if md_this:
             from . import staple_md as _smd
             md_dir_n = os.path.join(work, "md", "%s_native" % sid)
             md_dir_a = os.path.join(work, "md", "%s_ab" % sid)
@@ -157,7 +161,7 @@ def main(argv=None):
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--iters", type=int, default=30, help="policy-search iterations per design")
     ap.add_argument("--md", action="store_true", help="run GPU MD arbiter on the champions (needs RUNPOD_HOST/PORT/KEY)")
-    ap.add_argument("--md-steps", type=int, default=150000)
+    ap.add_argument("--md-steps", type=int, default=100000)
     a = ap.parse_args(argv)
     pod = None
     if a.md and os.environ.get("RUNPOD_HOST"):
