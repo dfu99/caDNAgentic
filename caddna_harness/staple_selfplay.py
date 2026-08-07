@@ -181,9 +181,13 @@ def main(argv=None):
     ap.add_argument("--md-steps", type=int, default=100000)
     a = ap.parse_args(argv)
     pod = None
-    if a.md and os.environ.get("RUNPOD_HOST"):
-        pod = {"host": os.environ["RUNPOD_HOST"], "port": os.environ.get("RUNPOD_PORT"),
-               "key": os.environ.get("RUNPOD_KEY")}
+    if a.md:
+        from . import staple_md as _smd
+        host, port, key = _smd._pod()          # env RUNPOD_* first, then ~/.cadnagentic/runpod.json
+        if host:
+            pod = {"host": host, "port": port, "key": key}
+        else:
+            print("[selfplay] --md requested but no pod (set RUNPOD_HOST or ~/.cadnagentic/runpod.json); running proxy-only")
     for _ in range(a.rounds):
         out = run_round(a.work, use_md=a.md, pod=pod, md_steps=a.md_steps, iters=a.iters)
         print(json.dumps({"round": out["round"], "work": a.work}, default=str))

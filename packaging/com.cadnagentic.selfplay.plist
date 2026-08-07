@@ -13,6 +13,17 @@
         <string>/bin/bash</string>
         <string>/Users/dan/code/caDNAgentic-harness/scripts/selfplay_agent.sh</string>
     </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>SELFPLAY_MD</key>
+        <string>1</string>
+        <key>SELFPLAY_MD_STEPS</key>
+        <string>300000</string>
+        <key>SELFPLAY_ITERS</key>
+        <string>30</string>
+        <key>PATH</key>
+        <string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
     <key>StartInterval</key>
     <integer>3600</integer>
     <key>RunAtLoad</key>
