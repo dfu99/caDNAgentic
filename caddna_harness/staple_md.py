@@ -34,7 +34,7 @@ verlet_skin = 0.05
 max_backbone_force = 5
 max_backbone_force_far = 1
 T = 300K
-dt = 0.001
+dt = {dt}
 thermostat = john
 diff_coeff = 0.5
 newtonian_steps = 103
@@ -133,7 +133,7 @@ def _bond_frac_gt1nm(top_path, conf_path):
     return (over / tot) if tot else 1.0
 
 
-def score_md(design_dir, steps=200000, pod=None, timeout=None, log=lambda *a: None):
+def score_md(design_dir, steps=200000, pod=None, timeout=None, dt=0.001, log=lambda *a: None):
     """Ship design.top/.oxdna in `design_dir` to the pod, run CUDA MD, pull relax_last.conf, score.
     Returns {ok, rg_initial, rg_final, rg_growth, bond_frac_gt1nm, md_cost, note}.
 
@@ -163,7 +163,7 @@ def score_md(design_dir, steps=200000, pod=None, timeout=None, log=lambda *a: No
     pci = max(steps // 4, 1)
     inp = os.path.join(design_dir, "input_relax")
     with open(inp, "w") as f:
-        f.write(_INPUT_RELAX.format(steps=int(steps), pci=int(pci)))
+        f.write(_INPUT_RELAX.format(steps=int(steps), pci=int(pci), dt=dt))
     try:
         subprocess.run(ssh + ["mkdir -p %s" % remote], capture_output=True, timeout=60)
         subprocess.run(scp + [top, conf, inp, "root@%s:%s/" % (host, remote)],
