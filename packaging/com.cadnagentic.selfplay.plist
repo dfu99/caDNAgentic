@@ -18,7 +18,7 @@
         <key>SELFPLAY_MD</key>
         <string>1</string>
         <key>SELFPLAY_MD_STEPS</key>
-        <string>300000</string>
+        <string>1000000</string>
         <key>SELFPLAY_ITERS</key>
         <string>30</string>
         <key>PATH</key>

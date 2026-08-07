@@ -133,9 +133,15 @@ def _bond_frac_gt1nm(top_path, conf_path):
     return (over / tot) if tot else 1.0
 
 
-def score_md(design_dir, steps=200000, pod=None, timeout=900, log=lambda *a: None):
+def score_md(design_dir, steps=200000, pod=None, timeout=None, log=lambda *a: None):
     """Ship design.top/.oxdna in `design_dir` to the pod, run CUDA MD, pull relax_last.conf, score.
-    Returns {ok, rg_initial, rg_final, rg_growth, bond_frac_gt1nm, md_cost, note}."""
+    Returns {ok, rg_initial, rg_final, rg_growth, bond_frac_gt1nm, md_cost, note}.
+
+    NOTE: 150k steps is too short — the metric is dominated by UNRELAXED initial crossover stress
+    (bond_frac ~0.27), which drops to ~0.10 by 1M steps. Use >=1M steps for a discriminating folding
+    signal. timeout auto-scales with steps (a fixed 900s spuriously times out 1M runs under contention)."""
+    if timeout is None:
+        timeout = max(1200, int(steps / 450))          # ~1M steps -> ~2200s, safe under pod contention
     host, port, key = _pod(pod)
     import glob as _glob
     def _find(exts):
