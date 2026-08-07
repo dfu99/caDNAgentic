@@ -118,37 +118,54 @@ def run_round(work, use_md=False, pod=None, md_steps=100000, iters=30, log=print
                "policy": opt["best_policy"],
                "ab_short": (ab_metrics or {}).get("short_under_18"),
                "native_short": ch_metrics["short_under_18"], "t": round(time.time())}
-        # 4) MD arbiter on the champion vs autobreak (bounded: only the rotating md_target this round)
+        entry = leaderboard.get(sid, {"best_proxy": 1e9, "md_wins": 0, "md_losses": 0,
+                                      "md_best_cost": None, "md_best_policy": None})
+        # keep the proxy-best policy as a LOGGED signal only — MD (below) showed the proxy does NOT
+        # predict folding, so it never counts as "beating autobreak".
+        if ch_metrics["proxy_cost"] < entry["best_proxy"]:
+            entry["best_proxy"] = ch_metrics["proxy_cost"]
+            entry["proxy_policy"] = opt["best_policy"]
+        # 4) MD ARBITER on the rotating design: EXPLORE policy space (mutate the MD-best, not the proxy-
+        # best) and judge on GPU MD vs autobreak. This is the real search — MD is the expensive oracle.
         if md_this:
             from . import staple_md as _smd
+            base_pol = entry.get("md_best_policy") or _so.DEFAULT_POLICY
+            cand_pol = _so.mutate(base_pol, rng) if entry.get("md_best_policy") else dict(base_pol)
+            cand_design = _so.generate(scaffold, cand_pol)
             md_dir_n = os.path.join(work, "md", "%s_native" % sid)
             md_dir_a = os.path.join(work, "md", "%s_ab" % sid)
             os.makedirs(md_dir_n, exist_ok=True); os.makedirs(md_dir_a, exist_ok=True)
-            _cox.cadnano_to_oxdna(ch_design, md_dir_n)
+            _cox.cadnano_to_oxdna(cand_design, md_dir_n)
             mn = _smd.score_md(md_dir_n, steps=md_steps, pod=pod, log=log)
-            rec["native_md"] = mn
-            if ab_design is not None:
+            rec["native_md"] = mn; rec["md_policy"] = cand_pol
+            # autobreak's design is deterministic per scaffold -> MD it ONCE and cache (halves GPU/round)
+            ma = entry.get("autobreak_md")
+            if ma is None and ab_design is not None:
                 _cox.cadnano_to_oxdna(ab_design, md_dir_a)
                 ma = _smd.score_md(md_dir_a, steps=md_steps, pod=pod, log=log)
+                if ma.get("ok"):
+                    entry["autobreak_md"] = ma
+            if ma is not None:
                 rec["autobreak_md"] = ma
                 if mn.get("ok") and ma.get("ok"):
                     rec["md_winner"] = "native" if mn["md_cost"] < ma["md_cost"] else "autobreak"
-        # 5) update leaderboard (best policy by proxy; win tally)
-        entry = leaderboard.get(sid, {"best_proxy": 1e9, "wins": 0, "losses": 0})
-        if ch_metrics["proxy_cost"] < entry["best_proxy"]:
-            entry["best_proxy"] = ch_metrics["proxy_cost"]
-            entry["policy"] = opt["best_policy"]
-        if rec.get("md_winner") == "native" or (rec.get("md_winner") is None and proxy_winner == "native"):
-            entry["wins"] = entry.get("wins", 0) + 1
-        else:
-            entry["losses"] = entry.get("losses", 0) + 1
+                    if rec["md_winner"] == "native":
+                        entry["md_wins"] += 1
+                    else:
+                        entry["md_losses"] += 1
+            # keep the best MD policy found (drives next round's exploration)
+            if mn.get("ok") and (entry.get("md_best_cost") is None or mn["md_cost"] < entry["md_best_cost"]):
+                entry["md_best_cost"] = mn["md_cost"]; entry["md_best_policy"] = cand_pol
+        # 5) persist
         leaderboard[sid] = entry
         results.append(rec)
         with open(ledger, "a") as f:
             f.write(json.dumps(rec) + "\n")
-        log("[round %d] %-10s proxy: ab=%s native=%.2f -> %s%s" % (
-            round_id, sid, rec["autobreak_proxy"], rec["native_proxy"], proxy_winner,
-            ("  MD:%s" % rec["md_winner"]) if rec.get("md_winner") else ""))
+        log("[round %d] %-10s proxy(signal): ab=%s native=%.2f%s" % (
+            round_id, sid, rec["autobreak_proxy"], rec["native_proxy"],
+            ("   MD-ARBITER: %s (ab=%.4f native=%.4f)" % (
+                rec["md_winner"], rec["autobreak_md"]["md_cost"], rec["native_md"]["md_cost"])
+             if rec.get("md_winner") else "")))
     leaderboard["_rounds"] = round_id
     json.dump(leaderboard, open(lb_path, "w"), indent=2)
     return {"round": round_id, "results": results, "leaderboard": lb_path}
