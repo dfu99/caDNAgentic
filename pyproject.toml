@@ -16,6 +16,7 @@ dependencies = ["numpy", "scipy", "matplotlib", "networkx", "mpmath", "prompt_to
 
 [project.optional-dependencies]
 sdk = ["anthropic>=0.40"]           # only the thin API-key tool-use backend needs the SDK
+planner = ["langgraph>=0.2"]        # the LangGraph LLM planner (caddna_harness.planner) — optional layer
 
 [project.scripts]
 cadnagentic = "caddna_harness.cli:main"   # primary command (interactive REPL when run with no subcommand)
