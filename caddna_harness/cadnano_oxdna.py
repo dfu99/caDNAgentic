@@ -268,7 +268,7 @@ def _box_side(design):
 
 
 def cadnano_to_oxdna(json_path_or_dict, out_dir, seq=None,
-                     lattice="he", seed=0):
+                     lattice="he", seed=0, bp_per_turn=None):
     """Convert a cadnano2 design to oxDNA topology + configuration files.
 
     Parameters
@@ -291,7 +291,10 @@ def cadnano_to_oxdna(json_path_or_dict, out_dir, seq=None,
     nucleotides written) and ``scaffold_nt`` (scaffold nucleotide count).
     """
     lattice = "sq" if lattice == "sq" else "he"
-    twist = 2.0 * math.pi / (BP_PER_TURN_SQ if lattice == "sq" else BP_PER_TURN)
+    # bp_per_turn overrides the lattice default so the lab can probe twist-correction (the canon's
+    # 10.67 bp/turn underwinding) as a continuous knob and test whether it relieves as-built strain.
+    _bpt = float(bp_per_turn) if bp_per_turn else (BP_PER_TURN_SQ if lattice == "sq" else BP_PER_TURN)
+    twist = 2.0 * math.pi / _bpt
     rng = np.random.default_rng(seed)
 
     data = _load(json_path_or_dict)

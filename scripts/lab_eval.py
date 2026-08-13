@@ -31,11 +31,11 @@ _DEFAULTS = {"target_bp": 42, "min_leg": 3, "min_seg": 18, "max_seg": 49,
              "edge_margin": 9, "xover_period": 21}
 
 
-def _asbuilt_strain(design, work):
+def _asbuilt_strain(design, work, bp_per_turn=None):
     """Convert to oxDNA and measure AS-BUILT backbone-bond strain ($0, no MD)."""
     os.makedirs(work, exist_ok=True)
     try:
-        cox.cadnano_to_oxdna(design, work)
+        cox.cadnano_to_oxdna(design, work, bp_per_turn=bp_per_turn)
         from caddna_harness import structure_evals as sev
         import glob
         top = (glob.glob(os.path.join(work, "*.top")) or [None])[0]
@@ -63,7 +63,7 @@ def _eval_policy(pol, designs):
         m = se.staple_metrics(scaf, target_bp=42)
         ok, _ = cv.verify_design(scaf)
         work = tempfile.mkdtemp()
-        strain = _asbuilt_strain(scaf, work)
+        strain = _asbuilt_strain(scaf, work, bp_per_turn=pol.get("bp_per_turn"))
         rows.append({"design": name, "proxy_cost": m["proxy_cost"], "n_staples": m["n_staples"],
                      "short_under_18": m["short_under_18"], "cadnano_valid": bool(ok),
                      "asbuilt_p99_nm": strain.get("p99_nm"), "asbuilt_frac_gt1nm": strain.get("frac_gt1nm")})
