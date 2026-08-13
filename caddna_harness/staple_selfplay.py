@@ -86,7 +86,7 @@ def _md_cost_fn(work, sid, tag, pod, steps):
     return cost
 
 
-def run_round(work, use_md=False, pod=None, md_steps=100000, iters=30, log=print):
+def run_round(work, use_md=False, pod=None, md_steps=333333, md_dt=0.003, iters=30, log=print):
     os.makedirs(work, exist_ok=True)
     lb_path = os.path.join(work, "leaderboard.json")
     leaderboard = json.load(open(lb_path)) if os.path.exists(lb_path) else {}
@@ -136,13 +136,13 @@ def run_round(work, use_md=False, pod=None, md_steps=100000, iters=30, log=print
             md_dir_a = os.path.join(work, "md", "%s_ab" % sid)
             os.makedirs(md_dir_n, exist_ok=True); os.makedirs(md_dir_a, exist_ok=True)
             _cox.cadnano_to_oxdna(cand_design, md_dir_n)
-            mn = _smd.score_md(md_dir_n, steps=md_steps, pod=pod, log=log)
+            mn = _smd.score_md(md_dir_n, steps=md_steps, dt=md_dt, pod=pod, log=log)
             rec["native_md"] = mn; rec["md_policy"] = cand_pol
             # autobreak's design is deterministic per scaffold -> MD it ONCE and cache (halves GPU/round)
             ma = entry.get("autobreak_md")
             if ma is None and ab_design is not None:
                 _cox.cadnano_to_oxdna(ab_design, md_dir_a)
-                ma = _smd.score_md(md_dir_a, steps=md_steps, pod=pod, log=log)
+                ma = _smd.score_md(md_dir_a, steps=md_steps, dt=md_dt, pod=pod, log=log)
                 if ma.get("ok"):
                     entry["autobreak_md"] = ma
             if ma is not None:
@@ -178,7 +178,8 @@ def main(argv=None):
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--iters", type=int, default=30, help="policy-search iterations per design")
     ap.add_argument("--md", action="store_true", help="run GPU MD arbiter on the champions (needs RUNPOD_HOST/PORT/KEY)")
-    ap.add_argument("--md-steps", type=int, default=100000)
+    ap.add_argument("--md-steps", type=int, default=333333)
+    ap.add_argument("--md-dt", type=float, default=0.003, help="oxDNA timestep (0.003 is 3x faster than 0.001, same relaxation)")
     a = ap.parse_args(argv)
     pod = None
     if a.md:
@@ -189,7 +190,7 @@ def main(argv=None):
         else:
             print("[selfplay] --md requested but no pod (set RUNPOD_HOST or ~/.cadnagentic/runpod.json); running proxy-only")
     for _ in range(a.rounds):
-        out = run_round(a.work, use_md=a.md, pod=pod, md_steps=a.md_steps, iters=a.iters)
+        out = run_round(a.work, use_md=a.md, pod=pod, md_steps=a.md_steps, md_dt=a.md_dt, iters=a.iters)
         print(json.dumps({"round": out["round"], "work": a.work}, default=str))
     return 0
 
