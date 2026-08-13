@@ -63,8 +63,52 @@ def trace_staples(design):
     for chain, circular in oligos:
         xo = sum(1 for a in range(len(chain))
                  if (a + 1 < len(chain) or circular) and chain[a][0] != chain[(a + 1) % len(chain)][0])
-        out.append({"length": len(chain), "n_crossovers": xo, "circular": circular})
+        # binding domains: maximal runs of the chain on ONE helix (num), split at crossovers. Domain
+        # length is what sets a staple's local duplex stability (autobreak: max 14 nt, floor ~8 nt).
+        domains, run, prev = [], 0, None
+        for (num, _idx) in chain:
+            if num == prev:
+                run += 1
+            else:
+                if run:
+                    domains.append(run)
+                run = 1; prev = num
+        if run:
+            domains.append(run)
+        out.append({"length": len(chain), "n_crossovers": xo, "circular": circular, "domains": domains})
     return out
+
+
+def domain_report(design):
+    """Staple-DOMAIN topology signal (the thermodynamic-canon axis the as-built strain model can't see).
+    A domain is a contiguous staple:scaffold duplex on one helix; its length sets local stability.
+
+    Reports the domain-length distribution + violations of the established rules: max continuous domain
+    14 nt (over-stabilized), shortest-domain floor ~8 nt (too weak to nucleate), and the 14-7-14 defect
+    motif (two ~14 nt domains flanking a ~7 nt bridge). domain_cost aggregates the violations per staple
+    (lower = healthier domain structure), so the lab can select against them without MD."""
+    oligos = trace_staples(design)
+    all_domains = [d for o in oligos for d in o["domains"]]
+    n = len(all_domains)
+    if not n:
+        return {"n_domains": 0, "domain_cost": 1e9}
+    over14 = sum(1 for d in all_domains if d > 14)
+    under8 = sum(1 for d in all_domains if d < 8)
+    motif = 0
+    for o in oligos:
+        ds = o["domains"]
+        for k in range(1, len(ds) - 1):
+            if ds[k - 1] >= 12 and 6 <= ds[k] <= 8 and ds[k + 1] >= 12:
+                motif += 1
+    n_stap = max(1, len(oligos))
+    cost = round((over14 + under8 + 2.0 * motif) / n_stap, 4)
+    return {
+        "n_domains": n, "n_staples": len(oligos),
+        "max_domain": max(all_domains), "min_domain": min(all_domains),
+        "mean_domain": round(sum(all_domains) / n, 1),
+        "over_14nt": over14, "under_8nt": under8, "motif_14_7_14": motif,
+        "domain_cost": cost,
+    }
 
 
 def staple_metrics(design, target_bp=42, min_len=18, max_len=50):

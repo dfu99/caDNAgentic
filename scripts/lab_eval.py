@@ -61,12 +61,15 @@ def _eval_policy(pol, designs):
         except Exception as e:
             rows.append({"design": name, "error": "gen: %s" % str(e)[:80]}); continue
         m = se.staple_metrics(scaf, target_bp=42)
+        dr = se.domain_report(scaf)              # thermodynamic-topology axis (domain lengths vs canon)
         ok, _ = cv.verify_design(scaf)
         work = tempfile.mkdtemp()
         strain = _asbuilt_strain(scaf, work, bp_per_turn=pol.get("bp_per_turn"))
         rows.append({"design": name, "proxy_cost": m["proxy_cost"], "n_staples": m["n_staples"],
                      "short_under_18": m["short_under_18"], "cadnano_valid": bool(ok),
-                     "asbuilt_p99_nm": strain.get("p99_nm"), "asbuilt_frac_gt1nm": strain.get("frac_gt1nm")})
+                     "asbuilt_p99_nm": strain.get("p99_nm"), "asbuilt_frac_gt1nm": strain.get("frac_gt1nm"),
+                     "max_domain": dr.get("max_domain"), "over_14nt": dr.get("over_14nt"),
+                     "under_8nt": dr.get("under_8nt"), "domain_cost": dr.get("domain_cost")})
     # aggregate cheap_cost: mean as-built strain (the folding-predictive part) + a mild proxy term,
     # heavily penalize any invalid design. Lower is better.
     valid = [r for r in rows if r.get("cadnano_valid") and r.get("asbuilt_p99_nm") is not None]
@@ -77,7 +80,9 @@ def _eval_policy(pol, designs):
         proxy = sum(r["proxy_cost"] for r in valid) / len(valid)
         n_invalid = len(rows) - sum(1 for r in rows if r.get("cadnano_valid"))
         cheap = round(strain + 0.01 * proxy + 0.5 * n_invalid, 4)
-    return {"policy": pol, "cheap_cost": cheap, "per_design": rows}
+    dcs = [r["domain_cost"] for r in rows if r.get("domain_cost") is not None]
+    domain_cost = round(sum(dcs) / len(dcs), 4) if dcs else None
+    return {"policy": pol, "cheap_cost": cheap, "domain_cost": domain_cost, "per_design": rows}
 
 
 def main():
