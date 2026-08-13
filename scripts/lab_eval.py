@@ -57,7 +57,8 @@ def _eval_policy(pol, designs):
         try:
             cs.add_staples(scaf, target_bp=pol["target_bp"], min_leg=pol["min_leg"],
                            min_seg=pol["min_seg"], max_seg=pol["max_seg"],
-                           edge_margin=pol["edge_margin"], xover_period=pol["xover_period"])
+                           edge_margin=pol["edge_margin"], xover_period=pol["xover_period"],
+                           max_domain=pol.get("max_domain"))
         except Exception as e:
             rows.append({"design": name, "error": "gen: %s" % str(e)[:80]}); continue
         m = se.staple_metrics(scaf, target_bp=42)

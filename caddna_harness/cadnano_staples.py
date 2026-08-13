@@ -293,9 +293,32 @@ def _break_points(chain, circular, target, min_leg, min_seg=_MIN_SEG, max_seg=_M
     return nicks
 
 
+# --------------------------------------------------------------------------- domain cap
+def _cap_domains(w, max_domain):
+    """Nick any continuous single-helix binding domain longer than max_domain into ~equal sub-pieces
+    (autobreak optim_maxseq_length=14). Domains are computed from the current staples; mid-domain nicks
+    sit far from crossovers so the min-leg rule is automatically satisfied for max_domain >= ~8."""
+    for chain, _circular in w.strands():
+        n = len(chain)
+        # split the chain into domain runs (maximal same-helix stretches)
+        runs, s = [], 0
+        for k in range(1, n + 1):
+            if k == n or chain[k][0] != chain[k - 1][0]:
+                runs.append((s, k - 1)); s = k
+        for lo, hi in runs:
+            L = hi - lo + 1
+            if L > max_domain:
+                pieces = -(-L // max_domain)            # ceil division
+                for p in range(1, pieces):
+                    cut = lo + int(round(p * L / pieces)) - 1
+                    if lo <= cut < hi:
+                        a, b = chain[cut], chain[cut + 1]
+                        w.nxt.pop(a, None); w.prv.pop(b, None)
+
+
 # --------------------------------------------------------------------------- public API
 def add_staples(design, target_bp=32, min_leg=3, min_seg=None, max_seg=None,
-                edge_margin=None, xover_period=None):
+                edge_margin=None, xover_period=None, max_domain=None):
     """Populate ``stap`` + ``stap_colors`` for a scaffold-only honeycomb ``design``.
 
     Works on any ``cadnano_generate`` output (``honeycomb_rectangle`` and
@@ -324,6 +347,11 @@ def add_staples(design, target_bp=32, min_leg=3, min_seg=None, max_seg=None,
         for a, b in _break_points(chain, circular, target_bp, min_leg, min_seg=min_seg, max_seg=max_seg):
             w.nxt.pop(a, None)                         # a keeps its 5', loses its 3' (terminus)
             w.prv.pop(b, None)                         # b keeps its 3', loses its 5' (terminus)
+
+    # domain cap (autobreak optim_maxseq_length): additionally nick any continuous single-helix binding
+    # domain longer than max_domain into ~equal pieces, so no duplex domain is over-stabilized.
+    if max_domain:
+        _cap_domains(w, int(max_domain))
 
     w.emit()
 
