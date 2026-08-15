@@ -37,6 +37,7 @@ T = 300K
 dt = {dt}
 thermostat = john
 diff_coeff = 0.5
+seed = {seed}
 newtonian_steps = 103
 max_density_multiplier = 10
 cells_auto_optimisation = true
@@ -133,7 +134,7 @@ def _bond_frac_gt1nm(top_path, conf_path):
     return (over / tot) if tot else 1.0
 
 
-def score_md(design_dir, steps=200000, pod=None, timeout=None, dt=0.001, log=lambda *a: None):
+def score_md(design_dir, steps=200000, pod=None, timeout=None, dt=0.001, seed=42, log=lambda *a: None):
     """Ship design.top/.oxdna in `design_dir` to the pod, run CUDA MD, pull relax_last.conf, score.
     Returns {ok, rg_initial, rg_final, rg_growth, bond_frac_gt1nm, md_cost, note}.
 
@@ -141,7 +142,7 @@ def score_md(design_dir, steps=200000, pod=None, timeout=None, dt=0.001, log=lam
     (bond_frac ~0.27), which drops to ~0.10 by 1M steps. Use >=1M steps for a discriminating folding
     signal. timeout auto-scales with steps (a fixed 900s spuriously times out 1M runs under contention)."""
     if timeout is None:
-        timeout = max(1200, int(steps / 450))          # ~1M steps -> ~2200s, safe under pod contention
+        timeout = max(3600, int(steps / 150))          # generous: a SHARED/contended GPU runs slow
     host, port, key = _pod(pod)
     import glob as _glob
     def _find(exts):
@@ -163,14 +164,17 @@ def score_md(design_dir, steps=200000, pod=None, timeout=None, dt=0.001, log=lam
     pci = max(steps // 4, 1)
     inp = os.path.join(design_dir, "input_relax")
     with open(inp, "w") as f:
-        f.write(_INPUT_RELAX.format(steps=int(steps), pci=int(pci), dt=dt))
+        f.write(_INPUT_RELAX.format(steps=int(steps), pci=int(pci), dt=dt, seed=int(seed)))
     try:
         subprocess.run(ssh + ["mkdir -p %s" % remote], capture_output=True, timeout=60)
         subprocess.run(scp + [top, conf, inp, "root@%s:%s/" % (host, remote)],
                        capture_output=True, timeout=180, check=True)
-        # normalize the uploaded names to what input_relax references, then run oxDNA
+        # normalize the uploaded names to what input_relax references; find oxDNA (path varies by pod
+        # instance — /root on the original, /workspace persistent volume on a fresh restart)
         cmd = ("cd %s && cp -f %s design.top && cp -f %s design.oxdna && "
-               "/root/oxDNA/build/bin/oxDNA input_relax > oxdna.log 2>&1; "
+               "OXDNA=$(command -v oxDNA || ls /root/oxDNA/build/bin/oxDNA "
+               "/workspace/*/oxDNA/build/bin/oxDNA 2>/dev/null | head -1) && "
+               "$OXDNA input_relax > oxdna.log 2>&1; "
                "tail -3 oxdna.log" % (remote, os.path.basename(top), os.path.basename(conf)))
         r = subprocess.run(ssh + [cmd], capture_output=True, text=True, timeout=timeout)
         log("[md] %s: %s" % (name, (r.stdout or "").strip()[-120:]))
