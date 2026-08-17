@@ -214,16 +214,49 @@ def _repair_dangling(result, vs):
     return fixed
 
 
+def cavity_center_bounds(design, target_gap_bp=None):
+    """Routable range of cavity centre columns as a (lo, hi) NECESSARY bound, or None if no cavity.
+
+    A pair's boundaries can only move *between* that pair's two outermost scaffold crossovers (set_cavity
+    holds those fixed and re-wires the interior). With half = target_gap_bp // 2 the centre must clear
+    each outer crossover by `half`, giving lo = max(left outer xover) + half, hi = min(right outer xover)
+    - half across all pairs. This is necessary, NOT sufficient: lattice-column snapping and interior
+    crossover structure can tighten the achievable band further — the post-edit scaffold check in
+    set_cavity is the exact arbiter. Use this for an up-front sanity range, not a guarantee."""
+    pairs = cavity_pairs(design)
+    if not pairs:
+        return None
+    if target_gap_bp is None:
+        target_gap_bp = cavity_info(design)["width_bp"]
+    half = target_gap_bp // 2
+    los, his = [], []
+    for ha, hb, row in pairs:
+        xo = _intra_pair_xovers(design, ha, hb)
+        if len(xo) >= 2:
+            los.append(xo[0]); his.append(xo[-1])
+    if not los:
+        return None
+    return (max(los) + half, min(his) - half)
+
+
 def set_cavity(design, target_center_col, target_gap_bp, verify=True):
     """Move + resize the cavity so it is centred at `target_center_col` with width `target_gap_bp`
     (each pair snaps to its own row's valid columns). Returns a NEW design; does not mutate the input.
 
-    Raises ValueError if the design has no cavity, or (when verify=True) if the edit would break the
-    scaffold into more than one oligo. The move stays within the design's original outermost crossovers,
-    so pick a centre within [edge+width/2, len-edge-width/2] (cavity_info reports the current edges)."""
+    Raises ValueError if the design has no cavity, if `target_center_col` is outside the routable span
+    (see cavity_center_bounds), or (when verify=True) if the edit would still break the scaffold into more
+    than one oligo. Cadnano columns are in the raw lattice frame (a 2x12 template's cavity lives around
+    col 118, not near 0) — cavity_info reports the current centre."""
     pairs = cavity_pairs(design)
     if not pairs:
         raise ValueError("design has no detectable cavity to edit")
+    bounds = cavity_center_bounds(design, target_gap_bp)
+    if bounds is not None and not (bounds[0] <= target_center_col <= bounds[1]):
+        cur = cavity_info(design).get("center_col")
+        raise ValueError(
+            "target_center_col=%d is outside the cavity's routable span [%d, %d] "
+            "(cavity currently centred at col %s, width %d bp) — pick a centre inside this span"
+            % (target_center_col, bounds[0], bounds[1], cur, target_gap_bp))
     result = _copy.deepcopy(design)
     vs = {v["num"]: v for v in result["vstrands"]}
     helix_len = len(result["vstrands"][0]["scaf"])
@@ -239,7 +272,12 @@ def set_cavity(design, target_center_col, target_gap_bp, verify=True):
     if verify:
         starts = _cv.verify_scaffold_connectivity(result)
         if starts != 1:
-            raise ValueError("edit broke the scaffold: %d oligos (want 1 closed loop)" % starts)
+            cur = cavity_info(design).get("center_col")
+            raise ValueError(
+                "edit broke the scaffold: %d oligos (want 1 closed loop). target_center_col=%d passed the "
+                "routable-span check but did not route cleanly (lattice snapping / interior crossovers) — "
+                "move the cavity in smaller steps toward the target (it currently sits at col %s)"
+                % (starts, target_center_col, cur))
     return result
 
 

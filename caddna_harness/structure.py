@@ -133,7 +133,7 @@ class Structure:
         axis = _unit(np.mean(np.abs(self.a3), axis=0))
         # project midpoints onto plane ⊥ axis, cluster in 2D by a tolerance grid
         e1, e2 = _basis(axis)
-        proj = np.column_stack([mids @ e1, mids @ e2])
+        proj = np.column_stack([_proj(mids, e1), _proj(mids, e2)])
         labels = _grid_cluster(proj, _HELIX_XY_TOL)
         helices = []
         for lab in sorted(set(labels)):
@@ -142,7 +142,7 @@ class Structure:
             for k in idx:
                 members += list(owners[k])
             m = mids[idx]
-            along = m @ axis
+            along = _proj(m, axis)
             helices.append({
                 "axis": axis.tolist(),
                 "point": m.mean(axis=0).tolist(),
@@ -173,7 +173,7 @@ class Structure:
         out = []
         for h in self.helices():
             axis = np.array(h["axis"]); pts = self.pos[h["members"]]
-            c = pts.mean(axis=0); along = (pts - c) @ axis
+            c = pts.mean(axis=0); along = _proj(pts - c, axis)
             out.append({"center": c.tolist(), "axis": axis.tolist(),
                         "half_len": float((along.max() - along.min()) / 2 + 0.5),
                         "radius": _HELIX_RADIUS_NM / UNIT_NM})
@@ -239,6 +239,16 @@ class Structure:
 
 
 # --------------------------------------------------------------------- helpers
+def _proj(points, axis):
+    """Scalar projection of each row of `points` (N,3) onto `axis` (3,).
+
+    Deliberately elementwise (points * axis).sum rather than `points @ axis`: NumPy's BLAS matmul
+    path raises spurious 'divide by zero / overflow / invalid value encountered in matmul' RuntimeWarnings
+    on its SIMD padding lanes even when inputs and result are perfectly finite. The ufunc path gives the
+    identical result with no warning."""
+    return (points * axis).sum(axis=-1)
+
+
 def _unit(v):
     n = np.linalg.norm(v)
     return v / n if n > 1e-9 else np.array([0.0, 0.0, 1.0])
