@@ -96,21 +96,25 @@ def _domains(bases, is_scaffold, circular, skip_of, loop_of):
             cur = {"h": num, "fwd": step > 0, "first": idx, "last": idx}
     if cur:
         doms.append(cur)
-    # a circular strand walked from an arbitrary base splits one physical domain in two (first & last);
-    # merge them when they share helix+direction, matching scadnano's seam merge.
+    # a circular strand walked from an arbitrary base splits one physical domain into the FIRST and LAST
+    # groups; merge them into one spanning domain. Guard on true contiguity across the seam (head's first
+    # base is one step past tail's last), or two genuinely-separate same-helix domains would be fused and
+    # bases lost. Read head+tail extents BEFORE mutating (the old code clobbered tail, dropping its span).
     if circular and len(doms) > 1 and doms[0]["h"] == doms[-1]["h"] and doms[0]["fwd"] == doms[-1]["fwd"]:
-        head = doms.pop(0)
-        tail = doms[-1]
-        tail["first"] = head["first"] if tail["fwd"] else tail["first"]
-        tail["last"] = head["last"]
-        # recompute span across the seam
-        offs = [head["first"], head["last"], tail["first"], tail["last"]]
-        tail["first"], tail["last"] = min(offs), max(offs)
+        head, tail = doms[0], doms[-1]
+        step = 1 if head["fwd"] else -1
+        if head["first"] == tail["last"] + step:
+            offs = [head["first"], head["last"], tail["first"], tail["last"]]
+            doms.pop(0)
+            tail["first"], tail["last"] = min(offs), max(offs)
 
     out = []
     for d in doms:
         lo, hi = min(d["first"], d["last"]), max(d["first"], d["last"])
         dom = {"helix": d["h"], "forward": d["fwd"], "start": lo, "end": hi + 1}
+        # deletions/insertions across the FULL domain span [lo, hi]. NB: we keep a deletion on the domain's
+        # terminal base (hi); the scadnano lib drops that one edge case — we prefer round-trip fidelity
+        # (skip -> deletion -> skip is preserved) over bug-for-bug parity there.
         dels = [o for o in range(lo, hi + 1) if skip_of.get((d["h"], o)) == -1]
         ins = [[o, loop_of[(d["h"], o)]] for o in range(lo, hi + 1) if loop_of.get((d["h"], o))]
         if dels:

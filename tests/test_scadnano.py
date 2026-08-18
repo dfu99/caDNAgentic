@@ -36,11 +36,36 @@ def test_cadnano_to_scadnano_shape():
             assert d["forward"] == ((is_scaf and d["helix"] % 2 == 0) or (not is_scaf and d["helix"] % 2 == 1))
 
 
-def test_roundtrip_cadnano_scadnano_cadnano_verifies():
-    back = csc.scadnano_to_cadnano(csc.cadnano_to_scadnano(_load(CAVITY)))
+EMPTY = [-1, -1, -1, -1]
+
+
+def _occupied_positions(cad):
+    return {(v["num"], k, i) for v in cad["vstrands"] for k in ("scaf", "stap")
+            for i, c in enumerate(v[k]) if c != EMPTY}
+
+
+def _domain_span(sc):
+    return sum(d["end"] - d["start"] for s in sc["strands"]
+              for d in s.get("domains", s.get("substrands")))
+
+
+@pytest.mark.parametrize("tmpl", TMPL)
+def test_scadnano_covers_every_base(tmpl):
+    # regression for the seam-merge base-drop bug: total domain span must equal the occupied cell count
+    cad = _load(tmpl)
+    occupied = sum(1 for v in cad["vstrands"] for k in ("scaf", "stap") for c in v[k] if c != EMPTY)
+    assert _domain_span(csc.cadnano_to_scadnano(cad)) == occupied
+
+
+@pytest.mark.parametrize("tmpl", TMPL)
+def test_roundtrip_cadnano_scadnano_cadnano_verifies(tmpl):
+    cad = _load(tmpl)
+    back = csc.scadnano_to_cadnano(csc.cadnano_to_scadnano(cad))
     ok, report = cv.verify_design(back)
     assert ok, report
-    assert len(back["vstrands"]) == 24
+    assert len(back["vstrands"]) == len(cad["vstrands"])
+    # every occupied lattice position is reproduced (no bases lost or added)
+    assert _occupied_positions(back) == _occupied_positions(cad)
 
 
 def test_deletions_insertions_roundtrip():
@@ -103,19 +128,23 @@ def test_repl_export_scadnano(tmp_path):
 scadnano = pytest.importorskip("scadnano")
 
 
-def _scaffold_domain_set(sc_json):
-    s = next(x for x in sc_json["strands"] if x.get("is_scaffold"))
-    return sorted((d["helix"], d["forward"], d["start"], d["end"])
-                  for d in s.get("domains", s.get("substrands")))
+def _strand_multiset(sc_json):
+    from collections import Counter
+    return Counter(
+        (bool(s.get("is_scaffold")), bool(s.get("circular")),
+         tuple(sorted((d["helix"], d["forward"], d["start"], d["end"])
+                      for d in s.get("domains", s.get("substrands")))))
+        for s in sc_json["strands"])
 
 
-def test_matches_scadnano_library_from_cadnano():
-    mine = csc.cadnano_to_scadnano(_load(CAVITY))
-    lib = json.loads(scadnano.Design.from_cadnano_v2(json_dict=_load(CAVITY)).to_json())
+@pytest.mark.parametrize("tmpl", TMPL)
+def test_matches_scadnano_library_all_strands(tmpl):
+    # the strong oracle: EVERY strand (scaffold AND all staples) must match the library domain-for-domain,
+    # not just the scaffold — the seam-merge bug only showed up in the staples.
+    mine = csc.cadnano_to_scadnano(_load(tmpl))
+    lib = json.loads(scadnano.Design.from_cadnano_v2(json_dict=_load(tmpl)).to_json())
     assert [h["grid_position"] for h in mine["helices"]] == [h["grid_position"] for h in lib["helices"]]
-    assert _scaffold_domain_set(mine) == _scaffold_domain_set(lib)
-    n_circ = lambda j: sum(1 for s in j["strands"] if not s.get("is_scaffold") and s.get("circular"))
-    assert n_circ(mine) == n_circ(lib)
+    assert _strand_multiset(mine) == _strand_multiset(lib)
 
 
 def test_scadnano_library_accepts_my_output():
