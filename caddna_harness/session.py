@@ -208,7 +208,11 @@ class Session:
         self.designs = {new if k == name else k: v for k, v in self.designs.items()}
         if self.active == name:
             self.active = new
-        return new                                        # a label change, not undo-able content
+        # the command log references slots BY NAME, so rewrite the old name everywhere or undo/redo of
+        # steps recorded before the rename would target a slot that no longer exists.
+        self._undo = [(new if s == name else s, b, a) for (s, b, a) in self._undo]
+        self._redo = [(new if s == name else s, b, a) for (s, b, a) in self._redo]
+        return new                                        # a label change, not itself undo-able content
 
     def close(self, name):
         """Remove a slot from the workspace (undo-able)."""

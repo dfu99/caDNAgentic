@@ -91,6 +91,61 @@ def test_command_log_undo_across_add_and_edit():
     assert s.active == "A"
 
 
+def test_graft_different_length_designs_are_padded_valid():
+    # two designs of different scaffold length must merge to a UNIFORM-length, structurally sound file
+    # (regression: a dead verify gate used to let mixed lengths through -> index-out-of-bounds on decode)
+    others = [t for t in TMPL if t != CAVITY]
+    if not others:
+        pytest.skip("need a second, differently-sized template")
+    s = Session()
+    s.import_(CAVITY, name="A")
+    s.import_(others[0], name="B")
+    s.switch("A")
+    s.graft("B")
+    L = s.current.lattice
+    assert len({len(v["scaf"]) for v in L["vstrands"]}) == 1              # uniform array length
+    assert all((v["row"] + v["col"]) % 2 == v["num"] % 2 for v in L["vstrands"])
+    assert compose._structural_errors(L) == []                           # no real defects
+
+
+def test_graft_after_resize_stays_valid():
+    # the verifier's exact repro: resize A, then graft a different-length B -> must be padded to valid
+    s = Session()
+    s.import_(CAVITY, name="A")
+    s.import_(CAVITY, name="B")
+    s.switch("A")
+    s.apply("resize_helix", new_length=260)
+    s.graft("B")
+    L = s.current.lattice
+    assert len({len(v["scaf"]) for v in L["vstrands"]}) == 1
+    ok, _ = cv.verify_design(L)
+    # exactly one real class of "failure" allowed: the 2-oligo coexistence, nothing structural
+    assert compose._structural_errors(L) == []
+
+
+def test_structural_gate_is_not_dead():
+    # _structural_errors MUST flag a genuinely broken design (guards against the word-scan regression)
+    import json
+    with open(CAVITY) as f:
+        d = json.load(f)
+    d["vstrands"][0]["scaf"] = d["vstrands"][0]["scaf"][:-10]             # make ONE helix a different length
+    assert compose._structural_errors(d), "gate must catch mixed array lengths"
+
+
+def test_rename_keeps_undo_log_consistent():
+    s = Session()
+    s.import_(CAVITY, name="A")
+    s.apply("resize_cavity", target_width_nm=50)
+    s.rename("A", "C")
+    assert list(s.designs) == ["C"] and s.active == "C"
+    s.undo()                                     # revert the resize on the (renamed) slot
+    assert list(s.designs) == ["C"]              # undo actually fired; no lost/ghost slot
+    s.undo()                                     # revert the import
+    assert s.current is None
+    s.redo()
+    assert list(s.designs) == ["C"]              # no duplicate ghost slot on redo
+
+
 def test_repl_smoke(tmp_path):
     r = Repl()
     assert r.dispatch("import %s as A" % CAVITY)[0].startswith("imported")

@@ -139,6 +139,14 @@ def graft(target, source, helices=None, bridge=False, col_gap=4, verify=True):
     target["vstrands"].extend(added)
     target["name"] = "%s+%s" % (target.get("name", "A"), source.get("name", "B"))
 
+    # cadnano requires every vstrand to share one array length. Two independent designs usually differ
+    # (e.g. a 2x12 template is 252 long, a 2x22 is longer) — pad the shorter helices up to the longer
+    # (never truncate), or the merged file has mixed lengths and index-out-of-bounds on decode.
+    lens = {len(v["scaf"]) for v in target["vstrands"]}
+    if len(lens) > 1:
+        from . import cadnano_ops as ops
+        target = ops.resize(target, max(lens))
+
     bridged = False
     if bridge:
         cand = _bridge_scaffolds(target, [w["num"] for w in added])
@@ -146,7 +154,7 @@ def graft(target, source, helices=None, bridge=False, col_gap=4, verify=True):
             target, bridged = cand, True
 
     if verify:
-        loops, opens = scaffold_cycles(target)
+        _, opens = scaffold_cycles(target)
         if opens > 0:
             # severing crossovers to helices left behind opened the scaffold — a helix SUBSET is only
             # graftable if it is itself scaffold-closed. This is the honest, common subset failure.
@@ -155,24 +163,31 @@ def graft(target, source, helices=None, bridge=False, col_gap=4, verify=True):
                 "their own%s. Graft the whole design (omit `helices=`) or pick a self-contained sub-bundle."
                 % (opens, " (their crossovers to the rest of the source were cut)"
                    if helices is not None else ""))
-        from . import cadnano_verify as cv
-        ok, report = cv.verify_design(target)
-        # two independent CLOSED loops (the un-bridged, coexisting case) is expected and fine — the
-        # verifier flags it only as "N oligos"; a real defect (dangling/parity/overlap) still raises.
-        if not ok and not _only_multiloop(report):
-            raise ValueError("graft produced an invalid design:\n%s" % report)
+        errs = _structural_errors(target)
+        if errs:
+            raise ValueError("graft produced an invalid design: %s%s"
+                             % ("; ".join(errs[:3]), " (+%d more)" % (len(errs) - 3) if len(errs) > 3 else ""))
     target["_graft_meta"] = {"num_offset": num_offset, "col_offset": col_offset,
                              "grafted_nums": [w["num"] for w in added], "bridged": bridged,
                              "scaffold_loops": scaffold_cycles(target)[0]}
     return target
 
 
-def _only_multiloop(report):
-    """True if the verifier's only complaint is that there is more than one scaffold loop/oligo (which is
-    the correct, expected state for two coexisting objects), not an actual defect."""
-    text = str(report).lower()
-    defect_words = ("dangling", "parity", "orphan", "open", "unpaired", "collision", "overlap", "invalid")
-    return not any(w in text for w in defect_words)
+def _structural_errors(design):
+    """ERROR/FATAL issues from every structural check EXCEPT scaffold connectivity. Connectivity is
+    excluded on purpose: a workspace holding two coexisting objects is correctly N closed loops (the
+    verifier flags that as 'N oligos'), which is benign. An empty list means the design is structurally
+    sound apart from possibly having >1 closed loop — every real defect (mixed array lengths, odd/decode-
+    unsafe segments, wrong directions, asymmetric or midseam crossovers, bad cavity gaps) is caught here,
+    using the verifier's ACTUAL checks rather than scanning its prose."""
+    from . import cadnano_verify as cv
+    try:
+        issues = (cv.verify_array_lengths(design) + cv.verify_segment_counts(design)
+                  + cv.verify_scaffold_directions(design) + cv.verify_crossover_symmetry(design)
+                  + cv.verify_cavity_gaps(design) + cv.verify_last_pair(design))
+    except (KeyError, IndexError) as e:                    # a bad pointer makes a checker throw raw
+        return ["verifier raised %s (%s) — likely a dangling/out-of-bounds pointer" % (type(e).__name__, e)]
+    return [m for (lvl, m) in issues if lvl in ("ERROR", "FATAL")]
 
 
 def _bridge_scaffolds(design, grafted_nums, strand="scaf", max_tries=16):
