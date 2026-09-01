@@ -241,9 +241,16 @@ class Session:
         return self._add(d, name or prompt[:40])
 
     def import_(self, path, name=None):
-        """Import cadnano JSON (-> LATTICE, editable) or an oxDNA design dir/.top (-> MOLECULAR, 3D).
-        Adds a new workspace slot and makes it active."""
-        if path.endswith(".json"):
+        """Import cadnano JSON or scadnano .sc (-> LATTICE, editable) or an oxDNA design dir/.top
+        (-> MOLECULAR, 3D). Adds a new workspace slot and makes it active."""
+        if path.endswith((".sc", ".scadnano")):
+            import json
+            from . import cadnano_scadnano as csc
+            with open(path) as f:
+                lat = csc.scadnano_to_cadnano(json.load(f), name=os.path.basename(path))
+            d = Design(lattice=lat, name=os.path.basename(path),
+                       provenance={"op": "import", "format": "scadnano", "path": path})
+        elif path.endswith(".json"):
             from . import cadnano_ops as ops
             d = Design(lattice=ops.load(path), name=os.path.basename(path),
                        provenance={"op": "import", "format": "cadnano", "path": path})
@@ -330,13 +337,21 @@ class Session:
                 raise ValueError("cannot export a MOLECULAR design to cadnano (no lattice/routing)")
             from . import cadnano_ops as ops
             return ops.save(d.lattice, out_path)
+        if fmt == "scadnano":
+            if d.representation() != LATTICE:
+                raise ValueError("cannot export a MOLECULAR design to scadnano (no lattice)")
+            import json
+            from . import cadnano_scadnano as csc
+            with open(out_path, "w") as f:
+                json.dump(csc.cadnano_to_scadnano(d.lattice), f, indent=2)
+            return out_path
         if fmt in ("oxdna", "pdb"):
             st_dir = os.path.dirname(out_path) or "."
             os.makedirs(st_dir, exist_ok=True)
             d.structure(work_dir=st_dir)                 # ensures oxdna exists
             from .exporters import export as _export
             return _export(d.oxdna_dir, st_dir, formats=[fmt])
-        raise ValueError("unknown export format: %s (cadnano|oxdna|pdb)" % fmt)
+        raise ValueError("unknown export format: %s (cadnano|scadnano|oxdna|pdb)" % fmt)
 
     # -- undo / redo (single command log across the workspace) ------------
     def _record(self, slot, before, after):

@@ -13,7 +13,7 @@ import shlex
 from .session import Session
 
 HELP = """commands (a workspace of named designs; one is ACTIVE):
-  import <path> [as <name>]      load a cadnano .json (editable) or oxDNA dir (3D-only); becomes active
+  import <path> [as <name>]      load cadnano .json / scadnano .sc (editable) or oxDNA dir (3D-only)
   new <prompt...>                generate a native design from a prompt; becomes active
   ls                             list workspace designs (* = active)
   use <name> | switch <name>     make <name> the active design
@@ -29,7 +29,7 @@ HELP = """commands (a workspace of named designs; one is ACTIVE):
   crossover <a> <b> <idx>        add a full (double) crossover between helices a,b at idx
   analyze                        3D structural report on the active design
   verify                         cadnano structural check (8 failure modes)
-  export <cadnano|oxdna|pdb> <path>    write the active design out
+  export <cadnano|scadnano|oxdna|pdb> <path>    write the active design out
   undo | redo                    step the workspace history
   state                          full workspace state as JSON
   help                           this text
@@ -135,7 +135,7 @@ class Repl:
         if cmd == "export":
             self._active_or_err()
             if len(rest) < 2:
-                return "usage: export <cadnano|oxdna|pdb> <path>", False
+                return "usage: export <cadnano|scadnano|oxdna|pdb> <path>", False
             out = self.sess.export(rest[0], os.path.expanduser(rest[1]))
             return "exported -> %s" % out, False
         if cmd == "undo":
