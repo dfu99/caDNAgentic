@@ -38,6 +38,7 @@ def main(argv=None):
 
     sub.add_parser("chat", help="conversational LLM chat agent (needs an Anthropic key or local Ollama)")
     sub.add_parser("shell", help="deterministic command shell — no LLM (type a shape, it routes + reports)")
+    sub.add_parser("session", help="multi-design workspace REPL — no LLM (hold several designs, edit, graft pieces between them)")
 
     g = sub.add_parser("gen", help="generate one structure from a prompt")
     g.add_argument("prompt")
@@ -160,6 +161,9 @@ def main(argv=None):
     if a.cmd == "shell":
         from . import repl
         return repl.run()
+    if a.cmd == "session":
+        from . import session_repl
+        return session_repl.run()
     if a.cmd == "gen":
         res = generate(a.prompt, backend=a.backend, model=a.model, out_dir=a.out, synth_fallback=getattr(a, "synth", True))
         if res.ok and a.export:

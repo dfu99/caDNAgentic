@@ -145,16 +145,88 @@ REGISTRY = {op.name: op for op in [
 
 # --------------------------------------------------------------------- session (the state machine)
 class Session:
+    """A multi-design workspace with undo/redo.
+
+    Holds any number of named designs at once (`designs`), one of them ACTIVE. You can import/create
+    several, `switch` between them, edit the active one, and `graft` pieces from one into another. Undo
+    is a single command log across the whole workspace: every state change (add a design, mutate the
+    active one, graft, close a slot) records (slot, before, after) so undo/redo revert exactly that step.
+
+    Backward compatible: `current` is the active design, and a single import_/new leaves exactly that
+    design active with the same `apply/analyze/verify/export/undo` behaviour as before."""
+
     def __init__(self, work_dir=None):
-        self.current = None
-        self.history = []          # past Designs (undo)
-        self.redo_stack = []
+        self.designs = {}          # name -> Design (the workspace slots; insertion-ordered)
+        self.active = None         # name of the active slot
+        self._undo = []            # command log: (slot_name, before_Design_or_None, after_Design_or_None)
+        self._redo = []
         self.work_dir = work_dir or os.path.join(os.path.expanduser("~"), ".cadnagentic", "session")
         os.makedirs(self.work_dir, exist_ok=True)
 
-    # -- create / import (entry edges) ------------------------------------
-    def new(self, prompt, backend="native"):
-        """Generate a design from a prompt via the router; make it current."""
+    # -- current-design compatibility shim --------------------------------
+    @property
+    def current(self):
+        return self.designs.get(self.active)
+
+    # -- workspace management ---------------------------------------------
+    def _unique(self, base):
+        base = (str(base) if base else "design").strip() or "design"
+        name, i = base, 2
+        while name in self.designs:
+            name = "%s_%d" % (base, i); i += 1
+        return name
+
+    def _add(self, design, name):
+        """Add `design` as a NEW workspace slot and make it active (undo-able)."""
+        slot = self._unique(name)
+        self.designs[slot] = design
+        self._record(slot, None, design)
+        self.active = slot
+        return design
+
+    def list_designs(self):
+        out = []
+        for n in self.designs:
+            d = self.designs[n].describe()
+            d["name"] = n; d["active"] = (n == self.active)   # slot name wins over the Design's own name
+            out.append(d)
+        return out
+
+    def switch(self, name):
+        """Make workspace slot `name` the active design."""
+        if name not in self.designs:
+            raise KeyError("no design named %r (have: %s)" % (name, ", ".join(self.designs) or "none"))
+        self.active = name
+        return self.current
+
+    def rename(self, name, new):
+        if name not in self.designs:
+            raise KeyError(name)
+        if new in self.designs:
+            raise ValueError("name %r already in use" % new)
+        # dict preserves order except for the moved key; rebuild to keep position stable
+        self.designs = {new if k == name else k: v for k, v in self.designs.items()}
+        if self.active == name:
+            self.active = new
+        # the command log references slots BY NAME, so rewrite the old name everywhere or undo/redo of
+        # steps recorded before the rename would target a slot that no longer exists.
+        self._undo = [(new if s == name else s, b, a) for (s, b, a) in self._undo]
+        self._redo = [(new if s == name else s, b, a) for (s, b, a) in self._redo]
+        return new                                        # a label change, not itself undo-able content
+
+    def close(self, name):
+        """Remove a slot from the workspace (undo-able)."""
+        if name not in self.designs:
+            raise KeyError(name)
+        d = self.designs.pop(name)
+        self._record(name, d, None)
+        if self.active == name:
+            self.active = next(iter(self.designs), None)
+        return self.active
+
+    # -- create / import (entry edges — each ADDS a slot) -----------------
+    def new(self, prompt, backend="native", name=None):
+        """Generate a design from a prompt via the router; add it to the workspace and make it active."""
         from .generate import generate
         res = generate(prompt, backend=backend, out_dir=os.path.join(self.work_dir, "gen"))
         if not res.ok:
@@ -166,36 +238,40 @@ class Session:
             lat = ops.load(js)
         d = Design(lattice=lat, oxdna_dir=res.design_dir if lat is None else None,
                    name=prompt[:40], provenance={"op": "new", "prompt": prompt, "backend": res.model})
-        self._set(d)
-        return d
+        return self._add(d, name or prompt[:40])
 
-    def import_(self, path):
-        """Import cadnano JSON (-> LATTICE, editable) or an oxDNA design dir/.top (-> MOLECULAR, 3D)."""
+    def import_(self, path, name=None):
+        """Import cadnano JSON (-> LATTICE, editable) or an oxDNA design dir/.top (-> MOLECULAR, 3D).
+        Adds a new workspace slot and makes it active."""
         if path.endswith(".json"):
             from . import cadnano_ops as ops
             d = Design(lattice=ops.load(path), name=os.path.basename(path),
                        provenance={"op": "import", "format": "cadnano", "path": path})
         else:
-            d = os.path.dirname(path) if os.path.isfile(path) else path
-            des = Design(oxdna_dir=d, name=os.path.basename(path),
-                         provenance={"op": "import", "format": "oxdna", "path": path})
-            des_note = "oxDNA import is MOLECULAR — 3D edits/analysis yes, lattice ops no (no routing)"
-            des.provenance["note"] = des_note
-            self._set(des)
-            return des
-        self._set(d)
-        return d
+            base = os.path.dirname(path) if os.path.isfile(path) else path
+            d = Design(oxdna_dir=base, name=os.path.basename(path),
+                       provenance={"op": "import", "format": "oxdna", "path": path,
+                                   "note": "oxDNA import is MOLECULAR — 3D edits/analysis yes, "
+                                           "lattice ops no (no routing)"})
+        return self._add(d, name or os.path.basename(path))
 
-    # -- edit (self-edges) ------------------------------------------------
+    # -- edit (mutate the active design) ----------------------------------
     def ops(self):
-        """Ops valid for the current design's representation."""
+        """Ops valid for the current design's representation (plus `graft` when a source is available)."""
         if self.current is None:
             return []
         rep = self.current.representation()
-        return [op.spec() for op in REGISTRY.values() if rep in op.applies_to]
+        specs = [op.spec() for op in REGISTRY.values() if rep in op.applies_to]
+        if rep == LATTICE and any(n != self.active and self.designs[n].representation() == LATTICE
+                                  for n in self.designs):
+            specs.append({"name": "graft", "applies_to": [LATTICE], "mutating": True,
+                          "params": {"source": "design-name", "helices": "list[int]?",
+                                     "bridge": "bool=False"},
+                          "help": "copy another workspace design's helices into the active one"})
+        return specs
 
     def apply(self, op_name, **kw):
-        """Snapshot the current design, run op_name(**kw), make the result current. Undo-able."""
+        """Snapshot the active design, run op_name(**kw), make the result the active slot. Undo-able."""
         if self.current is None:
             raise RuntimeError("no current design")
         op = REGISTRY.get(op_name)
@@ -208,6 +284,29 @@ class Session:
         new_lat = op.fn(self.current, **kw)
         d = Design(lattice=new_lat, name=self.current.name,
                    provenance={"op": op_name, "params": kw, "parent": self.current.id})
+        self._set(d)
+        return d
+
+    def graft(self, source, helices=None, bridge=False, name=None):
+        """Move pieces BETWEEN designs: copy `source`'s helices into the ACTIVE design as new, renumbered,
+        grid-shifted vstrands (a genuine two-design edit). `helices` selects a subset (default all);
+        `bridge=True` also adds a scaffold crossover joining the two so they fold as one object. The
+        result replaces the active slot (undo-able). Both designs must be LATTICE (cadnano)."""
+        if self.current is None:
+            raise RuntimeError("no current design")
+        if self.current.representation() != LATTICE:
+            raise ValueError("graft needs a LATTICE (cadnano) active design")
+        src = self.designs.get(source)
+        if src is None:
+            raise KeyError("no design named %r (have: %s)" % (source, ", ".join(self.designs)))
+        if src.representation() != LATTICE:
+            raise ValueError("source %r is MOLECULAR (oxDNA) — graft needs a cadnano lattice" % source)
+        from . import cadnano_compose as compose
+        merged = compose.graft(self.current.copy_lattice(), src.lattice,
+                               helices=helices, bridge=bridge)
+        d = Design(lattice=merged, name=name or self.current.name,
+                   provenance={"op": "graft", "source": source, "helices": helices, "bridge": bridge,
+                               "parent": self.current.id})
         self._set(d)
         return d
 
@@ -239,28 +338,49 @@ class Session:
             return _export(d.oxdna_dir, st_dir, formats=[fmt])
         raise ValueError("unknown export format: %s (cadnano|oxdna|pdb)" % fmt)
 
-    # -- undo / redo ------------------------------------------------------
+    # -- undo / redo (single command log across the workspace) ------------
+    def _record(self, slot, before, after):
+        self._undo.append((slot, before, after))
+        self._redo.clear()
+
+    def _set(self, design):
+        """Replace the ACTIVE slot's design (undo-able). If nothing is active yet, add it as a slot."""
+        if self.active is None:
+            self._add(design, design.name)
+            return
+        before = self.designs[self.active]
+        self.designs[self.active] = design
+        self._record(self.active, before, design)
+
+    def _restore(self, slot, design):
+        if design is None:
+            self.designs.pop(slot, None)
+            if self.active == slot:
+                self.active = next(iter(self.designs), None)
+        else:
+            self.designs[slot] = design
+            self.active = slot
+
     def undo(self):
-        if not self.history:
+        if not self._undo:
             return None
-        self.redo_stack.append(self.current)
-        self.current = self.history.pop()
+        slot, before, after = self._undo.pop()
+        self._redo.append((slot, before, after))
+        self._restore(slot, before)                       # revert to the pre-step state
         return self.current
 
     def redo(self):
-        if not self.redo_stack:
+        if not self._redo:
             return None
-        self.history.append(self.current)
-        self.current = self.redo_stack.pop()
+        slot, before, after = self._redo.pop()
+        self._undo.append((slot, before, after))
+        self._restore(slot, after)
         return self.current
 
-    def _set(self, design):
-        if self.current is not None:
-            self.history.append(self.current)
-        self.redo_stack.clear()
-        self.current = design
-
     def state(self):
-        return {"current": self.current.describe() if self.current else None,
-                "history_depth": len(self.history), "can_redo": bool(self.redo_stack),
+        return {"active": self.active,
+                "current": self.current.describe() if self.current else None,
+                "designs": self.list_designs(),
+                "history_depth": len(self._undo), "can_undo": bool(self._undo),
+                "can_redo": bool(self._redo),
                 "available_ops": [o["name"] for o in self.ops()]}
